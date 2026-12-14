@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G20 Kamu Hesabı — Makro, Kamu Maliyesi ve Öncü Göstergeler</title>
+  <meta name="description" content="19 G20 ülkesi ve Avrupa Birliği için kamu maliyesi, borç dinamiği, merkez bankası faizleri ve öncü göstergeler (OECD CLI, PMI, 10Y-2Y getiri eğrisi) platformu." />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <!-- Üst Kırmızı Editorial Bant -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#genel" class="brand">
+        <span class="brand-mark">G20</span>
+        <div>
+          <span class="brand-title" id="brandTitle">G20 Kamu Hesabı</span>
+          <span class="brand-sub" id="brandSub">MAKRO & ÖNCÜ GÖSTERGELER</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <button type="button" class="nav-btn active" data-view="genel">Genel Bakış</button>
+        <button type="button" class="nav-btn" data-view="ulke">Ülke Karnesi</button>
+        <button type="button" class="nav-btn" data-view="dongu">Döngü Saati</button>
+        <button type="button" class="nav-btn" data-view="kiyasla">Ülke Kıyasla</button>
+        <button type="button" class="nav-btn" data-view="simulator">Borç Simülatörü</button>
+        <button type="button" class="nav-btn" data-view="yontem">Yöntem &amp; Veri</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="top-pill" id="btnOpenSearch" title="Hızlı Arama (Ctrl+K)">
+          <span>🔍</span><span>Ara</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="top-pill" id="btnLiveSync" title="IMF DataMapper canlı senkronizasyon">↻ Canlı Veri</button>
+        <button type="button" class="icon-circle" id="btnLang" title="Dil değiştir (TR/EN)">EN</button>
+        <button type="button" class="icon-circle" id="btnTheme" title="Açık / Koyu Tema">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 20 Ülke Hızlı Atlama Şeridi -->
+  <div class="country-ribbon">
+    <div class="country-ribbon-inner" id="countryRibbon"></div>
+  </div>
+
+  <!-- Global Grafik Birim Çubuğu -->
+  <div class="unitbar">
+    <div class="unitbar-inner">
+      <div class="unit-group">
+        <span class="unit-label" id="unitBarLabel">GRAFİK BİRİMİ</span>
+        <div class="segmented" id="unitSeg">
+          <button type="button" class="seg-btn active" data-unit="pct_gdp">% GSYH</button>
+          <button type="button" class="seg-btn" data-unit="usd_b">Milyar USD</button>
+          <button type="button" class="seg-btn" data-unit="per_capita">Kişi Başı USD</button>
+          <button type="button" class="seg-btn" data-unit="index_100">Endeks (2020=100)</button>
+        </div>
+      </div>
+      <span class="unit-hint" id="unitHint">Uluslararası kıyaslamalar için standart GSYH oranı</span>
+    </div>
+  </div>
+
+  <!-- Güncelleme Şeridi -->
+  <div class="announce-bar" id="announceBar">
+    <div class="announce-inner">
+      <div class="announce-left">
+        <span class="badge-teal">YENİ GÜNCELLEME</span>
+        <span id="announceText"></span>
+        <a href="#dongu" id="announceCta" style="font-weight:700">Döngü saatini aç →</a>
+      </div>
+      <button type="button" class="announce-close" id="announceClose">Kapat ×</button>
+    </div>
+  </div>
+
+  <!-- Ana İçerik -->
+  <main class="container" id="appRoot" aria-live="polite"></main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--ink)">G20 Makro &amp; Kamu Hesabı</strong><br />
+        IMF WEO &amp; Fiscal Monitor · OECD CLI/COFOG · BIS · Dünya Bankası · Merkez Bankaları
+      </div>
+      <div>
+        Sıfır dış bağımlılıklı statik platform · Lokal (<code>file://</code>) &amp; GitHub Pages uyumlu ·
+        <a href="#yontem">Metodoloji &amp; Açık Veri</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- (i) & (hesap) Popover -->
+  <div class="popover" id="popover" role="dialog" aria-modal="false">
+    <div class="popover-head">
+      <span class="popover-title" id="popoverTitle"></span>
+      <button type="button" class="popover-close" id="popoverClose" aria-label="Kapat">×</button>
+    </div>
+    <div class="popover-body" id="popoverBody"></div>
+  </div>
+
+  <!-- Ctrl+K Hızlı Arama Modalı -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <input type="text" id="modalSearchInput" class="modal-search-input" placeholder="Ülke, merkez bankası veya araç arayın... (ESC ile kapat)" />
+      <div class="modal-results" id="modalResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Veri & Uygulama Betikleri (file:// uyumlu sıra) -->
+  <script src="data/g20_data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
