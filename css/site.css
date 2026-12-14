@@ -151,7 +151,7 @@ button, input, select { font-family: inherit; }
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .topbar-inner {
-  max-width: 1320px;
+  max-width: 1760px;
   margin: 0 auto;
   padding: 0 18px;
   min-height: 54px;
@@ -281,9 +281,9 @@ button, input, select { font-family: inherit; }
   border-bottom: 1px solid var(--border);
 }
 .country-ribbon-inner {
-  max-width: 1320px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 7px 20px;
+  padding: 7px 18px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -319,9 +319,9 @@ button, input, select { font-family: inherit; }
 
 /* ==================== MAIN CONTAINER & HERO ==================== */
 .container {
-  max-width: 1320px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 24px 20px 56px;
+  padding: 20px 18px 56px;
 }
 .hero-head {
   padding-bottom: 18px;
@@ -736,22 +736,27 @@ button, input, select { font-family: inherit; }
 .g20-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.81rem;
+  font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
 .g20-table th, .g20-table td {
-  padding: 9px 10px;
+  padding: 7px 6px;
   border-bottom: 1px solid var(--border);
   text-align: left;
   white-space: nowrap;
 }
+@media (max-width: 1380px) {
+  .g20-table { font-size: 0.72rem; }
+  .g20-table th, .g20-table td { padding: 6px 4px; }
+  .g20-table th { font-size: 0.64rem; }
+}
 .g20-table th {
   background: var(--surface-2);
   color: var(--ink-2);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   position: sticky;
   top: 0;
   z-index: 2;
@@ -1400,14 +1405,14 @@ button, input, select { font-family: inherit; }
 .pm-low  { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180, 83, 9, 0.25); }
 .pm-nr   { background: var(--red-soft); color: var(--red); border: 1px solid rgba(200, 16, 46, 0.28); }
 
-.pm-tag-list { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.pm-tag-list { display: inline-flex; flex-wrap: nowrap; gap: 3px; }
 .pm-tag {
   display: inline-block;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 4px;
-  font-size: 0.67rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   background: var(--surface-2);
   color: var(--ink-2);
   border: 1px solid var(--border);

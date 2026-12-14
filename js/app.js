@@ -2291,8 +2291,8 @@
         { key: "med", label: t("10Y Med", "10Y Med"), num: true, sortVal: (c) => c.pm.positioning.foreign_med10_pct, render: (c) => `%${fmt(c.pm.positioning.foreign_med10_pct, 1)}` },
         { key: "diff", label: t("Fark", "Diff"), num: true, sortVal: (c) => c.pm.positioning.diff_vs_med10_pp, cellClass: (c) => (c.pm.positioning.diff_vs_med10_pp <= -4 ? "cell-pos" : c.pm.positioning.diff_vs_med10_pp >= 3 ? "cell-neg" : ""), render: (c) => `${signedFmt(c.pm.positioning.diff_vs_med10_pp, 1)}p` },
         { key: "pos_z10", label: "Z10", num: true, sortVal: (c) => c.pm.positioning.pos_z10, render: (c) => `${signedFmt(c.pm.positioning.pos_z10, 2)}σ` },
-        { key: "crowd", label: t("Durum", "Status"), num: false, sortVal: (c) => c.pm.positioning.pos_z10, render: (c) => `<span class="status-pill ${c.pm.positioning.crowd_key === "underowned" ? "st-exp" : c.pm.positioning.crowd_key === "crowded" ? "st-con" : "st-rec"}">${t(c.pm.positioning.crowd_tr, c.pm.positioning.crowd_en)}</span>` },
-        { key: "idx", label: t("Küresel Endeks & Ağırlık", "Global Index & Weight"), num: false, sortVal: (c) => c.pm.positioning.index_membership, render: (c) => `<span style="font-size:.72rem;color:var(--ink-2)">${c.pm.positioning.index_membership}</span>` }
+        { key: "crowd", label: t("Durum", "Status"), num: false, sortVal: (c) => c.pm.positioning.pos_z10, render: (c) => `<span class="status-pill ${c.pm.positioning.crowd_key === "underowned" ? "st-exp" : c.pm.positioning.crowd_key === "crowded" ? "st-con" : "st-rec"}">${c.pm.positioning.crowd_key === "underowned" ? t("Dipte (Giriş)", "Underowned") : c.pm.positioning.crowd_key === "crowded" ? t("Kalabalık", "Crowded") : t("Nötr", "Neutral")}</span>` },
+        { key: "idx", label: t("Endeks & Ağırlık", "Index & Weight"), num: false, sortVal: (c) => c.pm.positioning.index_membership, render: (c) => `<span style="white-space:normal;display:block;max-width:155px;line-height:1.25;font-size:.7rem;color:var(--ink-2)">${c.pm.positioning.index_membership}</span>` }
       ]
     });
 
