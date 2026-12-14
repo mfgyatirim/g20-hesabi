@@ -1427,6 +1427,87 @@
     });
   }
 
+  /* ---------- 8G. G4 CENTRAL BANK BALANCE SHEET STACKED BARS ($ TRILLION, 2019–DEC 2026) ---------- */
+  function renderG4Liquidity(container, series, lang) {
+    container.innerHTML = "";
+    const W = 740, H = 325;
+    const pad = { top: 26, right: 24, bottom: 38, left: 52 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const maxTot = Math.max(33, ...series.map((r) => r.total)) * 1.06;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const yOf = (v) => pad.top + ((maxTot - v) / maxTot) * ch;
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const gridCol = cssVar("--border", "#e2dfd6");
+
+    [0, 10, 20, 30].forEach((tk) => {
+      if (tk > maxTot) return;
+      const y = yOf(tk);
+      el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": tk === 0 ? "" : "3,3" }, svg);
+      const t = el("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: muted, "font-size": 10.2 }, svg);
+      t.textContent = `$${tk}T`;
+    });
+
+    const slot = cw / series.length;
+    const barW = Math.min(34, slot * 0.68);
+    const layers = [
+      { key: "fed",  name: "Fed (WALCL)",       col: "#1d4ed8" },
+      { key: "ecb",  name: "ECB (USD)",         col: "#0b5d63" },
+      { key: "boj",  name: "BoJ (USD)",         col: "#d97706" },
+      { key: "pboc", name: "PBoC (USD)",        col: "#c8102e" }
+    ];
+
+    series.forEach((r, i) => {
+      const cx = pad.left + slot * i + slot / 2;
+      const g = el("g", { style: "cursor:pointer" }, svg);
+      let acc = 0;
+      layers.forEach((ly, li) => {
+        const yBot = yOf(acc);
+        acc += r[ly.key];
+        const yTop = yOf(acc);
+        el("rect", {
+          x: cx - barW / 2, y: yTop, width: barW, height: Math.max(1, yBot - yTop),
+          rx: li === layers.length - 1 ? 2.5 : 0, fill: ly.col, opacity: i === series.length - 1 ? 1 : 0.88
+        }, g);
+      });
+
+      // Top total label on key inflection points (first, peak, trough, latest)
+      if (i === 0 || i === 4 || i === 10 || i === series.length - 1) {
+        const vt = el("text", {
+          x: cx, y: Math.max(pad.top + 8, yOf(r.total) - 6), "text-anchor": "middle",
+          fill: ink, "font-size": 9.8, "font-weight": 700, "font-variant-numeric": "tabular-nums"
+        }, g);
+        vt.textContent = `$${fmt(r.total, 1, lang)}`;
+      }
+
+      if (i % 2 === 0 || i === series.length - 1) {
+        const xt = el("text", {
+          x: cx, y: H - 10, "text-anchor": "middle", fill: i === series.length - 1 ? ink : muted,
+          "font-size": 9.6, "font-weight": i === series.length - 1 ? 700 : 500
+        }, svg);
+        xt.textContent = r.period.replace("20", "’");
+      }
+
+      g.addEventListener("pointermove", (e) => {
+        const yoyLine = r.yoy_pct !== null
+          ? `<br>${lang === "tr" ? "Yıllık Likidite (YoY)" : "YoY Impulse"}: <b>${signedFmt(r.yoy_usd_t, 2, lang)} T (${signedFmt(r.yoy_pct, 1, lang)}%)</b>`
+          : "";
+        showTip(e,
+          `<strong>G4 Bilanço (${r.period} · ${r.date})</strong><br>` +
+          `${lang === "tr" ? "Toplam" : "Total"}: <b>$${fmt(r.total, 2, lang)} ${lang === "tr" ? "trilyon" : "T"}</b>${yoyLine}<br>` +
+          `<span style="color:#60a5fa">●</span> Fed: <b>$${fmt(r.fed, 2, lang)}T</b> · <span style="color:#2dd4bf">●</span> ECB: <b>$${fmt(r.ecb, 2, lang)}T</b><br>` +
+          `<span style="color:#fbbf24">●</span> BoJ: <b>$${fmt(r.boj, 2, lang)}T</b> · <span style="color:#f87171">●</span> PBoC: <b>$${fmt(r.pboc, 2, lang)}T</b><br>` +
+          `Brent: $${fmt(r.brent, 1, lang)} · Broad USD: ${fmt(r.dxy_broad, 1, lang)}`
+        );
+      });
+      g.addEventListener("pointerleave", hideTip);
+    });
+
+    return svg;
+  }
+
   /* ---------- 9. EDITORIAL PNG EXPORT (RESOLVES CSS VARS + TITLE/BRAND FRAME) ---------- */
   function exportSvgToPng(svgEl, filename, meta = {}) {
     if (!svgEl) return;
@@ -1530,6 +1611,7 @@
     renderTrailMatrix,
     renderYieldCurves,
     renderCdsFairValue,
+    renderG4Liquidity,
     exportSvgToPng,
     downloadCsv,
     fmt,

@@ -27,6 +27,9 @@
     pmFilter: "ALL",
     avgMode: "equal",
     curvePreset: "em_carry",
+    curveCodes: ["TUR", "BRA", "MEX", "ZAF"],
+    shockOil: 110,
+    shockDxy: 10,
     emPeerGroup: "ALL",
     realRateMode: "exante",
     compareCodes: ["TUR", "BRA", "ITA", "USA"],
@@ -41,9 +44,12 @@
       pm_screener: { key: "pm_score", dir: "desc" },
       pm_rates: { key: "y10_z10", dir: "desc" },
       pm_cds_fv: { key: "diff_bp", dir: "desc" },
+      pm_cds_imp: { key: "notch_gap", dir: "desc" },
       pm_external: { key: "twin_bal", dir: "asc" },
       pm_impulse: { key: "imp26", dir: "desc" },
+      pm_shocks: { key: "net_impact", dir: "desc" },
       pm_totaldebt: { key: "total", dir: "desc" },
+      pm_positioning: { key: "pos_z10", dir: "asc" },
       pm_em_peers: { key: "cds_5y", dir: "desc" },
       pm_politics: { key: "cred", dir: "asc" }
     }
@@ -73,9 +79,9 @@
   }
 
   function cdsSignalPill(sig) {
-    if (sig === "cheap") return `<span class="status-pill st-exp">${t("Ucuz (+Prim)", "Cheap (+Wide)")}</span>`;
-    if (sig === "rich") return `<span class="status-pill st-con">${t("Pahalı (Sıkı)", "Rich (Tight)")}</span>`;
-    return `<span class="status-pill st-rec">${t("Adil Bölge", "Fair")}</span>`;
+    if (sig === "cheap") return `<span class="status-pill st-exp">${t("Ucuz (+)", "Cheap (+)")}</span>`;
+    if (sig === "rich") return `<span class="status-pill st-con">${t("Pahalı (−)", "Rich (−)")}</span>`;
+    return `<span class="status-pill st-rec">${t("Adil", "Fair")}</span>`;
   }
 
   function investorBarHtml(inv, showLegend = false) {
@@ -1287,21 +1293,23 @@
     DATA.countries.forEach((c) => regimeGroups[c.pm.regime].push(c));
 
     const curvePresets = {
-      em_carry: { label: t("Türkiye vs EM Carry (TUR·BRA·MEX·ZAF·IDN)", "Türkiye vs EM Carry (TUR·BRA·MEX·ZAF·IDN)"), codes: ["TUR", "BRA", "MEX", "ZAF", "IDN"] },
-      g7: { label: t("G7 Eğrileri (USA·GBR·DEU·FRA·JPN)", "G7 Curves (USA·GBR·DEU·FRA·JPN)"), codes: ["USA", "GBR", "DEU", "FRA", "JPN"] },
-      europe: { label: t("Avrupa Çekirdek vs Çevre (DEU·FRA·ITA·GBR·EUN)", "Europe Core vs Periph (DEU·FRA·ITA·GBR·EUN)"), codes: ["DEU", "FRA", "ITA", "GBR", "EUN"] },
-      asia: { label: t("Asya & Emtia (IND·IDN·AUS·KOR·CHN)", "Asia & Comm. (IND·IDN·AUS·KOR·CHN)"), codes: ["IND", "IDN", "AUS", "KOR", "CHN"] }
+      em_carry: { label: t("Türkiye vs EM Carry", "Türkiye vs EM Carry"), codes: ["TUR", "BRA", "MEX", "ZAF"] },
+      g7: { label: t("G7 Eğrileri", "G7 Curves"), codes: ["USA", "GBR", "DEU", "JPN"] },
+      europe: { label: t("Avrupa Çekirdek vs Çevre", "Europe Core vs Periph"), codes: ["DEU", "FRA", "ITA", "GBR"] },
+      asia: { label: t("Asya & Emtia", "Asia & Comm."), codes: ["IND", "IDN", "AUS", "KOR"] }
     };
+    const g4 = DATA.g4_liquidity;
+    const cdsImp = DATA.cds_implied;
 
     root.innerHTML = `
       <section class="hero-head">
         <div class="hero-kicker">
-          <span>${t("KURUMSAL PORTFÖY YÖNETİCİSİ MASASI · v6 DENETİMLİ", "INSTITUTIONAL PORTFOLIO MANAGER WORKSTATION · v6 AUDITED")}</span>
+          <span>${t("KURUMSAL PORTFÖY YÖNETİCİSİ MASASI · v7 ALFA", "INSTITUTIONAL PORTFOLIO MANAGER WORKSTATION · v7 ALPHA")}</span>
           <span>·</span>
-          <span>${t("TAHVİL EĞRİSİ · OLS CDS ADİL DEĞER · REER 10Y Z-SKOR · MALİ DÜRTÜ · EM EMSAL", "YIELD CURVES · OLS CDS FAIR VALUE · REER 10Y Z-SCORE · FISCAL IMPULSE · EM PEERS")}</span>
+          <span>${t("GETİRİ EĞRİSİ · CDS-NOT RADARI · G4 LİKİDİTE · PETROL/DXY ŞOKU · YABANCI POZİSYONLANMA", "YIELD CURVES · CDS-IMPLIED RATING · G4 LIQUIDITY · OIL/DXY SHOCKS · POSITIONING")}</span>
         </div>
-        <h1 class="editorial-h1">${t("Global Tahvil Değerleme, CDS Adil Değer Modeli, REER Z-Skoru, Mali Dürtü ve EM Emsal Gözlemevi", "Global Yield Curves, CDS Fair Value Model, REER Z-Score Carry, Fiscal Impulse & EM Peer Monitor")}</h1>
-        <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 8 kurumsal karar masası: Efektif→30Y getiri eğrisi & 10Y tarihsel Z-skoru, 25 ülkeli OLS CDS adil değer modeli (R²=0,885), BIS REER 10Y Z-skoru, 12 aylık izli Maliye–Para matrisi, 2024-Q4 eş dönem BIS toplam borç & yatırımcı tabanı ve 14 ülkeli EM Emsal taraması.", "Eight institutional desks for Fixed Income, FX & Multi-Asset PMs: full Eff→30Y yield curves & 10Y Z-scores, 25-sovereign OLS CDS fair value model (R²=0.885), BIS REER 10Y Z-scores, 12M-trail Fiscal–Monetary matrix, same-period 2024-Q4 BIS leverage & holder base, and a 14-nation EM Peer Monitor.")}</p>
+        <h1 class="editorial-h1">${t("Global Tahvil Değerleme, CDS Göreli Değer, G4 Likidite, Petrol/Dolar Şokları ve Pozisyonlanma Masası", "Global Yield Curves, CDS Relative Value, G4 Liquidity, Oil/USD Shocks & Positioning Workstation")}</h1>
+        <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 10 kurumsal karar masası: serbest 4'lü getiri eğrisi & vade primi, OLS CDS adil değer + CDS-ima edilen not radarı, canlı FRED G4 merkez bankası bilançosu, Petrol ($60/$85/$110) & DXY (±%10) şok matrisi, yabancı pozisyonlanma (WGBI/GBI-EM) ve 14 ülkeli EM Emsal Gözlemevi.", "Ten institutional desks for Fixed Income, FX & Multi-Asset PMs: interactive 4-country yield curves & term premium, OLS CDS fair value + CDS-implied rating radar, live FRED G4 central bank liquidity, Oil ($60/$85/$110) & DXY (±10%) shock simulator, foreign bond positioning (WGBI/GBI-EM), and 14-nation EM Peer Monitor.")}</p>
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlPmCsv">↓ ${t("Portföy Masası Matrisi (CSV)", "Portfolio Desk Matrix (CSV)")}</button>
           <button class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (PDF)", "Print (PDF)")}</button>
@@ -1309,17 +1317,19 @@
         </div>
       </section>
 
-      <!-- In-Page Jump Strip (8 Alpha Desks) -->
+      <!-- In-Page Jump Strip (10 Institutional Desks) -->
       <nav class="jump-strip" aria-label="${t("Portföy masası bölümleri", "Portfolio desk sections")}">
         <span class="context-label" style="margin-right:4px">${t("MASALAR:", "DESKS:")}</span>
         <a href="#pmScreener">${t("1. PM Karar", "1. Screener")}</a>
-        <a href="#pmYieldCurve">${t("2. Tahvil Eğrisi", "2. Yield Curves")}</a>
-        <a href="#pmCdsModel">${t("3. CDS Adil Değer", "3. CDS Fair Value")}</a>
-        <a href="#pmExternal">${t("4. İkiz Açık & REER Z", "4. Twin & REER Z")}</a>
-        <a href="#pmImpulse">${t("5. Mali Dürtü & İz", "5. Fiscal Impulse")}</a>
-        <a href="#pmTotalDebt">${t("6. BIS Borç & Sahiplik", "6. BIS Debt & Holders")}</a>
-        <a href="#pmEmPeers">${t("7. EM Emsal (14)", "7. EM Peers (14)")}</a>
-        <a href="#pmRegime">${t("8. Rejim & Seçim", "8. Regimes & Elec.")}</a>
+        <a href="#pmYieldCurve">${t("2. Eğri & Vade Primi", "2. Yield Curves")}</a>
+        <a href="#pmCdsModel">${t("3. CDS OLS & Not Radarı", "3. CDS & Implied Rtg")}</a>
+        <a href="#pmLiquidity">${t("4. G4 Likidite", "4. G4 Liquidity")}</a>
+        <a href="#pmMacroShocks">${t("5. Petrol & DXY Şoku", "5. Oil & DXY Shocks")}</a>
+        <a href="#pmExternal">${t("6. İkiz Açık & REER Z", "6. Twin & REER Z")}</a>
+        <a href="#pmImpulse">${t("7. Mali Dürtü & İz", "7. Fiscal Impulse")}</a>
+        <a href="#pmTotalDebt">${t("8. BIS Borç & Pozisyon", "8. BIS & Positioning")}</a>
+        <a href="#pmEmPeers">${t("9. EM Emsal (14)", "9. EM Peers (14)")}</a>
+        <a href="#pmRegime">${t("10. Rejim & Seçim", "10. Regimes")}</a>
       </nav>
 
       <!-- 4 Executive PM KPIs -->
@@ -1383,15 +1393,23 @@
             <button class="pill-btn" data-act="png" id="btnPngCurve">↓ ${t("Eğri PNG", "Curve PNG")}</button>
           </div>
         </div>
-        <div class="segmented" style="margin-bottom:12px" id="curvePresetBar">
-          ${Object.entries(curvePresets).map(([k, p]) => `<button type="button" class="seg-btn ${state.curvePreset === k ? "active" : ""}" data-cp="${k}">${p.label}</button>`).join("")}
+        <div class="curve-sel-row">
+          <div class="segmented" id="curvePresetBar">
+            ${Object.entries(curvePresets).map(([k, p]) => `<button type="button" class="seg-btn ${state.curvePreset === k ? "active" : ""}" data-cp="${k}">${p.label}</button>`).join("")}
+          </div>
+          <span style="font-size:.73rem;color:var(--muted);font-weight:700">${t("Serbest 4 Ülke Seç:", "Custom 4-Country Picker:")}</span>
+          ${[0, 1, 2, 3].map((idx) => {
+            const cols = ["#c8102e", "#0b5d63", "#1d4ed8", "#d97706"];
+            return `<select class="ui-select pm-curve-sel" data-cslot="${idx}" style="border-left:4px solid ${cols[idx]}">${DATA.countries.map((x) => `<option value="${x.code}" ${state.curveCodes[idx] === x.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>`;
+          }).join("")}
         </div>
         <div class="grid-2" style="margin-bottom:14px">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <strong style="font-size:.85rem">${t("Seçili Ülkeler Getiri Eğrisi Karşılaştırması (Efektif → 2Y → 5Y → 10Y → 30Y)", "Multi-Country Sovereign Yield Curve Overlay (Eff → 2Y → 5Y → 10Y → 30Y)")}</strong>
+              <strong style="font-size:.85rem">${t("Seçili 4 Ülke Getiri Eğrisi & Vade Primi (Efektif → 2Y → 5Y → 10Y → 30Y)", "Selected 4-Country Yield Curve & Term Premium (Eff → 2Y → 5Y → 10Y → 30Y)")}</strong>
             </div>
             <div class="svg-host" id="pmCurveHost"></div>
+            <div class="curve-meta-strip" id="pmCurveMeta"></div>
           </div>
           <div id="pmPricingCard">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -1439,13 +1457,99 @@
             <div class="table-wrap compact-table" id="pmCdsFvTableWrap" style="max-height:700px;overflow:auto"></div>
           </div>
         </div>
+
+        <!-- 3B: CDS-IMPLIED RATING VS OFFICIAL RATING RELATIVE-VALUE RADAR -->
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)" id="pmCdsImpliedSub">
+          <div class="card-head" style="margin-bottom:10px">
+            <div>
+              <h3 class="card-title" style="font-size:1.02rem">${t("3B · CDS-İma Edilen Kredi Notu vs Resmî Not (Göreli Değer / Ucuz–Pahalı Radarı)", "3B · CDS-Implied Rating vs Official Rating (Relative Value Notch Radar)")} ${infoBadge("cds_implied", true)}</h3>
+              <p class="card-sub">${t(cdsImp.scale_note_tr, cdsImp.scale_note_en)}</p>
+            </div>
+            <div class="card-tools"><button class="pill-btn" id="btnPngCdsImp">↓ PNG</button></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:0">
+            <div><div class="svg-host" id="pmCdsImpHost"></div></div>
+            <div><div class="table-wrap compact-table" id="pmCdsImpTableWrap" style="max-height:690px;overflow:auto"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESK 4: GLOBAL LIQUIDITY & G4 CENTRAL BANK BALANCE SHEETS (LIVE FRED) -->
+      <section class="card" id="pmLiquidity">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">${t("4 · Küresel Likidite & G4 Merkez Bankası Bilançosu (Fed + ECB + BoJ + PBoC)", "4 · Global Liquidity & G4 Central Bank Balance Sheets (Fed + ECB + BoJ + PBoC)")} ${infoBadge("g4_liquidity")}</h2>
+            <p class="card-sub">${t(g4.as_of_tr, g4.as_of_en)} · ${t(g4.regime_tr, g4.regime_en)}</p>
+          </div>
+          <div class="card-tools"><button class="pill-btn" id="btnPngG4">↓ PNG</button></div>
+        </div>
+        <div class="grid-4" style="margin-bottom:14px">
+          <div class="lead-tile"><div class="lead-tile-top"><span>${t("G4 Toplam Bilanço", "G4 Combined Assets")}</span></div><div class="lead-tile-val">$${fmt(g4.latest.total, 2)} ${t("tr", "T")}</div><div class="lead-tile-foot">${t("Zirve (2021-Q4):", "Peak (2021-Q4):")} $${fmt(g4.peak.total, 2)}T (${signedFmt(g4.vs_peak_pct, 1)}%)</div></div>
+          <div class="lead-tile"><div class="lead-tile-top"><span>${t("Yıllık Likidite İvmesi (YoY)", "YoY Liquidity Impulse")}</span></div><div class="lead-tile-val" style="color:${g4.latest.yoy_pct < 0 ? "var(--amber)" : "var(--green)"}">${signedFmt(g4.latest.yoy_pct, 1)}%</div><div class="lead-tile-foot">${signedFmt(g4.latest.yoy_usd_t, 2)}T · ${t("ECB QT vs PBoC Genişleme", "ECB QT vs PBoC Expansion")}</div></div>
+          <div class="lead-tile"><div class="lead-tile-top"><span>Fed &amp; ECB (USD)</span></div><div class="lead-tile-val" style="font-size:1.3rem">$${fmt(g4.latest.fed, 2)}T · $${fmt(g4.latest.ecb, 2)}T</div><div class="lead-tile-foot">YoY: Fed ${signedFmt(g4.yoy_by_cb.fed, 2)}T · ECB <strong style="color:var(--red)">${signedFmt(g4.yoy_by_cb.ecb, 2)}T</strong></div></div>
+          <div class="lead-tile"><div class="lead-tile-top"><span>BoJ &amp; PBoC (USD)</span></div><div class="lead-tile-val" style="font-size:1.3rem">$${fmt(g4.latest.boj, 2)}T · $${fmt(g4.latest.pboc, 2)}T</div><div class="lead-tile-foot">YoY: BoJ ${signedFmt(g4.yoy_by_cb.boj, 2)}T · PBoC <strong style="color:var(--green)">${signedFmt(g4.yoy_by_cb.pboc, 2)}T</strong></div></div>
+        </div>
+        <div class="chart-legend-bar" style="margin-bottom:8px">
+          <span class="lg-item"><span class="lg-dot" style="background:#1d4ed8"></span> Fed (WALCL)</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#0b5d63"></span> ECB (USD)</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#d97706"></span> BoJ (USD)</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#c8102e"></span> PBoC (USD)</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:0">
+          <div><div class="svg-host" id="pmG4Host"></div></div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+            <div class="editorial-note" style="margin:0">
+              <strong>${t("Küresel Akım & EM Tahvil Rüzgâr Sinyali:", "Global Flow & EM Bond Wind Signal:")}</strong><br>
+              ${t(g4.em_signal_tr, g4.em_signal_en)}
+            </div>
+            <div class="table-wrap compact-table" id="pmG4TableWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESK 5: OIL ($60 / $85 / $110) & USD (DXY ±10%) MACRO SHOCK MATRIX -->
+      <section class="card" id="pmMacroShocks">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">${t("5 · Petrol ($60 / $85 / $110) & Dolar (DXY ±%10) Şoku Etki Matrisi", "5 · Oil ($60 / $85 / $110) & USD (DXY ±10%) Macro Shock Impact Matrix")} ${infoBadge("macro_shocks", true)}</h2>
+            <p class="card-sub">${t(`Canlı FRED Brent kapanışı $${fmt(g4.brent_live, 1)}/varil baz alınarak WB/IEA net enerji ticaret dengesi, enflasyon geçişkenliği ve döviz borç yapısıyla canlı senaryo simülasyonu`, `Live scenario simulation anchored on FRED Dec Brent $${fmt(g4.brent_live, 1)}/bbl via WB/IEA net energy trade balance, CPI pass-through & FX debt share`)}</p>
+          </div>
+          <div class="card-tools"><button class="pill-btn" id="btnPngShocks">↓ PNG</button></div>
+        </div>
+        <div class="shock-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:.76rem">${t("Brent Petrol Senaryosu:", "Brent Oil Scenario:")}</strong>
+            <div class="segmented" id="shockOilBar">
+              ${[
+                [60, "$60 (−$41)"],
+                [85, "$85 (−$16)"],
+                [101, t("$101 (Canlı Baz)", "$101 (Live Base)")],
+                [110, "$110 (+$9)"],
+                [125, "$125 (+$24)"]
+              ].map(([v, lbl]) => `<button type="button" class="seg-btn ${state.shockOil === v ? "active" : ""}" data-oil="${v}">${lbl}</button>`).join("")}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:.76rem">${t("Dolar Endeksi (DXY):", "US Dollar (DXY):")}</strong>
+            <div class="segmented" id="shockDxyBar">
+              ${[[-10, "DXY −%10"], [0, t("Baz (%0)", "Base (0%)")], [10, "DXY +%10"]].map(([v, lbl]) => `<button type="button" class="seg-btn ${state.shockDxy === v ? "active" : ""}" data-dxy="${v}">${lbl}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:0">
+          <div>
+            <div style="font-size:.84rem;font-weight:700;margin-bottom:6px" id="shockChartTitle"></div>
+            <div class="svg-host" id="pmShocksHost"></div>
+          </div>
+          <div><div class="table-wrap compact-table" id="pmShocksTableWrap" style="max-height:575px;overflow:auto"></div></div>
+        </div>
       </section>
 
       <!-- DESK 4: EXTERNAL BALANCE, TWIN DEFICIT & BIS REER 10Y Z-SCORE FX CARRY -->
       <section class="card" id="pmExternal">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("4 · Dış Denge, İkiz Açık & BIS REER 10Y Z-Skor Kur Carry Matrisi", "4 · External Buffers, Twin Deficits & BIS REER 10Y Z-Score FX Carry Matrix")} ${infoBadge("twin_deficit", true)} ${infoBadge("reer_carry", true)}</h2>
+            <h2 class="card-title">${t("6 · Dış Denge, İkiz Açık & BIS REER 10Y Z-Skor Kur Carry Matrisi", "6 · External Buffers, Twin Deficits & BIS REER 10Y Z-Score FX Carry Matrix")} ${infoBadge("twin_deficit", true)} ${infoBadge("reer_carry", true)}</h2>
             <p class="card-sub">${t("100 baz yılı yanılgısı kaldırıldı: Her para birimi kendi 10 yıllık BIS Geniş REER ortalamasından sapmasına (Z-Skoru) ve 5 yıllık medyanına göre değerlendirilir", "Base-year 100 fallacy removed: every currency is valued by its 10-year BIS Broad REER Z-Score (FRED Oct 2026) and 5-year median deviation")}</p>
           </div>
         </div>
@@ -1479,7 +1583,7 @@
       <section class="card" id="pmImpulse">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("5 · Mali Dürtü (Fiscal Impulse), 12A İzli Maliye–Para Matrisi & IMF Revizyonları", "5 · Fiscal Impulse, 12M-Trail Fiscal–Monetary Matrix & IMF WEO Revisions")} ${infoBadge("fiscal_impulse", true)} ${infoBadge("imf_revisions")}</h2>
+            <h2 class="card-title">${t("7 · Mali Dürtü (Fiscal Impulse), 12A İzli Maliye–Para Matrisi & IMF Revizyonları", "7 · Fiscal Impulse, 12M-Trail Fiscal–Monetary Matrix & IMF WEO Revisions")} ${infoBadge("fiscal_impulse", true)} ${infoBadge("imf_revisions")}</h2>
             <p class="card-sub">${t("İçi boş nokta = 2025 politika bileşimi → Ok ucu = 2026 politika bileşimi. Mali Dürtü = CAPB(t−1) − CAPB(t) (Pozitif = genişletici maliye, Negatif = sıkılaştırıcı maliye).", "Hollow circle = 2025 policy mix → Arrowhead = 2026 policy mix. Fiscal Impulse = CAPB(t−1) − CAPB(t) (Positive = fiscal expansion, Negative = tightening).")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png" id="btnPngImpulse">↓ PNG</button></div>
@@ -1494,7 +1598,7 @@
       <section class="card" id="pmTotalDebt">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("6 · 2024-Q4 Eş Dönem Toplam Borçluluk (BIS) & Kamu Borcu Yatırımcı Tabanı", "6 · Same-Period 2024-Q4 Total Economy Leverage (BIS) & Debt Investor Base")} ${infoBadge("total_econ_debt")} ${infoBadge("investor_base")}</h2>
+            <h2 class="card-title">${t("8 · 2024-Q4 Eş Dönem Toplam Borçluluk (BIS) & Yabancı Pozisyonlanma", "8 · Same-Period 2024-Q4 Total Economy Leverage (BIS) & Foreign Positioning")} ${infoBadge("total_econ_debt")} ${infoBadge("investor_base")}</h2>
             <p class="card-sub">${t("Dönem uyuşmazlığı giderildi: Tüm bileşenler 2024-Q4 eş dönemidir (IMF 2024 Kamu Borcu + BIS WS_TC 2024-Q4 Hanehalkı & Şirket Kredileri) + kamu borcunun kimde olduğu", "Zero period mismatch: all 3 layers aligned to 2024-Q4 (IMF 2024 Public Debt + BIS WS_TC 2024-Q4 Household & Corporate Credit) plus sovereign debt ownership breakdown")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png">↓ PNG</button></div>
@@ -1523,13 +1627,28 @@
           <div><div class="svg-host" id="pmStackedHost"></div></div>
           <div><div class="table-wrap compact-table" id="pmTotalDebtWrap" style="max-height:575px;overflow:auto"></div></div>
         </div>
+
+        <!-- B5: FOREIGN BOND POSITIONING & GLOBAL BOND INDEX FLOWS (WGBI / GBI-EM / EMBI) -->
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)" id="pmPositioning">
+          <div class="card-head" style="margin-bottom:10px">
+            <div>
+              <h3 class="card-title" style="font-size:1.02rem">${t("Yabancı Tahvil Pozisyonlanması (Güncel vs 10Y Medyan) & Küresel Endeks Akımları (WGBI / GBI-EM)", "Foreign Bond Positioning (Current vs 10Y Median) & Global Index Flows (WGBI / GBI-EM)")} ${infoBadge("foreign_positioning")}</h3>
+              <p class="card-sub">${t("Yeşil (Negatif fark) = Yabancı payı 10 yıllık medyanın altında (giriş potansiyeli / düşük stop-out riski) · Kırmızı (Pozitif) = Kalabalık yabancı pozisyonu (yüksek beta)", "Teal (Negative diff) = Underowned vs 10Y median (inflow upside / low stop-out risk) · Crimson (Positive) = Crowded foreign ownership (high sell-off beta)")}</p>
+            </div>
+            <div class="card-tools"><button class="pill-btn" id="btnPngPos">↓ PNG</button></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:0">
+            <div><div class="svg-host" id="pmPosHost"></div></div>
+            <div><div class="table-wrap compact-table" id="pmPosTableWrap" style="max-height:575px;overflow:auto"></div></div>
+          </div>
+        </div>
       </section>
 
       <!-- DESK 7: EM PEER MONITOR (14 EMERGING ECONOMIES — TÜRKIYE'S REAL PEERS) -->
       <section class="card" id="pmEmPeers">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("7 · EM Emsal Ülkeler Gözlemevi (Türkiye + 13 Yatırım Yapılabilir Gelişmekte Olan Ülke)", "7 · EM Peer Monitor (Türkiye + 13 Investable Emerging Market Peers)")} ${infoBadge("em_peers")}</h2>
+            <h2 class="card-title">${t("9 · EM Emsal Ülkeler Gözlemevi (Türkiye + 13 Yatırım Yapılabilir Gelişmekte Olan Ülke)", "9 · EM Peer Monitor (Türkiye + 13 Investable Emerging Market Peers)")} ${infoBadge("em_peers")}</h2>
             <p class="card-sub">${t("G20 sınırlarının ötesinde Polonya, Macaristan, Romanya, Kolombiya, Şili, Filipinler ve Mısır ile doğrudan CDS, Ex-Ante reel faiz, REER Z-skoru ve ikiz açık kıyaslaması", "Benchmark Türkiye beyond G20 against Poland, Hungary, Romania, Colombia, Chile, Philippines & Egypt across CDS, Ex-Ante real rates, REER Z-scores & twin balances")}</p>
           </div>
           <div class="card-tools">
@@ -1552,7 +1671,7 @@
       <section class="card" id="pmRegime">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("8 · Makro Rejim & Varlık Sınıfı Pusulası (4 Rejim)", "8 · Macro Regime & Asset Class Allocation Compass (4 Regimes)")} ${infoBadge("macro_regime", true)}</h2>
+            <h2 class="card-title">${t("10 · Makro Rejim & Varlık Sınıfı Pusulası (4 Rejim)", "10 · Macro Regime & Asset Class Allocation Compass (4 Regimes)")} ${infoBadge("macro_regime", true)}</h2>
             <p class="card-sub">${t("Yatay eksen: OECD CLI Büyüme Seviyesi (100 = Trend) · Dikey eksen: TÜFE − Merkez Bankası Hedefi (puan farkı; uç değerler üst sınırda ↑ ile işaretlenir)", "X-axis: OECD CLI Growth Level (100 = Trend) · Y-axis: CPI minus Central Bank Target (pp; extreme outliers pinned at top edge with ↑)")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png">↓ PNG</button></div>
@@ -1625,24 +1744,50 @@
       renderPmScreenerTable();
     }));
 
-    // 2. Yield Curve Overlay + 2Y-Eff Pricing + Full Bond Valuation Table
-    const curvePalette = ["#c8102e", "#0b5d63", "#1d4ed8", "#d97706", "#7c3aed"];
+    // 2. Yield Curve Overlay (Free 4-Country Picker + Presets + Term Premium Cards) + 2Y-Eff Pricing + Full Bond Valuation Table
+    const curvePalette = ["#c8102e", "#0b5d63", "#1d4ed8", "#d97706"];
     let curveSvg = null;
     const renderActiveCurves = () => {
-      const preset = curvePresets[state.curvePreset] || curvePresets.em_carry;
-      const items = preset.codes.map((code, i) => {
+      const codes = state.curveCodes.filter(Boolean);
+      const items = codes.map((code, i) => {
         const c = getCountry(code);
         return { code: c.code, name: c.name[state.lang], color: curvePalette[i % curvePalette.length], curve: c.pm.curve };
       });
       curveSvg = C.renderYieldCurves(document.getElementById("pmCurveHost"), items, state.lang, (code) => navigate(`ulke/${code}`));
+      const metaBox = document.getElementById("pmCurveMeta");
+      if (metaBox) {
+        metaBox.innerHTML = items.map((it) => {
+          const cv = it.curve;
+          return `
+            <div class="curve-meta-card" style="border-top:3px solid ${it.color}">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>${flag(it.code, 13)} ${it.code}</strong>
+                <span style="font-weight:700;color:${cv.s2s10_bp < 0 ? "var(--red)" : "var(--teal)"}">2s10s ${cv.s2s10_bp >= 0 ? "+" : ""}${cv.s2s10_bp}bp</span>
+              </div>
+              <div style="color:var(--muted);margin-top:2px">10s30s: <b>${cv.s10s30_bp !== null ? (cv.s10s30_bp >= 0 ? "+" : "") + cv.s10s30_bp + "bp" : "—"}</b> · 10Y Z: <b>${cv.y10_z10 !== null ? signedFmt(cv.y10_z10, 1) + "σ" : "—"}</b></div>
+              <div style="font-size:.68rem;color:var(--ink-2);margin-top:2px">${t(cv.term_prem_signal_tr, cv.term_prem_signal_en)}</div>
+            </div>`;
+        }).join("");
+      }
     };
     renderActiveCurves();
     document.querySelectorAll("#curvePresetBar button").forEach((b) => b.addEventListener("click", () => {
       state.curvePreset = b.dataset.cp;
+      const preset = curvePresets[state.curvePreset];
+      if (preset) {
+        state.curveCodes = [...preset.codes];
+        document.querySelectorAll(".pm-curve-sel").forEach((sel, idx) => { if (state.curveCodes[idx]) sel.value = state.curveCodes[idx]; });
+      }
       document.querySelectorAll("#curvePresetBar button").forEach((x) => x.classList.toggle("active", x === b));
       renderActiveCurves();
     }));
-    document.getElementById("btnPngCurve").addEventListener("click", () => C.exportSvgToPng(curveSvg, `g20-getiri-egrisi-${state.curvePreset}`, { title: t("Global Devlet Tahvili Getiri Eğrileri (Efektif → 30Y)", "Global Sovereign Yield Curves (Eff → 30Y)") }));
+    document.querySelectorAll(".pm-curve-sel").forEach((sel) => sel.addEventListener("change", () => {
+      state.curveCodes[Number(sel.dataset.cslot)] = sel.value;
+      state.curvePreset = "custom";
+      document.querySelectorAll("#curvePresetBar button").forEach((x) => x.classList.remove("active"));
+      renderActiveCurves();
+    }));
+    document.getElementById("btnPngCurve").addEventListener("click", () => C.exportSvgToPng(curveSvg, `g20-getiri-egrisi-${state.curveCodes.join("-")}`, { title: t("Global Devlet Tahvili Getiri Eğrileri (Efektif → 30Y)", "Global Sovereign Yield Curves (Eff → 30Y)") }));
 
     const prItems = DATA.countries.filter((c) => c.pm.curve_2y_policy_bp !== null).sort((a, b) => b.pm.curve_2y_policy_bp - a.pm.curve_2y_policy_bp).map((c) => ({
       code: c.code, label: `${c.code} · ${c.name[state.lang]}`, value: c.pm.curve_2y_policy_bp,
@@ -1663,7 +1808,8 @@
         { key: "y5", label: "5Y", num: true, sortVal: (c) => c.pm.curve.y5, render: (c) => c.pm.curve.y5 !== null ? `%${fmt(c.pm.curve.y5, 2)}` : "—" },
         { key: "y10", label: "10Y", num: true, sortVal: (c) => c.latest.y10, render: (c) => `<strong>%${fmt(c.latest.y10, 2)}</strong>` },
         { key: "y30", label: "30Y", num: true, sortVal: (c) => c.pm.curve.y30, render: (c) => c.pm.curve.y30 !== null ? `%${fmt(c.pm.curve.y30, 2)}` : "—" },
-        { key: "s210", label: "2s10s", num: true, sortVal: (c) => c.pm.curve.s2s10_bp, cellClass: (c) => (c.pm.curve.s2s10_bp < 0 ? "cell-neg" : "cell-pos"), render: (c) => `${c.pm.curve.s2s10_bp >= 0 ? "+" : ""}${c.pm.curve.s2s10_bp} bp` },
+        { key: "s210", label: "2s10s", num: true, sortVal: (c) => c.pm.curve.s2s10_bp, cellClass: (c) => (c.pm.curve.s2s10_bp < 0 ? "cell-neg" : "cell-pos"), render: (c) => `${c.pm.curve.s2s10_bp >= 0 ? "+" : ""}${c.pm.curve.s2s10_bp}` },
+        { key: "s1030", label: "10s30s", num: true, sortVal: (c) => c.pm.curve.s10s30_bp, render: (c) => c.pm.curve.s10s30_bp !== null ? `${c.pm.curve.s10s30_bp >= 0 ? "+" : ""}${c.pm.curve.s10s30_bp}` : "—" },
         { key: "pr2y", label: t("2Y−Ef", "2Y−Eff"), num: true, sortVal: (c) => c.pm.curve_2y_policy_bp, cellClass: (c) => (c.pm.curve_2y_policy_bp < -15 ? "cell-pos" : c.pm.curve_2y_policy_bp > 50 ? "cell-neg" : ""), render: (c) => c.pm.curve_2y_policy_bp !== null ? `${c.pm.curve_2y_policy_bp >= 0 ? "+" : ""}${c.pm.curve_2y_policy_bp}` : "—" },
         { key: "y10med", label: t("10Y 5YMed", "10Y 5YM"), num: true, sortVal: (c) => c.pm.curve.y10_med5, render: (c) => c.pm.curve.y10_med5 !== null ? `%${fmt(c.pm.curve.y10_med5, 2)}` : "—" },
         { key: "y10_z10", label: "10Y Z10", num: true, sortVal: (c) => c.pm.curve.y10_z10, cellClass: (c) => (c.pm.curve.y10_z10 >= 1.2 ? "cell-pos" : c.pm.curve.y10_z10 <= -0.8 ? "cell-warn" : ""), render: (c) => c.pm.curve.y10_z10 !== null ? `<strong>${signedFmt(c.pm.curve.y10_z10, 2)}σ</strong>` : "—" },
@@ -1692,6 +1838,118 @@
         { key: "sig", label: t("Sinyal", "Signal"), num: false, sortVal: (r) => r.diff_bp, render: (r) => cdsSignalPill(r.signal) }
       ]
     });
+
+    // 3B. CDS-Implied Rating vs Official Rating Relative-Value Radar
+    const impBarItems = cdsImp.rows.map((r) => ({
+      code: r.isG20 ? r.code : null,
+      label: `${r.code} · ${r.name[state.lang]}${r.isG20 ? "" : " [EM]"}`,
+      value: r.notch_gap,
+      color: r.notch_gap >= 2 ? "#0f766e" : r.notch_gap <= -2 ? "#c8102e" : "#64748b",
+      sub: `${t("Resmî S&P:", "Official S&P:")} <b>${r.official_sp}</b> → ${t("CDS İma Edilen:", "CDS-Implied:")} <b>${r.implied_rating}</b> (${r.cds_5y_bp} bp)<br>${r.notch_gap >= 2 ? t("Ucuz / Primli (Piyasa daha düşük not fiyatlıyor)", "Cheap / Wide (Market implies lower rating)") : r.notch_gap <= -2 ? t("Pahalı / Sıkı (Piyasa daha iyi not fiyatlıyor)", "Rich / Tight (Market implies higher rating)") : t("Resmî notla uyumlu fiyatlama", "Aligned with official rating")}`
+    }));
+    const cdsImpSvg = C.renderHorizontalBars(document.getElementById("pmCdsImpHost"), impBarItems, { unit: t("kad.", "ntch"), dec: 0, lang: state.lang, diverging: true, signed: true, posColor: "#0f766e", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
+    document.getElementById("btnPngCdsImp").addEventListener("click", () => C.exportSvgToPng(cdsImpSvg, "g20-cds-ima-edilen-not-radari", { title: t("CDS-İma Edilen Kredi Notu vs Resmî S&P Notu (Kademe Farkı)", "CDS-Implied Rating vs Official S&P Rating (Notch Gap)") }));
+
+    renderSortableTable(document.getElementById("pmCdsImpTableWrap"), {
+      tableId: "pm_cds_imp",
+      rows: cdsImp.rows,
+      rowClass: (r) => (r.code === "TUR" ? "row-tur" : ""),
+      onRowClick: (code) => { if (DATA.countries.some((c) => c.code === code)) navigate(`ulke/${code}`); },
+      cols: [
+        { key: "name", label: t("Ülke", "Country"), num: false, sortVal: (r) => r.name[state.lang], render: (r) => `<strong>${flag(r.code, 15)} ${r.name[state.lang]}</strong>${r.isG20 ? "" : `<span class="peer-badge">EM</span>`}` },
+        { key: "off", label: t("Resmî S&P", "Official S&P"), num: false, sortVal: (r) => r.official_score, render: (r) => `<span class="rating-badge ${ratingClass(r.official_score)}">${r.official_sp}</span>` },
+        { key: "cds", label: "5Y CDS", num: true, sortVal: (r) => r.cds_5y_bp, render: (r) => `${r.cds_5y_bp} bp` },
+        { key: "imp", label: t("CDS-İma Not", "CDS-Implied"), num: false, sortVal: (r) => r.implied_score, render: (r) => `<span class="rating-badge ${ratingClass(r.implied_score)}">${r.implied_rating}</span>` },
+        { key: "notch_gap", label: t("Kademe Farkı", "Notch Gap"), num: true, sortVal: (r) => r.notch_gap, cellClass: (r) => (r.notch_gap >= 2 ? "cell-pos" : r.notch_gap <= -2 ? "cell-neg" : ""), render: (r) => `<strong>${r.notch_gap > 0 ? "+" : ""}${r.notch_gap}</strong>` },
+        { key: "sig", label: t("Göreli Değer", "Rel. Value"), num: false, sortVal: (r) => r.notch_gap, render: (r) => cdsSignalPill(r.signal) }
+      ]
+    });
+
+    // 4. Global Liquidity & G4 Central Bank Balance Sheets (FRED Live)
+    const g4Svg = C.renderG4Liquidity(document.getElementById("pmG4Host"), g4.series, state.lang);
+    document.getElementById("btnPngG4").addEventListener("click", () => C.exportSvgToPng(g4Svg, "g4-merkez-bankasi-bilancosu-likidite", { title: t("Küresel Likidite: G4 Merkez Bankası Bilançosu ($ Trilyon)", "Global Liquidity: G4 Central Bank Balance Sheets ($ Trillions)"), sub: t(g4.as_of_tr, g4.as_of_en) }));
+    const g4Recent = g4.series.slice(-6).reverse();
+    document.getElementById("pmG4TableWrap").innerHTML = `
+      <table class="g20-table">
+        <thead><tr>
+          <th class="sticky-col">${t("Dönem", "Period")}</th>
+          <th class="num">Fed ($T)</th>
+          <th class="num">ECB ($T)</th>
+          <th class="num">BoJ ($T)</th>
+          <th class="num">PBoC ($T)</th>
+          <th class="num">${t("Toplam", "Total")}</th>
+          <th class="num">YoY %</th>
+        </tr></thead>
+        <tbody>${g4Recent.map((r, i) => `
+          <tr class="${i === 0 ? "row-tur" : ""}">
+            <td class="sticky-col"><strong>${r.period}</strong></td>
+            <td class="num">$${fmt(r.fed, 2)}</td>
+            <td class="num">$${fmt(r.ecb, 2)}</td>
+            <td class="num">$${fmt(r.boj, 2)}</td>
+            <td class="num">$${fmt(r.pboc, 2)}</td>
+            <td class="num"><strong>$${fmt(r.total, 2)}</strong></td>
+            <td class="num ${r.yoy_pct < 0 ? "cell-neg" : "cell-pos"}"><strong>${r.yoy_pct !== null ? signedFmt(r.yoy_pct, 1) + "%" : "—"}</strong></td>
+          </tr>`).join("")}
+        </tbody>
+      </table>`;
+
+    // 5. Oil ($60/$85/$101/$110/$125) & DXY (±10%) Macro Shock Simulator
+    let shockSvg = null;
+    const renderMacroShocks = () => {
+      const baseOil = g4.brent_live; // 101.4 live FRED Brent
+      const dOil20 = (state.shockOil - baseOil) / 20; // in units of +$20/bbl
+      const dDxy10 = state.shockDxy / 10;             // in units of +10% USD
+      const titleEl = document.getElementById("shockChartTitle");
+      if (titleEl) {
+        titleEl.textContent = t(
+          `Net Makro Etki Skoru (Cari + Bütçe − TÜFE/Borç Baskısı · Brent $${state.shockOil} vs $${fmt(baseOil, 1)} · DXY ${state.shockDxy >= 0 ? "+" : ""}${state.shockDxy}%)`,
+          `Net Macro Impact Score (CA + Fiscal − CPI/FX Debt Drag · Brent $${state.shockOil} vs $${fmt(baseOil, 1)} · DXY ${state.shockDxy >= 0 ? "+" : ""}${state.shockDxy}%)`
+        );
+      }
+      const rows = DATA.countries.map((c) => {
+        const ms = c.pm.macro_shocks;
+        const caChg = +(ms.ca_per_20oil_pp * dOil20).toFixed(2);
+        const cpiChg = +(ms.cpi_per_20oil_pp * dOil20 + (c.pm.reserve_ccy ? 0 : 0.45 * dDxy10)).toFixed(2);
+        const fiscChg = +(ms.fisc_per_20oil_pp * dOil20).toFixed(2);
+        const debtChg = +(ms.debt_per_10dxy_pp * dDxy10).toFixed(2);
+        // Composite Net Macro Impact: CA (+) + Fiscal (+) - 0.5*CPI (-) - 0.35*DebtJump (-)
+        const net = +(caChg + fiscChg - 0.5 * cpiChg - 0.35 * debtChg).toFixed(2);
+        return { c, code: c.code, name: c.name, ms, caChg, cpiChg, fiscChg, debtChg, net };
+      });
+      const barItems = [...rows].sort((a, b) => b.net - a.net).map((r) => ({
+        code: r.code, label: `${r.code} · ${r.name[state.lang]}`, value: r.net,
+        sub: `${t(r.ms.role_tr, r.ms.role_en)} (${t("Net Enerji:", "Net Energy:")} ${signedFmt(r.ms.energy_net_gdp, 1)}% GSYH)<br>${t("Cari:", "CA:")} <b>${signedFmt(r.caChg, 2)}p</b> · ${t("Bütçe:", "Fisc:")} <b>${signedFmt(r.fiscChg, 2)}p</b> · ${t("TÜFE:", "CPI:")} <b>${signedFmt(r.cpiChg, 2)}p</b> · ${t("Kur Borç:", "FX Debt:")} <b>${signedFmt(r.debtChg, 2)}p</b>`
+      }));
+      shockSvg = C.renderHorizontalBars(document.getElementById("pmShocksHost"), barItems, { unit: "p", dec: 2, lang: state.lang, diverging: true, signed: true, posColor: "#0f766e", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
+
+      renderSortableTable(document.getElementById("pmShocksTableWrap"), {
+        tableId: "pm_shocks",
+        rows,
+        rowClass: (r) => (r.code === "TUR" ? "row-tur" : ""),
+        onRowClick: (code) => navigate(`ulke/${code}`),
+        cols: [
+          { key: "name", label: t("Ülke", "Country"), num: false, sortVal: (r) => r.name[state.lang], render: (r) => `<strong>${flag(r.code, 15)} ${r.code}</strong>` },
+          { key: "en", label: t("Net Enj.", "Net En."), num: true, sortVal: (r) => r.ms.energy_net_gdp, cellClass: (r) => (r.ms.energy_net_gdp > 1 ? "cell-pos" : r.ms.energy_net_gdp < -2.5 ? "cell-neg" : ""), render: (r) => `${signedFmt(r.ms.energy_net_gdp, 1)}%` },
+          { key: "ca", label: t("Cari Δ", "CA Δ"), num: true, sortVal: (r) => r.caChg, cellClass: (r) => (r.caChg > 0.2 ? "cell-pos" : r.caChg < -0.2 ? "cell-neg" : ""), render: (r) => `${signedFmt(r.caChg, 2)}p` },
+          { key: "cpi", label: t("TÜFE Δ", "CPI Δ"), num: true, sortVal: (r) => r.cpiChg, cellClass: (r) => (r.cpiChg > 0.4 ? "cell-neg" : r.cpiChg < -0.4 ? "cell-pos" : ""), render: (r) => `${signedFmt(r.cpiChg, 2)}p` },
+          { key: "fisc", label: t("Bütçe Δ", "Fisc Δ"), num: true, sortVal: (r) => r.fiscChg, cellClass: (r) => (r.fiscChg > 0.15 ? "cell-pos" : r.fiscChg < -0.15 ? "cell-neg" : ""), render: (r) => `${signedFmt(r.fiscChg, 2)}p` },
+          { key: "debt", label: t("Kur Borç Δ", "FX Debt Δ"), num: true, sortVal: (r) => r.debtChg, cellClass: (r) => (r.debtChg > 0.5 ? "cell-neg" : r.debtChg < -0.5 ? "cell-pos" : ""), render: (r) => `${signedFmt(r.debtChg, 2)}p` },
+          { key: "net_impact", label: t("Net Etki", "Net Impact"), num: true, sortVal: (r) => r.net, cellClass: (r) => (r.net > 0.3 ? "cell-pos" : r.net < -0.3 ? "cell-neg" : ""), render: (r) => `<strong>${signedFmt(r.net, 2)}p</strong>` }
+        ]
+      });
+    };
+    renderMacroShocks();
+    document.querySelectorAll("#shockOilBar button").forEach((b) => b.addEventListener("click", () => {
+      state.shockOil = Number(b.dataset.oil);
+      document.querySelectorAll("#shockOilBar button").forEach((x) => x.classList.toggle("active", x === b));
+      renderMacroShocks();
+    }));
+    document.querySelectorAll("#shockDxyBar button").forEach((b) => b.addEventListener("click", () => {
+      state.shockDxy = Number(b.dataset.dxy);
+      document.querySelectorAll("#shockDxyBar button").forEach((x) => x.classList.toggle("active", x === b));
+      renderMacroShocks();
+    }));
+    document.getElementById("btnPngShocks").addEventListener("click", () => C.exportSvgToPng(shockSvg, `g20-petrol-${state.shockOil}-dxy-${state.shockDxy}`, { title: t(`G20 Petrol ($${state.shockOil}) & Dolar (DXY ${state.shockDxy >= 0 ? "+" : ""}${state.shockDxy}%) Şoku Etki Matrisi`, `G20 Oil ($${state.shockOil}) & USD (DXY ${state.shockDxy >= 0 ? "+" : ""}${state.shockDxy}%) Shock Matrix`) }));
 
     // 4. External Balance, Twin Deficit & BIS REER 10Y Z-Score FX Carry Scatter
     const twinItems = [...DATA.countries].map((c) => ({
@@ -1828,6 +2086,34 @@
         { key: "corp", label: t("Şrk 24", "Crp 24"), num: true, sortVal: (c) => c.pm.corp_debt_gdp, cellClass: (c) => (c.pm.corp_debt_gdp >= 115 ? "cell-neg" : ""), render: (c) => `%${fmt(c.pm.corp_debt_gdp, 1)}` },
         { key: "total", label: t("Toplam 24", "Tot 24"), num: true, sortVal: (c) => c.pm.total_econ_debt_gdp, cellClass: (c) => (c.pm.total_econ_debt_gdp >= 280 ? "cell-neg" : c.pm.total_econ_debt_gdp <= 110 ? "cell-pos" : ""), render: (c) => `<strong>%${fmt(c.pm.total_econ_debt_gdp, 1)}</strong>` },
         { key: "foreign", label: t("Kamu Borcu Sahipliği", "Debt Investor Base"), num: false, sortVal: (c) => c.pm.investor_base ? c.pm.investor_base.foreign : 0, render: (c) => investorBarHtml(c.pm.investor_base, false) }
+      ]
+    });
+
+    // B5. Foreign Positioning vs 10Y Median & Global Bond Indices (WGBI / GBI-EM / EMBI)
+    const posItems = [...DATA.countries].filter((c) => c.code !== "RUS").sort((a, b) => a.pm.positioning.diff_vs_med10_pp - b.pm.positioning.diff_vs_med10_pp).map((c) => {
+      const ps = c.pm.positioning;
+      return {
+        code: c.code, label: `${c.code} · ${c.name[state.lang]}`, value: ps.diff_vs_med10_pp,
+        color: ps.crowd_key === "underowned" ? "#0f766e" : ps.crowd_key === "crowded" ? "#c8102e" : "#64748b",
+        sub: `${t("Güncel Yabancı:", "Current Foreign:")} <b>%${fmt(ps.foreign_cur_pct, 1)}</b> vs 10Y Med: <b>%${fmt(ps.foreign_med10_pct, 1)}</b> (${signedFmt(ps.diff_vs_med10_pp, 1)}p · Z ${signedFmt(ps.pos_z10, 2)}σ)<br>${t("Endeks:", "Index:")} ${ps.index_membership}`
+      };
+    });
+    const posSvg = C.renderHorizontalBars(document.getElementById("pmPosHost"), posItems, { unit: "p", dec: 1, lang: state.lang, diverging: true, signed: true, posColor: "#c8102e", negColor: "#0f766e", onSelect: (code) => navigate(`ulke/${code}`) });
+    document.getElementById("btnPngPos").addEventListener("click", () => C.exportSvgToPng(posSvg, "g20-yabanci-pozisyonlanma-wgbi-gbiem", { title: t("G20 Yabancı Tahvil Pozisyonlanması (Güncel − 10Y Medyan, puan)", "G20 Foreign Bond Positioning (Current − 10Y Median, pp)") }));
+
+    renderSortableTable(document.getElementById("pmPosTableWrap"), {
+      tableId: "pm_positioning",
+      rows: DATA.countries,
+      rowClass: (c) => (c.code === "TUR" ? "row-tur" : ""),
+      onRowClick: (code) => navigate(`ulke/${code}`),
+      cols: [
+        { key: "name", label: t("Ülke", "Country"), num: false, sortVal: (c) => c.name[state.lang], render: (c) => `<strong>${flag(c.code, 15)} ${c.code}</strong>` },
+        { key: "cur", label: t("Yabancı %", "Foreign %"), num: true, sortVal: (c) => c.pm.positioning.foreign_cur_pct, render: (c) => `<strong>%${fmt(c.pm.positioning.foreign_cur_pct, 1)}</strong>` },
+        { key: "med", label: t("10Y Med", "10Y Med"), num: true, sortVal: (c) => c.pm.positioning.foreign_med10_pct, render: (c) => `%${fmt(c.pm.positioning.foreign_med10_pct, 1)}` },
+        { key: "diff", label: t("Fark", "Diff"), num: true, sortVal: (c) => c.pm.positioning.diff_vs_med10_pp, cellClass: (c) => (c.pm.positioning.diff_vs_med10_pp <= -4 ? "cell-pos" : c.pm.positioning.diff_vs_med10_pp >= 3 ? "cell-neg" : ""), render: (c) => `${signedFmt(c.pm.positioning.diff_vs_med10_pp, 1)}p` },
+        { key: "pos_z10", label: "Z10", num: true, sortVal: (c) => c.pm.positioning.pos_z10, render: (c) => `${signedFmt(c.pm.positioning.pos_z10, 2)}σ` },
+        { key: "crowd", label: t("Durum", "Status"), num: false, sortVal: (c) => c.pm.positioning.pos_z10, render: (c) => `<span class="status-pill ${c.pm.positioning.crowd_key === "underowned" ? "st-exp" : c.pm.positioning.crowd_key === "crowded" ? "st-con" : "st-rec"}">${t(c.pm.positioning.crowd_tr, c.pm.positioning.crowd_en)}</span>` },
+        { key: "idx", label: t("Küresel Endeks & Ağırlık", "Global Index & Weight"), num: false, sortVal: (c) => c.pm.positioning.index_membership, render: (c) => `<span style="font-size:.72rem;color:var(--ink-2)">${c.pm.positioning.index_membership}</span>` }
       ]
     });
 
@@ -2437,7 +2723,8 @@
       reer_bis: { tr: "BIS Geniş REER & 10 Yıllık Z-Skoru (26 Ülke)", en: "BIS Broad REER & 10Y Z-Score (26 Economies)" },
       bis_total_credit: { tr: "Toplam Ekonomi Borcu (Kamu + Hanehalkı + Şirket)", en: "Total Economy Leverage (Public + HH + Corp)" },
       yields_cds: { tr: "Tahvil Getiri Eğrileri (2Y/5Y/10Y/30Y) & 5Y CDS", en: "Sovereign Yield Curves (2Y–30Y) & 5Y CDS" },
-      tur_hmb_tcmb: { tr: "Türkiye HMB Borç Yapısı & TCMB Haftalık Rezerv", en: "Türkiye HMB Debt Profile & CBRT Weekly Reserves" }
+      tur_hmb_tcmb: { tr: "Türkiye HMB Borç Yapısı & TCMB Haftalık Rezerv", en: "Türkiye HMB Debt Profile & CBRT Weekly Reserves" },
+      g4_liquidity: { tr: "G4 Merkez Bankası Bilançosu (Fed+ECB+BoJ+PBoC) & Brent", en: "G4 Central Bank Balance Sheets & Brent Crude" }
     };
     const provRows = Object.entries(DATA.meta.provenance || {}).map(([k, p]) => ({
       id: k,

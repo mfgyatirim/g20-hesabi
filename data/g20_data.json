@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026.12.14-v6",
+    "version": "2026.12.14-v7",
     "updated_at": "2026-12-14",
     "updated_label_tr": "14 Aralık 2026",
     "updated_label_en": "December 14, 2026",
@@ -260,6 +260,16 @@
         "freq_tr": "Haftalık / Aylık",
         "freq_en": "Weekly / Monthly",
         "url": "https://www.hmb.gov.tr/"
+      },
+      "g4_liquidity": {
+        "period_tr": "9 Aralık 2026 (Fed/ECB/BoJ/PBoC + Brent $101,4)",
+        "period_en": "Dec 9, 2026 (Fed/ECB/BoJ/PBoC + Brent $101.4)",
+        "source": "FRED WALCL · ECBASSETSW · JPNASSETS · DCOILBRENTEU · PBoC",
+        "kind_tr": "Canlı Haftalık / Aylık",
+        "kind_en": "Live Weekly / Monthly",
+        "freq_tr": "Haftalık",
+        "freq_en": "Weekly",
+        "url": "https://fred.stlouisfed.org/series/WALCL"
       }
     }
   },
@@ -563,6 +573,30 @@
       "title_en": "19 Sovereign G20 Averages: Equal, GDP-Weighted & Median",
       "body_tr": "Avrupa Birliği (AB-27) çift sayımı önlemek için 19 egemen ülke ortalamalarından hariç tutulup kart alt bilgisinde ayrı gösterilir. Eşit ağırlıklı ortalama her ülkeye 1/19 ağırlık verir; GSYH ağırlıklı ortalama küresel ekonomik ağırlığı (ABD/Çin) yansıtır; Medyan ise Japonya veya Arjantin gibi uç değerlerin ortalamayı çekmesini engeller.",
       "body_en": "EU-27 is strictly excluded from 19-country sovereign averages to avoid double-counting (shown separately in footnotes). Equal-weighted treats each nation identically; GDP-weighted reflects global economic mass; Median resists extreme outliers like Japan or Argentina."
+    },
+    "cds_implied": {
+      "title_tr": "CDS İma Edilen Not vs Resmî Kredi Notu (Göreli Değer)",
+      "title_en": "CDS-Implied Rating vs Official Rating (Relative Value)",
+      "body_tr": "Her ülkenin 5 yıllık CDS priminin piyasa ölçeğinde karşılık geldiği zımni kredi notu, S&P resmî notuyla karşılaştırılır. Pozitif kademe (+2, +3): Piyasa ülkeyi resmî notundan daha riskli (ucuz/primli) fiyatlıyor; Negatif kademe (−2): Piyasa resmî nottan daha iyimser (sıkı/pahalı) fiyatlıyor. Sabit getiride doğrudan göreli değer (relative value) sinyali verir.",
+      "body_en": "Maps each country's 5Y CDS spread onto an equivalent sovereign credit rating and compares it against its official S&P rating. Positive notches (+) signal the market prices wider/cheaper credit than the official rating; negative notches (−) signal tight/rich pricing."
+    },
+    "g4_liquidity": {
+      "title_tr": "Küresel Likidite & G4 Merkez Bankası Bilançosu (Fed+ECB+BoJ+PBoC)",
+      "title_en": "Global Liquidity & G4 Central Bank Balance Sheets",
+      "body_tr": "ABD (Fed), Euro Bölgesi (ECB), Japonya (BoJ) ve Çin (PBoC) merkez bankalarının dolar cinsi toplam bilanço büyüklüğü ($ trilyon) ve yıllık değişim hızı (QT/QE). Canlı FRED serilerinden (WALCL, ECBASSETSW, JPNASSETS) ve PBoC bilançosundan hesaplanır. Küresel tahvil, hisse ve EM sermaye akımlarını yönlendiren ana makro rüzgârdır.",
+      "body_en": "Combined USD balance sheet ($ trillions) and YoY QT/QE impulse of the Fed, ECB, BoJ, and PBoC — computed from live FRED series (WALCL, ECBASSETSW, JPNASSETS) plus PBoC total assets. Acts as the primary macro tailwind or headwind for EM bonds, equities, and FX flows."
+    },
+    "macro_shocks": {
+      "title_tr": "Petrol ($60/$85/$110) & Dolar (DXY ±%10) Şoku Etki Matrisi",
+      "title_en": "Oil ($60/$85/$110) & USD (DXY ±10%) Shock Matrix",
+      "body_tr": "Her G20 ekonomisinin WB/IEA net enerji ticaret dengesi (% GSYH), enflasyon geçişkenliği, enerji sübvansiyon/vergi yapısı ve döviz borç payı üzerinden canlı Brent ($101,4 baz) ve Dolar endeksi (DXY ±%10) senaryolarında hangi ülkelerin cari dengesi, enflasyonu ve bütçesinin güçleneceğini veya bozulacağını hesaplar.",
+      "body_en": "Uses each G20 economy's WB/IEA net energy trade balance (% GDP), inflation pass-through, fiscal energy sensitivity, and FX debt share to simulate current account, CPI, and fiscal impacts under Oil ($60/$85/$110 vs live $101.4 Brent) and DXY (±10%) shocks."
+    },
+    "foreign_positioning": {
+      "title_tr": "Yabancı Pozisyonlanma & Küresel Tahvil Endeksleri (WGBI / GBI-EM)",
+      "title_en": "Foreign Bond Positioning & Global Index Flows (WGBI / GBI-EM)",
+      "body_tr": "Ülke tahvillerindeki güncel yabancı sahiplik oranını son 10 yıllık kendi tarihsel medyanıyla karşılaştırır. Yabancı payının tarihsel dibinde olması (ör. Türkiye, Endonezya, Meksika) küresel satışlarda stop-out riskini azaltır ve giriş alanı yaratır; aşırı kalabalık yabancı sahipliği (ör. Fransa %52) riskten kaçış dönemlerinde yüksek beta üretir.",
+      "body_en": "Compares current foreign sovereign bond ownership against each country's 10-year historical median alongside FTSE WGBI / JPM GBI-EM / EMBI index membership. Underowned markets carry lower stop-out risk and higher inflow optionality; crowded markets exhibit higher sell-off beta."
     }
   },
   "waffleCategories": [
@@ -961,7 +995,12 @@
           "y10_med5": 4.18,
           "y10_z10": 1.55,
           "y10_pct10": 98,
-          "y10_hist_src": "FRED DGS10"
+          "y10_hist_src": "FRED DGS10",
+          "curve_regime": "flat",
+          "curve_regime_tr": "Düz Eğri (Geçiş)",
+          "curve_regime_en": "Flat Curve (Transition)",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 122.3,
         "real_2y_exante": 1.93,
@@ -987,7 +1026,33 @@
         },
         "model_cds_bp": 43,
         "cds_diff_bp": -10,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA",
+        "cds_implied_score": 19,
+        "rating_notch_gap": 1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": 0.4,
+          "ca_per_20oil_pp": 0.08,
+          "cpi_per_20oil_pp": 0.55,
+          "fisc_per_20oil_pp": 0.05,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Enerji Bağımsız / Net İhr.",
+          "role_en": "Energy Independent"
+        },
+        "positioning": {
+          "foreign_cur_pct": 30,
+          "foreign_med10_pct": 31,
+          "foreign_min10_pct": 27,
+          "foreign_max10_pct": 36,
+          "diff_vs_med10_pp": -1,
+          "pos_z10": -0.45,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "WGBI %42,5 · Global Agg",
+          "index_tier": "DM Core"
+        }
       }
     },
     {
@@ -1344,7 +1409,12 @@
           "y10_med5": 2.55,
           "y10_z10": -2.19,
           "y10_pct10": 2,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 90.5,
         "real_2y_exante": -0.28,
@@ -1370,7 +1440,33 @@
         },
         "model_cds_bp": 42,
         "cds_diff_bp": -7,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA",
+        "cds_implied_score": 19,
+        "rating_notch_gap": -2,
+        "rating_rv_signal": "rich",
+        "macro_shocks": {
+          "energy_net_gdp": -1.9,
+          "ca_per_20oil_pp": -0.38,
+          "cpi_per_20oil_pp": 0.4,
+          "fisc_per_20oil_pp": -0.1,
+          "debt_per_10dxy_pp": 0.13,
+          "role_tr": "Dünyanın En Büyük İthalatçısı",
+          "role_en": "Largest Oil Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 7,
+          "foreign_med10_pct": 7.5,
+          "foreign_min10_pct": 3.5,
+          "foreign_max10_pct": 11.2,
+          "diff_vs_med10_pp": -0.5,
+          "pos_z10": -0.25,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "WGBI %10,2 · GBI-EM %10,0",
+          "index_tier": "DM+EM Dual"
+        }
       }
     },
     {
@@ -1724,7 +1820,12 @@
           "y10_med5": 3,
           "y10_z10": 1.47,
           "y10_pct10": 92,
-          "y10_hist_src": "FRED IRLTLT01EZM156N"
+          "y10_hist_src": "FRED IRLTLT01EZM156N",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 86.3,
         "real_2y_exante": 0.12,
@@ -1750,7 +1851,33 @@
         },
         "model_cds_bp": 24,
         "cds_diff_bp": 2,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA+",
+        "cds_implied_score": 20,
+        "rating_notch_gap": 1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -2.2,
+          "ca_per_20oil_pp": -0.44,
+          "cpi_per_20oil_pp": 0.65,
+          "fisc_per_20oil_pp": -0.18,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Net Enerji İthalatçısı",
+          "role_en": "Net Energy Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 24,
+          "foreign_med10_pct": 42,
+          "foreign_min10_pct": 37,
+          "foreign_max10_pct": 47,
+          "diff_vs_med10_pp": -18,
+          "pos_z10": 0,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "WGBI %26,8 · Euro Agg",
+          "index_tier": "DM Core"
+        }
       }
     },
     {
@@ -2104,7 +2231,12 @@
           "y10_med5": 2.45,
           "y10_z10": 1.54,
           "y10_pct10": 99,
-          "y10_hist_src": "FRED IRLTLT01DEM156N"
+          "y10_hist_src": "FRED IRLTLT01DEM156N",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 61.4,
         "real_2y_exante": -0.15,
@@ -2130,7 +2262,33 @@
         },
         "model_cds_bp": 15,
         "cds_diff_bp": -2,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AAA",
+        "cds_implied_score": 21,
+        "rating_notch_gap": 0,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -2.1,
+          "ca_per_20oil_pp": -0.42,
+          "cpi_per_20oil_pp": 0.65,
+          "fisc_per_20oil_pp": -0.18,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Sanayi Enerji İthalatçısı",
+          "role_en": "Industrial Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 44,
+          "foreign_med10_pct": 48,
+          "foreign_min10_pct": 41,
+          "foreign_max10_pct": 55,
+          "diff_vs_med10_pp": -4,
+          "pos_z10": -0.7,
+          "crowd_key": "underowned",
+          "crowd_tr": "Tarihsel Dipte (Giriş Alanı)",
+          "crowd_en": "Underowned (Inflow Room)",
+          "index_membership": "WGBI %5,4 · Bund Benchmark",
+          "index_tier": "DM Safe Haven"
+        }
       }
     },
     {
@@ -2484,7 +2642,12 @@
           "y10_med5": 0.89,
           "y10_z10": 2.47,
           "y10_pct10": 98,
-          "y10_hist_src": "FRED IRLTLT01JPM156N"
+          "y10_hist_src": "FRED IRLTLT01JPM156N",
+          "curve_regime": "steep",
+          "curve_regime_tr": "Dik Eğri (Yüksek Vade Primi)",
+          "curve_regime_en": "Steep (High Term Premium)",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 213.6,
         "real_2y_exante": -0.9,
@@ -2510,7 +2673,33 @@
         },
         "model_cds_bp": 44,
         "cds_diff_bp": -13,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA",
+        "cds_implied_score": 19,
+        "rating_notch_gap": -2,
+        "rating_rv_signal": "rich",
+        "macro_shocks": {
+          "energy_net_gdp": -3.6,
+          "ca_per_20oil_pp": -0.72,
+          "cpi_per_20oil_pp": 0.6,
+          "fisc_per_20oil_pp": -0.35,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Ağır Enerji İthalatçısı",
+          "role_en": "Heavy Energy Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 7,
+          "foreign_med10_pct": 6.5,
+          "foreign_min10_pct": 4.5,
+          "foreign_max10_pct": 8.5,
+          "diff_vs_med10_pp": 0.5,
+          "pos_z10": 0.35,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "WGBI %10,4 · Global Agg",
+          "index_tier": "DM Domestic"
+        }
       }
     },
     {
@@ -2864,7 +3053,12 @@
           "y10_med5": 7.02,
           "y10_z10": 0.66,
           "y10_pct10": 85,
-          "y10_hist_src": "FRED INDIRLTLT01STM"
+          "y10_hist_src": "FRED INDIRLTLT01STM",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 84.8,
         "real_2y_exante": 2.2,
@@ -2890,7 +3084,33 @@
         },
         "model_cds_bp": 119,
         "cds_diff_bp": -31,
-        "cds_signal": "rich"
+        "cds_signal": "rich",
+        "cds_implied_rating": "A−",
+        "cds_implied_score": 15,
+        "rating_notch_gap": -2,
+        "rating_rv_signal": "rich",
+        "macro_shocks": {
+          "energy_net_gdp": -3.8,
+          "ca_per_20oil_pp": -0.76,
+          "cpi_per_20oil_pp": 0.75,
+          "fisc_per_20oil_pp": -0.4,
+          "debt_per_10dxy_pp": 0.38,
+          "role_tr": "%85 Ham Petrol İthalatçısı",
+          "role_en": "85% Crude Oil Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 3,
+          "foreign_med10_pct": 2.2,
+          "foreign_min10_pct": 1.5,
+          "foreign_max10_pct": 4.8,
+          "diff_vs_med10_pp": 0.8,
+          "pos_z10": 1.15,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "GBI-EM %10,0 (Dahil 2024–25) · WGBI İzleme",
+          "index_tier": "EM Inflow"
+        }
       }
     },
     {
@@ -3244,7 +3464,12 @@
           "y10_med5": 4.27,
           "y10_z10": 1.52,
           "y10_pct10": 100,
-          "y10_hist_src": "FRED IRLTLT01GBM156N"
+          "y10_hist_src": "FRED IRLTLT01GBM156N",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 99.4,
         "real_2y_exante": 1.61,
@@ -3270,7 +3495,33 @@
         },
         "model_cds_bp": 33,
         "cds_diff_bp": -9,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA+",
+        "cds_implied_score": 20,
+        "rating_notch_gap": -1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -1.2,
+          "ca_per_20oil_pp": -0.24,
+          "cpi_per_20oil_pp": 0.65,
+          "fisc_per_20oil_pp": -0.1,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Net Enerji İthalatçısı",
+          "role_en": "Net Energy Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 30,
+          "foreign_med10_pct": 27.5,
+          "foreign_min10_pct": 24,
+          "foreign_max10_pct": 32,
+          "diff_vs_med10_pp": 2.5,
+          "pos_z10": 0.85,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "WGBI %4,8 · Gilt Benchmark",
+          "index_tier": "DM Core"
+        }
       }
     },
     {
@@ -3625,7 +3876,12 @@
           "y10_med5": 3.04,
           "y10_z10": 1.91,
           "y10_pct10": 100,
-          "y10_hist_src": "FRED IRLTLT01FRM156N"
+          "y10_hist_src": "FRED IRLTLT01FRM156N",
+          "curve_regime": "steep",
+          "curve_regime_tr": "Dik Eğri (Yüksek Vade Primi)",
+          "curve_regime_en": "Steep (High Term Premium)",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 112.6,
         "real_2y_exante": 0.68,
@@ -3651,7 +3907,33 @@
         },
         "model_cds_bp": 32,
         "cds_diff_bp": 44,
-        "cds_signal": "cheap"
+        "cds_signal": "cheap",
+        "cds_implied_rating": "A−",
+        "cds_implied_score": 15,
+        "rating_notch_gap": 2,
+        "rating_rv_signal": "cheap",
+        "macro_shocks": {
+          "energy_net_gdp": -1.8,
+          "ca_per_20oil_pp": -0.36,
+          "cpi_per_20oil_pp": 0.55,
+          "fisc_per_20oil_pp": -0.15,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Nükleer + Petrol İthalatçısı",
+          "role_en": "Nuclear + Oil Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 52,
+          "foreign_med10_pct": 49,
+          "foreign_min10_pct": 45,
+          "foreign_max10_pct": 55,
+          "diff_vs_med10_pp": 3,
+          "pos_z10": 1.1,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "WGBI %7,6 · OAT (Yüksek Beta)",
+          "index_tier": "DM Crowded"
+        }
       }
     },
     {
@@ -4003,7 +4285,12 @@
           "y10_med5": 3.73,
           "y10_z10": 1.18,
           "y10_pct10": 99,
-          "y10_hist_src": "FRED IRLTLT01ITM156N"
+          "y10_hist_src": "FRED IRLTLT01ITM156N",
+          "curve_regime": "steep",
+          "curve_regime_tr": "Dik Eğri (Yüksek Vade Primi)",
+          "curve_regime_en": "Steep (High Term Premium)",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 134.7,
         "real_2y_exante": 0.05,
@@ -4029,7 +4316,33 @@
         },
         "model_cds_bp": 48,
         "cds_diff_bp": 9,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "A+",
+        "cds_implied_score": 17,
+        "rating_notch_gap": -3,
+        "rating_rv_signal": "rich",
+        "macro_shocks": {
+          "energy_net_gdp": -2.4,
+          "ca_per_20oil_pp": -0.48,
+          "cpi_per_20oil_pp": 0.7,
+          "fisc_per_20oil_pp": -0.22,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "Yüksek Gaz/Petrol İth.",
+          "role_en": "High Gas/Oil Importer"
+        },
+        "positioning": {
+          "foreign_cur_pct": 28,
+          "foreign_med10_pct": 31,
+          "foreign_min10_pct": 26,
+          "foreign_max10_pct": 36,
+          "diff_vs_med10_pp": -3,
+          "pos_z10": -0.65,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "WGBI %7,1 · BTP (Yerli BTP Valore)",
+          "index_tier": "DM Retail Shift"
+        }
       }
     },
     {
@@ -4384,7 +4697,12 @@
           "y10_med5": 3.29,
           "y10_z10": 1.27,
           "y10_pct10": 98,
-          "y10_hist_src": "FRED IRLTLT01CAM156N"
+          "y10_hist_src": "FRED IRLTLT01CAM156N",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 110,
         "real_2y_exante": 0.63,
@@ -4410,7 +4728,33 @@
         },
         "model_cds_bp": 27,
         "cds_diff_bp": 13,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA−",
+        "cds_implied_score": 18,
+        "rating_notch_gap": 3,
+        "rating_rv_signal": "cheap",
+        "macro_shocks": {
+          "energy_net_gdp": 4.4,
+          "ca_per_20oil_pp": 0.88,
+          "cpi_per_20oil_pp": 0.45,
+          "fisc_per_20oil_pp": 0.4,
+          "debt_per_10dxy_pp": 0.17,
+          "role_tr": "Net Petrol/Gaz İhracatçısı",
+          "role_en": "Net Oil/Gas Exporter"
+        },
+        "positioning": {
+          "foreign_cur_pct": 29,
+          "foreign_med10_pct": 25,
+          "foreign_min10_pct": 20,
+          "foreign_max10_pct": 31,
+          "diff_vs_med10_pp": 4,
+          "pos_z10": 1.2,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "WGBI %2,0 · Global Agg",
+          "index_tier": "DM Core"
+        }
       }
     },
     {
@@ -4765,7 +5109,12 @@
           "y10_med5": 12.1,
           "y10_z10": 1.73,
           "y10_pct10": 94,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 87,
         "real_2y_exante": 8.05,
@@ -4791,7 +5140,33 @@
         },
         "model_cds_bp": 121,
         "cds_diff_bp": 24,
-        "cds_signal": "cheap"
+        "cds_signal": "cheap",
+        "cds_implied_rating": "BBB−",
+        "cds_implied_score": 12,
+        "rating_notch_gap": -2,
+        "rating_rv_signal": "rich",
+        "macro_shocks": {
+          "energy_net_gdp": 2.9,
+          "ca_per_20oil_pp": 0.58,
+          "cpi_per_20oil_pp": 0.55,
+          "fisc_per_20oil_pp": 0.3,
+          "debt_per_10dxy_pp": 0.41,
+          "role_tr": "Net Petrol & Emtia İhr.",
+          "role_en": "Net Oil & Comm. Exp."
+        },
+        "positioning": {
+          "foreign_cur_pct": 10,
+          "foreign_med10_pct": 11.5,
+          "foreign_min10_pct": 8.5,
+          "foreign_max10_pct": 18.8,
+          "diff_vs_med10_pp": -1.5,
+          "pos_z10": -0.55,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "GBI-EM %8,8 · EMBI %3,2",
+          "index_tier": "EM Core"
+        }
       }
     },
     {
@@ -5145,7 +5520,12 @@
           "y10_med5": 3.39,
           "y10_z10": 1.19,
           "y10_pct10": 96,
-          "y10_hist_src": "FRED IRLTLT01KRM156N"
+          "y10_hist_src": "FRED IRLTLT01KRM156N",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 49.6,
         "real_2y_exante": 0.98,
@@ -5171,7 +5551,33 @@
         },
         "model_cds_bp": 24,
         "cds_diff_bp": -1,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AA+",
+        "cds_implied_score": 20,
+        "rating_notch_gap": -1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -5.8,
+          "ca_per_20oil_pp": -1.16,
+          "cpi_per_20oil_pp": 0.7,
+          "fisc_per_20oil_pp": -0.2,
+          "debt_per_10dxy_pp": 0.05,
+          "role_tr": "G20'nin En Yüksek Enerji İth.",
+          "role_en": "Highest G20 Energy Imp."
+        },
+        "positioning": {
+          "foreign_cur_pct": 21,
+          "foreign_med10_pct": 18,
+          "foreign_min10_pct": 11,
+          "foreign_max10_pct": 23,
+          "diff_vs_med10_pp": 3,
+          "pos_z10": 0.9,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "WGBI %2,2 (2026 Dahil Edildi!)",
+          "index_tier": "WGBI Inflow"
+        }
       }
     },
     {
@@ -5527,7 +5933,12 @@
           "y10_med5": 9.14,
           "y10_z10": 0.78,
           "y10_pct10": 76,
-          "y10_hist_src": "FRED IRLTLT01MXM156N"
+          "y10_hist_src": "FRED IRLTLT01MXM156N",
+          "curve_regime": "steep",
+          "curve_regime_tr": "Dik Eğri (Yüksek Vade Primi)",
+          "curve_regime_en": "Steep (High Term Premium)",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 59,
         "real_2y_exante": 4.05,
@@ -5553,7 +5964,33 @@
         },
         "model_cds_bp": 83,
         "cds_diff_bp": 17,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "BBB+",
+        "cds_implied_score": 14,
+        "rating_notch_gap": -1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -0.5,
+          "ca_per_20oil_pp": -0.1,
+          "cpi_per_20oil_pp": 0.5,
+          "fisc_per_20oil_pp": 0.2,
+          "debt_per_10dxy_pp": 1.1,
+          "role_tr": "Ham Petrol İhr. / Rafine İth.",
+          "role_en": "Crude Exp. / Fuel Imp."
+        },
+        "positioning": {
+          "foreign_cur_pct": 16,
+          "foreign_med10_pct": 26,
+          "foreign_min10_pct": 14,
+          "foreign_max10_pct": 38,
+          "diff_vs_med10_pp": -10,
+          "pos_z10": -1.15,
+          "crowd_key": "underowned",
+          "crowd_tr": "Tarihsel Dipte (Giriş Alanı)",
+          "crowd_en": "Underowned (Inflow Room)",
+          "index_membership": "WGBI %0,8 · GBI-EM %10,0",
+          "index_tier": "EM Underowned"
+        }
       }
     },
     {
@@ -5908,7 +6345,12 @@
           "y10_med5": 4.23,
           "y10_z10": 1.31,
           "y10_pct10": 99,
-          "y10_hist_src": "FRED IRLTLT01AUM156N"
+          "y10_hist_src": "FRED IRLTLT01AUM156N",
+          "curve_regime": "flat",
+          "curve_regime_tr": "Düz Eğri (Geçiş)",
+          "curve_regime_en": "Flat Curve (Transition)",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 50.9,
         "real_2y_exante": 1.34,
@@ -5934,7 +6376,33 @@
         },
         "model_cds_bp": 25,
         "cds_diff_bp": -9,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "AAA",
+        "cds_implied_score": 21,
+        "rating_notch_gap": 0,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": 6.8,
+          "ca_per_20oil_pp": 1.36,
+          "cpi_per_20oil_pp": 0.35,
+          "fisc_per_20oil_pp": 0.55,
+          "debt_per_10dxy_pp": 0,
+          "role_tr": "LNG & Kömür İhracatçısı",
+          "role_en": "LNG & Coal Exporter"
+        },
+        "positioning": {
+          "foreign_cur_pct": 46,
+          "foreign_med10_pct": 49,
+          "foreign_min10_pct": 42,
+          "foreign_max10_pct": 58,
+          "diff_vs_med10_pp": -3,
+          "pos_z10": -0.6,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "WGBI %1,6 · ACGB",
+          "index_tier": "DM High Foreign"
+        }
       }
     },
     {
@@ -6288,7 +6756,12 @@
           "y10_med5": 11.4,
           "y10_z10": 2.08,
           "y10_pct10": 96,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 14.8,
         "real_2y_exante": 11.45,
@@ -6314,7 +6787,33 @@
         },
         "model_cds_bp": null,
         "cds_diff_bp": null,
-        "cds_signal": "nr"
+        "cds_signal": "nr",
+        "cds_implied_rating": "NR",
+        "cds_implied_score": null,
+        "rating_notch_gap": null,
+        "rating_rv_signal": "nr",
+        "macro_shocks": {
+          "energy_net_gdp": 11.2,
+          "ca_per_20oil_pp": 2.24,
+          "cpi_per_20oil_pp": 0.25,
+          "fisc_per_20oil_pp": 1.45,
+          "debt_per_10dxy_pp": 0.28,
+          "role_tr": "Net Enerji İhracatçısı",
+          "role_en": "Net Energy Exporter"
+        },
+        "positioning": {
+          "foreign_cur_pct": 3,
+          "foreign_med10_pct": 22,
+          "foreign_min10_pct": 3,
+          "foreign_max10_pct": 34,
+          "diff_vs_med10_pp": -19,
+          "pos_z10": -2.5,
+          "crowd_key": "excluded",
+          "crowd_tr": "Endeks Dışı",
+          "crowd_en": "Excluded",
+          "index_membership": "Endeks Dışı (2022 Çıkarıldı)",
+          "index_tier": "Excluded (NR)"
+        }
       }
     },
     {
@@ -6678,7 +7177,12 @@
           "y10_med5": 24.5,
           "y10_z10": 1.52,
           "y10_pct10": 89,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "inverted",
+          "curve_regime_tr": "Ters Eğri (Sıkı Para)",
+          "curve_regime_en": "Inverted (Tight Policy)",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 23.6,
         "real_2y_exante": 11.84,
@@ -6704,7 +7208,33 @@
         },
         "model_cds_bp": 299,
         "cds_diff_bp": -17,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "BB−",
+        "cds_implied_score": 9,
+        "rating_notch_gap": 0,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -4.1,
+          "ca_per_20oil_pp": -0.82,
+          "cpi_per_20oil_pp": 1.35,
+          "fisc_per_20oil_pp": -0.55,
+          "debt_per_10dxy_pp": 1.13,
+          "role_tr": "Yüksek Enerji İth. & Sübv.",
+          "role_en": "High Energy Imp. & Sub."
+        },
+        "positioning": {
+          "foreign_cur_pct": 9,
+          "foreign_med10_pct": 14,
+          "foreign_min10_pct": 0.8,
+          "foreign_max10_pct": 23.2,
+          "diff_vs_med10_pp": -5,
+          "pos_z10": -0.78,
+          "crowd_key": "underowned",
+          "crowd_tr": "Tarihsel Dipte (Giriş Alanı)",
+          "crowd_en": "Underowned (Inflow Room)",
+          "index_membership": "GBI-EM %1,8 · EMBI %4,4 (HMB DİBS %6,4)",
+          "index_tier": "EM Underowned"
+        }
       }
     },
     {
@@ -7059,7 +7589,12 @@
           "y10_med5": 6.85,
           "y10_z10": 1.19,
           "y10_pct10": 87,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 40.2,
         "real_2y_exante": 4.52,
@@ -7085,7 +7620,33 @@
         },
         "model_cds_bp": 71,
         "cds_diff_bp": 38,
-        "cds_signal": "cheap"
+        "cds_signal": "cheap",
+        "cds_implied_rating": "BBB+",
+        "cds_implied_score": 14,
+        "rating_notch_gap": -1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": 2.4,
+          "ca_per_20oil_pp": 0.48,
+          "cpi_per_20oil_pp": 0.45,
+          "fisc_per_20oil_pp": -0.35,
+          "debt_per_10dxy_pp": 1.19,
+          "role_tr": "Kömür İhr. / Akaryakıt Sübv.",
+          "role_en": "Coal Exp. / Fuel Subsidy"
+        },
+        "positioning": {
+          "foreign_cur_pct": 15,
+          "foreign_med10_pct": 28,
+          "foreign_min10_pct": 13.8,
+          "foreign_max10_pct": 39,
+          "diff_vs_med10_pp": -13,
+          "pos_z10": -1.45,
+          "crowd_key": "underowned",
+          "crowd_tr": "Tarihsel Dipte (Giriş Alanı)",
+          "crowd_en": "Underowned (Inflow Room)",
+          "index_membership": "GBI-EM %10,0 · EMBI %4,3",
+          "index_tier": "EM Underowned"
+        }
       }
     },
     {
@@ -7443,7 +8004,12 @@
           "y10_med5": 4.6,
           "y10_z10": 1.41,
           "y10_pct10": 88,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 25.9,
         "real_2y_exante": 2.4,
@@ -7469,7 +8035,33 @@
         },
         "model_cds_bp": 65,
         "cds_diff_bp": 9,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "A",
+        "cds_implied_score": 16,
+        "rating_notch_gap": 1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": 18.5,
+          "ca_per_20oil_pp": 3.7,
+          "cpi_per_20oil_pp": 0.15,
+          "fisc_per_20oil_pp": 3.1,
+          "debt_per_10dxy_pp": 1.47,
+          "role_tr": "Net Petrol İhracatçısı",
+          "role_en": "Net Oil Exporter"
+        },
+        "positioning": {
+          "foreign_cur_pct": 28,
+          "foreign_med10_pct": 24,
+          "foreign_min10_pct": 10,
+          "foreign_max10_pct": 34,
+          "diff_vs_med10_pp": 4,
+          "pos_z10": 1.05,
+          "crowd_key": "crowded",
+          "crowd_tr": "Kalabalık (Yüksek Beta)",
+          "crowd_en": "Crowded (High Beta)",
+          "index_membership": "EMBI %4,9 · WGBI İzleme",
+          "index_tier": "EM Hard Ccy"
+        }
       }
     },
     {
@@ -7824,7 +8416,12 @@
           "y10_med5": 16.5,
           "y10_z10": -0.69,
           "y10_pct10": 28,
-          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Dengeli Vade Primi",
+          "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 84.6,
         "real_2y_exante": 7.39,
@@ -7850,7 +8447,33 @@
         },
         "model_cds_bp": 516,
         "cds_diff_bp": 19,
-        "cds_signal": "fair"
+        "cds_signal": "fair",
+        "cds_implied_rating": "B−",
+        "cds_implied_score": 6,
+        "rating_notch_gap": -1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": 0.7,
+          "ca_per_20oil_pp": 0.14,
+          "cpi_per_20oil_pp": 0.65,
+          "fisc_per_20oil_pp": 0.15,
+          "debt_per_10dxy_pp": 5.09,
+          "role_tr": "Vaca Muerta Net İhracatçı",
+          "role_en": "Vaca Muerta Net Exp."
+        },
+        "positioning": {
+          "foreign_cur_pct": 34,
+          "foreign_med10_pct": 36,
+          "foreign_min10_pct": 22,
+          "foreign_max10_pct": 48,
+          "diff_vs_med10_pp": -2,
+          "pos_z10": -0.6,
+          "crowd_key": "balanced",
+          "crowd_tr": "Dengeli Pozisyon",
+          "crowd_en": "Balanced",
+          "index_membership": "EMBI %2,4 (Eurobond)",
+          "index_tier": "EM Frontier"
+        }
       }
     },
     {
@@ -8206,7 +8829,12 @@
           "y10_med5": 10.7,
           "y10_z10": -1.11,
           "y10_pct10": 18,
-          "y10_hist_src": "FRED IRLTLT01ZAM156N"
+          "y10_hist_src": "FRED IRLTLT01ZAM156N",
+          "curve_regime": "normal",
+          "curve_regime_tr": "Normal Pozitif Eğim",
+          "curve_regime_en": "Normal Positive Slope",
+          "term_prem_signal_tr": "Yüksek Vade Primi / Uzun Vade Cazip",
+          "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 76,
         "real_2y_exante": 3.85,
@@ -8232,7 +8860,33 @@
         },
         "model_cds_bp": 106,
         "cds_diff_bp": 34,
-        "cds_signal": "cheap"
+        "cds_signal": "cheap",
+        "cds_implied_rating": "BBB−",
+        "cds_implied_score": 12,
+        "rating_notch_gap": -1,
+        "rating_rv_signal": "fair",
+        "macro_shocks": {
+          "energy_net_gdp": -2.1,
+          "ca_per_20oil_pp": -0.42,
+          "cpi_per_20oil_pp": 0.85,
+          "fisc_per_20oil_pp": -0.15,
+          "debt_per_10dxy_pp": 0.84,
+          "role_tr": "Petrol İth. / Altın İhr.",
+          "role_en": "Oil Imp. / Gold Exp."
+        },
+        "positioning": {
+          "foreign_cur_pct": 25,
+          "foreign_med10_pct": 31,
+          "foreign_min10_pct": 23.5,
+          "foreign_max10_pct": 42,
+          "diff_vs_med10_pp": -6,
+          "pos_z10": -1.1,
+          "crowd_key": "underowned",
+          "crowd_tr": "Tarihsel Dipte (Giriş Alanı)",
+          "crowd_en": "Underowned (Inflow Room)",
+          "index_membership": "GBI-EM %7,8 · EMBI %2,8",
+          "index_tier": "EM Underowned"
+        }
       }
     }
   ],
@@ -8637,7 +9291,9 @@
         "ceemea",
         "credit"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "BBB−",
+      "rating_notch_gap": 4
     },
     {
       "code": "HUN",
@@ -8671,7 +9327,9 @@
         "ceemea",
         "credit"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "A−",
+      "rating_notch_gap": -2
     },
     {
       "code": "ROU",
@@ -8704,7 +9362,9 @@
       "groups": [
         "ceemea"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "NR",
+      "rating_notch_gap": null
     },
     {
       "code": "COL",
@@ -8738,7 +9398,9 @@
         "carry",
         "credit"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "BBB−",
+      "rating_notch_gap": -1
     },
     {
       "code": "CHL",
@@ -8771,7 +9433,9 @@
       "groups": [
         "credit"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "A",
+      "rating_notch_gap": 1
     },
     {
       "code": "PHL",
@@ -8804,7 +9468,9 @@
       "groups": [
         "energy_imp"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "A+",
+      "rating_notch_gap": -2
     },
     {
       "code": "EGY",
@@ -8839,7 +9505,647 @@
         "fragile",
         "energy_imp"
       ],
-      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS",
+      "cds_implied_rating": "B",
+      "rating_notch_gap": -1
     }
-  ]
+  ],
+  "cds_implied": {
+    "scale_note_tr": "Pozitif kademe (+): Piyasa CDS'i resmî kredi notundan daha düşük not fiyatlıyor (Primli / Ucuz). Negatif kademe (−): Piyasa resmî nottan daha sıkı/iyi not fiyatlıyor (Pahalı / Sıkı).",
+    "scale_note_en": "Positive notches (+): Market CDS implies a lower rating than official S&P (Wide / Cheap). Negative notches (−): Market trades tighter than official rating (Tight / Rich).",
+    "rows": [
+      {
+        "code": "POL",
+        "name": {
+          "tr": "Polonya",
+          "en": "Poland"
+        },
+        "isG20": false,
+        "official_sp": "A−",
+        "official_moodys": "—",
+        "official_score": 16,
+        "cds_5y_bp": 151,
+        "implied_rating": "BBB−",
+        "implied_score": 12,
+        "notch_gap": 4,
+        "signal": "cheap"
+      },
+      {
+        "code": "CAN",
+        "name": {
+          "tr": "Kanada",
+          "en": "Canada"
+        },
+        "isG20": true,
+        "official_sp": "AAA",
+        "official_moodys": "Aaa",
+        "official_score": 21,
+        "cds_5y_bp": 40,
+        "implied_rating": "AA−",
+        "implied_score": 18,
+        "notch_gap": 3,
+        "signal": "cheap"
+      },
+      {
+        "code": "FRA",
+        "name": {
+          "tr": "Fransa",
+          "en": "France"
+        },
+        "isG20": true,
+        "official_sp": "A+",
+        "official_moodys": "Aa3",
+        "official_score": 17,
+        "cds_5y_bp": 76,
+        "implied_rating": "A−",
+        "implied_score": 15,
+        "notch_gap": 2,
+        "signal": "cheap"
+      },
+      {
+        "code": "SAU",
+        "name": {
+          "tr": "Suudi Arabistan",
+          "en": "Saudi Arabia"
+        },
+        "isG20": true,
+        "official_sp": "A",
+        "official_moodys": "A1",
+        "official_score": 17,
+        "cds_5y_bp": 74,
+        "implied_rating": "A",
+        "implied_score": 16,
+        "notch_gap": 1,
+        "signal": "fair"
+      },
+      {
+        "code": "CHL",
+        "name": {
+          "tr": "Şili",
+          "en": "Chile"
+        },
+        "isG20": false,
+        "official_sp": "A",
+        "official_moodys": "—",
+        "official_score": 17,
+        "cds_5y_bp": 67,
+        "implied_rating": "A",
+        "implied_score": 16,
+        "notch_gap": 1,
+        "signal": "fair"
+      },
+      {
+        "code": "USA",
+        "name": {
+          "tr": "ABD",
+          "en": "United States"
+        },
+        "isG20": true,
+        "official_sp": "AA+",
+        "official_moodys": "Aa1",
+        "official_score": 20,
+        "cds_5y_bp": 33,
+        "implied_rating": "AA",
+        "implied_score": 19,
+        "notch_gap": 1,
+        "signal": "fair"
+      },
+      {
+        "code": "EUN",
+        "name": {
+          "tr": "Avrupa Birliği",
+          "en": "European Union"
+        },
+        "isG20": true,
+        "official_sp": "AA+",
+        "official_moodys": "Aaa",
+        "official_score": 21,
+        "cds_5y_bp": 26,
+        "implied_rating": "AA+",
+        "implied_score": 20,
+        "notch_gap": 1,
+        "signal": "fair"
+      },
+      {
+        "code": "TUR",
+        "name": {
+          "tr": "Türkiye",
+          "en": "Türkiye"
+        },
+        "isG20": true,
+        "official_sp": "BB-",
+        "official_moodys": "Ba3",
+        "official_score": 9,
+        "cds_5y_bp": 282,
+        "implied_rating": "BB−",
+        "implied_score": 9,
+        "notch_gap": 0,
+        "signal": "fair"
+      },
+      {
+        "code": "AUS",
+        "name": {
+          "tr": "Avustralya",
+          "en": "Australia"
+        },
+        "isG20": true,
+        "official_sp": "AAA",
+        "official_moodys": "Aaa",
+        "official_score": 21,
+        "cds_5y_bp": 16,
+        "implied_rating": "AAA",
+        "implied_score": 21,
+        "notch_gap": 0,
+        "signal": "fair"
+      },
+      {
+        "code": "DEU",
+        "name": {
+          "tr": "Almanya",
+          "en": "Germany"
+        },
+        "isG20": true,
+        "official_sp": "AAA",
+        "official_moodys": "Aaa",
+        "official_score": 21,
+        "cds_5y_bp": 13,
+        "implied_rating": "AAA",
+        "implied_score": 21,
+        "notch_gap": 0,
+        "signal": "fair"
+      },
+      {
+        "code": "ARG",
+        "name": {
+          "tr": "Arjantin",
+          "en": "Argentina"
+        },
+        "isG20": true,
+        "official_sp": "CCC+",
+        "official_moodys": "Caa3",
+        "official_score": 5,
+        "cds_5y_bp": 535,
+        "implied_rating": "B−",
+        "implied_score": 6,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "EGY",
+        "name": {
+          "tr": "Mısır",
+          "en": "Egypt"
+        },
+        "isG20": false,
+        "official_sp": "B−",
+        "official_moodys": "—",
+        "official_score": 6,
+        "cds_5y_bp": 364,
+        "implied_rating": "B",
+        "implied_score": 7,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "COL",
+        "name": {
+          "tr": "Kolombiya",
+          "en": "Colombia"
+        },
+        "isG20": false,
+        "official_sp": "BB+",
+        "official_moodys": "—",
+        "official_score": 11,
+        "cds_5y_bp": 149,
+        "implied_rating": "BBB−",
+        "implied_score": 12,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "ZAF",
+        "name": {
+          "tr": "Güney Afrika",
+          "en": "South Africa"
+        },
+        "isG20": true,
+        "official_sp": "BB+",
+        "official_moodys": "Ba2",
+        "official_score": 11,
+        "cds_5y_bp": 140,
+        "implied_rating": "BBB−",
+        "implied_score": 12,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "IDN",
+        "name": {
+          "tr": "Endonezya",
+          "en": "Indonesia"
+        },
+        "isG20": true,
+        "official_sp": "BBB",
+        "official_moodys": "Baa2",
+        "official_score": 13,
+        "cds_5y_bp": 109,
+        "implied_rating": "BBB+",
+        "implied_score": 14,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "MEX",
+        "name": {
+          "tr": "Meksika",
+          "en": "Mexico"
+        },
+        "isG20": true,
+        "official_sp": "BBB",
+        "official_moodys": "Baa2",
+        "official_score": 13,
+        "cds_5y_bp": 100,
+        "implied_rating": "BBB+",
+        "implied_score": 14,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "GBR",
+        "name": {
+          "tr": "Birleşik Krallık",
+          "en": "United Kingdom"
+        },
+        "isG20": true,
+        "official_sp": "AA",
+        "official_moodys": "Aa3",
+        "official_score": 19,
+        "cds_5y_bp": 24,
+        "implied_rating": "AA+",
+        "implied_score": 20,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "KOR",
+        "name": {
+          "tr": "Güney Kore",
+          "en": "South Korea"
+        },
+        "isG20": true,
+        "official_sp": "AA",
+        "official_moodys": "Aa2",
+        "official_score": 19,
+        "cds_5y_bp": 23,
+        "implied_rating": "AA+",
+        "implied_score": 20,
+        "notch_gap": -1,
+        "signal": "fair"
+      },
+      {
+        "code": "BRA",
+        "name": {
+          "tr": "Brezilya",
+          "en": "Brazil"
+        },
+        "isG20": true,
+        "official_sp": "BB",
+        "official_moodys": "Ba2",
+        "official_score": 10,
+        "cds_5y_bp": 145,
+        "implied_rating": "BBB−",
+        "implied_score": 12,
+        "notch_gap": -2,
+        "signal": "rich"
+      },
+      {
+        "code": "IND",
+        "name": {
+          "tr": "Hindistan",
+          "en": "India"
+        },
+        "isG20": true,
+        "official_sp": "BBB",
+        "official_moodys": "Baa3",
+        "official_score": 13,
+        "cds_5y_bp": 88,
+        "implied_rating": "A−",
+        "implied_score": 15,
+        "notch_gap": -2,
+        "signal": "rich"
+      },
+      {
+        "code": "HUN",
+        "name": {
+          "tr": "Macaristan",
+          "en": "Hungary"
+        },
+        "isG20": false,
+        "official_sp": "BBB−",
+        "official_moodys": "—",
+        "official_score": 13,
+        "cds_5y_bp": 86,
+        "implied_rating": "A−",
+        "implied_score": 15,
+        "notch_gap": -2,
+        "signal": "rich"
+      },
+      {
+        "code": "PHL",
+        "name": {
+          "tr": "Filipinler",
+          "en": "Philippines"
+        },
+        "isG20": false,
+        "official_sp": "BBB+",
+        "official_moodys": "—",
+        "official_score": 15,
+        "cds_5y_bp": 57,
+        "implied_rating": "A+",
+        "implied_score": 17,
+        "notch_gap": -2,
+        "signal": "rich"
+      },
+      {
+        "code": "CHN",
+        "name": {
+          "tr": "Çin",
+          "en": "China"
+        },
+        "isG20": true,
+        "official_sp": "A+",
+        "official_moodys": "A1",
+        "official_score": 17,
+        "cds_5y_bp": 35,
+        "implied_rating": "AA",
+        "implied_score": 19,
+        "notch_gap": -2,
+        "signal": "rich"
+      },
+      {
+        "code": "JPN",
+        "name": {
+          "tr": "Japonya",
+          "en": "Japan"
+        },
+        "isG20": true,
+        "official_sp": "A+",
+        "official_moodys": "A1",
+        "official_score": 17,
+        "cds_5y_bp": 31,
+        "implied_rating": "AA",
+        "implied_score": 19,
+        "notch_gap": -2,
+        "signal": "rich"
+      },
+      {
+        "code": "ITA",
+        "name": {
+          "tr": "İtalya",
+          "en": "Italy"
+        },
+        "isG20": true,
+        "official_sp": "BBB+",
+        "official_moodys": "Baa2",
+        "official_score": 14,
+        "cds_5y_bp": 57,
+        "implied_rating": "A+",
+        "implied_score": 17,
+        "notch_gap": -3,
+        "signal": "rich"
+      }
+    ]
+  },
+  "g4_liquidity": {
+    "as_of_tr": "9 Aralık 2026 (FRED WALCL · ECBASSETSW · JPNASSETS · PBoC)",
+    "as_of_en": "Dec 9, 2026 (FRED WALCL · ECBASSETSW · JPNASSETS · PBoC)",
+    "latest": {
+      "period": "2026-Q4",
+      "date": "2026-12-10",
+      "fed": 6.74,
+      "ecb": 6.39,
+      "boj": 3.91,
+      "pboc": 7.62,
+      "total": 24.66,
+      "brent": 101.4,
+      "dxy_broad": 124.6,
+      "yoy_usd_t": -0.42,
+      "yoy_pct": -1.7
+    },
+    "peak": {
+      "period": "2021-Q4",
+      "total": 30.95
+    },
+    "vs_peak_usd_t": -6.29,
+    "vs_peak_pct": -20.3,
+    "yoy_by_cb": {
+      "fed": 0.1,
+      "ecb": -0.84,
+      "boj": -0.41,
+      "pboc": 0.73
+    },
+    "regime_tr": "Ilımlı Daralma (ECB & BoJ QT vs PBoC Genişlemesi · Fed Yatay)",
+    "regime_en": "Mild Tightening (ECB & BoJ QT vs PBoC Expansion · Fed Flat)",
+    "em_signal_tr": "G4 bilançosu yıllık −$0,42 tr (−%1,7) ile nötr-hafif sıkı bölgede: ECB QT (−$0,84 tr) ve BoJ normalleşmesi rüzgâr keserken PBoC genişlemesi (+$0,73 tr) ve yatay Fed ($6,74 tr) EM tahvil akımlarını dengeliyor.",
+    "em_signal_en": "G4 balance sheets are −$0.42T (−1.7% YoY), signaling a neutral-to-mild headwind: ECB QT (−$0.84T) and BoJ normalization weigh on liquidity while PBoC expansion (+$0.73T) and a steady Fed ($6.74T) cushion EM flows.",
+    "brent_live": 101.4,
+    "dxy_broad_live": 124.6,
+    "series": [
+      {
+        "period": "2019-Q4",
+        "date": "2019-12-31",
+        "fed": 4.17,
+        "ecb": 5.27,
+        "boj": 5.27,
+        "pboc": 5.33,
+        "total": 20.04,
+        "brent": 67.8,
+        "dxy_broad": 114.7,
+        "yoy_usd_t": null,
+        "yoy_pct": null
+      },
+      {
+        "period": "2020-Q2",
+        "date": "2020-06-30",
+        "fed": 7.08,
+        "ecb": 7.01,
+        "boj": 6.02,
+        "pboc": 5.18,
+        "total": 25.29,
+        "brent": 41.6,
+        "dxy_broad": 120.5,
+        "yoy_usd_t": null,
+        "yoy_pct": null
+      },
+      {
+        "period": "2020-Q4",
+        "date": "2020-12-31",
+        "fed": 7.36,
+        "ecb": 8.58,
+        "boj": 6.81,
+        "pboc": 5.94,
+        "total": 28.69,
+        "brent": 51.2,
+        "dxy_broad": 111.3,
+        "yoy_usd_t": 8.65,
+        "yoy_pct": 43.2
+      },
+      {
+        "period": "2021-Q2",
+        "date": "2021-06-30",
+        "fed": 8.08,
+        "ecb": 9.33,
+        "boj": 6.46,
+        "pboc": 6.03,
+        "total": 29.9,
+        "brent": 76.9,
+        "dxy_broad": 112.6,
+        "yoy_usd_t": 4.61,
+        "yoy_pct": 18.2
+      },
+      {
+        "period": "2021-Q4",
+        "date": "2021-12-31",
+        "fed": 8.76,
+        "ecb": 9.7,
+        "boj": 6.28,
+        "pboc": 6.21,
+        "total": 30.95,
+        "brent": 77.2,
+        "dxy_broad": 115.3,
+        "yoy_usd_t": 2.26,
+        "yoy_pct": 7.9
+      },
+      {
+        "period": "2022-Q2",
+        "date": "2022-06-30",
+        "fed": 8.91,
+        "ecb": 9.25,
+        "boj": 5.4,
+        "pboc": 5.92,
+        "total": 29.48,
+        "brent": 119.8,
+        "dxy_broad": 121,
+        "yoy_usd_t": -0.42,
+        "yoy_pct": -1.4
+      },
+      {
+        "period": "2022-Q4",
+        "date": "2022-12-31",
+        "fed": 8.55,
+        "ecb": 8.51,
+        "boj": 5.34,
+        "pboc": 6,
+        "total": 28.4,
+        "brent": 82.8,
+        "dxy_broad": 121.4,
+        "yoy_usd_t": -2.55,
+        "yoy_pct": -8.2
+      },
+      {
+        "period": "2023-Q2",
+        "date": "2023-06-30",
+        "fed": 8.34,
+        "ecb": 7.88,
+        "boj": 5.07,
+        "pboc": 5.7,
+        "total": 26.99,
+        "brent": 74.5,
+        "dxy_broad": 119.4,
+        "yoy_usd_t": -2.49,
+        "yoy_pct": -8.4
+      },
+      {
+        "period": "2023-Q4",
+        "date": "2023-12-31",
+        "fed": 7.71,
+        "ecb": 7.67,
+        "boj": 5.32,
+        "pboc": 6.44,
+        "total": 27.14,
+        "brent": 77.7,
+        "dxy_broad": 118.4,
+        "yoy_usd_t": -1.26,
+        "yoy_pct": -4.4
+      },
+      {
+        "period": "2024-Q2",
+        "date": "2024-06-30",
+        "fed": 7.23,
+        "ecb": 6.99,
+        "boj": 4.68,
+        "pboc": 5.93,
+        "total": 24.83,
+        "brent": 87.3,
+        "dxy_broad": 124.2,
+        "yoy_usd_t": -2.16,
+        "yoy_pct": -8
+      },
+      {
+        "period": "2024-Q4",
+        "date": "2024-12-31",
+        "fed": 6.89,
+        "ecb": 6.58,
+        "boj": 4.75,
+        "pboc": 6.03,
+        "total": 24.25,
+        "brent": 74.6,
+        "dxy_broad": 129.3,
+        "yoy_usd_t": -2.89,
+        "yoy_pct": -10.6
+      },
+      {
+        "period": "2025-Q2",
+        "date": "2025-06-30",
+        "fed": 6.66,
+        "ecb": 7.34,
+        "boj": 4.98,
+        "pboc": 6.37,
+        "total": 25.35,
+        "brent": 68.2,
+        "dxy_broad": 119.4,
+        "yoy_usd_t": 0.52,
+        "yoy_pct": 2.1
+      },
+      {
+        "period": "2025-Q4",
+        "date": "2025-12-31",
+        "fed": 6.64,
+        "ecb": 7.23,
+        "boj": 4.32,
+        "pboc": 6.89,
+        "total": 25.08,
+        "brent": 61.4,
+        "dxy_broad": 119.7,
+        "yoy_usd_t": 0.83,
+        "yoy_pct": 3.4
+      },
+      {
+        "period": "2026-Q2",
+        "date": "2026-06-30",
+        "fed": 6.74,
+        "ecb": 6.98,
+        "boj": 3.93,
+        "pboc": 7.4,
+        "total": 25.05,
+        "brent": 70.5,
+        "dxy_broad": 120.9,
+        "yoy_usd_t": -0.3,
+        "yoy_pct": -1.2
+      },
+      {
+        "period": "2026-Q4",
+        "date": "2026-12-10",
+        "fed": 6.74,
+        "ecb": 6.39,
+        "boj": 3.91,
+        "pboc": 7.62,
+        "total": 24.66,
+        "brent": 101.4,
+        "dxy_broad": 124.6,
+        "yoy_usd_t": -0.42,
+        "yoy_pct": -1.7
+      }
+    ]
+  }
 }
