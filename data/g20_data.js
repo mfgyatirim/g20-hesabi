@@ -1,7 +1,7 @@
-/* G20 Makro & Kamu Hesabı Veri Paketi — Otomatik üretilir */
+/* G20 Kamu Hesabı — %100 Birincil Kaynaklı Veri Paketi (IMF FM/WEO + OECD 2026 + WB + Ulusal Hazineler) */
 window.G20_DATA = {
   "meta": {
-    "version": "2026.12.14-v2",
+    "version": "2026.12.14-v3-primary",
     "updated_at": "2026-12-14",
     "updated_label_tr": "14 Aralık 2026",
     "updated_label_en": "December 14, 2026",
@@ -50,7 +50,8 @@ window.G20_DATA = {
         "name": "S&P Global, Moody's Ratings & Fitch Sovereign Credit Benchmarks (Dec 2026)",
         "url": "https://www.spglobal.com/ratings/"
       }
-    ]
+    ],
+    "imf_fm_synced": true
   },
   "glossary": {
     "cli": {
@@ -122,6 +123,31 @@ window.G20_DATA = {
       "title_tr": "Faiz − Nominal Büyüme Farkı (r − g_nom)",
       "title_en": "Interest-Growth Differential (r − g_nom)",
       "body_tr": "Borç sürdürülebilirliğinin temel göstergesi: Efektif tahvil faizi (10Y) ile nominal GSYH büyümesi (reel büyüme + TÜFE) arasındaki farktır. Negatif (r < g) olduğunda büyüme borç yükünü kendiliğinden eritir; pozitif (r > g) olduğunda borcun artmaması için faiz dışı fazla vermek şarttır."
+    },
+    "net_debt": {
+      "title_tr": "Net Kamu Borcu vs Brüt Kamu Borcu (% GSYH)",
+      "title_en": "Net Public Debt vs Gross Public Debt (% GDP)",
+      "body_tr": "Brüt borç devletin tüm borç yükümlülüklerini ölçer; Net borç ise devletin elindeki nakit, mevduat ve finansal varlıklar düşüldükten sonra kalan net yüktür (IMF Fiscal Monitor). Örneğin Kanada'da brüt borç %115,6 iken emeklilik/finansal varlıklar düşülünce net borç yalnızca %9,3'e; Japonya'da %199,4'ten %127,0'ye, Güney Kore'de %47,3'ten %7,0'ye iner."
+    },
+    "capb": {
+      "title_tr": "Yapısal Faiz Dışı Denge — CAPB (% Potansiyel GSYH)",
+      "title_en": "Cyclically Adjusted Primary Balance — CAPB (% Potential GDP)",
+      "body_tr": "Ekonomik daralma veya canlanmanın vergi gelirleri üzerindeki geçici döngüsel etkisini ve geçmiş faiz yükünü arındırarak hükümetin kalıcı (yapısal) maliye politikası duruşunu ölçer (IMF Fiscal Monitor). Derin negatif CAPB (ör. Çin −%6,7, ABD −%4,9, Almanya −%3,0) geçici değil yapısal harcama/vergi dengesizliğine işaret eder."
+    },
+    "tax_gdp": {
+      "title_tr": "Vergi Yükü / GSYH Oranı (OECD Revenue Statistics 2026)",
+      "title_en": "Tax-to-GDP Ratio (OECD Revenue Statistics 2026)",
+      "body_tr": "Sosyal güvenlik primleri dahil tüm vergi tahsilatının GSYH'ye oranıdır. Toplam kamu gelirinden (petrol, KİT temettüsü, harç vb. vergi dışı gelirler hariç tutularak) ayrılır. OECD 2026 ortalaması %34,2; Fransa %44,2 ile zirvede, Türkiye %24,5 (+1,2 puan artış), Endonezya %10,6."
+    },
+    "gfn": {
+      "title_tr": "Brüt Finansman İhtiyacı — GFN (% GSYH, Hesap)",
+      "title_en": "Gross Financing Needs — GFN (% GDP, Derived)",
+      "body_tr": "Formül: max(0, −Bütçe Dengesi) + (Brüt Borç Stoku / Ortalama Borç Vadesi). Devletin bir yıl içinde hem bütçe açığını kapatmak hem de vadesi dolan eski borçları çevirmek için piyasadan bulması gereken toplam nakdi ölçer. Yüksek borç + kısa vade = yüksek yenileme baskısı."
+    },
+    "fiscal_gap": {
+      "title_tr": "Mali Uyum Boşluğu (pb − pb*, puan · Hesap)",
+      "title_en": "Fiscal Adjustment Gap (pb − pb*, pp · Derived)",
+      "body_tr": "Formül: Gerçekleşen Faiz Dışı Denge (pb) − Borcu Sabitleyen Faiz Dışı Denge (pb*). Negatif değer, borç/GSYH oranının tırmanmasını durdurmak için GSYH'nin o yüzdesi kadar kalıcı vergi artışı veya harcama kesintisi gerektiğini; pozitif değer ise borcun mevcut patikada kendiliğinden gerilediğini gösterir."
     }
   },
   "waffleCategories": [
@@ -182,24 +208,24 @@ window.G20_DATA = {
         "tr": "Federal Reserve (Fed)",
         "en": "Federal Reserve (Fed)"
       },
-      "pop_m": 342.8,
+      "pop_m": 341.8,
       "latest": {
-        "gdp_usd_b": 32640,
-        "gdp_growth": 1.8,
-        "cpi": 2.8,
+        "gdp_usd_b": 32642,
+        "gdp_growth": 2.3,
+        "cpi": 3.6,
         "core_cpi": 2.9,
-        "unemp": 4.1,
+        "unemp": 4.2,
         "policy_rate": 4.13,
         "y10": 5.02,
         "y2": 4.35,
-        "fiscal_bal": -7.6,
-        "primary_bal": -3.7,
-        "rev_gdp": 30.4,
-        "exp_gdp": 38,
+        "fiscal_bal": -8.5,
+        "primary_bal": -4.9,
+        "rev_gdp": 29.7,
+        "exp_gdp": 38.2,
         "debt_gdp": 126.8,
-        "interest_rev": 18.8,
+        "interest_rev": 12.1,
         "ca_gdp": -3.9,
-        "reserves_b": 248,
+        "reserves_b": 1385.4,
         "reer": 112.4,
         "cli": 100.8,
         "cli_mom": 0.2,
@@ -207,29 +233,42 @@ window.G20_DATA = {
         "ind_prod": 1.9,
         "bci": 100.6,
         "cci": 99.4,
-        "credit_gap": -1.8
+        "credit_gap": -1.8,
+        "ppp_world_share": 14.55,
+        "net_debt_gdp": 98.4,
+        "capb_gdp": -4.9,
+        "capb_2025": -4.4,
+        "tax_gdp": 25.6,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 29.6,
+        "r_eff": 3.6,
+        "pb_star": -2.85,
+        "fiscal_gap_pp": -2.05,
+        "social_gdp": 11.1,
+        "defense_gdp": 3.8,
+        "infra_gdp": 3.1
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Eki – 30 Eyl (FY26)",
         "fiscal_year_en": "Oct 1 – Sep 30 (FY26)",
         "y2024_act": {
-          "bal": -7.3,
-          "rev": 30.1,
-          "exp": 37.4,
-          "debt": 120.8
+          "bal": -7.8,
+          "rev": 29.8,
+          "exp": 37.6,
+          "debt": 122.3
         },
         "y2025_budget": -6.4,
         "y2025_act": {
           "bal": -7.1,
-          "rev": 30.3,
-          "exp": 37.4,
-          "debt": 123.9,
+          "rev": 30.5,
+          "exp": 37.6,
+          "debt": 124.4,
           "local_tr": "Federal FY25: $5.235 mr gelir, $7.010 mr gider, -$1.775 mr açık",
           "local_en": "Federal FY25: $5,235B receipts, $7,010B outlays, -$1,775B deficit"
         },
         "y2026_budget": -6.5,
-        "y2026_est": -7.6,
-        "y2027_budget": -7.3,
+        "y2026_est": -8.5,
+        "y2027_budget": -7.8,
         "ytd": {
           "status": "final",
           "period_tr": "FY2026 Kesin (Eki 25–Eyl 26)",
@@ -242,10 +281,11 @@ window.G20_DATA = {
           "source_tr": "ABD Hazine Bakanlığı (MTS) & CBO",
           "source_en": "U.S. Treasury (MTS) & CBO",
           "note_tr": "FY2026 federal açığı %12,2 artarak $1.992,5 milyara ulaştı. Net faiz gideri ilk kez ~$1,08 trilyonu (federal gelirin ~%19'u) aşarak savunma harcamasını geride bıraktı.",
-          "note_en": "FY2026 federal deficit rose 12.2% YoY to $1,992.5B. Net interest surpassed ~$1.08T (~19% of federal receipts) for the first time, overtaking defense outlays."
+          "note_en": "FY2026 federal deficit rose 12.2% YoY to $1,992.5B. Net interest surpassed ~$1.08T (~19% of federal receipts) for the first time, overtaking defense outlays.",
+          "primary_url": "https://www.fiscal.treasury.gov/reports-statements/mts/"
         },
         "y2025_dev_pp": -0.7,
-        "y2026_dev_pp": -1.1
+        "y2026_dev_pp": -2
       },
       "sovereign": {
         "sp": "AA+",
@@ -261,8 +301,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "Aralık 2026: %4,00–4,25 bandı",
-        "last_move_en": "Dec 2026: 4.00–4.25% range"
+        "last_move_tr": "9 Ara 2026: +25 bp artışla %4,00–4,25",
+        "last_move_en": "Dec 9, 2026: +25 bps hike to 4.00–4.25%"
       },
       "waffle": {
         "social": 29,
@@ -276,58 +316,58 @@ window.G20_DATA = {
       "series": {
         "gdp_usd_b": [
           21540,
-          21354,
-          23681,
-          26007,
-          27721,
-          29185,
-          30920,
-          32640,
-          34210
+          21375,
+          23746,
+          26060,
+          27826,
+          29381,
+          30861,
+          32642,
+          34442
         ],
         "gdp_growth": [
-          2.5,
-          -2.2,
-          6.1,
-          2.5,
+          2.6,
+          -2.1,
+          6.3,
+          2.4,
           2.9,
-          2.8,
-          2.1,
-          1.8,
-          1.9
+          3,
+          2.3,
+          2.3,
+          2.3
         ],
         "cpi": [
           1.8,
-          1.2,
+          1.3,
           4.7,
           8,
           4.1,
-          2.9,
+          3,
           2.7,
-          2.8,
-          2.4
+          3.6,
+          2.8
         ],
         "debt_gdp": [
           108.8,
-          131.8,
-          124.7,
-          118.7,
-          119,
-          120.8,
-          123.9,
+          132.6,
+          125,
+          119.2,
+          120,
+          122.3,
+          124.4,
           126.8,
-          129.4
+          128.7
         ],
         "fiscal_bal": [
           -5.8,
-          -13.9,
-          -11,
-          -3.7,
-          -7.2,
-          -7.3,
+          -14.1,
+          -11.5,
+          -3.8,
+          -7.9,
+          -7.8,
           -7.1,
-          -7.6,
-          -7.3
+          -8.5,
+          -7.8
         ],
         "policy_rate": [
           1.63,
@@ -341,15 +381,15 @@ window.G20_DATA = {
           3.75
         ],
         "ca_gdp": [
-          -2.1,
+          -1.9,
           -2.8,
+          -3.6,
           -3.7,
-          -3.9,
           -3.3,
-          -3.7,
+          -4.1,
           -3.8,
           -3.9,
-          -3.6
+          -3.8
         ],
         "cli": [
           99.6,
@@ -363,48 +403,48 @@ window.G20_DATA = {
           100.9
         ],
         "rev_gdp": [
-          30.1,
-          30.2,
-          31.8,
+          30,
+          30.6,
+          31.7,
           33.1,
+          29.6,
           29.8,
-          30.1,
-          30.3,
-          30.2,
-          30.5
+          30.5,
+          29.7,
+          29.9
         ],
         "exp_gdp": [
-          35.9,
-          44.1,
-          42.8,
+          35.8,
+          44.7,
+          43.2,
           36.8,
-          37,
-          37.4,
+          37.5,
           37.6,
-          38.7,
-          38.6
+          37.6,
+          38.2,
+          37.7
         ],
         "primary_bal": [
-          -3.8,
-          -12,
-          -9.1,
-          -1.5,
-          -4.4,
-          -4,
-          -4.1,
+          -3.5,
+          -12.1,
+          -9.2,
+          -1,
+          -4.8,
           -4.6,
+          -3.9,
+          -4.9,
           -4
         ],
         "interest_gdp": [
+          2.3,
           2,
-          1.9,
-          1.9,
-          2.2,
+          2.3,
           2.8,
-          3.3,
-          3,
-          3,
-          3.3
+          3.1,
+          3.2,
+          3.2,
+          3.6,
+          3.8
         ]
       },
       "notes": {
@@ -425,24 +465,24 @@ window.G20_DATA = {
         "tr": "Çin Halk Bankası (PBoC)",
         "en": "People's Bank of China (PBoC)"
       },
-      "pop_m": 1406,
+      "pop_m": 1406.6,
       "latest": {
-        "gdp_usd_b": 21550,
-        "gdp_growth": 4.3,
-        "cpi": 1.4,
+        "gdp_usd_b": 21546,
+        "gdp_growth": 4.5,
+        "cpi": 1,
         "core_cpi": 1.1,
         "unemp": 5.1,
         "policy_rate": 3,
         "y10": 1.55,
         "y2": 1.22,
         "fiscal_bal": -8,
-        "primary_bal": -6.6,
-        "rev_gdp": 26.5,
-        "exp_gdp": 34.5,
+        "primary_bal": -6.9,
+        "rev_gdp": 24.3,
+        "exp_gdp": 32.4,
         "debt_gdp": 104.4,
-        "interest_rev": 5.3,
+        "interest_rev": 4.5,
         "ca_gdp": 4,
-        "reserves_b": 3290,
+        "reserves_b": 3748.7,
         "reer": 91.8,
         "cli": 100.1,
         "cli_mom": 0.1,
@@ -450,29 +490,42 @@ window.G20_DATA = {
         "ind_prod": 5.2,
         "bci": 99.8,
         "cci": 96.2,
-        "credit_gap": 4.2
+        "credit_gap": 4.2,
+        "ppp_world_share": 19.87,
+        "net_debt_gdp": null,
+        "capb_gdp": -6.7,
+        "capb_2025": -6.6,
+        "tax_gdp": 19.2,
+        "tax_src": "IMF GFS / China MoF",
+        "gfn_gdp": 23.4,
+        "r_eff": 1.23,
+        "pb_star": -4.27,
+        "fiscal_gap_pp": -2.63,
+        "social_gdp": 6.8,
+        "defense_gdp": 2.3,
+        "infra_gdp": 8.1
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -7.4,
-          "rev": 26.2,
-          "exp": 33.6,
-          "debt": 90.1
+          "bal": -7.2,
+          "rev": 25.7,
+          "exp": 33,
+          "debt": 90.5
         },
         "y2025_budget": -7.2,
         "y2025_act": {
           "bal": -7.9,
-          "rev": 26.4,
-          "exp": 34.3,
-          "debt": 97.6,
+          "rev": 25,
+          "exp": 32.9,
+          "debt": 98.6,
           "local_tr": "Resmî merkez+yerel hedef ~%4,0; IMF geniş kapsam (LGFV dahil) -%7,9",
           "local_en": "Official headline budget ~4.0%; IMF augmented perimeter (incl. LGFV) -7.9%"
         },
         "y2026_budget": -7.6,
         "y2026_est": -8,
-        "y2027_budget": -7.7,
+        "y2027_budget": -8.3,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 (10 Ay)",
@@ -485,7 +538,8 @@ window.G20_DATA = {
           "source_tr": "Çin Maliye Bakanlığı (MoF) & IMF",
           "source_en": "China Ministry of Finance (MoF) & IMF",
           "note_tr": "Genel kamu bütçe geliri ilk 10 ayda %4,9 artışla 19,57 tr CNY (vergi +%6,0), gider %1,0 artışla 22,80 tr CNY oldu. Yerel özel tahviller ve LGFV dahil IMF geniş açığı -%8,0 bandında.",
-          "note_en": "10M general public revenue rose 4.9% YoY to CNY 19.57T (tax +6.0%), outlays +1.0% to CNY 22.80T. Including special bonds and LGFVs, IMF augmented deficit tracks near -8.0% of GDP."
+          "note_en": "10M general public revenue rose 4.9% YoY to CNY 19.57T (tax +6.0%), outlays +1.0% to CNY 22.80T. Including special bonds and LGFVs, IMF augmented deficit tracks near -8.0% of GDP.",
+          "primary_url": "https://www.mof.gov.cn/en/"
         },
         "y2025_dev_pp": -0.7,
         "y2026_dev_pp": -0.4
@@ -504,8 +558,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 3,
-        "last_move_tr": "PBoC 1Y LPR: %3,00",
-        "last_move_en": "PBoC 1Y LPR: 3.00%"
+        "last_move_tr": "PBoC 1Y LPR: %3,00 (Destekleyici)",
+        "last_move_en": "PBoC 1Y LPR: 3.00% (Accommodative)"
       },
       "waffle": {
         "social": 21,
@@ -518,26 +572,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          14343,
-          14996,
-          17820,
-          17882,
-          17795,
-          18744,
-          20110,
-          21550,
-          22920
+          14581,
+          15003,
+          18195,
+          18347,
+          18367,
+          18929,
+          19626,
+          21546,
+          22939
         ],
         "gdp_growth": [
-          6,
-          2.2,
-          8.4,
-          3,
-          5.2,
+          6.1,
+          2.3,
+          8.6,
+          3.1,
+          5.4,
           5,
-          4.6,
-          4.3,
-          4.1
+          5,
+          4.5,
+          4
         ],
         "cpi": [
           2.9,
@@ -545,32 +599,32 @@ window.G20_DATA = {
           0.9,
           2,
           0.2,
-          0.4,
-          0.9,
-          1.4,
-          1.6
+          0.2,
+          0,
+          1,
+          1.4
         ],
         "debt_gdp": [
-          60.4,
-          70.2,
-          71.9,
-          77.4,
-          84.4,
-          90.1,
-          97.6,
+          59.9,
+          70.6,
+          72.1,
+          77.3,
+          84.1,
+          90.5,
+          98.6,
           104.4,
-          110.2
+          109.1
         ],
         "fiscal_bal": [
-          -6.1,
-          -9.7,
           -6,
-          -7.5,
-          -7.1,
-          -7.4,
+          -9.6,
+          -5.9,
+          -7.3,
+          -6.7,
+          -7.2,
           -7.9,
           -8,
-          -7.7
+          -8.3
         ],
         "policy_rate": [
           4.15,
@@ -584,15 +638,15 @@ window.G20_DATA = {
           2.85
         ],
         "ca_gdp": [
-          0.7,
-          1.7,
-          2,
-          2.5,
-          1.4,
+          0.6,
+          1.5,
+          1.6,
           2.2,
-          3.4,
+          1.4,
+          2.4,
+          3.7,
           4,
-          3.5
+          3.9
         ],
         "cli": [
           99.8,
@@ -606,48 +660,48 @@ window.G20_DATA = {
           100.2
         ],
         "rev_gdp": [
-          27.7,
-          25.6,
-          26.8,
-          25.9,
-          26.4,
-          26.2,
-          26.4,
-          26.5,
-          26.7
+          27.6,
+          25.5,
+          26,
+          25.3,
+          26,
+          25.7,
+          25,
+          24.3,
+          24.5
         ],
         "exp_gdp": [
-          33.8,
-          35.3,
-          32.8,
-          33.4,
-          33.5,
           33.6,
-          34.3,
-          34.5,
-          34.4
+          35.1,
+          31.9,
+          32.6,
+          32.7,
+          33,
+          32.9,
+          32.4,
+          32.9
         ],
         "primary_bal": [
-          -5.1,
+          -5.2,
           -8.7,
           -5,
           -6.4,
-          -5.9,
-          -6.1,
-          -6.5,
-          -6.6,
-          -6.2
+          -5.8,
+          -6.3,
+          -6.9,
+          -6.9,
+          -7.1
         ],
         "interest_gdp": [
-          1,
-          1,
+          0.8,
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.9,
           1,
           1.1,
-          1.2,
-          1.3,
-          1.4,
-          1.4,
-          1.5
+          1.2
         ]
       },
       "notes": {
@@ -668,24 +722,24 @@ window.G20_DATA = {
         "tr": "Avrupa Merkez Bankası (ECB)",
         "en": "European Central Bank (ECB)"
       },
-      "pop_m": 449.5,
+      "pop_m": 451.1,
       "latest": {
-        "gdp_usd_b": 22810,
-        "gdp_growth": 1.4,
-        "cpi": 2.4,
+        "gdp_usd_b": 22806,
+        "gdp_growth": 1.1,
+        "cpi": 3.1,
         "core_cpi": 2.5,
-        "unemp": 6.1,
-        "policy_rate": 2.75,
+        "unemp": 6.3,
+        "policy_rate": 2.5,
         "y10": 3.45,
         "y2": 2.72,
-        "fiscal_bal": -3.4,
-        "primary_bal": -1.3,
-        "rev_gdp": 45.8,
-        "exp_gdp": 49.4,
+        "fiscal_bal": -3.6,
+        "primary_bal": -1.8,
+        "rev_gdp": 46.8,
+        "exp_gdp": 50.4,
         "debt_gdp": 88,
-        "interest_rev": 4.6,
-        "ca_gdp": 2,
-        "reserves_b": 1210,
+        "interest_rev": 3.8,
+        "ca_gdp": 1.2,
+        "reserves_b": 1485,
         "reer": 103.5,
         "cli": 100.5,
         "cli_mom": 0.4,
@@ -693,29 +747,42 @@ window.G20_DATA = {
         "ind_prod": 2.1,
         "bci": 100.4,
         "cci": 99.2,
-        "credit_gap": -3.1
+        "credit_gap": -3.1,
+        "ppp_world_share": null,
+        "net_debt_gdp": 75.1,
+        "capb_gdp": -1.7,
+        "capb_2025": -1.3,
+        "tax_gdp": 40.6,
+        "tax_src": "Eurostat / OECD 2026",
+        "gfn_gdp": 14.3,
+        "r_eff": 2.54,
+        "pb_star": -1.43,
+        "fiscal_gap_pp": -0.37,
+        "social_gdp": 19.7,
+        "defense_gdp": 2,
+        "infra_gdp": 5.5
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Eurostat EDP)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Eurostat EDP)",
         "y2024_act": {
-          "bal": -3.2,
-          "rev": 45.9,
-          "exp": 49.1,
-          "debt": 87.1
+          "bal": -3,
+          "rev": 46.2,
+          "exp": 49.2,
+          "debt": 86.3
         },
         "y2025_budget": -3,
         "y2025_act": {
-          "bal": -3.1,
-          "rev": 45.8,
-          "exp": 48.9,
-          "debt": 87.7,
+          "bal": -3,
+          "rev": 46.8,
+          "exp": 49.8,
+          "debt": 87.3,
           "local_tr": "Eurostat 2025 kesin: AB-27 açık -%3,1 (borç %81,5); Euro Bölgesi açık -%3,0 (borç %87,7)",
           "local_en": "Eurostat 2025 actual: EU-27 deficit -3.1% (debt 81.5%); Euro Area -3.0% (debt 87.7%)"
         },
         "y2026_budget": -3.1,
-        "y2026_est": -3.4,
-        "y2027_budget": -3.2,
+        "y2026_est": -3.6,
+        "y2027_budget": -3.6,
         "ytd": {
           "status": "ytd",
           "period_tr": "2026 İlk Yarı (Eurostat Q1–Q2)",
@@ -728,10 +795,11 @@ window.G20_DATA = {
           "source_tr": "Eurostat (EDP Bildirimi) & Avrupa Komisyonu",
           "source_en": "Eurostat (EDP Notification) & European Commission",
           "note_tr": "12 AB üyesi %60 borç eşiğini aşıyor; Fransa, İtalya ve Belçika dahil 8 ülke Aşırı Açık Prosedürü (EDP) altında. 2026'da savunma muafiyeti açığı %3,4'e taşıyor.",
-          "note_en": "12 EU members exceed the 60% debt threshold; 8 states including France and Italy remain under Excessive Deficit Procedures (EDP). Defense flexibility widens 2026 balance to -3.4%."
+          "note_en": "12 EU members exceed the 60% debt threshold; 8 states including France and Italy remain under Excessive Deficit Procedures (EDP). Defense flexibility widens 2026 balance to -3.4%.",
+          "primary_url": "https://ec.europa.eu/eurostat/web/government-finance-statistics"
         },
-        "y2025_dev_pp": -0.1,
-        "y2026_dev_pp": -0.3
+        "y2025_dev_pp": 0,
+        "y2026_dev_pp": -0.5
       },
       "sovereign": {
         "sp": "AA+",
@@ -747,8 +815,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "ECB Mevduat Faizi: %2,75",
-        "last_move_en": "ECB Deposit Facility: 2.75%"
+        "last_move_tr": "ECB Mevduat: %2,50 (17 Ara toplantısı bekleniyor)",
+        "last_move_en": "ECB Deposit: 2.50% (Dec 17 decision ahead)"
       },
       "waffle": {
         "social": 39,
@@ -761,59 +829,59 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          15690,
-          15380,
-          17315,
-          16760,
-          18590,
-          19420,
-          21150,
-          22810,
-          23950
+          15833,
+          15523,
+          17542,
+          17061,
+          18704,
+          19592,
+          21298,
+          22806,
+          23693
         ],
         "gdp_growth": [
-          1.8,
-          -5.6,
-          6,
-          3.5,
-          0.5,
-          1,
+          1.7,
+          -6,
+          6.4,
+          3.7,
+          0.4,
           1.2,
-          1.4,
-          1.5
+          1.2,
+          1.1,
+          1.2
         ],
         "cpi": [
-          1.4,
-          0.7,
-          2.9,
-          9.2,
-          6.4,
+          1.2,
+          0.3,
           2.6,
-          2.3,
+          8.4,
+          5.4,
           2.4,
-          2.1
+          2.1,
+          3.1,
+          2.8
         ],
         "debt_gdp": [
-          79.4,
-          91.8,
-          89.2,
-          84.8,
-          82.9,
-          84.1,
-          87.7,
+          83.1,
+          95.9,
+          93.2,
+          88.7,
+          86.3,
+          86.3,
+          87.3,
           88,
-          89.1
+          88.5
         ],
         "fiscal_bal": [
-          -0.6,
-          -6.7,
-          -4.7,
-          -3.2,
-          -3.5,
-          -3.2,
-          -3.1,
+          -0.5,
+          -7,
+          -5.1,
           -3.4,
-          -3.2
+          -3.4,
+          -3,
+          -3,
+          -3.6,
+          -3.6
         ],
         "policy_rate": [
           -0.5,
@@ -823,19 +891,19 @@ window.G20_DATA = {
           4,
           3,
           2.5,
-          2.75,
+          2.5,
           2.5
         ],
         "ca_gdp": [
           2.4,
-          2.1,
-          2.4,
-          0.2,
-          1.9,
-          2.3,
-          2.1,
-          2,
-          1.9
+          1.8,
+          2.7,
+          -0.2,
+          1.7,
+          2.6,
+          1.7,
+          1.2,
+          1.3
         ],
         "cli": [
           99.8,
@@ -849,48 +917,48 @@ window.G20_DATA = {
           100.8
         ],
         "rev_gdp": [
-          46.1,
+          46.3,
           46.4,
-          46.6,
-          46.2,
+          46.7,
+          46.4,
           45.7,
-          45.9,
-          45.8,
-          45.8,
-          45.9
+          46.2,
+          46.8,
+          46.8,
+          46.8
         ],
         "exp_gdp": [
-          46.7,
-          53.1,
-          51.3,
-          49.4,
+          46.9,
+          53.4,
+          51.8,
+          49.7,
           49.2,
-          49.1,
-          49,
-          49.4,
-          49.2
+          49.2,
+          49.8,
+          50.4,
+          50.4
         ],
         "primary_bal": [
-          1,
-          -5.2,
-          -3.2,
-          -1.6,
-          -1.7,
-          -1.4,
-          -1.3,
+          0.9,
+          -5.6,
+          -3.8,
+          -1.8,
+          -2,
           -1.5,
-          -1.1
+          -1.4,
+          -1.8,
+          -1.6
         ],
         "interest_gdp": [
+          1.4,
+          1.4,
+          1.3,
           1.6,
-          1.5,
+          1.4,
           1.5,
           1.6,
           1.8,
-          1.8,
-          1.8,
-          1.9,
-          2.1
+          2
         ]
       },
       "notes": {
@@ -911,24 +979,24 @@ window.G20_DATA = {
         "tr": "ECB / Deutsche Bundesbank",
         "en": "ECB / Deutsche Bundesbank"
       },
-      "pop_m": 84.5,
+      "pop_m": 83.5,
       "latest": {
-        "gdp_usd_b": 5470,
-        "gdp_growth": 1.1,
-        "cpi": 2.2,
+        "gdp_usd_b": 5471,
+        "gdp_growth": 1.3,
+        "cpi": 2.7,
         "core_cpi": 2.4,
-        "unemp": 3.7,
-        "policy_rate": 2.75,
+        "unemp": 4,
+        "policy_rate": 2.5,
         "y10": 3.12,
         "y2": 2.65,
-        "fiscal_bal": -3.8,
-        "primary_bal": -2.7,
-        "rev_gdp": 46.7,
-        "exp_gdp": 50.5,
+        "fiscal_bal": -4.3,
+        "primary_bal": -3.4,
+        "rev_gdp": 46.9,
+        "exp_gdp": 51.2,
         "debt_gdp": 64.6,
-        "interest_rev": 2.4,
+        "interest_rev": 1.9,
         "ca_gdp": 4.5,
-        "reserves_b": 345,
+        "reserves_b": 572.2,
         "reer": 102.8,
         "cli": 100.7,
         "cli_mom": 0.6,
@@ -936,29 +1004,42 @@ window.G20_DATA = {
         "ind_prod": 2.8,
         "bci": 100.8,
         "cci": 99,
-        "credit_gap": -4
+        "credit_gap": -4,
+        "ppp_world_share": 2.92,
+        "net_debt_gdp": 49.6,
+        "capb_gdp": -3,
+        "capb_2025": -1.4,
+        "tax_gdp": 39.4,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 12.9,
+        "r_eff": 2,
+        "pb_star": -1.26,
+        "fiscal_gap_pp": -2.14,
+        "social_gdp": 21,
+        "defense_gdp": 2,
+        "infra_gdp": 5.6
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
           "bal": -2.7,
-          "rev": 46.5,
-          "exp": 49.2,
-          "debt": 62.5
+          "rev": 46.2,
+          "exp": 49,
+          "debt": 61.4
         },
         "y2025_budget": -2.3,
         "y2025_act": {
-          "bal": -2.7,
-          "rev": 46.6,
-          "exp": 49.3,
-          "debt": 63.5,
+          "bal": -2.9,
+          "rev": 47.2,
+          "exp": 50.1,
+          "debt": 62.7,
           "local_tr": "Destatis 2025 kesin: Genel devlet açığı -€119,1 mr (-%2,7 GSYH); Federal Bund -€79,6 mr",
           "local_en": "Destatis 2025 actual: General govt deficit -€119.1B (-2.7% GDP); Bund -€79.6B"
         },
         "y2026_budget": -3.2,
-        "y2026_est": -3.8,
-        "y2027_budget": -3.6,
+        "y2026_est": -4.3,
+        "y2027_budget": -4.7,
         "ytd": {
           "status": "ytd",
           "period_tr": "2026 İlk Yarı Kesin (H1 Destatis)",
@@ -971,10 +1052,11 @@ window.G20_DATA = {
           "source_tr": "Destatis & Federal Maliye Bakanlığı (BMF)",
           "source_en": "Destatis & Federal Ministry of Finance (BMF)",
           "note_tr": "H1 2026 genel devlet açığı €71,3 mr (-%3,1 GSYH) ile Maastricht eşiğini aştı. Artan savunma, altyapı ve sosyal güvenlik giderleri yıl sonu açığını -%3,8'e çekiyor.",
-          "note_en": "H1 2026 general government deficit reached €71.3B (-3.1% GDP), breaching Maastricht mid-year as defense, infrastructure, and social security outlays lift the 2026 track to -3.8%."
+          "note_en": "H1 2026 general government deficit reached €71.3B (-3.1% GDP), breaching Maastricht mid-year as defense, infrastructure, and social security outlays lift the 2026 track to -3.8%.",
+          "primary_url": "https://www.destatis.de/EN/Themes/Government/Public-Finance/_node.html"
         },
-        "y2025_dev_pp": -0.4,
-        "y2026_dev_pp": -0.6
+        "y2025_dev_pp": -0.6,
+        "y2026_dev_pp": -1.1
       },
       "sovereign": {
         "sp": "AAA",
@@ -990,8 +1072,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "ECB Mevduat Faizi: %2,75",
-        "last_move_en": "ECB Deposit Facility: 2.75%"
+        "last_move_tr": "ECB Mevduat: %2,50 (17 Ara toplantısı bekleniyor)",
+        "last_move_en": "ECB Deposit: 2.50% (Dec 17 decision ahead)"
       },
       "waffle": {
         "social": 41,
@@ -1004,26 +1086,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          3889,
-          3888,
-          4278,
-          4082,
-          4526,
-          4660,
-          5040,
-          5470,
-          5740
+          3983,
+          3969,
+          4395,
+          4227,
+          4602,
+          4747,
+          5116,
+          5471,
+          5661
         ],
         "gdp_growth": [
-          1,
-          -4.1,
-          3.7,
-          1.4,
-          -0.3,
-          -0.2,
-          0.6,
           1.1,
-          1.4
+          -4,
+          4,
+          1.9,
+          -1,
+          0,
+          0.2,
+          1.3,
+          1.1
         ],
         "cpi": [
           1.4,
@@ -1032,31 +1114,31 @@ window.G20_DATA = {
           8.7,
           6,
           2.5,
-          2.2,
-          2.2,
-          2
+          2.3,
+          2.7,
+          3.1
         ],
         "debt_gdp": [
-          59.6,
-          68,
-          68.1,
-          65,
-          62.9,
-          62.5,
-          63.5,
+          58.4,
+          67.5,
+          67.4,
+          64.1,
+          61.8,
+          61.4,
+          62.7,
           64.6,
-          66.2
+          67
         ],
         "fiscal_bal": [
-          1.5,
-          -4.4,
+          1.3,
+          -4.3,
           -3.2,
-          -2.1,
-          -2.5,
-          -2.6,
+          -1.9,
+          -2.2,
           -2.7,
-          -3.8,
-          -3.6
+          -2.9,
+          -4.3,
+          -4.7
         ],
         "policy_rate": [
           -0.5,
@@ -1066,19 +1148,19 @@ window.G20_DATA = {
           4,
           3,
           2.5,
-          2.75,
+          2.5,
           2.5
         ],
         "ca_gdp": [
-          7.6,
-          6.4,
-          7.1,
-          4.2,
-          5.9,
+          7.8,
+          6.3,
+          6.9,
+          4.1,
+          5.5,
           5.8,
-          5,
           4.5,
-          4.3
+          4.5,
+          4.2
         ],
         "cli": [
           99.3,
@@ -1092,48 +1174,48 @@ window.G20_DATA = {
           101.1
         ],
         "rev_gdp": [
-          46.5,
-          46.1,
-          47.4,
-          46.9,
-          46.1,
-          46.5,
           46.6,
-          46.7,
-          46.8
+          46.4,
+          47.1,
+          46.5,
+          45.5,
+          46.2,
+          47.2,
+          46.9,
+          47
         ],
         "exp_gdp": [
-          45,
-          50.5,
-          50.6,
+          45.3,
+          50.7,
+          50.3,
+          48.3,
+          47.7,
           49,
-          48.6,
-          49.2,
-          49.3,
-          50.5,
-          50.4
+          50.1,
+          51.2,
+          51.6
         ],
         "primary_bal": [
-          2.3,
-          -3.7,
-          -2.6,
-          -1.4,
-          -1.6,
-          -1.8,
-          -1.7,
+          1.9,
+          -3.9,
           -2.7,
-          -2.4
+          -1.3,
+          -1.6,
+          -1.9,
+          -2.1,
+          -3.4,
+          -3.6
         ],
         "interest_gdp": [
-          0.8,
-          0.7,
           0.6,
-          0.7,
-          0.9,
+          0.4,
+          0.5,
+          0.6,
+          0.6,
           0.8,
-          1,
-          1.1,
-          1.2
+          0.8,
+          0.9,
+          1.1
         ]
       },
       "notes": {
@@ -1154,24 +1236,24 @@ window.G20_DATA = {
         "tr": "Japonya Merkez Bankası (BoJ)",
         "en": "Bank of Japan (BoJ)"
       },
-      "pop_m": 123.1,
+      "pop_m": 123.4,
       "latest": {
-        "gdp_usd_b": 4450,
-        "gdp_growth": 1,
-        "cpi": 2.3,
+        "gdp_usd_b": 4342,
+        "gdp_growth": 0.7,
+        "cpi": 2,
         "core_cpi": 2.2,
-        "unemp": 2.6,
+        "unemp": 2.5,
         "policy_rate": 1.25,
         "y10": 2.64,
         "y2": 1.48,
         "fiscal_bal": -1.4,
-        "primary_bal": -0.2,
-        "rev_gdp": 37.8,
-        "exp_gdp": 39.2,
+        "primary_bal": -1.2,
+        "rev_gdp": 36,
+        "exp_gdp": 37.5,
         "debt_gdp": 199.4,
-        "interest_rev": 3.2,
+        "interest_rev": 0.6,
         "ca_gdp": 4.6,
-        "reserves_b": 1265,
+        "reserves_b": 1371.4,
         "reer": 76.5,
         "cli": 100.9,
         "cli_mom": 0.5,
@@ -1179,29 +1261,42 @@ window.G20_DATA = {
         "ind_prod": 3.1,
         "bci": 101.1,
         "cci": 100.2,
-        "credit_gap": 1.5
+        "credit_gap": 1.5,
+        "ppp_world_share": 3.27,
+        "net_debt_gdp": 127,
+        "capb_gdp": -1.3,
+        "capb_2025": -0.7,
+        "tax_gdp": 33.2,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 23.1,
+        "r_eff": 0.99,
+        "pb_star": -3.35,
+        "fiscal_gap_pp": 2.15,
+        "social_gdp": 15.8,
+        "defense_gdp": 1.1,
+        "infra_gdp": 4.1
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26)",
         "fiscal_year_en": "Apr 1 – Mar 31 (FY26)",
         "y2024_act": {
-          "bal": -3,
-          "rev": 37.5,
-          "exp": 40.5,
-          "debt": 228.5
+          "bal": -1.7,
+          "rev": 35.5,
+          "exp": 37.1,
+          "debt": 213.6
         },
         "y2025_budget": -2.9,
         "y2025_act": {
-          "bal": -1.5,
-          "rev": 38,
-          "exp": 39.5,
-          "debt": 212,
+          "bal": -0.7,
+          "rev": 36.3,
+          "exp": 37,
+          "debt": 204.8,
           "local_tr": "MoF FY25 kesin: Vergi geliri +%12,0 ile rekor ¥84,22 tr; yeni tahvil ihracı kısıldı",
           "local_en": "MoF FY25 actual: Tax receipts jumped +12.0% to record ¥84.22T, cutting new JGB issuance"
         },
         "y2026_budget": -1.9,
         "y2026_est": -1.4,
-        "y2027_budget": -1.5,
+        "y2027_budget": -2.1,
         "ytd": {
           "status": "ytd",
           "period_tr": "FY2026 (Nis–Eki 2026, 7 Ay)",
@@ -1214,9 +1309,10 @@ window.G20_DATA = {
           "source_tr": "Japonya Maliye Bakanlığı (MoF)",
           "source_en": "Ministry of Finance Japan (MoF)",
           "note_tr": "FY25 vergi geliri ¥84,22 trilyonla üst üste 6. yıl rekor kırdı. FY26 başlangıç bütçesi ¥122,3 trilyon gider, ¥83,7 trilyon vergi ve ¥29,6 trilyon yeni tahvil ihracı öngörüyor.",
-          "note_en": "FY25 tax revenue hit a 6th consecutive record (¥84.22T). FY26 initial budget plans ¥122.3T spending, ¥83.7T tax receipts, and ¥29.6T in new JGB issuance (below ¥30T)."
+          "note_en": "FY25 tax revenue hit a 6th consecutive record (¥84.22T). FY26 initial budget plans ¥122.3T spending, ¥83.7T tax receipts, and ¥29.6T in new JGB issuance (below ¥30T).",
+          "primary_url": "https://www.mof.go.jp/english/policy/budget/index.html"
         },
-        "y2025_dev_pp": 1.4,
+        "y2025_dev_pp": 2.2,
         "y2026_dev_pp": 0.5
       },
       "sovereign": {
@@ -1233,8 +1329,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "BoJ Politika Faizi: %1,25 (Normalleşme)",
-        "last_move_en": "BoJ Policy Rate: 1.25% (Normalizing)"
+        "last_move_tr": "BoJ: %1,25 (17–18 Ara toplantısı bekleniyor)",
+        "last_move_en": "BoJ: 1.25% (Dec 17–18 decision ahead)"
       },
       "waffle": {
         "social": 42,
@@ -1247,26 +1343,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          5118,
-          5055,
-          5035,
-          4256,
-          4213,
-          4026,
-          4240,
-          4450,
-          4630
+          5246,
+          5189,
+          5227,
+          4445,
+          4389,
+          4208,
+          4453,
+          4342,
+          4468
         ],
         "gdp_growth": [
-          -0.4,
-          -4.2,
-          2.7,
+          -0.3,
+          -4.3,
+          3.6,
           1.2,
-          1.7,
-          0.1,
           0.9,
-          1,
-          0.8
+          0.1,
+          1.2,
+          0.7,
+          0.7
         ],
         "cpi": [
           0.5,
@@ -1275,31 +1371,31 @@ window.G20_DATA = {
           2.5,
           3.3,
           2.7,
-          2.5,
-          2.3,
-          2
+          3.2,
+          2,
+          2.6
         ],
         "debt_gdp": [
-          236.4,
-          258.4,
-          253.7,
-          248.3,
-          240,
-          228.5,
-          212,
+          206.3,
+          228.8,
+          222.6,
+          228,
+          220.1,
+          213.6,
+          204.8,
           199.4,
-          195.8
+          196.4
         ],
         "fiscal_bal": [
-          -3.1,
-          -9.1,
-          -6.1,
-          -4.4,
-          -4.2,
           -3,
-          -1.5,
+          -9,
+          -6.3,
+          -4.2,
+          -2.4,
+          -1.7,
+          -0.7,
           -1.4,
-          -1.5
+          -2.1
         ],
         "policy_rate": [
           -0.1,
@@ -1315,13 +1411,13 @@ window.G20_DATA = {
         "ca_gdp": [
           3.4,
           2.9,
-          3.9,
-          2.1,
+          3.8,
+          2,
           3.6,
-          4.4,
-          4.5,
           4.6,
-          4.4
+          4.9,
+          4.6,
+          4.3
         ],
         "cli": [
           99.5,
@@ -1335,48 +1431,48 @@ window.G20_DATA = {
           101
         ],
         "rev_gdp": [
-          34.2,
-          35.6,
-          36.8,
-          37.9,
-          37.2,
-          37.5,
-          38,
-          37.8,
-          37.6
+          33.4,
+          34.5,
+          35,
+          36,
+          35.3,
+          35.5,
+          36.3,
+          36,
+          36
         ],
         "exp_gdp": [
-          37.3,
-          44.7,
-          42.9,
-          42.3,
-          41.4,
-          40.5,
-          39.5,
-          39.2,
-          39.1
+          36.4,
+          43.6,
+          41.3,
+          40.2,
+          37.7,
+          37.1,
+          37,
+          37.5,
+          38.1
         ],
         "primary_bal": [
-          -2.7,
-          -8.7,
-          -5.8,
-          -4.1,
-          -3.9,
-          -2.5,
-          -1,
-          -0.2,
-          -0.1
+          -2.4,
+          -8.4,
+          -5.7,
+          -3.8,
+          -2.2,
+          -1.5,
+          -0.5,
+          -1.2,
+          -1.5
         ],
         "interest_gdp": [
+          0.6,
+          0.6,
+          0.6,
           0.4,
-          0.4,
-          0.3,
-          0.3,
-          0.3,
-          0.5,
-          0.5,
-          1.2,
-          1.4
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.6
         ]
       },
       "notes": {
@@ -1397,24 +1493,24 @@ window.G20_DATA = {
         "tr": "Hindistan Merkez Bankası (RBI)",
         "en": "Reserve Bank of India (RBI)"
       },
-      "pop_m": 1455,
+      "pop_m": 1463.9,
       "latest": {
-        "gdp_usd_b": 4020,
-        "gdp_growth": 6.7,
-        "cpi": 3.6,
+        "gdp_usd_b": 4060,
+        "gdp_growth": 7,
+        "cpi": 5,
         "core_cpi": 3.8,
-        "unemp": 7.2,
-        "policy_rate": 5.5,
+        "unemp": 5,
+        "policy_rate": 6,
         "y10": 7.3,
         "y2": 6.7,
         "fiscal_bal": -7.5,
-        "primary_bal": -2.1,
-        "rev_gdp": 20.6,
-        "exp_gdp": 28.1,
+        "primary_bal": -2.2,
+        "rev_gdp": 21,
+        "exp_gdp": 28.5,
         "debt_gdp": 83.1,
-        "interest_rev": 26.2,
+        "interest_rev": 25.2,
         "ca_gdp": -1.5,
-        "reserves_b": 692,
+        "reserves_b": 700.1,
         "reer": 104.2,
         "cli": 101.6,
         "cli_mom": 0.4,
@@ -1422,29 +1518,42 @@ window.G20_DATA = {
         "ind_prod": 6.1,
         "bci": 102,
         "cci": 101.4,
-        "credit_gap": 2.1
+        "credit_gap": 2.1,
+        "ppp_world_share": 8.56,
+        "net_debt_gdp": null,
+        "capb_gdp": -2.1,
+        "capb_2025": -2.8,
+        "tax_gdp": 17.8,
+        "tax_src": "IMF GFS / India MoF (Centre+States)",
+        "gfn_gdp": 14.4,
+        "r_eff": 6.7,
+        "pb_star": -4.18,
+        "fiscal_gap_pp": 1.98,
+        "social_gdp": 4,
+        "defense_gdp": 2.6,
+        "infra_gdp": 6
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
         "fiscal_year_en": "Apr 1 – Mar 31 (FY26-27)",
         "y2024_act": {
-          "bal": -7.8,
-          "rev": 20.5,
-          "exp": 28.3,
-          "debt": 82.6
+          "bal": -7.9,
+          "rev": 21.4,
+          "exp": 29.3,
+          "debt": 84.8
         },
         "y2025_budget": -7.7,
         "y2025_act": {
-          "bal": -7.5,
-          "rev": 20.6,
-          "exp": 28.1,
-          "debt": 82.9,
+          "bal": -7.4,
+          "rev": 20.9,
+          "exp": 28.2,
+          "debt": 84.3,
           "local_tr": "Merkezi Bütçe FY25-26: -%4,4 GSYH (₹15,59 lakh cr); eyaletler dahil konsolide -%7,5",
           "local_en": "Union FY25-26 RE: -4.4% GDP (₹15.59 lakh cr); general govt incl. states -7.5%"
         },
         "y2026_budget": -7.3,
         "y2026_est": -7.5,
-        "y2027_budget": -7.1,
+        "y2027_budget": -7.3,
         "ytd": {
           "status": "ytd",
           "period_tr": "Nis–Eki 2026 (CGA 7 Ay, FY26-27)",
@@ -1457,9 +1566,10 @@ window.G20_DATA = {
           "source_tr": "Hindistan Hesaplar Genel Kontrolörü (CGA) & Union Budget",
           "source_en": "Controller General of Accounts (CGA) & Union Budget",
           "note_tr": "FY26-27 merkezi bütçe açığı hedefi %4,3 (₹16,96 lakh cr). İlk 7 ayda açık ₹9,54 lakh cr ile yıllık hedefin %56,3'ünde (geçen yıl %52,6). Eyaletler dahil IMF konsolide açığı -%7,5.",
-          "note_en": "FY26-27 Union deficit target is 4.3% (₹16.96 lakh cr). Apr–Oct deficit reached ₹9.54 lakh cr (56.3% of full-year target vs 52.6% a year ago). Combined central+state deficit sits near -7.5%."
+          "note_en": "FY26-27 Union deficit target is 4.3% (₹16.96 lakh cr). Apr–Oct deficit reached ₹9.54 lakh cr (56.3% of full-year target vs 52.6% a year ago). Combined central+state deficit sits near -7.5%.",
+          "primary_url": "https://cga.nic.in/"
         },
-        "y2025_dev_pp": 0.2,
+        "y2025_dev_pp": 0.3,
         "y2026_dev_pp": -0.2
       },
       "sovereign": {
@@ -1476,8 +1586,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 4,
-        "last_move_tr": "RBI Repo Faizi: %5,50",
-        "last_move_en": "RBI Repo Rate: 5.50%"
+        "last_move_tr": "4 Ara 2026: +50 bp artışla %6,00",
+        "last_move_en": "Dec 4, 2026: +50 bps hike to 6.00%"
       },
       "waffle": {
         "social": 14,
@@ -1490,59 +1600,59 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          2836,
-          2675,
-          3167,
-          3353,
-          3568,
-          3780,
-          3890,
-          4020,
-          4390
+          2781,
+          2617,
+          3091,
+          3257,
+          3512,
+          3760,
+          3909,
+          4060,
+          4521
         ],
         "gdp_growth": [
           3.9,
           -5.8,
           9.7,
+          7.6,
+          7.3,
+          7.2,
+          7.8,
           7,
-          8.2,
-          6.5,
-          6.6,
-          6.7,
-          6.5
+          7
         ],
         "cpi": [
           4.8,
           6.2,
           5.5,
-          6.7,
+          6.6,
           5.4,
-          4.9,
-          4.2,
-          3.6,
-          4
+          4.6,
+          2,
+          5,
+          4.4
         ],
         "debt_gdp": [
-          75,
-          88.5,
-          83.5,
-          81.8,
-          82.5,
-          82.6,
-          82.9,
+          76.5,
+          90.4,
+          85.5,
+          84.4,
+          84.8,
+          84.8,
+          84.3,
           83.1,
-          82.4
+          81.3
         ],
         "fiscal_bal": [
-          -7.7,
-          -12.9,
-          -9.6,
+          -7.8,
+          -13.2,
+          -9.7,
           -9.2,
           -8.3,
-          -7.8,
+          -7.9,
+          -7.4,
           -7.5,
-          -7.5,
-          -7.1
+          -7.3
         ],
         "policy_rate": [
           5.15,
@@ -1552,19 +1662,19 @@ window.G20_DATA = {
           6.5,
           6.5,
           5.75,
-          5.5,
+          6,
           5.25
         ],
         "ca_gdp": [
           -0.9,
           0.9,
-          -1.2,
-          -2,
-          -0.7,
-          -1.1,
           -1.3,
+          -2.1,
+          -0.7,
+          -0.6,
+          -0.7,
           -1.5,
-          -1.4
+          -1.3
         ],
         "cli": [
           99.8,
@@ -1578,48 +1688,48 @@ window.G20_DATA = {
           101.5
         ],
         "rev_gdp": [
-          19.4,
-          18.2,
-          19.8,
-          20.1,
-          20.4,
-          20.5,
-          20.6,
-          20.6,
-          20.9
+          19.5,
+          18.6,
+          20.9,
+          20.7,
+          21.3,
+          21.4,
+          20.9,
+          21,
+          21.1
         ],
         "exp_gdp": [
-          27.1,
-          31.1,
-          29.4,
+          27.4,
+          31.7,
+          30.6,
+          29.9,
+          29.6,
           29.3,
-          28.7,
-          28.3,
           28.2,
-          28.1,
-          28
+          28.5,
+          28.4
         ],
         "primary_bal": [
-          -2.8,
-          -7.5,
-          -4.3,
-          -3.9,
+          -3.1,
+          -7.4,
+          -4.4,
+          -4,
+          -3.1,
           -3,
-          -2.5,
           -2.2,
-          -2.1,
-          -1.7
+          -2.2,
+          -1.8
         ],
         "interest_gdp": [
+          4.7,
+          5.8,
+          5.3,
+          5.2,
+          5.2,
           4.9,
-          5.4,
+          5.2,
           5.3,
-          5.3,
-          5.3,
-          5.3,
-          5.3,
-          5.4,
-          5.4
+          5.5
         ]
       },
       "notes": {
@@ -1640,24 +1750,24 @@ window.G20_DATA = {
         "tr": "İngiltere Merkez Bankası (BoE)",
         "en": "Bank of England (BoE)"
       },
-      "pop_m": 69.2,
+      "pop_m": 69.5,
       "latest": {
-        "gdp_usd_b": 4050,
-        "gdp_growth": 1.2,
-        "cpi": 2.8,
+        "gdp_usd_b": 4268,
+        "gdp_growth": 1.3,
+        "cpi": 3.3,
         "core_cpi": 3.1,
-        "unemp": 4.4,
+        "unemp": 5.3,
         "policy_rate": 4,
         "y10": 5.18,
         "y2": 4.45,
         "fiscal_bal": -3.8,
         "primary_bal": -1.1,
-        "rev_gdp": 39.8,
-        "exp_gdp": 43.6,
+        "rev_gdp": 39.7,
+        "exp_gdp": 43.5,
         "debt_gdp": 102,
-        "interest_rev": 8.6,
+        "interest_rev": 6.8,
         "ca_gdp": -3.3,
-        "reserves_b": 184,
+        "reserves_b": 214.4,
         "reer": 107.1,
         "cli": 100.3,
         "cli_mom": 0.2,
@@ -1665,29 +1775,42 @@ window.G20_DATA = {
         "ind_prod": 1.3,
         "bci": 100.1,
         "cci": 99.6,
-        "credit_gap": -5.2
+        "credit_gap": -5.2,
+        "ppp_world_share": 2.13,
+        "net_debt_gdp": 93.4,
+        "capb_gdp": -1,
+        "capb_2025": -2.5,
+        "tax_gdp": 34.6,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 11,
+        "r_eff": 3.53,
+        "pb_star": -1.08,
+        "fiscal_gap_pp": -0.02,
+        "social_gdp": 15.2,
+        "defense_gdp": 2.6,
+        "infra_gdp": 3.9
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
         "fiscal_year_en": "Apr 1 – Mar 31 (FY26-27)",
         "y2024_act": {
-          "bal": -4.8,
-          "rev": 39.4,
-          "exp": 44.2,
-          "debt": 101.2
+          "bal": -6,
+          "rev": 37.4,
+          "exp": 43.4,
+          "debt": 99.4
         },
         "y2025_budget": -3.9,
         "y2025_act": {
-          "bal": -4.3,
-          "rev": 39.7,
-          "exp": 44,
-          "debt": 101.8,
+          "bal": -5.3,
+          "rev": 38.2,
+          "exp": 43.5,
+          "debt": 102.1,
           "local_tr": "ONS FY25-26: Net kamu borcu £3 trilyon eşiğini aştı; faiz yükü GSYH'nin ~%3,5'i",
           "local_en": "ONS FY25-26: Public sector net debt crossed £3T; debt interest near ~3.5% of GDP"
         },
         "y2026_budget": -3.5,
         "y2026_est": -3.8,
-        "y2027_budget": -3.3,
+        "y2027_budget": -3,
         "ytd": {
           "status": "ytd",
           "period_tr": "Nis–Eki 2026 (ONS 7 Ay)",
@@ -1700,9 +1823,10 @@ window.G20_DATA = {
           "source_tr": "Birleşik Krallık ONS & OBR",
           "source_en": "UK ONS & Office for Budget Responsibility",
           "note_tr": "Nisan–Ekim 2026 net kamu borçlanması £111,3 mr (yalnız Ekim £17,0 mr). Enflasyona endeksli Gilt'lerin £4,2 mr'lık Ekim kupon artışı ve %5,2'lik 10Y faiz baskı yaratıyor.",
-          "note_en": "Apr–Oct 2026 public sector net borrowing reached £111.3B (Oct alone £17.0B), pressured by a £4.2B index-linked gilt inflation uplift and 5.18% 10Y Gilt yields."
+          "note_en": "Apr–Oct 2026 public sector net borrowing reached £111.3B (Oct alone £17.0B), pressured by a £4.2B index-linked gilt inflation uplift and 5.18% 10Y Gilt yields.",
+          "primary_url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance"
         },
-        "y2025_dev_pp": -0.4,
+        "y2025_dev_pp": -1.4,
         "y2026_dev_pp": -0.3
       },
       "sovereign": {
@@ -1719,8 +1843,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "BoE Banka Faizi: %4,00",
-        "last_move_en": "BoE Bank Rate: 4.00%"
+        "last_move_tr": "BoE: %4,00 (17 Ara toplantısı bekleniyor)",
+        "last_move_en": "BoE: 4.00% (Dec 17 decision ahead)"
       },
       "waffle": {
         "social": 35,
@@ -1733,26 +1857,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          2851,
-          2698,
-          3143,
-          3114,
-          3381,
-          3588,
-          3820,
-          4050,
-          4240
+          2891,
+          2735,
+          3209,
+          3205,
+          3440,
+          3714,
+          4012,
+          4268,
+          4489
         ],
         "gdp_growth": [
-          1.6,
-          -10.3,
-          8.6,
-          4.8,
+          1.4,
+          -10,
+          8.5,
+          5,
           0.4,
           1.1,
           1.2,
-          1.2,
-          1.4
+          1.3,
+          1.2
         ],
         "cpi": [
           1.8,
@@ -1761,31 +1885,31 @@ window.G20_DATA = {
           9.1,
           7.3,
           2.5,
-          2.9,
-          2.8,
-          2.3
+          3.4,
+          3.3,
+          2.8
         ],
         "debt_gdp": [
-          85.7,
-          105.8,
-          105.1,
-          99.6,
-          100,
-          101.2,
-          101.8,
+          84.5,
+          104.4,
+          103,
+          97.1,
+          98.3,
+          99.4,
+          102.1,
           102,
-          101.9
+          102.5
         ],
         "fiscal_bal": [
-          -2.5,
-          -13.1,
-          -7.7,
-          -4.4,
-          -5.9,
-          -4.8,
-          -4.3,
+          -2.4,
+          -12.9,
+          -7.5,
+          -4.6,
+          -6,
+          -6,
+          -5.3,
           -3.8,
-          -3.3
+          -3
         ],
         "policy_rate": [
           0.75,
@@ -1799,15 +1923,15 @@ window.G20_DATA = {
           3.75
         ],
         "ca_gdp": [
-          -2.7,
+          -2.3,
+          -2.8,
+          -0.8,
+          -2,
+          -2.5,
           -2.9,
-          -0.5,
-          -2.1,
-          -3.5,
-          -3.1,
-          -3.2,
+          -3,
           -3.3,
-          -3.1
+          -3.2
         ],
         "cli": [
           99.6,
@@ -1821,46 +1945,46 @@ window.G20_DATA = {
           100.5
         ],
         "rev_gdp": [
-          36.6,
-          36.2,
-          37.9,
-          39.2,
-          39,
-          39.4,
+          35.8,
+          36.3,
+          37.2,
+          38.5,
+          38,
+          37.4,
+          38.2,
           39.7,
-          39.8,
-          40.2
+          40.6
         ],
         "exp_gdp": [
-          39.1,
-          49.3,
-          45.6,
-          43.6,
-          44.9,
-          44.2,
+          38.1,
+          49.1,
+          44.7,
+          43.1,
           44,
-          43.6,
-          43.5
+          43.4,
+          43.5,
+          43.5,
+          43.7
         ],
         "primary_bal": [
+          -0.9,
+          -11.8,
+          -5.4,
           -1,
-          -11.7,
-          -5.5,
-          -1,
-          -2.5,
-          -2,
-          -1.5,
+          -3.7,
+          -4,
+          -2.7,
           -1.1,
-          -0.6
+          -0.3
         ],
         "interest_gdp": [
           1.5,
-          1.4,
-          2.2,
-          3.4,
-          3.4,
-          2.8,
-          2.8,
+          1.1,
+          2.1,
+          3.6,
+          2.3,
+          2,
+          2.6,
           2.7,
           2.7
         ]
@@ -1883,24 +2007,24 @@ window.G20_DATA = {
         "tr": "ECB / Banque de France",
         "en": "ECB / Banque de France"
       },
-      "pop_m": 68.5,
+      "pop_m": 68.7,
       "latest": {
-        "gdp_usd_b": 3350,
-        "gdp_growth": 0.7,
-        "cpi": 2.2,
+        "gdp_usd_b": 3554,
+        "gdp_growth": 0.4,
+        "cpi": 2.4,
         "core_cpi": 2.3,
-        "unemp": 7.4,
-        "policy_rate": 2.75,
+        "unemp": 8.4,
+        "policy_rate": 2.5,
         "y10": 4.42,
         "y2": 2.9,
-        "fiscal_bal": -5.5,
-        "primary_bal": -3.1,
-        "rev_gdp": 51.6,
-        "exp_gdp": 57,
+        "fiscal_bal": -5.3,
+        "primary_bal": -2.9,
+        "rev_gdp": 52.4,
+        "exp_gdp": 57.7,
         "debt_gdp": 118.5,
-        "interest_rev": 4.9,
+        "interest_rev": 4.6,
         "ca_gdp": -0.7,
-        "reserves_b": 268,
+        "reserves_b": 428.2,
         "reer": 100.6,
         "cli": 99.6,
         "cli_mom": -0.1,
@@ -1908,29 +2032,42 @@ window.G20_DATA = {
         "ind_prod": 0.5,
         "bci": 99.2,
         "cci": 98.1,
-        "credit_gap": -1.4
+        "credit_gap": -1.4,
+        "ppp_world_share": 2.12,
+        "net_debt_gdp": 111.3,
+        "capb_gdp": -2.5,
+        "capb_2025": -2.9,
+        "tax_gdp": 44.2,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 19.2,
+        "r_eff": 2.86,
+        "pb_star": 0.06,
+        "fiscal_gap_pp": -2.96,
+        "social_gdp": 24.2,
+        "defense_gdp": 2.3,
+        "infra_gdp": 5.8
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
           "bal": -5.8,
-          "rev": 51.4,
-          "exp": 57.2,
-          "debt": 112.9
+          "rev": 51.2,
+          "exp": 57,
+          "debt": 112.6
         },
         "y2025_budget": -5,
         "y2025_act": {
-          "bal": -5.3,
-          "rev": 51.6,
-          "exp": 56.9,
-          "debt": 115.7,
+          "bal": -5.1,
+          "rev": 52.2,
+          "exp": 57.2,
+          "debt": 115.5,
           "local_tr": "Eurostat/INSEE 2025: Açık -%5,1–5,4 bandında, borç %115,7 (2024'te -%5,8)",
           "local_en": "Eurostat/INSEE 2025: Deficit ~-5.1–5.4% GDP, debt 115.7% (vs -5.8% in 2024)"
         },
         "y2026_budget": -4.7,
-        "y2026_est": -5.5,
-        "y2027_budget": -4.9,
+        "y2026_est": -5.3,
+        "y2027_budget": -5.2,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 (Merkezi Devlet 10 Ay)",
@@ -1943,10 +2080,11 @@ window.G20_DATA = {
           "source_tr": "Fransa Maliye Bakanlığı (DGFiP) & Avrupa Komisyonu",
           "source_en": "French Treasury (DGFiP) & European Commission",
           "note_tr": "Parlamento parçalanması ilk -%4,7 hedefinin -%5,4–5,5'e revize edilmesine yol açtı. GSYH'nin %57'lik harcaması G20 rekoru; 3 kredi kuruluşu da görünümü Negatif tutuyor.",
-          "note_en": "Parliamentary deadlock forced revision from an initial -4.7% goal to -5.4–5.5%. Spending at 57% of GDP leads the G20; all three rating agencies hold Negative outlooks."
+          "note_en": "Parliamentary deadlock forced revision from an initial -4.7% goal to -5.4–5.5%. Spending at 57% of GDP leads the G20; all three rating agencies hold Negative outlooks.",
+          "primary_url": "https://www.insee.fr/en/statistiques"
         },
-        "y2025_dev_pp": -0.3,
-        "y2026_dev_pp": -0.8
+        "y2025_dev_pp": -0.1,
+        "y2026_dev_pp": -0.6
       },
       "sovereign": {
         "sp": "A+",
@@ -1962,8 +2100,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "ECB Mevduat Faizi: %2,75",
-        "last_move_en": "ECB Deposit Facility: 2.75%"
+        "last_move_tr": "ECB Mevduat: %2,50 (17 Ara toplantısı bekleniyor)",
+        "last_move_en": "ECB Deposit: 2.50% (Dec 17 decision ahead)"
       },
       "waffle": {
         "social": 42,
@@ -1976,26 +2114,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          2729,
-          2647,
-          2966,
-          2796,
-          3052,
-          3162,
-          3260,
-          3350,
-          3470
+          2723,
+          2646,
+          2968,
+          2797,
+          3065,
+          3178,
+          3383,
+          3554,
+          3649
         ],
         "gdp_growth": [
-          1.9,
-          -7.4,
-          6.9,
-          2.6,
-          1.1,
-          1.1,
-          0.8,
-          0.7,
-          1
+          2.1,
+          -7.6,
+          6.8,
+          2.8,
+          1.8,
+          1.4,
+          0.9,
+          0.4,
+          0.7
         ],
         "cpi": [
           1.3,
@@ -2004,31 +2142,31 @@ window.G20_DATA = {
           5.9,
           5.7,
           2.3,
-          2,
-          2.2,
-          1.9
+          0.9,
+          2.4,
+          2.2
         ],
         "debt_gdp": [
-          97.4,
-          114.8,
-          112.7,
-          111.3,
-          109.9,
-          112.9,
-          115.7,
+          98.2,
+          114.9,
+          112.8,
+          111.4,
+          109.5,
+          112.6,
+          115.5,
           118.5,
           120.4
         ],
         "fiscal_bal": [
-          -3.1,
+          -2.4,
           -8.9,
           -6.6,
           -4.7,
-          -5.5,
-          -6,
+          -5.4,
+          -5.8,
+          -5.1,
           -5.3,
-          -5.5,
-          -4.9
+          -5.2
         ],
         "policy_rate": [
           -0.5,
@@ -2038,19 +2176,19 @@ window.G20_DATA = {
           4,
           3,
           2.5,
-          2.75,
+          2.5,
           2.5
         ],
         "ca_gdp": [
-          0.5,
-          -1.8,
-          0.4,
-          -1.2,
-          -1,
+          0.6,
+          -2.1,
+          0.3,
+          -1.4,
+          -0.9,
+          -0.3,
           -0.4,
-          -0.6,
           -0.7,
-          -0.6
+          -0.2
         ],
         "cli": [
           99.9,
@@ -2064,48 +2202,48 @@ window.G20_DATA = {
           99.8
         ],
         "rev_gdp": [
-          52.3,
-          52.5,
-          52.6,
-          53.5,
-          51.8,
-          51.4,
-          51.6,
-          51.6,
-          51.9
+          53,
+          52.8,
+          52.9,
+          53.7,
+          51.3,
+          51.2,
+          52.2,
+          52.4,
+          52.5
         ],
         "exp_gdp": [
-          55.4,
-          61.4,
-          59.2,
-          58.2,
-          57.3,
+          55.3,
+          61.7,
+          59.5,
+          58.4,
+          56.8,
+          57,
           57.2,
-          56.9,
-          57.1,
-          56.8
+          57.7,
+          57.7
         ],
         "primary_bal": [
-          -1.7,
-          -7.6,
+          -0.9,
+          -7.7,
           -5.2,
-          -3,
+          -2.9,
           -3.7,
-          -3.8,
-          -3.1,
-          -3.1,
+          -3.9,
+          -3,
+          -2.9,
           -2.5
         ],
         "interest_gdp": [
+          1.5,
+          1.2,
           1.4,
-          1.3,
-          1.4,
-          1.7,
           1.8,
-          2.2,
-          2.2,
+          1.7,
+          1.9,
+          2.1,
           2.4,
-          2.4
+          2.7
         ]
       },
       "notes": {
@@ -2126,24 +2264,24 @@ window.G20_DATA = {
         "tr": "ECB / Banca d'Italia",
         "en": "ECB / Banca d'Italia"
       },
-      "pop_m": 58.8,
+      "pop_m": 58.9,
       "latest": {
-        "gdp_usd_b": 2580,
-        "gdp_growth": 0.7,
-        "cpi": 2.1,
+        "gdp_usd_b": 2702,
+        "gdp_growth": 0.8,
+        "cpi": 3.3,
         "core_cpi": 2.2,
-        "unemp": 6.7,
-        "policy_rate": 2.75,
+        "unemp": 5.6,
+        "policy_rate": 2.5,
         "y10": 4.15,
         "y2": 2.85,
         "fiscal_bal": -2.9,
-        "primary_bal": 1.1,
-        "rev_gdp": 47.4,
-        "exp_gdp": 50.3,
+        "primary_bal": 1,
+        "rev_gdp": 47.8,
+        "exp_gdp": 50.7,
         "debt_gdp": 137.9,
-        "interest_rev": 8.4,
+        "interest_rev": 8.2,
         "ca_gdp": 0.7,
-        "reserves_b": 255,
+        "reserves_b": 434,
         "reer": 101.2,
         "cli": 100.2,
         "cli_mom": 0.2,
@@ -2151,29 +2289,42 @@ window.G20_DATA = {
         "ind_prod": 1.2,
         "bci": 100.1,
         "cci": 99.7,
-        "credit_gap": -6.1
+        "credit_gap": -6.1,
+        "ppp_world_share": 1.74,
+        "net_debt_gdp": 128.5,
+        "capb_gdp": 1,
+        "capb_2025": 0.5,
+        "tax_gdp": 43.1,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 22.6,
+        "r_eff": 3.29,
+        "pb_star": -1.11,
+        "fiscal_gap_pp": 2.11,
+        "social_gdp": 21.8,
+        "defense_gdp": 1.5,
+        "infra_gdp": 5.1
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -3.8,
-          "rev": 47.1,
-          "exp": 50.9,
-          "debt": 136.1
+          "bal": -3.4,
+          "rev": 47,
+          "exp": 50.4,
+          "debt": 134.7
         },
         "y2025_budget": -3.3,
         "y2025_act": {
           "bal": -3.1,
-          "rev": 47.3,
-          "exp": 50.4,
-          "debt": 136.7,
+          "rev": 48.1,
+          "exp": 51.2,
+          "debt": 137.1,
           "local_tr": "ISTAT 2025 kesin: Superbonus revizyonuyla -%3,1 GSYH (hedef %3,0'ın 0,1p üstü); borç %136,7",
           "local_en": "ISTAT 2025 actual: -3.1% GDP after Superbonus revisions (0.1pp above 3.0% threshold); debt 136.7%"
         },
         "y2026_budget": -2.8,
         "y2026_est": -2.9,
-        "y2027_budget": -2.7,
+        "y2027_budget": -2.8,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 (Hazine Nakit 10 Ay)",
@@ -2186,7 +2337,8 @@ window.G20_DATA = {
           "source_tr": "ISTAT & İtalya Ekonomi Bakanlığı (MEF)",
           "source_en": "ISTAT & Ministry of Economy and Finance (MEF)",
           "note_tr": "2025'te -%3,1 ile EDP eşiğini kıl payı kaçıran İtalya, +%1,1 faiz dışı fazla disipliniyle 2026'da -%2,9'a inerek EDP'den çıkış yolunda; 10Y BTP Fransa OAT'ının altına geriledi.",
-          "note_en": "After narrowly missing 3.0% in 2025 (-3.1%), Italy's +1.1% primary surplus brings 2026 to -2.9% toward an EDP exit; 10Y BTP yields now trade below French OATs."
+          "note_en": "After narrowly missing 3.0% in 2025 (-3.1%), Italy's +1.1% primary surplus brings 2026 to -2.9% toward an EDP exit; 10Y BTP yields now trade below French OATs.",
+          "primary_url": "https://www.istat.it/en/economy/"
         },
         "y2025_dev_pp": 0.2,
         "y2026_dev_pp": -0.1
@@ -2205,8 +2357,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "ECB Mevduat Faizi: %2,75",
-        "last_move_en": "ECB Deposit Facility: 2.75%"
+        "last_move_tr": "ECB Mevduat: %2,50 (17 Ara toplantısı bekleniyor)",
+        "last_move_en": "ECB Deposit: 2.50% (Dec 17 decision ahead)"
       },
       "waffle": {
         "social": 43,
@@ -2219,59 +2371,59 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          2011,
-          1897,
-          2155,
-          2067,
-          2301,
-          2373,
-          2480,
-          2580,
-          2670
+          2020,
+          1906,
+          2181,
+          2106,
+          2318,
+          2383,
+          2550,
+          2702,
+          2772
         ],
         "gdp_growth": [
           0.4,
           -8.9,
           8.9,
-          4.7,
-          0.7,
-          0.7,
-          0.6,
-          0.7,
-          0.8
+          4.8,
+          0.9,
+          0.8,
+          0.5,
+          0.8,
+          0.6
         ],
         "cpi": [
-          0.6,
-          -0.1,
-          1.9,
+          0.7,
+          -0.2,
+          2,
           8.7,
           5.9,
           1.1,
-          1.9,
-          2.1,
-          1.9
+          1.6,
+          3.3,
+          2.8
         ],
         "debt_gdp": [
-          134.2,
-          154.3,
-          145.7,
-          138.3,
-          134.8,
-          136.1,
-          136.7,
+          133.9,
+          154.4,
+          145.8,
+          138.4,
+          133.9,
+          134.7,
+          137.1,
           137.9,
-          138.1
+          137.6
         ],
         "fiscal_bal": [
-          -1.5,
+          -1.4,
           -9.4,
           -8.9,
           -8.1,
-          -7.2,
-          -3.8,
+          -7.1,
+          -3.4,
           -3.1,
           -2.9,
-          -2.7
+          -2.8
         ],
         "policy_rate": [
           -0.5,
@@ -2281,19 +2433,19 @@ window.G20_DATA = {
           4,
           3,
           2.5,
-          2.75,
+          2.5,
           2.5
         ],
         "ca_gdp": [
-          3.3,
-          3.9,
-          2.4,
-          -1.7,
-          0.1,
+          3.2,
+          3.8,
+          2,
+          -1.8,
+          0.2,
           1.1,
-          0.9,
+          1.1,
           0.7,
-          0.8
+          1.2
         ],
         "cli": [
           99.6,
@@ -2307,47 +2459,47 @@ window.G20_DATA = {
           100.4
         ],
         "rev_gdp": [
-          46.9,
+          47,
           47.4,
-          47.6,
-          47.7,
+          47.2,
           46.8,
-          47.1,
-          47.3,
-          47.4,
-          47.4
+          46.5,
+          47,
+          48.1,
+          47.8,
+          47.9
         ],
         "exp_gdp": [
           48.4,
           56.8,
-          56.5,
-          55.8,
-          54,
-          50.9,
+          56,
+          54.9,
+          53.6,
           50.4,
-          50.3,
-          50.1
+          51.2,
+          50.7,
+          50.7
         ],
         "primary_bal": [
-          1.8,
-          -5.9,
-          -5.3,
-          -3.8,
-          -3.4,
-          0.1,
-          0.8,
-          1.1,
-          1.3
+          1.7,
+          -6.1,
+          -5.6,
+          -4.2,
+          -3.7,
+          0.3,
+          0.5,
+          1,
+          1.2
         ],
         "interest_gdp": [
+          3.1,
           3.3,
-          3.5,
+          3.3,
+          3.9,
+          3.4,
+          3.7,
           3.6,
-          4.3,
-          3.8,
           3.9,
-          3.9,
-          4,
           4
         ]
       },
@@ -2369,24 +2521,24 @@ window.G20_DATA = {
         "tr": "Kanada Merkez Bankası (BoC)",
         "en": "Bank of Canada (BoC)"
       },
-      "pop_m": 41.6,
+      "pop_m": 41.7,
       "latest": {
-        "gdp_usd_b": 2410,
-        "gdp_growth": 1.3,
-        "cpi": 2.2,
+        "gdp_usd_b": 2490,
+        "gdp_growth": 1.1,
+        "cpi": 2.8,
         "core_cpi": 2.4,
-        "unemp": 6.7,
+        "unemp": 6.5,
         "policy_rate": 2.75,
         "y10": 3.62,
         "y2": 3.05,
         "fiscal_bal": -2.5,
-        "primary_bal": -0.9,
-        "rev_gdp": 41.5,
-        "exp_gdp": 44,
+        "primary_bal": -2.5,
+        "rev_gdp": 42.1,
+        "exp_gdp": 44.6,
         "debt_gdp": 115.6,
-        "interest_rev": 3.9,
+        "interest_rev": 0.2,
         "ca_gdp": -0.1,
-        "reserves_b": 124,
+        "reserves_b": 125.6,
         "reer": 96.4,
         "cli": 99.9,
         "cli_mom": 0,
@@ -2394,29 +2546,42 @@ window.G20_DATA = {
         "ind_prod": 0.8,
         "bci": 99.6,
         "cci": 98.9,
-        "credit_gap": -2.6
+        "credit_gap": -2.6,
+        "ppp_world_share": 1.3,
+        "net_debt_gdp": 9.3,
+        "capb_gdp": -2.2,
+        "capb_2025": -1.5,
+        "tax_gdp": 33.8,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 20.6,
+        "r_eff": 1.32,
+        "pb_star": -2.9,
+        "fiscal_gap_pp": 0.4,
+        "social_gdp": 11.6,
+        "defense_gdp": 1.8,
+        "infra_gdp": 4.9
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
         "fiscal_year_en": "Apr 1 – Mar 31 (FY25-26 / FY26-27)",
         "y2024_act": {
-          "bal": -2,
-          "rev": 41.4,
-          "exp": 43.4,
-          "debt": 110.2
+          "bal": -2.1,
+          "rev": 42.2,
+          "exp": 44.3,
+          "debt": 110
         },
         "y2025_budget": -1.8,
         "y2025_act": {
-          "bal": -2.3,
-          "rev": 41.5,
-          "exp": 43.8,
-          "debt": 113.1,
+          "bal": -1.7,
+          "rev": 42.3,
+          "exp": 44,
+          "debt": 113.6,
           "local_tr": "Federal AFR FY25-26 kesin: -$39,3 mr CAD (~%1,3 GSYH); eyaletler dahil IMF -%2,3",
           "local_en": "Federal AFR FY25-26 final: -$39.3B CAD (~1.3% GDP); general govt incl. provinces -2.3%"
         },
         "y2026_budget": -2.1,
         "y2026_est": -2.5,
-        "y2027_budget": -2.1,
+        "y2027_budget": -2.4,
         "ytd": {
           "status": "ytd",
           "period_tr": "Nis–Eyl 2026 (Fiscal Monitor 6 Ay)",
@@ -2429,9 +2594,10 @@ window.G20_DATA = {
           "source_tr": "Kanada Maliye Bakanlığı (Fiscal Monitor / AFR)",
           "source_en": "Department of Finance Canada (Fiscal Monitor)",
           "note_tr": "FY25-26 federal açığı yıl sonu düzeltmeleriyle C$39,3 milyarda kapandı. FY26-27'de ticaret gerilimleri ve eyalet harcamaları genel devlet açığını -%2,5'e taşıyor; net borç brüt borcun çok altında.",
-          "note_en": "FY25-26 federal operating deficit closed at C$39.3B. Trade frictions and provincial deficits nudge FY26-27 general government balance to -2.5%, though net debt stays far below gross."
+          "note_en": "FY25-26 federal operating deficit closed at C$39.3B. Trade frictions and provincial deficits nudge FY26-27 general government balance to -2.5%, though net debt stays far below gross.",
+          "primary_url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html"
         },
-        "y2025_dev_pp": -0.5,
+        "y2025_dev_pp": 0.1,
         "y2026_dev_pp": -0.4
       },
       "sovereign": {
@@ -2448,8 +2614,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "BoC Politika Faizi: %2,75",
-        "last_move_en": "BoC Policy Rate: 2.75%"
+        "last_move_tr": "9 Ara 2026: +25 bp artışla %2,75",
+        "last_move_en": "Dec 9, 2026: +25 bps hike to 2.75%"
       },
       "waffle": {
         "social": 26,
@@ -2462,26 +2628,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          1742,
+          1744,
           1656,
-          2007,
-          2161,
-          2142,
-          2214,
-          2310,
-          2410,
-          2520
+          2022,
+          2201,
+          2197,
+          2270,
+          2321,
+          2490,
+          2625
         ],
         "gdp_growth": [
           1.9,
           -5,
           6,
-          4.2,
-          1.5,
-          1.3,
-          1.4,
-          1.3,
-          1.6
+          4.7,
+          2,
+          2,
+          1.9,
+          1.1,
+          1.7
         ],
         "cpi": [
           1.9,
@@ -2491,30 +2657,30 @@ window.G20_DATA = {
           3.9,
           2.4,
           2.1,
-          2.2,
-          2
+          2.8,
+          2.4
         ],
         "debt_gdp": [
-          90.2,
-          118.2,
-          112.5,
-          106.6,
-          107.5,
-          110.2,
-          113.1,
+          90.1,
+          118.1,
+          112.6,
+          103.5,
+          105.1,
+          110,
+          113.6,
           115.6,
-          114.9
+          113.4
         ],
         "fiscal_bal": [
           0,
           -10.9,
-          -4.1,
-          0.1,
-          -0.6,
-          -2,
-          -2.3,
+          -3.1,
+          0.6,
+          -0.2,
+          -2.1,
+          -1.7,
           -2.5,
-          -2.1
+          -2.4
         ],
         "policy_rate": [
           1.75,
@@ -2531,12 +2697,12 @@ window.G20_DATA = {
           -2,
           -2,
           0,
-          -0.3,
-          -0.6,
           -0.5,
-          -0.3,
+          -0.7,
+          -0.5,
+          -0.9,
           -0.1,
-          0
+          -0.2
         ],
         "cli": [
           99.6,
@@ -2550,48 +2716,48 @@ window.G20_DATA = {
           100.2
         ],
         "rev_gdp": [
-          41.1,
-          41.8,
-          42.3,
-          41.8,
-          41.6,
+          40.6,
           41.4,
-          41.5,
-          41.5,
-          41.7
+          42.4,
+          41,
+          41.6,
+          42.2,
+          42.3,
+          42.1,
+          41.9
         ],
         "exp_gdp": [
-          41.1,
-          52.7,
-          46.4,
-          41.7,
-          42.2,
-          43.4,
-          43.8,
+          40.6,
+          52.4,
+          45.5,
+          40.4,
+          41.8,
+          44.3,
           44,
-          43.8
+          44.6,
+          44.3
         ],
         "primary_bal": [
           0.1,
-          -10.6,
-          -4.1,
+          -10.4,
+          -3.7,
           0.2,
-          -0.3,
-          -1.1,
-          -1,
-          -0.9,
-          -0.5
+          0,
+          -2.1,
+          -1.9,
+          -2.5,
+          -2.3
         ],
         "interest_gdp": [
           0.1,
-          0.3,
+          0.5,
           0.1,
           0.1,
-          0.3,
-          0.9,
-          1.3,
-          1.6,
-          1.6
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1
         ]
       },
       "notes": {
@@ -2612,24 +2778,24 @@ window.G20_DATA = {
         "tr": "Brezilya Merkez Bankası (BCB)",
         "en": "Central Bank of Brazil (BCB)"
       },
-      "pop_m": 213.4,
+      "pop_m": 212.8,
       "latest": {
-        "gdp_usd_b": 2280,
-        "gdp_growth": 2,
-        "cpi": 4.3,
+        "gdp_usd_b": 2655,
+        "gdp_growth": 2.2,
+        "cpi": 4.4,
         "core_cpi": 4.5,
-        "unemp": 7,
-        "policy_rate": 14,
+        "unemp": 6.2,
+        "policy_rate": 13.75,
         "y10": 13.8,
         "y2": 13.45,
         "fiscal_bal": -8.1,
-        "primary_bal": -0.4,
-        "rev_gdp": 39.2,
-        "exp_gdp": 47.3,
+        "primary_bal": -0.3,
+        "rev_gdp": 40.5,
+        "exp_gdp": 48.7,
         "debt_gdp": 97,
-        "interest_rev": 20.1,
+        "interest_rev": 19.3,
         "ca_gdp": -2.4,
-        "reserves_b": 362,
+        "reserves_b": 358.5,
         "reer": 93.2,
         "cli": 99.7,
         "cli_mom": -0.2,
@@ -2637,29 +2803,42 @@ window.G20_DATA = {
         "ind_prod": 1.6,
         "bci": 99.4,
         "cci": 99.1,
-        "credit_gap": 1.9
+        "credit_gap": 1.9,
+        "ppp_world_share": 2.35,
+        "net_debt_gdp": 68,
+        "capb_gdp": -0.5,
+        "capb_2025": -0.4,
+        "tax_gdp": 32.4,
+        "tax_src": "IMF GFS / Receita Federal",
+        "gfn_gdp": 31.8,
+        "r_eff": 10.06,
+        "pb_star": 3.06,
+        "fiscal_gap_pp": -3.36,
+        "social_gdp": 18,
+        "defense_gdp": 1.5,
+        "infra_gdp": 3.9
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -7.2,
-          "rev": 39.1,
-          "exp": 46.3,
-          "debt": 87.6
+          "bal": -6.3,
+          "rev": 39.4,
+          "exp": 45.7,
+          "debt": 87
         },
         "y2025_budget": -6.8,
         "y2025_act": {
-          "bal": -8.3,
-          "rev": 39.2,
-          "exp": 47.5,
-          "debt": 92.4,
+          "bal": -7.4,
+          "rev": 39.5,
+          "exp": 46.9,
+          "debt": 93.3,
           "local_tr": "BCB 2025 kesin: Faiz dışı açık -R$55,0 mr (-%0,43), faiz R$1.007,6 mr (%7,91), nominal açık -R$1.062,6 mr (-%8,34)",
           "local_en": "BCB 2025 actual: Primary deficit -R$55.0B (-0.43%), interest R$1,007.6B (7.91%), nominal deficit -R$1,062.6B (-8.34%)"
         },
         "y2026_budget": -7.2,
         "y2026_est": -8.1,
-        "y2027_budget": -7.5,
+        "y2027_budget": -7.7,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 (BCB/STN 10 Ay)",
@@ -2672,9 +2851,10 @@ window.G20_DATA = {
           "source_tr": "Brezilya Merkez Bankası (BCB) & Ulusal Hazine (STN)",
           "source_en": "Central Bank of Brazil (BCB) & Treasury (STN)",
           "note_tr": "Merkezi hükümet faiz dışı açığı ~R$89,3 mr (-%0,7) patikasında; ancak %14,0 Selic nedeniyle yıllık faiz faturası 1 trilyon realin (~%8 GSYH) üstünde kalarak IMF brüt borcunu %97'ye itiyor.",
-          "note_en": "Central primary deficit tracks ~R$89.3B (-0.7% GDP), yet 14.0% Selic keeps annual nominal interest above R$1T (~8% GDP), pushing IMF gross debt toward 97% of GDP."
+          "note_en": "Central primary deficit tracks ~R$89.3B (-0.7% GDP), yet 14.0% Selic keeps annual nominal interest above R$1T (~8% GDP), pushing IMF gross debt toward 97% of GDP.",
+          "primary_url": "https://www.bcb.gov.br/en/statistics"
         },
-        "y2025_dev_pp": -1.5,
+        "y2025_dev_pp": -0.6,
         "y2026_dev_pp": -0.9
       },
       "sovereign": {
@@ -2691,8 +2871,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 3,
-        "last_move_tr": "BCB Selic Faizi: %14,00",
-        "last_move_en": "BCB Selic Rate: 14.00%"
+        "last_move_tr": "9 Ara 2026: Selic %13,75'te sabit",
+        "last_move_en": "Dec 9, 2026: Selic held at 13.75%"
       },
       "waffle": {
         "social": 37,
@@ -2707,24 +2887,24 @@ window.G20_DATA = {
         "gdp_usd_b": [
           1873,
           1476,
-          1670,
+          1671,
           1952,
-          2174,
-          2188,
-          2220,
+          2191,
+          2186,
           2280,
-          2390
+          2655,
+          2796
         ],
         "gdp_growth": [
           1.2,
           -3.3,
           4.8,
           3,
-          2.9,
           3.2,
+          3.4,
           2.3,
-          2,
-          2.1
+          2.2,
+          1.9
         ],
         "cpi": [
           3.7,
@@ -2733,31 +2913,31 @@ window.G20_DATA = {
           9.3,
           4.6,
           4.4,
-          4.7,
-          4.3,
-          3.9
+          5,
+          4.4,
+          4.1
         ],
         "debt_gdp": [
-          87.9,
+          87.1,
           96,
           88.9,
           83.9,
-          84.7,
-          87.6,
-          92.4,
+          84,
+          87,
+          93.3,
           97,
-          99.8
+          99.3
         ],
         "fiscal_bal": [
-          -5.8,
-          -13.3,
-          -4.3,
-          -4.1,
-          -7.9,
-          -7.2,
-          -8.3,
+          -4.9,
+          -11.6,
+          -2.6,
+          -4,
+          -7.7,
+          -6.3,
+          -7.4,
           -8.1,
-          -7.5
+          -7.7
         ],
         "policy_rate": [
           4.5,
@@ -2767,19 +2947,19 @@ window.G20_DATA = {
           11.75,
           12.25,
           14.25,
-          14,
+          13.75,
           12.5
         ],
         "ca_gdp": [
-          -3.6,
-          -1.9,
-          -2.8,
-          -2.2,
-          -1.1,
-          -2.1,
-          -2.3,
+          -3.4,
+          -1.6,
           -2.4,
-          -2.2
+          -2.1,
+          -1.2,
+          -3,
+          -2.9,
+          -2.4,
+          -2
         ],
         "cli": [
           99.7,
@@ -2793,47 +2973,47 @@ window.G20_DATA = {
           99.9
         ],
         "rev_gdp": [
-          37.9,
-          36.1,
-          38.6,
-          39.8,
-          38.9,
-          39.1,
-          39.2,
-          39.2,
-          39.5
+          38.2,
+          34.5,
+          37.7,
+          39.5,
+          37.6,
+          39.4,
+          39.5,
+          40.5,
+          40.4
         ],
         "exp_gdp": [
-          43.7,
-          49.4,
-          42.9,
-          43.9,
-          46.8,
-          46.3,
-          47.5,
-          47.3,
-          47
+          43,
+          46.2,
+          40.4,
+          43.5,
+          45.3,
+          45.7,
+          46.9,
+          48.7,
+          48.1
         ],
         "primary_bal": [
-          -0.9,
-          -9.2,
-          0.7,
+          -0.1,
+          -7.5,
+          2,
           1.3,
-          -2.3,
-          -0.4,
-          -0.4,
-          -0.4,
-          0.1
+          -2.2,
+          -0.3,
+          -0.1,
+          -0.3,
+          -0.1
         ],
         "interest_gdp": [
-          4.9,
+          4.8,
           4.1,
-          5,
-          5.4,
-          5.6,
-          6.8,
-          7.9,
-          7.7,
+          4.6,
+          5.3,
+          5.5,
+          6,
+          7.3,
+          7.8,
           7.6
         ]
       },
@@ -2855,24 +3035,24 @@ window.G20_DATA = {
         "tr": "Kore Merkez Bankası (BoK)",
         "en": "Bank of Korea (BoK)"
       },
-      "pop_m": 51.6,
+      "pop_m": 51.7,
       "latest": {
-        "gdp_usd_b": 2250,
+        "gdp_usd_b": 2246,
         "gdp_growth": 3.3,
-        "cpi": 2.2,
+        "cpi": 2.7,
         "core_cpi": 2.1,
         "unemp": 2.8,
         "policy_rate": 3.25,
         "y10": 3.68,
         "y2": 3.3,
         "fiscal_bal": -1.3,
-        "primary_bal": -0.4,
-        "rev_gdp": 25.4,
-        "exp_gdp": 26.7,
+        "primary_bal": -1,
+        "rev_gdp": 34.2,
+        "exp_gdp": 35.5,
         "debt_gdp": 47.3,
-        "interest_rev": 3.5,
-        "ca_gdp": 5.8,
-        "reserves_b": 422,
+        "interest_rev": 0.9,
+        "ca_gdp": 18.8,
+        "reserves_b": 436.6,
         "reer": 94.1,
         "cli": 101.2,
         "cli_mom": 0.5,
@@ -2880,29 +3060,42 @@ window.G20_DATA = {
         "ind_prod": 5.8,
         "bci": 101.3,
         "cci": 100.5,
-        "credit_gap": 0.8
+        "credit_gap": 0.8,
+        "ppp_world_share": 1.62,
+        "net_debt_gdp": 7,
+        "capb_gdp": -1.3,
+        "capb_2025": -1.7,
+        "tax_gdp": 26.2,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 5,
+        "r_eff": 1.7,
+        "pb_star": -1.96,
+        "fiscal_gap_pp": 0.96,
+        "social_gdp": 9.9,
+        "defense_gdp": 3.2,
+        "infra_gdp": 5.3
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -1.6,
-          "rev": 24.9,
-          "exp": 26.5,
-          "debt": 46.5
+          "bal": -2.6,
+          "rev": 32,
+          "exp": 34.6,
+          "debt": 49.6
         },
         "y2025_budget": -1.8,
         "y2025_act": {
-          "bal": -1.4,
-          "rev": 25.2,
-          "exp": 26.6,
-          "debt": 47,
+          "bal": -2.3,
+          "rev": 33.6,
+          "exp": 35.9,
+          "debt": 52.4,
           "local_tr": "Yönetilen mali açık planı 73,9 tr KRW; güçlü yarı iletken kurumlar vergisiyle IMF konsolide -%1,4",
           "local_en": "Managed deficit plan KRW 73.9T; strong chip corporate taxes held IMF consolidated deficit to -1.4%"
         },
         "y2026_budget": -2.2,
         "y2026_est": -1.3,
-        "y2027_budget": -1.2,
+        "y2027_budget": 1.4,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 (MOEF 10 Ay)",
@@ -2915,9 +3108,10 @@ window.G20_DATA = {
           "source_tr": "Kore Ekonomi ve Maliye Bakanlığı (MOEF)",
           "source_en": "Ministry of Economy and Finance (MOEF)",
           "note_tr": "2026 bütçesi 109 tr KRW yönetilen açık hedeflese de yapay zekâ bellek (HBM) kaynaklı kurumlar vergisi sıçraması Ekim itibarıyla kümülatif açığı 14,2 tr KRW'ye daralttı.",
-          "note_en": "Despite a budgeted KRW 109T managed deficit, a surge in semiconductor corporate tax collections narrowed the cumulative Jan–Oct deficit sharply to KRW 14.2T."
+          "note_en": "Despite a budgeted KRW 109T managed deficit, a surge in semiconductor corporate tax collections narrowed the cumulative Jan–Oct deficit sharply to KRW 14.2T.",
+          "primary_url": "https://english.moef.go.kr/"
         },
-        "y2025_dev_pp": 0.4,
+        "y2025_dev_pp": -0.5,
         "y2026_dev_pp": 0.9
       },
       "sovereign": {
@@ -2934,8 +3128,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "BoK Baz Faizi: %3,25",
-        "last_move_en": "BoK Base Rate: 3.25%"
+        "last_move_tr": "BoK: +25 bp ile %3,25 (2026'da 3. artış)",
+        "last_move_en": "BoK: +25 bps to 3.25% (3rd hike of 2026)"
       },
       "waffle": {
         "social": 28,
@@ -2948,26 +3142,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          1651,
-          1745,
-          1942,
-          1799,
-          1839,
-          1875,
-          2060,
-          2250,
-          2380
+          1751,
+          1744,
+          1944,
+          1803,
+          1844,
+          1881,
+          1882,
+          2246,
+          2539
         ],
         "gdp_growth": [
-          2.2,
+          2.3,
           -0.7,
-          4.6,
-          2.7,
-          1.4,
+          4.7,
+          2.9,
+          1.5,
           2.2,
-          2.6,
+          1.1,
           3.3,
-          2.7
+          2.8
         ],
         "cpi": [
           0.4,
@@ -2977,30 +3171,30 @@ window.G20_DATA = {
           3.6,
           2.3,
           2.1,
-          2.2,
-          2
+          2.7,
+          2.3
         ],
         "debt_gdp": [
-          42.1,
-          45.8,
+          39.7,
+          45.9,
           48,
-          49.4,
-          46.9,
-          46.5,
-          47,
+          49.7,
+          50.6,
+          49.6,
+          52.4,
           47.3,
-          47.9
+          46.2
         ],
         "fiscal_bal": [
-          0.4,
-          -2.2,
-          -0.2,
-          -0.9,
-          -1.5,
-          -1.6,
-          -1.4,
+          0.8,
+          -2.5,
+          -0.3,
+          0.1,
+          -1.2,
+          -2.6,
+          -2.3,
           -1.3,
-          -1.2
+          1.4
         ],
         "policy_rate": [
           1.25,
@@ -3014,15 +3208,15 @@ window.G20_DATA = {
           3
         ],
         "ca_gdp": [
-          3.6,
-          4.3,
+          3.4,
           4.4,
-          1.4,
+          4.3,
+          1.3,
           1.8,
-          4.6,
-          5.2,
-          5.8,
-          5.1
+          5.3,
+          6.5,
+          18.8,
+          16.1
         ],
         "cli": [
           99.4,
@@ -3036,48 +3230,48 @@ window.G20_DATA = {
           101.3
         ],
         "rev_gdp": [
-          23.8,
-          24.4,
-          26.2,
-          26.5,
-          25.1,
-          24.9,
-          25.2,
-          25.4,
-          25.5
+          32.1,
+          32.3,
+          34.4,
+          36.2,
+          33.9,
+          32,
+          33.6,
+          34.2,
+          37
         ],
         "exp_gdp": [
-          23.4,
-          26.6,
-          26.4,
-          27.4,
-          26.6,
-          26.5,
-          26.6,
-          26.7,
-          26.7
+          31.3,
+          34.9,
+          34.7,
+          36.1,
+          35.1,
+          34.6,
+          35.9,
+          35.5,
+          35.7
         ],
         "primary_bal": [
-          1.1,
-          -1.5,
-          0.5,
+          0.9,
+          -2.3,
           -0.1,
-          -0.6,
-          -0.7,
-          -0.5,
-          -0.4,
-          -0.3
+          0.4,
+          -1,
+          -2.3,
+          -2,
+          -1,
+          1.6
         ],
         "interest_gdp": [
-          0.7,
-          0.7,
-          0.7,
-          0.8,
-          0.9,
-          0.9,
-          0.9,
-          0.9,
-          0.9
+          0.1,
+          0.2,
+          0.2,
+          0.3,
+          0.2,
+          0.3,
+          0.3,
+          0.3,
+          0.2
         ]
       },
       "notes": {
@@ -3098,9 +3292,9 @@ window.G20_DATA = {
         "tr": "Meksika Merkez Bankası (Banxico)",
         "en": "Bank of Mexico (Banxico)"
       },
-      "pop_m": 131.5,
+      "pop_m": 131.9,
       "latest": {
-        "gdp_usd_b": 2180,
+        "gdp_usd_b": 2176,
         "gdp_growth": 1.5,
         "cpi": 3.8,
         "core_cpi": 3.9,
@@ -3109,13 +3303,13 @@ window.G20_DATA = {
         "y10": 9.22,
         "y2": 8.4,
         "fiscal_bal": -4.2,
-        "primary_bal": -0.6,
-        "rev_gdp": 24.1,
-        "exp_gdp": 28.3,
+        "primary_bal": 1.7,
+        "rev_gdp": 24.9,
+        "exp_gdp": 29.1,
         "debt_gdp": 62.1,
-        "interest_rev": 14.9,
+        "interest_rev": 23.7,
         "ca_gdp": -0.3,
-        "reserves_b": 229,
+        "reserves_b": 256.2,
         "reer": 114.6,
         "cli": 99.2,
         "cli_mom": -0.4,
@@ -3123,29 +3317,42 @@ window.G20_DATA = {
         "ind_prod": -0.4,
         "bci": 98.9,
         "cci": 99.8,
-        "credit_gap": -0.8
+        "credit_gap": -0.8,
+        "ppp_world_share": 1.6,
+        "net_debt_gdp": 53.6,
+        "capb_gdp": 1.8,
+        "capb_2025": 1.4,
+        "tax_gdp": 19,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 11.9,
+        "r_eff": 9.4,
+        "pb_star": 2.38,
+        "fiscal_gap_pp": -0.68,
+        "social_gdp": 7.6,
+        "defense_gdp": 1.2,
+        "infra_gdp": 4.4
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -5.9,
-          "rev": 23.9,
-          "exp": 29.8,
-          "debt": 57.7
+          "bal": -5.8,
+          "rev": 24.9,
+          "exp": 30.7,
+          "debt": 59
         },
         "y2025_budget": -3.9,
         "y2025_act": {
-          "bal": -4.4,
-          "rev": 24,
-          "exp": 28.4,
-          "debt": 60.2,
+          "bal": -4.9,
+          "rev": 25,
+          "exp": 29.8,
+          "debt": 61.7,
           "local_tr": "SHCP 2025 kesin: RFSP açığı ~1,1 tr MXN (-%4,3–4,4 GSYH), seçim sonrası daralma",
           "local_en": "SHCP 2025 actual: PSBR deficit ~MXN 1.1T (-4.3–4.4% GDP), post-election tightening"
         },
         "y2026_budget": -4.1,
         "y2026_est": -4.2,
-        "y2027_budget": -3.7,
+        "y2027_budget": -3.9,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Eylül 2026 (SHCP 9 Ay)",
@@ -3158,9 +3365,10 @@ window.G20_DATA = {
           "source_tr": "Meksika Maliye Bakanlığı (SHCP)",
           "source_en": "Ministry of Finance & Public Credit (SHCP)",
           "note_tr": "2024'teki -%5,9'luk zirvenin ardından konsolidasyon sürüyor; ilk 9 ayda kamu açığı 969 milyar MXN ile -%4,1 hedefine yakın (-%4,2) ilerliyor. Pemex transferleri ve faiz risk unsuru.",
-          "note_en": "Consolidation continues from 2024's -5.9% peak; 9M deficit of MXN 969B tracks closely to the -4.1% budget package (-4.2% est.), though Pemex support and debt costs linger."
+          "note_en": "Consolidation continues from 2024's -5.9% peak; 9M deficit of MXN 969B tracks closely to the -4.1% budget package (-4.2% est.), though Pemex support and debt costs linger.",
+          "primary_url": "https://www.finanzaspublicas.hacienda.gob.mx/"
         },
-        "y2025_dev_pp": -0.5,
+        "y2025_dev_pp": -1,
         "y2026_dev_pp": -0.1
       },
       "sovereign": {
@@ -3177,8 +3385,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 3,
-        "last_move_tr": "Banxico Politika Faizi: %6,25",
-        "last_move_en": "Banxico Policy Rate: 6.25%"
+        "last_move_tr": "Banxico: %6,25 (Kasım'da -25 bp indirim)",
+        "last_move_en": "Banxico: 6.25% (Nov -25 bps cut)"
       },
       "waffle": {
         "social": 26,
@@ -3191,26 +3399,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          1305,
+          1304,
           1121,
           1317,
-          1466,
-          1789,
-          1848,
-          2020,
-          2180,
-          2290
+          1467,
+          1795,
+          1835,
+          1835,
+          2176,
+          2315
         ],
         "gdp_growth": [
           -0.4,
           -8.4,
           6,
           3.7,
-          3.3,
+          3.1,
           1.5,
-          1.3,
+          0.5,
           1.5,
-          1.9
+          1.8
         ],
         "cpi": [
           3.6,
@@ -3219,31 +3427,31 @@ window.G20_DATA = {
           7.9,
           5.5,
           4.7,
-          4,
           3.8,
-          3.5
+          3.8,
+          3.6
         ],
         "debt_gdp": [
           51.9,
           58.5,
           56.7,
-          54.1,
-          53,
-          57.7,
-          60.2,
+          53.8,
+          52.8,
+          59,
+          61.7,
           62.1,
-          63
+          62.9
         ],
         "fiscal_bal": [
           -2.3,
           -4.3,
-          -3.7,
+          -3.8,
           -4.3,
           -4.3,
-          -5.9,
-          -4.4,
+          -5.8,
+          -4.9,
           -4.2,
-          -3.7
+          -3.9
         ],
         "policy_rate": [
           7.25,
@@ -3258,11 +3466,11 @@ window.G20_DATA = {
         ],
         "ca_gdp": [
           -0.3,
-          2.1,
+          2.4,
           -0.3,
-          -1.2,
-          -0.3,
+          -1,
           -0.6,
+          -0.9,
           -0.5,
           -0.3,
           -0.5
@@ -3279,48 +3487,48 @@ window.G20_DATA = {
           99.5
         ],
         "rev_gdp": [
-          23.6,
-          23.9,
-          23.8,
-          24.4,
+          23,
+          23.5,
+          22.9,
           24.2,
-          23.9,
-          24,
-          24.1,
-          24.3
+          24.3,
+          24.9,
+          25,
+          24.9,
+          25
         ],
         "exp_gdp": [
-          25.9,
-          28.2,
-          27.5,
-          28.7,
+          25.3,
+          27.8,
+          26.7,
           28.5,
+          28.6,
+          30.7,
           29.8,
-          28.4,
-          28.3,
-          28
+          29.1,
+          28.8
         ],
         "primary_bal": [
-          1.1,
-          -0.5,
-          -0.1,
-          -0.6,
-          -0.6,
-          -2,
-          -0.8,
-          -0.6,
-          -0.2
+          2.1,
+          0.1,
+          0.6,
+          0.7,
+          1.5,
+          0.2,
+          1.2,
+          1.7,
+          1.8
         ],
         "interest_gdp": [
-          3.4,
-          3.8,
-          3.6,
-          3.7,
-          3.7,
-          3.9,
-          3.6,
-          3.6,
-          3.5
+          4.4,
+          4.4,
+          4.4,
+          5,
+          5.8,
+          6,
+          6.1,
+          5.9,
+          5.7
         ]
       },
       "notes": {
@@ -3343,22 +3551,22 @@ window.G20_DATA = {
       },
       "pop_m": 27.6,
       "latest": {
-        "gdp_usd_b": 2110,
+        "gdp_usd_b": 2111,
         "gdp_growth": 1.9,
-        "cpi": 3.1,
+        "cpi": 3.9,
         "core_cpi": 3.2,
         "unemp": 4.4,
         "policy_rate": 4.85,
         "y10": 4.7,
         "y2": 4.48,
-        "fiscal_bal": -3,
-        "primary_bal": -1.8,
-        "rev_gdp": 36.2,
-        "exp_gdp": 39.4,
+        "fiscal_bal": -3.2,
+        "primary_bal": -2.2,
+        "rev_gdp": 36.6,
+        "exp_gdp": 39.8,
         "debt_gdp": 52.6,
-        "interest_rev": 3.3,
+        "interest_rev": 2.7,
         "ca_gdp": -3.1,
-        "reserves_b": 64,
+        "reserves_b": 72.6,
         "reer": 101.8,
         "cli": 100.2,
         "cli_mom": 0.1,
@@ -3366,29 +3574,42 @@ window.G20_DATA = {
         "ind_prod": 1.7,
         "bci": 100.1,
         "cci": 98.7,
-        "credit_gap": -1.1
+        "credit_gap": -1.1,
+        "ppp_world_share": 0.94,
+        "net_debt_gdp": 34,
+        "capb_gdp": -2.3,
+        "capb_2025": -2,
+        "tax_gdp": 29.1,
+        "tax_src": "OECD Revenue Statistics 2026",
+        "gfn_gdp": 11.1,
+        "r_eff": 2.88,
+        "pb_star": -1.49,
+        "fiscal_gap_pp": -0.71,
+        "social_gdp": 11.1,
+        "defense_gdp": 2.4,
+        "infra_gdp": 5.2
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Tem – 30 Haz (FY25-26 / FY26-27)",
         "fiscal_year_en": "Jul 1 – Jun 30 (FY25-26 / FY26-27)",
         "y2024_act": {
-          "bal": -1.6,
-          "rev": 36.8,
-          "exp": 38.4,
-          "debt": 49.6
+          "bal": -2.1,
+          "rev": 36.7,
+          "exp": 38.8,
+          "debt": 50.9
         },
         "y2025_budget": -2.4,
         "y2025_act": {
-          "bal": -2.3,
-          "rev": 36.5,
-          "exp": 38.8,
-          "debt": 51.1,
+          "bal": -2.9,
+          "rev": 36.7,
+          "exp": 39.6,
+          "debt": 51.9,
           "local_tr": "Federal FBO FY25-26 kesin: -A$22,3 mr (-%0,8 GSYH); eyaletler dahil IMF -%2,3",
           "local_en": "Federal Final Budget Outcome FY25-26: -A$22.3B (-0.8% GDP); general govt incl. states -2.3%"
         },
         "y2026_budget": -2.8,
-        "y2026_est": -3,
-        "y2027_budget": -2.7,
+        "y2026_est": -3.2,
+        "y2027_budget": -3,
         "ytd": {
           "status": "final",
           "period_tr": "FY25-26 Kesin (Tem 25–Haz 26)",
@@ -3401,10 +3622,11 @@ window.G20_DATA = {
           "source_tr": "Avustralya Hazinesi (Final Budget Outcome)",
           "source_en": "Australian Treasury (Final Budget Outcome)",
           "note_tr": "Federal nakit açığı FY25-26'da A$22,3 mr (-%0,8 GSYH) ile ara dönem tahminlerinden iyi gerçekleşti; ancak eyalet altyapı açıkları genel devlet açığını -%3,0'a çıkarıyor.",
-          "note_en": "Federal underlying cash deficit beat mid-year projections at -A$22.3B (-0.8% GDP), though state infrastructure deficits keep general government balance near -3.0%."
+          "note_en": "Federal underlying cash deficit beat mid-year projections at -A$22.3B (-0.8% GDP), though state infrastructure deficits keep general government balance near -3.0%.",
+          "primary_url": "https://budget.gov.au/"
         },
-        "y2025_dev_pp": 0.1,
-        "y2026_dev_pp": -0.2
+        "y2025_dev_pp": -0.5,
+        "y2026_dev_pp": -0.4
       },
       "sovereign": {
         "sp": "AAA",
@@ -3420,8 +3642,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2.5,
-        "last_move_tr": "RBA Nakit Faizi: %4,85",
-        "last_move_en": "RBA Cash Rate: 4.85%"
+        "last_move_tr": "8 Ara 2026: %4,85'te sabit",
+        "last_move_en": "Dec 8, 2026: Held at 4.85%"
       },
       "waffle": {
         "social": 28,
@@ -3435,25 +3657,25 @@ window.G20_DATA = {
       "series": {
         "gdp_usd_b": [
           1392,
-          1363,
-          1656,
-          1725,
-          1742,
-          1796,
-          1950,
-          2110,
-          2230
+          1367,
+          1660,
+          1731,
+          1748,
+          1799,
+          1841,
+          2111,
+          2217
         ],
         "gdp_growth": [
           2,
-          -2.1,
-          5.5,
+          -2,
+          5.4,
           4.2,
           2.1,
-          1.2,
-          1.7,
+          1,
+          2,
           1.9,
-          2.2
+          1.6
         ],
         "cpi": [
           1.6,
@@ -3462,31 +3684,31 @@ window.G20_DATA = {
           6.6,
           5.6,
           3.2,
-          3,
-          3.1,
-          2.7
+          2.8,
+          3.9,
+          3.1
         ],
         "debt_gdp": [
-          46.7,
-          57.2,
+          46.5,
+          56.9,
           55.4,
-          50.1,
-          48.9,
-          49.6,
-          51.1,
+          50,
+          49.4,
+          50.9,
+          51.9,
           52.6,
-          53.8
+          53.2
         ],
         "fiscal_bal": [
           -4.4,
-          -8.8,
-          -6.5,
-          -2.5,
-          -0.9,
-          -1.6,
-          -2.3,
-          -3,
-          -2.7
+          -8.7,
+          -6.3,
+          -2.2,
+          -1.3,
+          -2.1,
+          -2.9,
+          -3.2,
+          -3
         ],
         "policy_rate": [
           0.75,
@@ -3500,15 +3722,15 @@ window.G20_DATA = {
           4.35
         ],
         "ca_gdp": [
-          0.4,
-          2.6,
-          2.9,
-          1,
+          -0.1,
+          1.6,
+          2.3,
           0.3,
-          -1.9,
+          -0.4,
+          -2.2,
           -2.6,
           -3.1,
-          -2.5
+          -2.7
         ],
         "cli": [
           99.6,
@@ -3522,48 +3744,48 @@ window.G20_DATA = {
           100.4
         ],
         "rev_gdp": [
-          35.4,
-          34.8,
-          36.1,
-          36.9,
-          37.2,
-          36.8,
-          36.5,
+          34.4,
+          35.6,
+          35.3,
+          35.2,
           36.2,
-          36.4
+          36.7,
+          36.7,
+          36.6,
+          36.3
         ],
         "exp_gdp": [
-          39.8,
-          43.6,
-          42.6,
-          39.4,
-          38.1,
-          38.4,
+          38.7,
+          44.3,
+          41.7,
+          37.4,
+          37.5,
           38.8,
-          39.2,
-          39.1
+          39.6,
+          39.8,
+          39.3
         ],
         "primary_bal": [
-          -3.6,
-          -8,
-          -5.8,
-          -1.7,
-          -0.1,
-          -0.7,
+          -3.5,
+          -7.8,
+          -5.5,
+          -1.5,
+          -0.6,
           -1.3,
-          -1.8,
-          -1.5
+          -1.9,
+          -2.2,
+          -1.9
         ],
         "interest_gdp": [
-          0.8,
+          0.9,
+          0.9,
           0.8,
           0.7,
+          0.7,
           0.8,
-          0.8,
-          0.9,
           1,
-          1.2,
-          1.2
+          1,
+          1.1
         ]
       },
       "notes": {
@@ -3584,24 +3806,24 @@ window.G20_DATA = {
         "tr": "Rusya Merkez Bankası (CBR)",
         "en": "Bank of Russia (CBR)"
       },
-      "pop_m": 143.6,
+      "pop_m": 143.5,
       "latest": {
-        "gdp_usd_b": 2150,
-        "gdp_growth": 1,
+        "gdp_usd_b": 2861,
+        "gdp_growth": 0.9,
         "cpi": 6.1,
         "core_cpi": 6.4,
-        "unemp": 2.9,
-        "policy_rate": 17,
+        "unemp": 2.2,
+        "policy_rate": 14,
         "y10": 17.27,
         "y2": 16.8,
-        "fiscal_bal": -2.8,
-        "primary_bal": -1.3,
-        "rev_gdp": 34.4,
-        "exp_gdp": 37.2,
-        "debt_gdp": 21.5,
-        "interest_rev": 4.4,
-        "ca_gdp": 2.6,
-        "reserves_b": 605,
+        "fiscal_bal": -3.2,
+        "primary_bal": -2.1,
+        "rev_gdp": 36.1,
+        "exp_gdp": 39.3,
+        "debt_gdp": 19.3,
+        "interest_rev": 3,
+        "ca_gdp": 3.8,
+        "reserves_b": 608.4,
         "reer": 95,
         "cli": 98.8,
         "cli_mom": -0.5,
@@ -3609,29 +3831,42 @@ window.G20_DATA = {
         "ind_prod": 0.4,
         "bci": 98.4,
         "cci": 98.8,
-        "credit_gap": 3.4
+        "credit_gap": 3.4,
+        "ppp_world_share": 3.36,
+        "net_debt_gdp": null,
+        "capb_gdp": -2.2,
+        "capb_2025": -4.3,
+        "tax_gdp": 28.4,
+        "tax_src": "IMF GFS / MinFin",
+        "gfn_gdp": 6.4,
+        "r_eff": 9.75,
+        "pb_star": 0.49,
+        "fiscal_gap_pp": -2.59,
+        "social_gdp": 12.2,
+        "defense_gdp": 8.3,
+        "infra_gdp": 5.1
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -2.1,
-          "rev": 34.5,
-          "exp": 36.6,
-          "debt": 20.3
+          "bal": -1.6,
+          "rev": 35.1,
+          "exp": 36.7,
+          "debt": 14.8
         },
         "y2025_budget": -1.7,
         "y2025_act": {
-          "bal": -2.6,
-          "rev": 34.3,
-          "exp": 36.9,
-          "debt": 20.9,
+          "bal": -3.9,
+          "rev": 35.3,
+          "exp": 39.1,
+          "debt": 16.6,
           "local_tr": "MinFin 2025 kesin: Federal açık ~-%2,6 GSYH (~3,8 tr RUB); savunma harcamaları %21 payda",
           "local_en": "MinFin 2025 actual: Federal deficit ~-2.6% GDP (~RUB 3.8T); defense accounts for ~21% of outlays"
         },
         "y2026_budget": -1.6,
-        "y2026_est": -2.8,
-        "y2027_budget": -2.5,
+        "y2026_est": -3.2,
+        "y2027_budget": -3.2,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Kasım 2026 (MinFin 11 Ay)",
@@ -3644,10 +3879,11 @@ window.G20_DATA = {
           "source_tr": "Rusya Maliye Bakanlığı (MinFin) Ön Gerçekleşme",
           "source_en": "Ministry of Finance of Russia (MinFin) Prelim.",
           "note_tr": "İlk 2026 bütçe yasası 3,79 tr RUB (-%1,6 GSYH) açık planladı; ancak Ocak–Kasım açığı 4,72 tr RUB'a (-%2,0 GSYH) ulaşarak ilk hedefi aştı. Yıl sonu beklentisi ~-%2,8.",
-          "note_en": "Initial 2026 law targeted RUB 3.79T (-1.6% GDP), yet Jan–Nov actuals already reached RUB 4.72T (-2.0% GDP), pushing full-year official guidance toward -2.8%."
+          "note_en": "Initial 2026 law targeted RUB 3.79T (-1.6% GDP), yet Jan–Nov actuals already reached RUB 4.72T (-2.0% GDP), pushing full-year official guidance toward -2.8%.",
+          "primary_url": "https://minfin.gov.ru/en/"
         },
-        "y2025_dev_pp": -0.9,
-        "y2026_dev_pp": -1.2
+        "y2025_dev_pp": -2.2,
+        "y2026_dev_pp": -1.6
       },
       "sovereign": {
         "sp": "NR",
@@ -3663,8 +3899,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 4,
-        "last_move_tr": "CBR Politika Faizi: %17,00",
-        "last_move_en": "CBR Key Rate: 17.00%"
+        "last_move_tr": "CBR: %14,00 (18 Ara toplantısı bekleniyor)",
+        "last_move_en": "CBR: 14.00% (Dec 18 decision ahead)"
       },
       "waffle": {
         "social": 31,
@@ -3677,59 +3913,59 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          1693,
-          1489,
-          1837,
-          2266,
-          2021,
-          2160,
-          2130,
-          2150,
-          2210
+          1696,
+          1488,
+          1829,
+          2296,
+          2035,
+          2186,
+          2572,
+          2861,
+          2675
         ],
         "gdp_growth": [
           2.2,
           -2.7,
           5.9,
           -1.4,
-          3.6,
-          3.6,
-          1.4,
+          4.1,
+          4.9,
           1,
-          1.1
+          0.9,
+          0.9
         ],
         "cpi": [
           4.5,
           3.4,
           6.7,
-          13.8,
+          13.7,
           5.9,
           8.4,
-          7.6,
+          8.7,
           6.1,
-          5.2
+          4.8
         ],
         "debt_gdp": [
-          13.7,
+          13.8,
           19.2,
-          16.4,
-          18.5,
-          19.7,
-          20.3,
-          20.9,
-          21.5,
-          22.1
+          16.5,
+          15.1,
+          15.2,
+          14.8,
+          16.6,
+          19.3,
+          22.2
         ],
         "fiscal_bal": [
           1.9,
           -4,
           0.8,
-          -1.4,
-          -2.3,
-          -2.1,
-          -2.6,
-          -2.8,
-          -2.5
+          -1.3,
+          -2.2,
+          -1.6,
+          -3.9,
+          -3.2,
+          -3.2
         ],
         "policy_rate": [
           6.25,
@@ -3739,19 +3975,19 @@ window.G20_DATA = {
           16,
           21,
           18,
-          17,
+          14,
           14.5
         ],
         "ca_gdp": [
           3.9,
           2.4,
-          6.7,
-          10.5,
-          2.5,
+          6.8,
+          10.4,
+          2.4,
           2.9,
-          2.8,
-          2.6,
-          2.4
+          1.5,
+          3.8,
+          3.2
         ],
         "cli": [
           99.9,
@@ -3766,47 +4002,47 @@ window.G20_DATA = {
         ],
         "rev_gdp": [
           35.7,
+          35.2,
+          35.7,
+          33.8,
+          33.9,
           35.1,
-          35.6,
-          34.8,
-          34.2,
-          34.5,
-          34.3,
-          34.4,
-          34.5
+          35.3,
+          36.1,
+          35.6
         ],
         "exp_gdp": [
           33.8,
           39.1,
-          34.8,
-          36.2,
-          36.5,
-          36.6,
-          36.9,
-          37.2,
-          37
+          34.9,
+          35.1,
+          36.1,
+          36.7,
+          39.1,
+          39.3,
+          38.8
         ],
         "primary_bal": [
-          2.6,
-          -3.2,
-          1.5,
-          -0.5,
-          -1.2,
-          -0.9,
-          -1.2,
-          -1.3,
-          -1
+          2.2,
+          -3.8,
+          1.1,
+          -1,
+          -2,
+          -1.5,
+          -3.6,
+          -2.1,
+          -2.4
         ],
         "interest_gdp": [
-          0.7,
-          0.8,
-          0.7,
-          0.9,
+          0.3,
+          0.2,
+          0.3,
+          0.3,
+          0.2,
+          0.1,
+          0.3,
           1.1,
-          1.2,
-          1.4,
-          1.5,
-          1.5
+          0.8
         ]
       },
       "notes": {
@@ -3827,20 +4063,20 @@ window.G20_DATA = {
         "tr": "Türkiye Cumhuriyet Merkez Bankası (TCMB)",
         "en": "Central Bank of Türkiye (CBRT)"
       },
-      "pop_m": 86.1,
+      "pop_m": 85.9,
       "latest": {
-        "gdp_usd_b": 1820,
+        "gdp_usd_b": 1818,
         "gdp_growth": 2.7,
-        "cpi": 30.1,
+        "cpi": 31.2,
         "core_cpi": 28.9,
         "unemp": 8.2,
         "policy_rate": 36,
         "y10": 34.61,
         "y2": 39.1,
-        "fiscal_bal": -3.3,
-        "primary_bal": 0.3,
-        "rev_gdp": 30.8,
-        "exp_gdp": 34.1,
+        "fiscal_bal": -3.1,
+        "primary_bal": -0.4,
+        "rev_gdp": 29.5,
+        "exp_gdp": 32.6,
         "debt_gdp": 22.3,
         "interest_rev": 22.1,
         "ca_gdp": -2.3,
@@ -3852,29 +4088,42 @@ window.G20_DATA = {
         "ind_prod": -1.1,
         "bci": 98.6,
         "cci": 97.4,
-        "credit_gap": -3.5
+        "credit_gap": -3.5,
+        "ppp_world_share": 1.79,
+        "net_debt_gdp": 18.3,
+        "capb_gdp": -0.2,
+        "capb_2025": -0.3,
+        "tax_gdp": 24.5,
+        "tax_src": "OECD Revenue Statistics 2026 (+1,2p)",
+        "gfn_gdp": 6.8,
+        "r_eff": 19.95,
+        "pb_star": -2.46,
+        "fiscal_gap_pp": 2.06,
+        "social_gdp": 8.5,
+        "defense_gdp": 2.6,
+        "infra_gdp": 3.6
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Merkezi Yönetim / OVP)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Central Govt / MTP)",
         "y2024_act": {
-          "bal": -4.9,
-          "rev": 30.2,
-          "exp": 35.1,
-          "debt": 24.7
+          "bal": -5,
+          "rev": 28.3,
+          "exp": 33.3,
+          "debt": 23.6
         },
         "y2025_budget": -3.1,
         "y2025_act": {
-          "bal": -3.6,
-          "rev": 30.6,
-          "exp": 34.2,
-          "debt": 23.1,
+          "bal": -2.8,
+          "rev": 29.5,
+          "exp": 32.3,
+          "debt": 23.7,
           "local_tr": "HMB 2025 kesin: 14,64 tr TL gider, 12,84 tr TL gelir, -1,80 tr TL açık (deprem hariç -%2,2)",
           "local_en": "HMB 2025 actual: TRY 14.64T outlays, TRY 12.84T revenue, -TRY 1.80T deficit"
         },
         "y2026_budget": -3.5,
-        "y2026_est": -3.3,
-        "y2027_budget": -3.5,
+        "y2026_est": -3.1,
+        "y2027_budget": -3.9,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 Kesin (HMB 10 Ay)",
@@ -3887,10 +4136,11 @@ window.G20_DATA = {
           "source_tr": "T.C. Hazine ve Maliye Bakanlığı (Muhasebat) · Kamu Hesabı",
           "source_en": "Ministry of Treasury and Finance (HMB) · Kamu Hesabı",
           "note_tr": "İlk 10 ayda harcama 15,73 tr TL (18,98 tr başlangıç ödeneğinin %82,9'u), gelir 13,41 tr TL, faiz gideri 2,55 tr TL (%93,1; iç borç faizi %100,3). Verginin %22,1'i faize gitti; AB tanımlı borç %22,3, TCMB brüt rezerv $136,7 mr.",
-          "note_en": "10M outlays hit TRY 15.73T (82.9% of TRY 18.98T budget), revenue TRY 13.41T, interest TRY 2.55T (93.1% of allocation; 22.1% of tax receipts). EU-defined debt is 22.3%, CBRT gross reserves $136.7B."
+          "note_en": "10M outlays hit TRY 15.73T (82.9% of TRY 18.98T budget), revenue TRY 13.41T, interest TRY 2.55T (93.1% of allocation; 22.1% of tax receipts). EU-defined debt is 22.3%, CBRT gross reserves $136.7B.",
+          "primary_url": "https://mfgyatirim.github.io/kamu-hesabi/"
         },
-        "y2025_dev_pp": -0.5,
-        "y2026_dev_pp": 0.2
+        "y2025_dev_pp": 0.3,
+        "y2026_dev_pp": 0.4
       },
       "sovereign": {
         "sp": "BB-",
@@ -3920,26 +4170,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          761,
-          720,
-          819,
-          907,
-          1118,
-          1344,
-          1580,
-          1820,
-          1980
+          775,
+          730,
+          828,
+          925,
+          1153,
+          1361,
+          1603,
+          1818,
+          1951
         ],
         "gdp_growth": [
-          0.8,
-          1.9,
-          11.4,
-          5.5,
-          5.1,
-          3.2,
-          2.9,
+          1.3,
+          1.8,
+          11.8,
+          5.4,
+          5,
+          3.5,
+          3.7,
           2.7,
-          3.3
+          3.6
         ],
         "cpi": [
           15.2,
@@ -3948,31 +4198,31 @@ window.G20_DATA = {
           72.3,
           53.9,
           58.5,
-          36.4,
-          30.1,
-          21.5
+          34.9,
+          31.2,
+          26.5
         ],
         "debt_gdp": [
-          32.6,
-          39.5,
-          40.4,
-          30.8,
-          29.3,
-          24.7,
-          23.1,
+          31.2,
+          38.3,
+          38.9,
+          29.4,
+          28.3,
+          23.6,
+          23.7,
           22.3,
-          22.1
+          22.6
         ],
         "fiscal_bal": [
-          -4.7,
-          -4.9,
-          -3.5,
-          -2.5,
           -5.2,
-          -4.9,
-          -3.6,
-          -3.3,
-          -3.5
+          -5,
+          -3.4,
+          -1.4,
+          -5.6,
+          -5,
+          -2.8,
+          -3.1,
+          -3.9
         ],
         "policy_rate": [
           12,
@@ -3986,13 +4236,13 @@ window.G20_DATA = {
           26
         ],
         "ca_gdp": [
-          1.4,
-          -4.4,
+          1.9,
+          -4.2,
           -0.9,
-          -5.1,
+          -5,
           -3.6,
-          -1.4,
-          -2.2,
+          -1,
+          -1.9,
           -2.3,
           -2.4
         ],
@@ -4008,53 +4258,53 @@ window.G20_DATA = {
           99.5
         ],
         "rev_gdp": [
+          30.1,
           29.4,
-          29.8,
-          29.1,
           27.6,
+          25.7,
+          27.5,
+          28.3,
           29.5,
-          30.2,
-          30.6,
-          30.8,
-          31.1
+          29.5,
+          29.8
         ],
         "exp_gdp": [
-          34.1,
-          34.7,
+          35.4,
+          34.4,
+          31,
+          27.1,
+          33.1,
+          33.3,
+          32.3,
           32.6,
-          30.1,
-          34.7,
-          35.1,
-          34.2,
-          34.1,
-          34.3
+          33.7
         ],
         "primary_bal": [
-          -2.3,
-          -2.2,
-          -0.8,
-          0.2,
-          -2.5,
-          -1.9,
+          -3.5,
+          -3.2,
+          -1.7,
           -0.3,
-          0.3,
-          0.4
+          -3.9,
+          -3.1,
+          -0.1,
+          -0.4,
+          -0.8
         ],
         "interest_gdp": [
-          2.4,
+          1.7,
+          1.8,
+          1.7,
+          1.1,
+          1.7,
+          1.9,
           2.7,
           2.7,
-          2.7,
-          2.7,
-          3,
-          3.3,
-          3.6,
-          3.9
+          3.1
         ]
       },
       "notes": {
-        "tr": "Kamu Hesabı (14 Ara 2026) ile %100 uyumlu: AB tanımlı borç (%22,3) G20'nin en düşükleri arasında, ancak faiz/vergi oranı %22,1'e ulaştı. TCMB 10 Aralık'ta faizi %36'da sabit tuttu; Ekim cari dengesi +$1,04 mr fazla (12 aylık açık -$38,4 mr), brüt rezerv $136,7 mr.",
-        "en": "100% synced with Kamu Hesabı (Dec 14, 2026): EU-defined debt (22.3%) is among the lowest in the G20, yet interest absorbs 22.1% of tax revenues. CBRT held at 36% on Dec 10; 12m current account deficit narrowed to $38.4B, gross reserves $136.7B."
+        "tr": "Kamu Hesabı (14 Ara 2026) & IMF Fiscal Monitor ile senkron: AB tanımlı borç (%22,3; net %18,3) G20'nin en düşükleri arasında, ancak merkezi bütçede verginin %22,1'i faize gidiyor. IMF genel devlet açığı -%3,1 (merkezi bütçe Oca–Eki -2,32 tr TL). TCMB 10 Ara PPK %36,0 sabit; brüt rezerv $136,7 mr.",
+        "en": "Synced with Kamu Hesabı (Dec 14, 2026) & IMF Fiscal Monitor: EU-defined gross debt (22.3%, net 18.3%) is among the lowest in the G20, yet interest absorbs 22.1% of central tax receipts. IMF general govt deficit is -3.1% (10M central balance -TRY 2.32T). CBRT held at 36.0% on Dec 10; gross reserves $136.7B."
       }
     },
     {
@@ -4070,7 +4320,7 @@ window.G20_DATA = {
         "tr": "Endonezya Merkez Bankası (BI)",
         "en": "Bank Indonesia (BI)"
       },
-      "pop_m": 284.5,
+      "pop_m": 285.7,
       "latest": {
         "gdp_usd_b": 1480,
         "gdp_growth": 5.1,
@@ -4080,14 +4330,14 @@ window.G20_DATA = {
         "policy_rate": 6,
         "y10": 7.98,
         "y2": 6.85,
-        "fiscal_bal": -2.85,
+        "fiscal_bal": -2.9,
         "primary_bal": -0.6,
-        "rev_gdp": 14.8,
-        "exp_gdp": 17.7,
+        "rev_gdp": 14,
+        "exp_gdp": 16.9,
         "debt_gdp": 41.7,
-        "interest_rev": 15.5,
+        "interest_rev": 16.4,
         "ca_gdp": -1.6,
-        "reserves_b": 151,
+        "reserves_b": 156.5,
         "reer": 96.8,
         "cli": 100.6,
         "cli_mom": 0.2,
@@ -4095,29 +4345,42 @@ window.G20_DATA = {
         "ind_prod": 4.3,
         "bci": 100.7,
         "cci": 101.1,
-        "credit_gap": -0.4
+        "credit_gap": -0.4,
+        "ppp_world_share": 2.44,
+        "net_debt_gdp": 39.5,
+        "capb_gdp": -0.6,
+        "capb_2025": -0.7,
+        "tax_gdp": 10.6,
+        "tax_src": "IMF GFS / Kemenkeu",
+        "gfn_gdp": 8.1,
+        "r_eff": 6.38,
+        "pb_star": -0.84,
+        "fiscal_gap_pp": 0.24,
+        "social_gdp": 2.7,
+        "defense_gdp": 1,
+        "infra_gdp": 3.4
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (APBN Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (APBN Calendar)",
         "y2024_act": {
           "bal": -2.3,
-          "rev": 14.9,
-          "exp": 17.2,
-          "debt": 40.3
+          "rev": 14.6,
+          "exp": 16.9,
+          "debt": 40.2
         },
         "y2025_budget": -2.5,
         "y2025_act": {
-          "bal": -2.6,
-          "rev": 14.8,
-          "exp": 17.4,
-          "debt": 41,
+          "bal": -2.9,
+          "rev": 13.3,
+          "exp": 16.2,
+          "debt": 40.9,
           "local_tr": "APBN 2025 kesin: Açık ~610 tr IDR (-%2,6 GSYH), %3 yasal sınır içinde",
           "local_en": "APBN 2025 actual: Deficit ~IDR 610T (-2.6% GDP), inside 3% statutory ceiling"
         },
         "y2026_budget": -2.5,
-        "y2026_est": -2.85,
-        "y2027_budget": -2.8,
+        "y2026_est": -2.9,
+        "y2027_budget": -2.9,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Kasım 2026 (APBN 11 Ay)",
@@ -4130,10 +4393,11 @@ window.G20_DATA = {
           "source_tr": "Endonezya Maliye Bakanlığı (Kemenkeu — APBN KiTa)",
           "source_en": "Ministry of Finance Indonesia (APBN KiTa)",
           "note_tr": "Kasım 2026 itibarıyla APBN açığı 464,7 tr IDR (-%1,8 GSYH). Aralık ödemeleriyle yıl sonu beklentisi 598–600 tr IDR (-%2,85 GSYH) ile %3 yasal tavanının altında kalıyor.",
-          "note_en": "APBN deficit through November reached IDR 464.7T (-1.8% GDP). Year-end disbursements are projected to lift the full-year deficit to IDR 598–600T (-2.85% GDP), below the 3% legal cap."
+          "note_en": "APBN deficit through November reached IDR 464.7T (-1.8% GDP). Year-end disbursements are projected to lift the full-year deficit to IDR 598–600T (-2.85% GDP), below the 3% legal cap.",
+          "primary_url": "https://www.kemenkeu.go.id/en/home"
         },
-        "y2025_dev_pp": -0.1,
-        "y2026_dev_pp": -0.35
+        "y2025_dev_pp": -0.4,
+        "y2026_dev_pp": -0.4
       },
       "sovereign": {
         "sp": "BBB",
@@ -4149,8 +4413,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2.5,
-        "last_move_tr": "Bank Indonesia Faizi: %6,00",
-        "last_move_en": "Bank Indonesia Rate: 6.00%"
+        "last_move_tr": "BI-Rate: %6,00 (Kasım +25 bp sonrası sabit)",
+        "last_move_en": "BI-Rate: 6.00% (Held after Nov +25 bps)"
       },
       "waffle": {
         "social": 16,
@@ -4169,9 +4433,9 @@ window.G20_DATA = {
           1319,
           1371,
           1396,
-          1430,
+          1446,
           1480,
-          1590
+          1609
         ],
         "gdp_growth": [
           5,
@@ -4188,34 +4452,34 @@ window.G20_DATA = {
           2.8,
           2,
           1.6,
-          4.2,
+          4.1,
           3.7,
           2.3,
-          2.8,
+          1.9,
           3.3,
-          2.9
+          2.8
         ],
         "debt_gdp": [
           30.6,
-          39.7,
+          39.8,
           41.1,
           40.1,
           39.6,
-          40.3,
-          41,
+          40.2,
+          40.9,
           41.7,
-          42.1
+          41.5
         ],
         "fiscal_bal": [
-          -2.2,
+          -2.1,
           -6.1,
-          -4.6,
-          -2.4,
+          -4.4,
+          -2.3,
           -1.6,
           -2.3,
-          -2.6,
-          -2.85,
-          -2.8
+          -2.9,
+          -2.9,
+          -2.9
         ],
         "policy_rate": [
           5,
@@ -4234,10 +4498,10 @@ window.G20_DATA = {
           0.3,
           1,
           -0.1,
-          -0.7,
-          -1.2,
+          -0.6,
+          -0.1,
           -1.6,
-          -1.4
+          -1
         ],
         "cli": [
           99.8,
@@ -4251,47 +4515,47 @@ window.G20_DATA = {
           100.7
         ],
         "rev_gdp": [
-          14.2,
-          12.5,
-          13.6,
-          15.2,
-          15.1,
+          14.3,
+          12.3,
+          13.7,
           14.9,
-          14.8,
-          14.8,
-          15
+          15,
+          14.6,
+          13.3,
+          14,
+          13.8
         ],
         "exp_gdp": [
           16.4,
-          18.6,
-          18.2,
-          17.6,
-          16.7,
-          17.2,
-          17.4,
-          17.7,
-          17.8
+          18.4,
+          18.1,
+          17.3,
+          16.6,
+          16.9,
+          16.2,
+          16.9,
+          16.7
         ],
         "primary_bal": [
-          -0.5,
-          -4.1,
-          -2.5,
-          -0.4,
-          0.4,
-          -0.2,
-          -0.5,
+          -0.3,
+          -4,
+          -2.4,
+          -0.3,
+          0.5,
+          -0.1,
+          -0.8,
           -0.6,
-          -0.5
+          -0.6
         ],
         "interest_gdp": [
-          1.7,
-          2,
+          1.8,
           2.1,
           2,
           2,
           2.1,
+          2.2,
           2.1,
-          2.25,
+          2.3,
           2.3
         ]
       },
@@ -4313,24 +4577,24 @@ window.G20_DATA = {
         "tr": "Suudi Merkez Bankası (SAMA)",
         "en": "Saudi Central Bank (SAMA)"
       },
-      "pop_m": 34.4,
+      "pop_m": 37,
       "latest": {
-        "gdp_usd_b": 1340,
-        "gdp_growth": 1.8,
+        "gdp_usd_b": 1343,
+        "gdp_growth": -3.3,
         "cpi": 1.9,
         "core_cpi": 2.1,
         "unemp": 3.2,
         "policy_rate": 4.25,
         "y10": 5.35,
         "y2": 4.65,
-        "fiscal_bal": -6,
-        "primary_bal": -4.9,
-        "rev_gdp": 26.8,
-        "exp_gdp": 33.3,
+        "fiscal_bal": -6.5,
+        "primary_bal": -5.9,
+        "rev_gdp": 21.8,
+        "exp_gdp": 28.3,
         "debt_gdp": 35.4,
-        "interest_rev": 4.1,
+        "interest_rev": 2.8,
         "ca_gdp": -3.5,
-        "reserves_b": 446,
+        "reserves_b": 505.2,
         "reer": 105.6,
         "cli": 99.4,
         "cli_mom": -0.2,
@@ -4338,29 +4602,42 @@ window.G20_DATA = {
         "ind_prod": -1.8,
         "bci": 100.5,
         "cci": 100.2,
-        "credit_gap": 3.8
+        "credit_gap": 3.8,
+        "ppp_world_share": 1.22,
+        "net_debt_gdp": 27.9,
+        "capb_gdp": null,
+        "capb_2025": null,
+        "tax_gdp": 9.4,
+        "tax_src": "IMF GFS / Saudi MoF (Petrol dışı vergi)",
+        "gfn_gdp": 10.5,
+        "r_eff": 2.97,
+        "pb_star": 1.59,
+        "fiscal_gap_pp": -7.49,
+        "social_gdp": 4,
+        "defense_gdp": 5.9,
+        "infra_gdp": 4.8
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
         "y2024_act": {
-          "bal": -2.8,
-          "rev": 29.8,
-          "exp": 32.6,
-          "debt": 29.3
+          "bal": -2.5,
+          "rev": 26.8,
+          "exp": 29.2,
+          "debt": 25.9
         },
         "y2025_budget": -2.3,
         "y2025_act": {
-          "bal": -5.3,
-          "rev": 27.6,
-          "exp": 32.9,
-          "debt": 32.1,
+          "bal": -5.8,
+          "rev": 23.3,
+          "exp": 29.1,
+          "debt": 31.8,
           "local_tr": "MoF 2025 kesin: Açık -SAR 276,6 mr (-%5,3 GSYH), başlangıç planının 2 katından fazla",
           "local_en": "MoF 2025 actual: Deficit widened to -SAR 276.6B (-5.3% GDP), more than double initial plan"
         },
         "y2026_budget": -3.5,
-        "y2026_est": -6,
-        "y2027_budget": -5.2,
+        "y2026_est": -6.5,
+        "y2027_budget": -4,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Eylül 2026 (MoF 9 Ay)",
@@ -4373,10 +4650,11 @@ window.G20_DATA = {
           "source_tr": "Suudi Arabistan Maliye Bakanlığı (MoF Quarterly)",
           "source_en": "Saudi Ministry of Finance (Quarterly Budget)",
           "note_tr": "2026 başlangıç bütçesi SAR 165,4 mr açık öngördü; ancak Vizyon 2030 yatırımları ve düşük petrol geliriyle yıl sonu beklentisi SAR 244,3 mr'a (~$65,3 mr, -%6,0 GSYH) yükseldi.",
-          "note_en": "Initial 2026 budget targeted SAR 165.4B deficit, but Vision 2030 capex and softer oil receipts pushed full-year Ministry guidance to SAR 244.3B (~$65.3B, -6.0% GDP)."
+          "note_en": "Initial 2026 budget targeted SAR 165.4B deficit, but Vision 2030 capex and softer oil receipts pushed full-year Ministry guidance to SAR 244.3B (~$65.3B, -6.0% GDP).",
+          "primary_url": "https://www.mof.gov.sa/en/budget/Pages/default.aspx"
         },
-        "y2025_dev_pp": -3,
-        "y2026_dev_pp": -2.5
+        "y2025_dev_pp": -3.5,
+        "y2026_dev_pp": -3
       },
       "sovereign": {
         "sp": "A",
@@ -4392,8 +4670,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "SAMA Repo Faizi: %4,25 (USD Çıpası)",
-        "last_move_en": "SAMA Repo Rate: 4.25% (USD Peg)"
+        "last_move_tr": "SAMA Repo: %4,25 (USD çıpası / Fed uyumlu)",
+        "last_move_en": "SAMA Repo: 4.25% (USD peg / Fed-aligned)"
       },
       "waffle": {
         "social": 14,
@@ -4406,59 +4684,59 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          839,
-          734,
-          874,
-          1109,
-          1068,
-          1110,
-          1230,
-          1340,
-          1410
+          889,
+          767,
+          983,
+          1239,
+          1219,
+          1254,
+          1274,
+          1343,
+          1428
         ],
         "gdp_growth": [
-          1.1,
-          -3.6,
-          5.1,
-          7.5,
-          -0.8,
-          1.4,
-          3.2,
-          1.8,
-          3.5
+          1.7,
+          -3.8,
+          6.5,
+          12,
+          0.5,
+          2.6,
+          4.6,
+          -3.3,
+          7.9
         ],
         "cpi": [
-          -2.1,
-          3.4,
+          -2,
+          3.2,
           3.1,
           2.5,
-          2.3,
-          1.7,
-          1.8,
+          2.5,
+          1.5,
+          2,
           1.9,
-          2
+          2.2
         ],
         "debt_gdp": [
-          22.5,
-          31,
-          28.6,
-          23.8,
-          26.2,
-          29.3,
-          32.1,
+          20.3,
+          29.7,
+          25.4,
+          21.3,
+          23,
+          25.9,
+          31.8,
           35.4,
-          38.2
+          37.3
         ],
         "fiscal_bal": [
-          -4.2,
-          -10.7,
-          -2.2,
-          2.5,
+          -4,
+          -10.2,
           -2,
-          -2.8,
-          -5.3,
-          -6,
-          -5.2
+          2.2,
+          -1.8,
+          -2.5,
+          -5.8,
+          -6.5,
+          -4
         ],
         "policy_rate": [
           2.25,
@@ -4472,15 +4750,15 @@ window.G20_DATA = {
           4
         ],
         "ca_gdp": [
-          4.8,
-          -3.1,
-          5.1,
-          13.6,
-          3.2,
-          0.4,
-          -1.8,
+          3.6,
+          -4.5,
+          4.6,
+          11.7,
+          2.1,
+          -1.3,
+          -2.6,
           -3.5,
-          -2.4
+          -1.3
         ],
         "cli": [
           99.4,
@@ -4494,48 +4772,48 @@ window.G20_DATA = {
           99.9
         ],
         "rev_gdp": [
-          29.4,
-          28.4,
-          29.5,
-          30.6,
-          30.2,
-          29.8,
-          27.6,
+          27.8,
+          27.2,
+          26.2,
+          27.5,
+          26.5,
           26.8,
-          27.4
+          23.3,
+          21.8,
+          23.5
         ],
         "exp_gdp": [
-          33.6,
-          39.1,
-          31.7,
-          28.1,
-          32.2,
-          32.6,
-          32.9,
-          33.3,
-          32.6
+          31.8,
+          37.4,
+          28.2,
+          25.3,
+          28.3,
+          29.2,
+          29.1,
+          28.3,
+          27.5
         ],
         "primary_bal": [
-          -3.6,
-          -9.8,
-          -1.3,
-          3.3,
-          -1.1,
+          -4,
+          -11.9,
           -1.8,
-          -4.3,
-          -5.4,
-          -4
+          2.1,
+          -1.8,
+          -2.4,
+          -5.6,
+          -5.9,
+          -3.3
         ],
         "interest_gdp": [
+          0.1,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.2,
           0.6,
-          0.9,
-          0.9,
-          0.8,
-          0.9,
-          1,
-          1,
-          0.6,
-          1.2
+          0.7
         ]
       },
       "notes": {
@@ -4556,24 +4834,24 @@ window.G20_DATA = {
         "tr": "Arjantin Merkez Bankası (BCRA)",
         "en": "Central Bank of Argentina (BCRA)"
       },
-      "pop_m": 47.4,
+      "pop_m": 45.9,
       "latest": {
         "gdp_usd_b": 768,
         "gdp_growth": 2.1,
-        "cpi": 28.5,
+        "cpi": 32.5,
         "core_cpi": 26.8,
         "unemp": 7.6,
-        "policy_rate": 24,
+        "policy_rate": 25.06,
         "y10": 11.2,
         "y2": 10.4,
         "fiscal_bal": 0.4,
-        "primary_bal": 1.6,
-        "rev_gdp": 32.8,
-        "exp_gdp": 32.4,
+        "primary_bal": 1.7,
+        "rev_gdp": 30.9,
+        "exp_gdp": 30.5,
         "debt_gdp": 69.3,
-        "interest_rev": 5.2,
+        "interest_rev": 4.2,
         "ca_gdp": 0.6,
-        "reserves_b": 34,
+        "reserves_b": 41,
         "reer": 118.2,
         "cli": 100.4,
         "cli_mom": 0.6,
@@ -4581,29 +4859,42 @@ window.G20_DATA = {
         "ind_prod": 3.4,
         "bci": 100.3,
         "cci": 99.5,
-        "credit_gap": -4.8
+        "credit_gap": -4.8,
+        "ppp_world_share": 0.7,
+        "net_debt_gdp": null,
+        "capb_gdp": 2.4,
+        "capb_2025": 2,
+        "tax_gdp": 27.6,
+        "tax_src": "IMF GFS / OECD LAC",
+        "gfn_gdp": 10.8,
+        "r_eff": 5.14,
+        "pb_star": -15.44,
+        "fiscal_gap_pp": 17.14,
+        "social_gdp": 12.8,
+        "defense_gdp": 0.9,
+        "infra_gdp": 3
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
         "fiscal_year_en": "Jan 1 – Dec 31 (Cash Budget / Zero Deficit)",
         "y2024_act": {
-          "bal": 0.3,
-          "rev": 33.1,
-          "exp": 32.8,
-          "debt": 85.3
+          "bal": 0.5,
+          "rev": 31.4,
+          "exp": 31,
+          "debt": 84.6
         },
         "y2025_budget": 0,
         "y2025_act": {
-          "bal": 0.5,
-          "rev": 32.9,
-          "exp": 32.4,
-          "debt": 74.8,
+          "bal": -0.2,
+          "rev": 31,
+          "exp": 31.1,
+          "debt": 80.1,
           "local_tr": "Ekonomi Bakanlığı 2025 kesin: Faiz dışı fazla +%1,5 GSYH, finansal fazla +%0,5 (G20'de tek)",
           "local_en": "MinEcon 2025 actual: Primary surplus +1.5% GDP, overall financial surplus +0.5% (sole G20 surplus)"
         },
         "y2026_budget": 0.2,
         "y2026_est": 0.4,
-        "y2027_budget": 0.6,
+        "y2027_budget": 0.8,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 (MinEcon 10 Ay)",
@@ -4616,9 +4907,10 @@ window.G20_DATA = {
           "source_tr": "Arjantin Ekonomi Bakanlığı (Hacienda) & IMF",
           "source_en": "Argentina Ministry of Economy & IMF",
           "note_tr": "G20'de genel devlet fazlası veren tek ekonomi. Yalnız Ekim 2026'da 1,93 tr ARS faiz dışı ve 1,58 tr ARS finansal fazla verildi; yıllık faiz dışı fazla %1,5 IMF hedefini aşıyor.",
-          "note_en": "Sole G20 country running an overall fiscal surplus. Oct 2026 alone delivered ARS 1.93T primary and ARS 1.58T financial surplus, beating the 1.5% GDP IMF primary target."
+          "note_en": "Sole G20 country running an overall fiscal surplus. Oct 2026 alone delivered ARS 1.93T primary and ARS 1.58T financial surplus, beating the 1.5% GDP IMF primary target.",
+          "primary_url": "https://www.argentina.gob.ar/economia"
         },
-        "y2025_dev_pp": 0.5,
+        "y2025_dev_pp": -0.2,
         "y2026_dev_pp": 0.2
       },
       "sovereign": {
@@ -4635,8 +4927,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 18,
-        "last_move_tr": "BCRA Politika Faizi: %24,00",
-        "last_move_en": "BCRA Policy Rate: 24.00%"
+        "last_move_tr": "BCRA piyasa referansı (TAMAR ~%25,1)",
+        "last_move_en": "BCRA market benchmark (TAMAR ~25.1%)"
       },
       "waffle": {
         "social": 42,
@@ -4649,26 +4941,26 @@ window.G20_DATA = {
       },
       "series": {
         "gdp_usd_b": [
-          452,
-          386,
-          487,
-          631,
-          646,
-          604,
-          685,
+          447,
+          385,
+          486,
+          634,
+          654,
+          638,
+          684,
           768,
-          825
+          762
         ],
         "gdp_growth": [
           -2,
           -9.9,
           10.4,
-          5.3,
-          -1.6,
-          -2.8,
+          6,
+          -1.9,
+          -1.4,
           4.5,
           2.1,
-          3.2
+          3.5
         ],
         "cpi": [
           53.5,
@@ -4677,31 +4969,31 @@ window.G20_DATA = {
           72.4,
           133.5,
           219.9,
-          54,
-          28.5,
-          18
+          41.9,
+          32.5,
+          21.2
         ],
         "debt_gdp": [
-          88.8,
+          89.8,
           103.8,
-          80.9,
-          84.5,
-          155.4,
-          85.3,
-          74.8,
+          81,
+          84.3,
+          153.4,
+          84.6,
+          80.1,
           69.3,
-          64.5
+          70.4
         ],
         "fiscal_bal": [
           -4.4,
-          -8.6,
+          -8.7,
           -4.3,
-          -4.1,
-          -6,
-          0.3,
+          -3.8,
+          -5.3,
           0.5,
+          -0.2,
           0.4,
-          0.6
+          0.8
         ],
         "policy_rate": [
           55,
@@ -4711,7 +5003,7 @@ window.G20_DATA = {
           100,
           32,
           29,
-          24,
+          25.06,
           18
         ],
         "ca_gdp": [
@@ -4719,11 +5011,11 @@ window.G20_DATA = {
           0.7,
           1.4,
           -0.6,
-          -3.2,
+          -3.4,
           0.9,
-          0.8,
+          -1.1,
           0.6,
-          0.5
+          0.6
         ],
         "cli": [
           98,
@@ -4737,48 +5029,48 @@ window.G20_DATA = {
           100.9
         ],
         "rev_gdp": [
-          33.5,
-          33.4,
-          33.6,
+          33.7,
           33.8,
-          32.5,
-          33.1,
-          32.9,
-          32.8,
-          32.9
+          33.5,
+          33.8,
+          32.1,
+          31.4,
+          31,
+          30.9,
+          31.3
         ],
         "exp_gdp": [
+          38.1,
+          42.5,
           37.9,
-          42,
-          37.9,
-          37.9,
-          38.5,
-          32.8,
-          32.4,
-          32.4,
-          32.3
+          37.6,
+          37.3,
+          31,
+          31.1,
+          30.5,
+          30.5
         ],
         "primary_bal": [
-          -0.5,
-          -6.5,
+          -0.4,
+          -6.2,
           -2.5,
-          -2.1,
-          -2.9,
-          1.8,
-          1.5,
-          1.6,
-          1.7
+          -1.7,
+          -2.8,
+          2.2,
+          1.3,
+          1.7,
+          2.1
         ],
         "interest_gdp": [
-          3.9,
-          2.1,
+          4,
+          2.5,
           1.8,
-          2,
-          3.1,
+          2.1,
+          2.5,
+          1.7,
           1.5,
-          1,
-          1.2,
-          1.1
+          1.3,
+          1.3
         ]
       },
       "notes": {
@@ -4799,24 +5091,24 @@ window.G20_DATA = {
         "tr": "Güney Afrika Merkez Bankası (SARB)",
         "en": "South African Reserve Bank (SARB)"
       },
-      "pop_m": 63.8,
+      "pop_m": 64.7,
       "latest": {
         "gdp_usd_b": 489,
         "gdp_growth": 1,
         "cpi": 4.4,
         "core_cpi": 4.3,
         "unemp": 33.2,
-        "policy_rate": 8,
+        "policy_rate": 7.25,
         "y10": 8.8,
         "y2": 7.9,
-        "fiscal_bal": -4.2,
-        "primary_bal": 1,
-        "rev_gdp": 27.6,
-        "exp_gdp": 32,
+        "fiscal_bal": -4.4,
+        "primary_bal": 1.1,
+        "rev_gdp": 28.8,
+        "exp_gdp": 33.1,
         "debt_gdp": 78,
-        "interest_rev": 19.2,
+        "interest_rev": 19.1,
         "ca_gdp": -0.7,
-        "reserves_b": 65,
+        "reserves_b": 76,
         "reer": 94.5,
         "cli": 99.5,
         "cli_mom": 0.1,
@@ -4824,29 +5116,42 @@ window.G20_DATA = {
         "ind_prod": 0.6,
         "bci": 99.2,
         "cci": 98.4,
-        "credit_gap": -2.2
+        "credit_gap": -2.2,
+        "ppp_world_share": 0.48,
+        "net_debt_gdp": 76,
+        "capb_gdp": 1.1,
+        "capb_2025": -0.1,
+        "tax_gdp": 25.8,
+        "tax_src": "IMF GFS / SARS National Treasury",
+        "gfn_gdp": 11.8,
+        "r_eff": 7.66,
+        "pb_star": 1.64,
+        "fiscal_gap_pp": -0.54,
+        "social_gdp": 7,
+        "defense_gdp": 1.3,
+        "infra_gdp": 3.6
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
         "fiscal_year_en": "Apr 1 – Mar 31 (FY25-26 / FY26-27)",
         "y2024_act": {
-          "bal": -4.8,
-          "rev": 27.5,
-          "exp": 32.3,
-          "debt": 75.5
+          "bal": -5.7,
+          "rev": 27.3,
+          "exp": 33,
+          "debt": 76
         },
         "y2025_budget": -4.6,
         "y2025_act": {
-          "bal": -4.5,
-          "rev": 27.7,
-          "exp": 32.2,
-          "debt": 76.9,
+          "bal": -5.6,
+          "rev": 28.6,
+          "exp": 34.1,
+          "debt": 78.4,
           "local_tr": "National Treasury FY25-26: Gelir aşımıyla ana açık hedeften R12,4 mr iyi; konsolide -%4,5",
           "local_en": "National Treasury FY25-26: Revenue beat cut main deficit by R12.4B; consolidated -4.5%"
         },
         "y2026_budget": -4,
-        "y2026_est": -4.2,
-        "y2027_budget": -3.7,
+        "y2026_est": -4.4,
+        "y2027_budget": -3.9,
         "ytd": {
           "status": "ytd",
           "period_tr": "Nis–Eki 2026 (Treasury 7 Ay)",
@@ -4859,10 +5164,11 @@ window.G20_DATA = {
           "source_tr": "Güney Afrika Ulusal Hazinesi (MTBPS)",
           "source_en": "South African National Treasury (MTBPS)",
           "note_tr": "Faiz dışı fazla (+%1,0) büyüse de vergi gelirlerinin %19,2'si borç faizine gidiyor. FY26-27 konsolide açığı -%4,0–4,2 patikasında; kredi notunda pozitif ivme (S&P BB+).",
-          "note_en": "Despite a growing +1.0% primary surplus, debt service absorbs 19.2% of revenue. FY26-27 consolidated deficit narrows toward -4.0–4.2%, supporting positive sovereign rating momentum."
+          "note_en": "Despite a growing +1.0% primary surplus, debt service absorbs 19.2% of revenue. FY26-27 consolidated deficit narrows toward -4.0–4.2%, supporting positive sovereign rating momentum.",
+          "primary_url": "https://www.treasury.gov.za/"
         },
-        "y2025_dev_pp": 0.1,
-        "y2026_dev_pp": -0.2
+        "y2025_dev_pp": -1,
+        "y2026_dev_pp": -0.4
       },
       "sovereign": {
         "sp": "BB+",
@@ -4878,8 +5184,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 4.5,
-        "last_move_tr": "SARB Repo Faizi: %8,00",
-        "last_move_en": "SARB Repo Rate: 8.00%"
+        "last_move_tr": "SARB Repo: %7,25'te sabit",
+        "last_move_en": "SARB Repo: Held at 7.25%"
       },
       "waffle": {
         "social": 21,
@@ -4895,23 +5201,23 @@ window.G20_DATA = {
           389,
           338,
           420,
-          405,
+          407,
           381,
-          403,
-          448,
+          401,
+          427,
           489,
-          514
+          518
         ],
         "gdp_growth": [
           0.3,
           -6.2,
-          5,
-          1.9,
-          0.7,
+          4.9,
+          2.1,
+          0.8,
+          0.5,
+          1.1,
           1,
-          1.2,
-          1,
-          1.5
+          1.3
         ],
         "cpi": [
           4.1,
@@ -4919,32 +5225,32 @@ window.G20_DATA = {
           4.6,
           6.9,
           5.9,
-          4.5,
-          4.3,
           4.4,
-          4.2
+          3.2,
+          4.4,
+          3.9
         ],
         "debt_gdp": [
           56.1,
-          69,
+          68.9,
           68.8,
-          70.9,
-          73.4,
-          75.5,
-          76.9,
+          70.7,
+          73.2,
+          76,
+          78.4,
           78,
-          78.4
+          78.1
         ],
         "fiscal_bal": [
           -5.1,
-          -9.7,
+          -9.6,
           -5.5,
           -4.3,
-          -4.9,
-          -4.8,
-          -4.5,
-          -4.2,
-          -3.7
+          -5.6,
+          -5.7,
+          -5.6,
+          -4.4,
+          -3.9
         ],
         "policy_rate": [
           6.5,
@@ -4954,17 +5260,17 @@ window.G20_DATA = {
           8.25,
           7.75,
           7.75,
-          8,
+          7.25,
           7.5
         ],
         "ca_gdp": [
           -2.6,
           2,
           3.7,
-          -0.5,
-          -1.6,
+          -0.3,
           -1.1,
-          -0.9,
+          -0.7,
+          -0.5,
           -0.7,
           -0.9
         ],
@@ -4980,48 +5286,48 @@ window.G20_DATA = {
           99.8
         ],
         "rev_gdp": [
-          27,
-          25.3,
-          27.4,
-          28,
-          27.4,
-          27.5,
-          27.7,
+          26.3,
+          25,
+          27.1,
           27.6,
-          27.9
+          26.9,
+          27.3,
+          28.6,
+          28.8,
+          28.8
         ],
         "exp_gdp": [
-          32.1,
-          35,
-          32.9,
-          32.3,
-          32.3,
-          32.3,
-          32.2,
-          31.8,
-          31.6
+          31.4,
+          34.6,
+          32.6,
+          31.9,
+          32.5,
+          33,
+          34.1,
+          33.1,
+          32.6
         ],
         "primary_bal": [
           -1.5,
           -5.5,
-          -1.2,
-          0.4,
-          0.2,
-          0.5,
-          0.8,
-          1,
-          1.3
+          -1.3,
+          0.3,
+          -0.7,
+          -0.5,
+          -0.2,
+          1.1,
+          1.5
         ],
         "interest_gdp": [
           3.6,
+          4.1,
           4.2,
-          4.3,
-          4.7,
-          5.1,
-          5.3,
-          5.3,
+          4.6,
+          4.9,
           5.2,
-          5
+          5.4,
+          5.5,
+          5.4
         ]
       },
       "notes": {

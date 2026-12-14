@@ -34,11 +34,13 @@ IMF_INDICATORS = {
     "NGDP_RPCH": "gdp_growth",
     "PCPIPCH": "cpi",
     "LUR": "unemp",
-    "GGR_NGDP": "rev_gdp",
-    "GGX_NGDP": "exp_gdp",
-    "GGXCNL_NGDP": "fiscal_bal",
-    "GGXONLB_NGDP": "primary_bal",
-    "GGXWDG_NGDP": "debt_gdp",
+    "GGR_G01_GDP_PT": "rev_gdp",
+    "G_X_G01_GDP_PT": "exp_gdp",
+    "GGXCNL_G01_GDP_PT": "fiscal_bal",
+    "GGXONLB_G01_GDP_PT": "primary_bal",
+    "G_XWDG_G01_GDP_PT": "debt_gdp",
+    "GGXWDN_G01_GDP_PT": "net_debt_gdp",
+    "GGCBP_G01_PGDP_PT": "capb_gdp",
     "BCA_NGDPD": "ca_gdp",
 }
 

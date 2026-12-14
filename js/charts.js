@@ -701,7 +701,7 @@
 
       el("rect", { x: bx, y: y + 4, width: bw, height: 15, rx: 3, fill, opacity: isHi ? 1 : 0.88 }, g);
 
-      const valStr = (signed ? signedFmt(it.value, dec, lang) : fmt(it.value, dec, lang)) + (unit ? ` ${unit}` : "");
+      const valStr = it.valLabel || ((signed ? signedFmt(it.value, dec, lang) : fmt(it.value, dec, lang)) + (unit ? ` ${unit}` : ""));
       const isPos = it.value >= 0;
       const rawTx = isPos ? bx + bw + 6 : bx - 6;
       const anchor = isPos ? "start" : "end";
