@@ -304,9 +304,11 @@
       cellNodes.push(d);
     });
     const highlight = (key) => cellNodes.forEach((n) => n.classList.toggle("dim", Boolean(key) && n.dataset.cat !== key));
+    const maxPct = Math.max(1, ...categories.map((cat) => waffleObj[cat.key] || 0));
     categories.forEach((cat) => {
       const pct = waffleObj[cat.key] || 0;
       const usdB = (totalExpUsd * pct) / 100;
+      const barW = Math.round((pct / maxPct) * 100);
       const item = document.createElement("div");
       item.className = "wl-item";
       const lbl = lang === "tr" ? cat.label_tr : cat.label_en;
@@ -318,7 +320,10 @@
             <span class="wl-sub">~${fmt(usdB, 0, lang)} ${lang === "tr" ? "mr USD" : "B USD"} · ${lang === "tr" ? "GSYH %" : "% GDP "}${fmt((expGdp * pct) / 100, 1, lang)}</span>
           </div>
         </div>
-        <span class="wl-pct">${lang === "tr" ? "%" + pct : pct + "%"}</span>
+        <div class="wl-right">
+          <span class="wl-bar-track"><span class="wl-bar-fill" style="width:${barW}%;background:${cat.color}"></span></span>
+          <span class="wl-pct">${lang === "tr" ? "%" + pct : pct + "%"}</span>
+        </div>
       `;
       item.addEventListener("mouseenter", () => highlight(cat.key));
       item.addEventListener("mouseleave", () => highlight(null));

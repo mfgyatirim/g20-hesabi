@@ -65,6 +65,31 @@
   const flag = (code, size = 18) => (window.flagSvg ? window.flagSvg(code, size) : code);
   const getCountry = (code) => DATA.countries.find((c) => c.code === code) || DATA.countries[0];
 
+  // Proper Turkish accusative vowel-harmony suffix for percentages (e.g. %32,6'sını, %44,6'sını, %40,0'ını, %38,1'ini)
+  function trPctAcc(val) {
+    const s = fmt(val, 1);
+    const last = s.slice(-1);
+    const sufMap = { "0": "'ını", "1": "'ini", "2": "'sini", "3": "'ünü", "4": "'ünü", "5": "'ini", "6": "'sını", "7": "'sini", "8": "'ini", "9": "'unu" };
+    return `%${s}${sufMap[last] || "'ını"}`;
+  }
+
+  // Enforce strict Turkish leading-% convention ("−%4,25", "+%17,1", "%126,8") across all rendered text nodes in TR mode
+  function normalizeTrPct(container) {
+    if (!container || state.lang !== "tr") return;
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentNode;
+      if (!p || p.nodeName === "SCRIPT" || p.nodeName === "STYLE" || p.nodeName === "PRE") continue;
+      const raw = node.nodeValue;
+      if (!raw || raw.indexOf("%") === -1) continue;
+      const fixed = raw
+        .replace(/([+\-\u2212]?)(\d+(?:[.,]\d+)?)\s*([–-])\s*(\d+(?:[.,]\d+)?)\s*%/g, "$1%$2$3$4")
+        .replace(/(^|[\s(:·/\[])([+\-\u2212]?)(\d+(?:[.,]\d+)?)\s*%/g, "$1$2%$3");
+      if (fixed !== raw) node.nodeValue = fixed;
+    }
+  }
+
   // 19 Sovereign G20 Statistics Helper (Strictly excludes EU-27 to prevent double-counting)
   function calcStat19(list, getter, mode) {
     const pairs = list.map((c) => ({ v: getter(c), w: c.latest.gdp_usd_b })).filter((p) => typeof p.v === "number" && !Number.isNaN(p.v));
@@ -248,6 +273,7 @@
       const cls = [onRowClick ? "clickable" : "", rowClass ? rowClass(r) : ""].filter(Boolean).join(" ");
       return `<tr class="${cls}" ${r.code ? `data-code="${r.code}"` : ""}>${cols.map((col, idx) => `<td class="${col.num ? "num" : ""} ${idx === 0 ? "sticky-col" : ""} ${col.cellClass ? col.cellClass(r) : ""}">${col.render(r)}</td>`).join("")}</tr>`;
     }).join("")}</tbody></table>`;
+    normalizeTrPct(wrapEl);
 
     wrapEl.querySelectorAll("th[data-skey]").forEach((th) => th.addEventListener("click", () => {
       const k = th.dataset.skey;
@@ -519,12 +545,12 @@
         <div class="hero-kicker">
           <span>${t("BİRİNCİL KAYNAKLI G20 KAMU MALİYESİ & PORTFÖY GÖZLEMEVİ", "PRIMARY-SOURCE G20 PUBLIC FINANCE & PM OBSERVATORY")}</span>
           <span>·</span>
-          <span>${t("IMF FM · FRED/BIS · OECD 2026 · 20 HAZİNE · 487/487 DENETİM", "IMF FM · FRED/BIS · OECD 2026 · 20 TREASURIES · 487/487 AUDITED")}</span>
+          <span>${t("IMF FM · FRED/BIS · OECD 2026 · 20 HAZİNE · 963/963 DENETİM", "IMF FM · FRED/BIS · OECD 2026 · 20 TREASURIES · 963/963 AUDITED")}</span>
         </div>
         <h1 class="editorial-h1">${t(`2026 yıl sonu tahminlerine göre 20 ekonominin ${slippedCount}'sında bütçe açığının başlangıç hedefini aşması bekleniyor; 19 ülke ${avgMode === "median" ? "medyan" : avgMode === "gdp" ? "GSYH ağırlıklı" : "ort."} borcu %${fmt(statDebt, 1)}`, `2026 projections point to budget overshoots in ${slippedCount} of 20 G20 economies; 19-nation ${avgMode === "median" ? "median" : avgMode === "gdp" ? "GDP-weighted" : "avg"} debt hits ${fmt(statDebt, 1)}%`)}</h1>
         <p class="hero-lead">${t("IMF Fiscal Monitor, FRED/BIS (REER 10Y Z-Skor, 2024-Q4 Eş Dönem Toplam Kredi, 2019–2025 BIS Faizleri), HMB/TCMB ve 20 ulusal hazineden canlı doğrulanmış kamu maliyesi, tahvil eğrisi, CDS adil değer (OLS) ve EM emsal platformu.", "Audited directly against IMF Fiscal Monitor, FRED/BIS (Oct 2026 Broad REER Z-Scores, same-period 2024-Q4 Total Credit, BIS historical rates), HMB/CBRT & 20 national Treasuries — uniting fiscal actuals with yield curves, OLS CDS fair value & EM peers.")}</p>
         <div class="meta-actions">
-          <span>${t("Denetim Sürümü", "Audit Build")}: <strong>v6 · ${t(DATA.meta.updated_label_tr, DATA.meta.updated_label_en)}</strong></span>
+          <span>${t("Denetim Sürümü", "Audit Build")}: <strong>v9 · ${t(DATA.meta.updated_label_tr, DATA.meta.updated_label_en)}</strong></span>
           <span>·</span>
           <button class="pill-btn red" id="btnGoActuals">${t("Bütçe, Gerçekleşme & Stres →", "Budgets, Actuals & Stress →")}</button>
           <button class="pill-btn teal" id="btnGoPortfolio">${t("Portföy Masası (Eğri · CDS · EM Emsal) →", "Portfolio Desk (Curves · CDS · EM Peers) →")}</button>
@@ -540,7 +566,7 @@
         <button type="button" class="story-card accent-red" id="story1">
           <div>
             <div class="story-kicker">${t("1 · FİNANSMAN & YENİDEN FİYATLAMA STRESİ", "1 · FINANCING & REPRICING STRESS")}</div>
-            <h3 class="story-title">${t("ABD net faizi $1 trilyonu aştı; Fed %4,00–4,25'e çıkarken 10Y–2Y eğrisi +15 bp'ye düzleşti", "US net interest tops $1T; Fed hiked to 4.00–4.25% as US 2s10s flattened to +15 bps")}</h3>
+            <h3 class="story-title">${t(`ABD net faizi $1 trilyonu aştı; Fed %4,00–4,25'e çıkarken 10Y–2Y eğrisi ${spreadBps(getCountry("USA")) >= 0 ? "+" : ""}${spreadBps(getCountry("USA"))} bp'ye düzleşti`, `US net interest tops $1T; Fed hiked to 4.00–4.25% as US 2s10s flattened to ${spreadBps(getCountry("USA")) >= 0 ? "+" : ""}${spreadBps(getCountry("USA"))} bps`)}</h3>
             <p class="story-body">${t("Brezilya (%31,8) ve ABD (%29,6) en yüksek tahmini GFN duvarında; Türkiye'de ort. vade 4,0 yıl ancak 12 ayda faizi yenilenecek iç borç oranı %67,7 (HMB Kas 26).", "Brazil (31.8%) & USA (29.6%) top estimated GFN rollover walls; Türkiye avg maturity is 4.0y with 67.7% 12M interest repricing (HMB Nov 26).")}</p>
           </div>
           <span class="story-cta">${t("Stres, GFN ve tahvil eğrisini aç →", "Open stress, GFN & curves →")}</span>
@@ -549,7 +575,7 @@
         <button type="button" class="story-card" id="story2">
           <div>
             <div class="story-kicker">${t("2 · CDS ADİL DEĞER & BRÜT VS NET BORÇ", "2 · CDS FAIR VALUE & GROSS VS NET DEBT")}</div>
-            <h3 class="story-title">${t("25 ülkeli OLS CDS modeli (R²=0,885): Fransa (+44bp), Polonya (+43bp) ve Brezilya (+24bp) primli", "25-country OLS CDS model (R²=0.885): France (+44bp), Poland (+43bp) & Brazil (+24bp) screen cheap")}</h3>
+            <h3 class="story-title">${t("25 ülkeli OLS CDS modeli (R²=0,885): Fransa (+44 bp), Polonya (+43 bp) ve Brezilya (+24 bp) primli", "25-country OLS CDS model (R²=0.885): France (+44 bp), Poland (+43 bp) & Brazil (+24 bp) screen cheap")}</h3>
             <p class="story-body">${t("Türkiye 282 bp piyasa CDS'i ile 299 bp model adil değerine yakın (−17 bp); net borçta Kanada (%9,3), G. Kore (%7,0) ve Türkiye (%13,8 HMB) öne çıkıyor.", "Türkiye trades near model fair value (282 vs 299 bp, −17 bp); net debt buffers stand out in Canada (9.3%), Korea (7.0%) & Türkiye (13.8% HMB).")}</p>
           </div>
           <span class="story-cta">${t("CDS Adil Değer & Portföy Masasını aç →", "Open CDS Fair Value & PM Desk →")}</span>
@@ -846,7 +872,7 @@
       <div class="grid-4">
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("2025 Kesinleşen (IMF FM)", "2025 Final Actual")} ${infoBadge("budget_dev")}</span></div><div class="lead-tile-val" style="color:var(--red)">${signedFmt(avg25Act, 2)}%</div><div class="lead-tile-foot">${t("İlk hedef:", "Initial plan:")} <strong>${signedFmt(avg25Bud, 2)}%</strong> (${signedFmt(avg25Act - avg25Bud, 2)} p)</div></div>
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("2026 Hedef vs 2026T Patika", "2026 Plan vs 2026E Track")} ${infoBadge("y2026t")}</span></div><div class="lead-tile-val" style="color:${avgDev26 < 0 ? "var(--red)" : "var(--green)"}">${signedFmt(avgDev26, 2)} <span style="font-size:.92rem">${t("puan", "pp")}</span></div><div class="lead-tile-foot">${signedFmt(avg26Bud, 1)}% → <strong>${signedFmt(avg26Est, 1)}%</strong></div></div>
-        <div class="lead-tile"><div class="lead-tile-top"><span>${t("Tahmini GFN Duvarı (≥%20)", "Est. GFN Wall (≥20%)")} ${infoBadge("gfn", true)}</span></div><div class="lead-tile-val" style="color:var(--red)">${highGfnCount} <span style="font-size:.95rem;color:var(--muted)">/ 20</span></div><div class="lead-tile-foot">${t("Borç/Vade yaklaşımı: BRA (%31,8), USA (%29,6), CHN (%23,4), JPN (%23,1)", "Debt/Maturity proxy: BRA (31.8%), USA (29.6%), CHN (23.4%), JPN (23.1%)")}</div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("Tahmini GFN Duvarı (≥%20)", "Est. GFN Wall (≥20%)")} ${infoBadge("gfn", true)}</span></div><div class="lead-tile-val" style="color:var(--red)">${highGfnCount} <span style="font-size:.95rem;color:var(--muted)">/ 20</span></div><div class="lead-tile-foot">${t('Borç/Vade yaklaşımı: <span style="white-space:nowrap">BRA (%31,8)</span>, <span style="white-space:nowrap">USA (%29,6)</span>, <span style="white-space:nowrap">CHN (%23,4)</span>, <span style="white-space:nowrap">JPN (%23,1)</span>', 'Debt/Maturity proxy: <span style="white-space:nowrap">BRA (31.8%)</span>, <span style="white-space:nowrap">USA (29.6%)</span>, <span style="white-space:nowrap">CHN (23.4%)</span>, <span style="white-space:nowrap">JPN (23.1%)</span>')}</div></div>
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("Mali Uyum Gerekenler", "Tightening Needed")} ${infoBadge("fiscal_gap", true)}</span></div><div class="lead-tile-val" style="color:var(--amber)">${tighteningNeeded} <span style="font-size:.95rem;color:var(--muted)">/ 20</span></div><div class="lead-tile-foot">${t("Borcu sabitlemek için pb* altında kalan ekonomiler", "Economies running below debt-stabilizing pb*")}</div></div>
       </div>
 
@@ -1437,7 +1463,7 @@
     root.innerHTML = `
       <section class="hero-head">
         <div class="hero-kicker">
-          <span>${t("KURUMSAL PORTFÖY YÖNETİCİSİ MASASI · v8 TAM PAKET", "INSTITUTIONAL PORTFOLIO MANAGER WORKSTATION · v8 FULL SUITE")}</span>
+          <span>${t("KURUMSAL PORTFÖY YÖNETİCİSİ MASASI · v9 TAM PAKET", "INSTITUTIONAL PORTFOLIO MANAGER WORKSTATION · v9 FULL SUITE")}</span>
           <span>·</span>
           <span>${t("GETİRİ EĞRİSİ · CDS-NOT · G4 LİKİDİTE · PETROL/DXY · 10Y İTFA DUVARI · POZİSYONLANMA", "YIELD CURVES · CDS-IMPLIED · G4 LIQUIDITY · OIL/DXY · 10Y MATURITY WALL · POSITIONING")}</span>
         </div>
@@ -2480,7 +2506,7 @@
 
     const headlineTr = L.fiscal_bal >= 0
       ? `${c.name.tr} 2026'da +%${fmt(L.fiscal_bal, 1)} bütçe fazlası veriyor; brüt borç %${fmt(L.debt_gdp, 1)}, S&P notu ${sov.sp}`
-      : `${c.name.tr} 2026'da GSYH'sinin %${fmt(L.exp_gdp, 1)}'ini harcıyor; bütçe dengesi ${signedFmt(L.fiscal_bal, 1)}%, brüt borç %${fmt(L.debt_gdp, 1)}`;
+      : `${c.name.tr} 2026'da GSYH'sinin ${trPctAcc(L.exp_gdp)} harcıyor; bütçe dengesi ${signedFmt(L.fiscal_bal, 1)}%, brüt borç %${fmt(L.debt_gdp, 1)}`;
     const headlineEn = L.fiscal_bal >= 0
       ? `${c.name.en} posts a +${fmt(L.fiscal_bal, 1)}% fiscal surplus in 2026; gross debt ${fmt(L.debt_gdp, 1)}%, S&P ${sov.sp}`
       : `${c.name.en} spends ${fmt(L.exp_gdp, 1)}% of GDP in 2026; fiscal balance ${signedFmt(L.fiscal_bal, 1)}%, gross debt ${fmt(L.debt_gdp, 1)}%`;
@@ -2630,7 +2656,7 @@
           </div>
         </div>
         ${fa.scope_note_tr ? `<div class="scope-note-pill" style="margin-bottom:8px"><strong>${t("Kapsam Ayrımı:", "Scope Distinction:")}</strong> ${t(fa.scope_note_tr, fa.scope_note_en)}</div>` : ""}
-        <p style="margin:0;font-size:.84rem;color:var(--ink-2)"><strong>${t("Resmî Gerçekleşme Özeti:", "Official Execution Summary:")}</strong> ${t(ytd.note_tr, ytd.note_en)}</p>
+        <p class="actual-summary"><strong>${t("Resmî Gerçekleşme Özeti:", "Official Execution Summary:")}</strong> ${t(ytd.note_tr, ytd.note_en)}</p>
       </section>
 
       <!-- Core Public Finance Health Strip -->
@@ -2640,7 +2666,7 @@
           <div class="lead-tile"><div class="lead-tile-top"><span>${t("Yapısal (CAPB)", "CAPB")} ${infoBadge("capb")}</span></div><div class="lead-tile-val" style="font-size:1.22rem;color:${L.capb_gdp !== null && L.capb_gdp < -2 ? "var(--red)" : "var(--teal)"}">${L.capb_gdp !== null ? signedFmt(L.capb_gdp, 1) + "%" : "—"}</div><div class="lead-tile-foot">2025: <strong>${L.capb_2025 !== null ? signedFmt(L.capb_2025, 1) + "%" : "—"}</strong> · ${t("Dürtü:", "Imp:")} ${signedFmt(c.pm.fiscal_impulse_2026, 2)}p</div></div>
           <div class="lead-tile"><div class="lead-tile-top"><span>${t("Vergi / GSYH", "Tax / GDP")} ${infoBadge("tax_gdp")}</span></div><div class="lead-tile-val" style="font-size:1.22rem">%${fmt(L.tax_gdp, 1)}</div><div class="lead-tile-foot">${t("Sıra:", "Rank:")} <span class="rank-pill">${rTaxHigh}</span> · ${L.tax_src.split(" ")[0]}</div></div>
           <div class="lead-tile"><div class="lead-tile-top"><span>${t("Tahmini GFN*", "Est. GFN*")} ${infoBadge("gfn", true)}</span></div><div class="lead-tile-val" style="font-size:1.22rem;color:${L.gfn_gdp >= 20 ? "var(--red)" : "var(--ink)"}">%${fmt(L.gfn_gdp, 1)}</div><div class="lead-tile-foot">${t("Vade:", "Mat:")} ${fmt(sov.avg_maturity_yr, 1)}y · 12A %${fmt(c.stress.repricing_12m_pct, 0)}</div></div>
-          <div class="lead-tile"><div class="lead-tile-top"><span>pb − pb* ${infoBadge("fiscal_gap", true)}</span></div><div class="lead-tile-val" style="font-size:1.22rem;color:${L.fiscal_gap_pp < -0.5 ? "var(--red)" : "var(--green)"}">${signedFmt(L.fiscal_gap_pp, 1)} <span style="font-size:.82rem">p</span></div><div class="lead-tile-foot">pb* ${signedFmt(L.pb_star, 1)}% · r_eff−g ${signedFmt(rg, 1)}p · 10Y−g ${signedFmt(r10yMinusG(c), 1)}p</div></div>
+          <div class="lead-tile"><div class="lead-tile-top"><span>${t("Mali Uyum (pb−pb*)", "Fiscal Gap (pb−pb*)")} ${infoBadge("fiscal_gap", true)}</span></div><div class="lead-tile-val" style="font-size:1.22rem;color:${L.fiscal_gap_pp < -0.5 ? "var(--red)" : "var(--green)"}">${signedFmt(L.fiscal_gap_pp, 1)} <span style="font-size:.82rem">p</span></div><div class="lead-tile-foot">${t("Denge:", "Stab:")} ${signedFmt(L.pb_star, 1)}% · ${t("Ef. r−g:", "Eff r−g:")} ${signedFmt(rg, 1)}p · 10Y−g: ${signedFmt(r10yMinusG(c), 1)}p</div></div>
           <div class="lead-tile"><div class="lead-tile-top"><span>${t("Savunma", "Defense")} ${infoBadge("defense_nato")}</span></div><div class="lead-tile-val" style="font-size:1.22rem">%${fmt(L.defense_gdp, 2)}</div><div class="lead-tile-foot">~$${fmt(L.defense_usd_b, 0)} mr · ${L.defense_src}</div></div>
         </div>
       </section>
@@ -2654,13 +2680,32 @@
           </div>
         </div>
         <div class="hero-split">
-          <div><div class="waffle-grid" id="waffleGrid"></div><p style="font-size:.73rem;color:var(--muted);margin:10px 0 0">${t("Her kare toplam harcamanın %1'ini gösterir. Vurgulamak için satırların üzerine gelin.", "Each square equals 1% of public outlays. Hover legend items to highlight.")}</p></div>
+          <div><div class="waffle-grid" id="waffleGrid"></div><p style="font-size:.75rem;color:var(--muted);margin:10px 0 0;line-height:1.45">${t("Her kare toplam harcamanın %1'ini gösterir. Vurgulamak için satırların üzerine gelin.", "Each square equals 1% of public outlays. Hover legend items to highlight.")}</p></div>
           <div class="waffle-legend" id="waffleLegend"></div>
           <div class="kpi-stack">
-            <div class="kpi-block"><div class="kpi-lbl">${t("Nominal GSYH & Kişi Başı", "Nominal GDP & Per Capita")}</div><div class="kpi-val">$${fmt(L.gdp_usd_b, 0)} ${t("mr", "B")}</div><div class="kpi-note">${t("Kişi başı:", "Per capita:")} <strong>$${fmt(pc, 0)}</strong> · ${t("Nüfus:", "Pop:")} ${fmt(c.pop_m, 1)} mn${L.ppp_world_share ? ` · PPP: %${fmt(L.ppp_world_share, 1)}` : ""}</div></div>
-            <div class="kpi-block"><div class="kpi-lbl">${t("Para Politikası & Efektif Fonlama", "Monetary Policy & Effective Funding")} ${infoBadge("effective_funding")}</div><div class="kpi-val">%${fmt(effRate(c), 2)} <span style="font-size:.86rem;color:${realRateExAnte(c) >= 0 ? "var(--teal)" : "var(--red)"}">(${t("Ex-Ante", "Ex-Ante")} ${signedFmt(realRateExAnte(c), 1)}% · Ex-Post ${signedFmt(rr, 1)}%)</span></div><div class="kpi-note">${t(c.monetary.last_move_tr, c.monetary.last_move_en)} · ${t("12A Bekl.", "12M Exp.")}: %${fmt(L.cpi_exp_12m, 2)} (${t(L.cpi_exp_src_tr, L.cpi_exp_src_en)})</div></div>
-            <div class="kpi-block"><div class="kpi-lbl">${t("Tahvil Eğrisi & Dış Tamponlar", "Yield Curve & FX Buffers")}</div><div class="kpi-val">10Y %${fmt(L.y10, 2)} <span style="font-size:.86rem;color:${sp < 0 ? "var(--red)" : "var(--teal)"}">(${sp >= 0 ? "+" : ""}${sp} bp)</span></div><div class="kpi-note">${t("Rezerv (WB/MB):", "Reserves:")} <strong>$${fmt(L.reserves_b, 1)} mr</strong> · ${t("Cari:", "CA:")} ${signedFmt(L.ca_gdp, 1)}%</div></div>
-            <div class="kpi-block"><div class="kpi-lbl">${t("Öncü Döngü & Aktif Mali Kural", "Leading Cycle & Fiscal Rule")}</div><div class="kpi-val" style="font-size:1.05rem">CLI ${fmt(L.cli, 1)} · PMI ${fmt(L.pmi, 1)} <span style="font-size:.85rem;color:${lScore >= 0 ? "var(--teal)" : "var(--red)"}">(${lScore >= 0 ? "+" : ""}${lScore})</span></div><div class="kpi-note">${t(sov.fiscal_rule_tr, sov.fiscal_rule_en)}</div></div>
+            <div class="kpi-block">
+              <div class="kpi-lbl">${t("Nominal GSYH & Kişi Başı", "Nominal GDP & Per Capita")}</div>
+              <div class="kpi-val">$${fmt(L.gdp_usd_b, 0)} ${t("mr", "B")}</div>
+              <div class="kpi-note">${t("Kişi başı:", "Per capita:")} <strong>$${fmt(pc, 0)}</strong> · ${t("Nüfus:", "Pop:")} ${fmt(c.pop_m, 1)} mn${L.ppp_world_share ? ` · PPP: %${fmt(L.ppp_world_share, 1)}` : ""}</div>
+            </div>
+            <div class="kpi-block">
+              <div class="kpi-lbl">${t("Para Politikası & Efektif Fonlama", "Monetary Policy & Effective Funding")} ${infoBadge("effective_funding")}</div>
+              <div class="kpi-val">%${fmt(effRate(c), 2)}</div>
+              <div class="kpi-sub-pill" style="color:${realRateExAnte(c) >= 0 ? "var(--teal)" : "var(--red)"}">${t("Ex-Ante Reel", "Ex-Ante Real")}: ${signedFmt(realRateExAnte(c), 1)}% · Ex-Post: ${signedFmt(rr, 1)}%</div>
+              <div class="kpi-note">${t(c.monetary.last_move_tr, c.monetary.last_move_en)} · ${t("12A Bekl.", "12M Exp.")}: %${fmt(L.cpi_exp_12m, 2)} (${t(L.cpi_exp_src_tr, L.cpi_exp_src_en)})</div>
+            </div>
+            <div class="kpi-block">
+              <div class="kpi-lbl">${t("Tahvil Eğrisi & Dış Tamponlar", "Yield Curve & FX Buffers")}</div>
+              <div class="kpi-val">10Y %${fmt(L.y10, 2)}</div>
+              <div class="kpi-sub-pill" style="color:${sp < 0 ? "var(--red)" : "var(--teal)"}">10Y−2Y: ${sp >= 0 ? "+" : ""}${sp} bp</div>
+              <div class="kpi-note">${t("Rezerv (WB/MB):", "Reserves:")} <strong>$${fmt(L.reserves_b, 1)} mr</strong> · ${t("Cari:", "CA:")} ${signedFmt(L.ca_gdp, 1)}%</div>
+            </div>
+            <div class="kpi-block">
+              <div class="kpi-lbl">${t("Öncü Döngü & Aktif Mali Kural", "Leading Cycle & Fiscal Rule")}</div>
+              <div class="kpi-val" style="font-size:1.18rem">CLI ${fmt(L.cli, 1)} · PMI ${fmt(L.pmi, 1)}</div>
+              <div class="kpi-sub-pill" style="color:${lScore >= 0 ? "var(--teal)" : "var(--red)"}">${t("Döngü Skoru:", "Cycle Score:")} ${lScore >= 0 ? "+" : ""}${lScore}</div>
+              <div class="kpi-note">${t(sov.fiscal_rule_tr, sov.fiscal_rule_en)}</div>
+            </div>
           </div>
         </div>
       </section>
@@ -3019,11 +3064,11 @@
           </div>
         </div>
         <div class="table-wrap">
-          <table class="g20-table" id="provTable">
+          <table class="g20-table wrap-table" id="provTable">
             <thead>
               <tr>
                 <th class="sticky-col">${t("Veri Katmanı / Gösterge", "Data Layer / Indicator")}</th>
-                <th>${t("Veri Dönemi (As-Of)", "Data Vintage (As-Of)")}</th>
+                <th>${t("Veri Dönemi (Güncellik)", "Data Vintage (As-Of)")}</th>
                 <th>${t("Birincil Kaynak", "Primary Source")}</th>
                 <th>${t("Tür", "Type")}</th>
                 <th>${t("Sıklık", "Freq.")}</th>
@@ -3384,6 +3429,7 @@
     else if (state.view === "dongu") renderCycleView(root);
     else if (state.view === "kiyasla") renderCompareView(root);
     else if (state.view === "yontem") renderMethodView(root);
+    normalizeTrPct(root);
     attachExpandButtons(root);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
