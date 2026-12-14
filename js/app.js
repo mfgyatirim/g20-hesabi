@@ -1523,10 +1523,10 @@
       });
       fxSvg = C.renderScatter2D(document.getElementById("pmFxHost"), fxItems, {
         minX: 70, maxX: 122,
-        minY: isEA ? -2.5 : -3.8, maxY: isEA ? 13.0 : 9.8,
+        minY: isEA ? -2.5 : -3.8, maxY: isEA ? 14.8 : 10.6,
         pivotX: 100, pivotY: 1.5,
         xTicks: [75, 85, 95, 100, 105, 115, 120],
-        yTicks: isEA ? [-2, 0, 1.5, 4, 6, 8, 10, 12] : [-3, -1, 0, 1.5, 4, 6, 8],
+        yTicks: isEA ? [-2, 0, 1.5, 4, 6, 8, 10, 12, 14] : [-3, -1, 0, 1.5, 4, 6, 8, 10],
         xFmt: (v) => String(v), yFmt: (v) => signedFmt(v, 0) + "%",
         xLabel: t("BIS Reel Efektif Döviz Kuru (REER · <100 Ucuz Kur, >100 Değerli Kur)", "BIS Real Effective Exchange Rate (REER · <100 Cheap, >100 Rich)"),
         yLabel: isEA ? t("Ex-Ante Reel Faiz — Efektif Fonlama / 12A Beklenen TÜFE (%)", "Ex-Ante Real Rate — Effective Funding / 12M Expected CPI (%)") : t("Ex-Post Reel Faiz — Efektif Fonlama / Gerçekleşen TÜFE (%)", "Ex-Post Real Rate — Effective Funding / Realized CPI (%)"),
