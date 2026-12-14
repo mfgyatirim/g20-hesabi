@@ -842,17 +842,17 @@
     return svg;
   }
 
-  /* ---------- 8. DEBT SUSTAINABILITY SCATTER MATRIX (r - g vs PRIMARY BALANCE) ---------- */
+  /* ---------- 8. DEBT SUSTAINABILITY SCATTER MATRIX (r_eff - g vs PRIMARY BALANCE) ---------- */
   function renderDebtMatrix(container, countries, lang, onSelect) {
     container.innerHTML = "";
-    const W = 820, H = 400;
-    const pad = { top: 30, right: 30, bottom: 46, left: 60 };
+    const W = 820, H = 410;
+    const pad = { top: 32, right: 30, bottom: 48, left: 60 };
     const cw = W - pad.left - pad.right;
     const ch = H - pad.top - pad.bottom;
 
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
-    const minX = -6, maxX = 11;   // r - g_nom (clamped nicely, extreme outliers noted)
-    const minY = -7.5, maxY = 3.0; // primary balance % GDP
+    const minX = -15.5, maxX = 5.5;   // r_eff - g_nom (stock cost driving pb*)
+    const minY = -7.5, maxY = 3.0;    // primary balance % GDP
     const xOf = (v) => pad.left + ((Math.min(maxX, Math.max(minX, v)) - minX) / (maxX - minX)) * cw;
     const yOf = (v) => pad.top + ((maxY - Math.min(maxY, Math.max(minY, v))) / (maxY - minY)) * ch;
 
@@ -870,12 +870,12 @@
     el("line", { x1: x0, y1: pad.top, x2: x0, y2: H - pad.bottom, stroke: muted, "stroke-dasharray": "5,4", "stroke-width": 1.2 }, svg);
     el("line", { x1: pad.left, y1: y0, x2: W - pad.right, y2: y0, stroke: muted, "stroke-dasharray": "5,4", "stroke-width": 1.2 }, svg);
 
-    const z1 = el("text", { x: pad.left + 10, y: pad.top + 17, fill: "#0f766e", "font-size": 10, "font-weight": 700 }, svg);
-    z1.textContent = lang === "tr" ? "GÜVENLİ ALAN (r < g & Faiz Dışı Fazla)" : "FAVORABLE (r < g & Primary Surplus)";
-    const z2 = el("text", { x: W - pad.right - 10, y: H - pad.bottom - 10, "text-anchor": "end", fill: "#c8102e", "font-size": 10, "font-weight": 700 }, svg);
-    z2.textContent = lang === "tr" ? "BORÇ KARTOPU BÖLGESİ (r > g & Faiz Dışı Açık)" : "DEBT SNOWBALL ZONE (r > g & Primary Deficit)";
+    const z1 = el("text", { x: pad.left + 10, y: pad.top + 17, fill: isDark ? "#34d399" : "#0f766e", "font-size": 10, "font-weight": 700 }, svg);
+    z1.textContent = lang === "tr" ? "GÜVENLİ ALAN (r_eff < g & Faiz Dışı Fazla)" : "FAVORABLE (r_eff < g & Primary Surplus)";
+    const z2 = el("text", { x: W - pad.right - 10, y: H - pad.bottom - 10, "text-anchor": "end", fill: isDark ? "#f87171" : "#c8102e", "font-size": 10, "font-weight": 700 }, svg);
+    z2.textContent = lang === "tr" ? "BORÇ KARTOPU BÖLGESİ (r_eff > g & Faiz Dışı Açık)" : "DEBT SNOWBALL ZONE (r_eff > g & Primary Deficit)";
 
-    [-5, -2.5, 0, 2.5, 5, 7.5, 10].forEach((xv) => {
+    [-15, -12, -9, -6, -3, 0, 2.5, 5].forEach((xv) => {
       const t = el("text", { x: xOf(xv), y: H - pad.bottom + 15, "text-anchor": "middle", fill: muted, "font-size": 10 }, svg);
       t.textContent = signedFmt(xv, 1, lang);
     });
@@ -883,37 +883,45 @@
       const t = el("text", { x: pad.left - 8, y: yOf(yv) + 3.5, "text-anchor": "end", fill: muted, "font-size": 10 }, svg);
       t.textContent = signedFmt(yv, 0, lang) + "%";
     });
-    const xl = el("text", { x: pad.left + cw / 2, y: H - 7, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700 }, svg);
-    xl.textContent = lang === "tr" ? "10Y Faiz − Nominal Büyüme Farkı (r − g_nom, puan)" : "10Y Yield − Nominal GDP Growth (r − g_nom, pp)";
+    const xl = el("text", { x: pad.left + cw / 2, y: H - 7, "text-anchor": "middle", fill: ink, "font-size": 10.6, "font-weight": 700 }, svg);
+    xl.textContent = lang === "tr" ? "Efektif Borç Maliyeti − Nominal Büyüme (r_eff − g_nom, puan · pb* ile birebir uyumlu)" : "Effective Debt Interest − Nominal GDP Growth (r_eff − g_nom, pp · exact pb* driver)";
     const yl = el("text", { x: 16, y: pad.top + ch / 2, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700, transform: `rotate(-90 16 ${pad.top + ch / 2})` }, svg);
     yl.textContent = lang === "tr" ? "Faiz Dışı Denge (% GSYH)" : "Primary Balance (% GDP)";
 
     const pts = countries.map((c) => {
-      const gNom = ((1 + c.latest.gdp_growth / 100) * (1 + c.latest.cpi / 100) - 1) * 100;
-      const rg = +(c.latest.y10 - gNom).toFixed(1);
-      const bx = xOf(rg);
+      const gNom = c.latest.g_nom !== undefined ? c.latest.g_nom : +(((1 + c.latest.gdp_growth / 100) * (1 + c.latest.cpi / 100) - 1) * 100).toFixed(1);
+      const rgEff = c.latest.r_eff_minus_g !== undefined ? c.latest.r_eff_minus_g : +(c.latest.r_eff - gNom).toFixed(1);
+      const rg10y = c.latest.r_10y_minus_g !== undefined ? c.latest.r_10y_minus_g : +(c.latest.y10 - gNom).toFixed(1);
+      const clampedLeft = rgEff < minX;
+      const clampedRight = rgEff > maxX;
+      const bx = clampedLeft ? pad.left + 16 : clampedRight ? W - pad.right - 16 : xOf(rgEff);
       const by = yOf(c.latest.primary_bal);
       const r = Math.max(6, Math.min(18, 4.5 + Math.sqrt(c.latest.debt_gdp / 1.2)));
-      const col = rg > 0 && c.latest.primary_bal < 0 ? "#c8102e" : (rg <= 0 && c.latest.primary_bal >= 0 ? "#0f766e" : "#b45309");
-      return { c, rg, gNom: +gNom.toFixed(1), bx, by, r, col };
+      const col = rgEff > 0 && c.latest.primary_bal < 0 ? "#c8102e" : (rgEff <= 0 && c.latest.primary_bal >= 0 ? "#0f766e" : "#d97706");
+      return { c, rgEff, rg10y, gNom, bx, by, r, col, clamped: clampedLeft || clampedRight, clampedLeft, clampedRight };
     }).sort((a, b) => b.r - a.r);
 
-    pts.forEach(({ c, rg, gNom, bx, by, r, col }) => {
-      const circ = el("circle", { cx: bx, cy: by, r, fill: col, "fill-opacity": 0.72, stroke: surface, "stroke-width": 1.5, style: "cursor:pointer" }, svg);
+    pts.forEach(({ c, rgEff, rg10y, gNom, bx, by, r, col, clamped }) => {
+      const circ = el("circle", { cx: bx, cy: by, r, fill: col, "fill-opacity": 0.72, stroke: clamped ? "#f59e0b" : surface, "stroke-width": clamped ? 2.1 : 1.5, style: "cursor:pointer" }, svg);
       circ.addEventListener("pointermove", (e) => {
-        showTip(e, `<strong>${c.name[lang]} (${c.code})</strong><br>r − g_nom: <b>${signedFmt(rg, 1, lang)} p</b> (10Y %${fmt(c.latest.y10, 2, lang)} vs g_nom %${fmt(gNom, 1, lang)})<br>${lang === "tr" ? "Faiz dışı denge" : "Primary bal"}: <b>${signedFmt(c.latest.primary_bal, 1, lang)}%</b> · ${lang === "tr" ? "Borç" : "Debt"}: %${fmt(c.latest.debt_gdp, 1, lang)}`);
+        showTip(e,
+          `<strong>${c.name[lang]} (${c.code})</strong><br>` +
+          `r_eff − g (${lang === "tr" ? "stok maliyeti" : "stock cost"}): <b>${signedFmt(rgEff, 1, lang)} p</b> (r_eff %${fmt(c.latest.r_eff, 1, lang)} vs g %${fmt(gNom, 1, lang)})<br>` +
+          `r_10Y − g (${lang === "tr" ? "marjinal piyasa" : "marginal 10Y"}): <b>${signedFmt(rg10y, 1, lang)} p</b> (10Y %${fmt(c.latest.y10, 2, lang)})<br>` +
+          `${lang === "tr" ? "Faiz dışı / pb*" : "Primary / pb*"}: <b>${signedFmt(c.latest.primary_bal, 1, lang)}%</b> / <b>${signedFmt(c.latest.pb_star, 1, lang)}%</b>`
+        );
       });
       circ.addEventListener("pointerleave", hideTip);
       circ.addEventListener("click", () => onSelect(c.code));
     });
 
     const nodes = pts.map((p, idx) => {
-      // Fan densely clustered central economies cleanly left/right so pills never stack over circles
-      const xBias = p.c.code === "IDN" ? -34 : p.c.code === "JPN" ? -28 : p.c.code === "AUS" ? -32 : p.c.code === "EUN" ? -34 : p.c.code === "DEU" ? -34 : p.c.code === "CAN" ? 30 : 0;
-      const yBias = p.c.code === "JPN" ? -16 : p.c.code === "IDN" ? -6 : p.c.code === "AUS" ? 6 : p.c.code === "DEU" ? 14 : -p.r - 12;
-      return { ...p, x: p.bx + xBias, y: p.by + yBias, ax: p.bx + xBias, ay: p.by + yBias, w: 40, h: 19 };
+      const angle = ((idx * 137.5) % 360) * (Math.PI / 180);
+      const sx = p.bx + Math.cos(angle) * (p.r + 12) * 0.7;
+      const sy = p.by - p.r - 12;
+      return { ...p, x: sx, y: sy, ax: p.bx, ay: sy, w: p.clamped ? 44 : 38, h: 18 };
     });
-    resolveLabelCollisions(nodes, { minX: pad.left + 8, maxX: W - pad.right - 8, minY: pad.top + 24, maxY: H - pad.bottom - 22 }, 55);
+    resolveLabelCollisions(nodes, { minX: pad.left + 8, maxX: W - pad.right - 8, minY: pad.top + 26, maxY: H - pad.bottom - 24 }, 65);
     nodes.forEach((n) => {
       if (Math.hypot(n.x - n.bx, n.y - n.by) > n.r + 7) {
         el("line", { x1: n.bx, y1: n.by, x2: n.x, y2: n.y, stroke: n.col, "stroke-width": 0.85, opacity: 0.65 }, svg);
@@ -924,14 +932,18 @@
         fill: surface, "fill-opacity": 0.93, stroke: n.c.code === "TUR" ? "#c8102e" : n.col, "stroke-width": n.c.code === "TUR" ? 1.4 : 0.9
       }, g);
       const t = el("text", { x: n.x, y: n.y + 3.4, "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700 }, g);
-      t.textContent = n.c.code;
+      t.textContent = n.clampedLeft ? `←${n.c.code}` : n.clampedRight ? `${n.c.code}→` : n.c.code;
+      g.addEventListener("pointermove", (e) => {
+        showTip(e, `<strong>${n.c.name[lang]} (${n.c.code})</strong><br>r_eff − g: <b>${signedFmt(n.rgEff, 1, lang)} p</b> · r_10Y − g: <b>${signedFmt(n.rg10y, 1, lang)} p</b><br>pb: <b>${signedFmt(n.c.latest.primary_bal, 1, lang)}%</b> · pb*: <b>${signedFmt(n.c.latest.pb_star, 1, lang)}%</b>`);
+      });
+      g.addEventListener("pointerleave", hideTip);
       g.addEventListener("click", () => onSelect(n.c.code));
     });
 
     return svg;
   }
 
-  /* ---------- 8B. 3-LAYER STACKED HORIZONTAL TOTAL ECONOMY DEBT (PUBLIC + HOUSEHOLD + CORP) ---------- */
+  /* ---------- 8B. 3-LAYER STACKED HORIZONTAL TOTAL ECONOMY DEBT (2024-Q4 SAME-PERIOD) ---------- */
   function renderStackedTotalDebt(container, countries, lang, onSelect) {
     container.innerHTML = "";
     const sorted = [...countries].sort((a, b) => b.pm.total_econ_debt_gdp - a.pm.total_econ_debt_gdp);
@@ -967,7 +979,7 @@
     sorted.forEach((c, idx) => {
       const y = topPad + idx * rowH;
       const isHi = c.code === "TUR";
-      const pub = c.latest.debt_gdp;
+      const pub = c.pm.pub_debt_2024 !== undefined ? c.pm.pub_debt_2024 : c.latest.debt_gdp;
       const hh = c.pm.hh_debt_gdp;
       const corp = c.pm.corp_debt_gdp;
       const tot = c.pm.total_econ_debt_gdp;
@@ -1009,10 +1021,10 @@
 
       g.addEventListener("pointermove", (e) => {
         showTip(e,
-          `<strong>${c.name[lang]} (${c.code}) — ${lang === "tr" ? "Toplam" : "Total"}: %${fmt(tot, 1, lang)}</strong><br>` +
-          `<span style="color:#f87171">●</span> ${lang === "tr" ? "Kamu Borcu (IMF)" : "Public Debt (IMF)"}: <b>%${fmt(pub, 1, lang)}</b><br>` +
-          `<span style="color:#60a5fa">●</span> ${lang === "tr" ? "Hanehalkı (BIS)" : "Household (BIS)"}: <b>%${fmt(hh, 1, lang)}</b><br>` +
-          `<span style="color:#fbbf24">●</span> ${lang === "tr" ? "Reel Sektör / Şirket (BIS)" : "Non-Fin. Corp. (BIS)"}: <b>%${fmt(corp, 1, lang)}</b>`
+          `<strong>${c.name[lang]} (${c.code}) — 2024-Q4 ${lang === "tr" ? "Eş Dönem Toplam" : "Same-Period Total"}: %${fmt(tot, 1, lang)}</strong><br>` +
+          `<span style="color:#f87171">●</span> ${lang === "tr" ? "Kamu Borcu (IMF 2024)" : "Public Debt (IMF 2024)"}: <b>%${fmt(pub, 1, lang)}</b> <span style="opacity:.75">(2026T: %${fmt(c.latest.debt_gdp, 1, lang)})</span><br>` +
+          `<span style="color:#60a5fa">●</span> ${lang === "tr" ? "Hanehalkı (BIS 2024-Q4)" : "Household (BIS 2024-Q4)"}: <b>%${fmt(hh, 1, lang)}</b><br>` +
+          `<span style="color:#fbbf24">●</span> ${lang === "tr" ? "Reel Sektör / Şirket (BIS 2024-Q4)" : "Non-Fin. Corp. (BIS 2024-Q4)"}: <b>%${fmt(corp, 1, lang)}</b>`
         );
       });
       g.addEventListener("pointerleave", hideTip);
@@ -1140,6 +1152,281 @@
     return svg;
   }
 
+  /* ---------- 8D. 4-QUADRANT FISCAL-MONETARY POLICY TRAIL MATRIX (2025 -> 2026 ARROWS) ---------- */
+  function renderTrailMatrix(container, items, cfg) {
+    // items: [{ code, name, x25, y25, x26, y26, color, r, highlight, tipHtml }]
+    const {
+      minX = -2.6, maxX = 2.6, minY = -3.0, maxY = 3.0,
+      xTicks = [-2.5, -1.5, -0.5, 0, 0.5, 1.5, 2.5],
+      yTicks = [-3, -2, -1, 0, 1, 2, 3],
+      xLabel, yLabel, quads = [], height = 435, lang = "tr", onSelect = null
+    } = cfg;
+    container.innerHTML = "";
+    const W = 820, H = height;
+    const pad = { top: 34, right: 30, bottom: 50, left: 60 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const defs = el("defs", {}, svg);
+    const arrowId = "trailArr_" + Math.random().toString(36).slice(2, 7);
+    const mkr = el("marker", { id: arrowId, viewBox: "0 0 8 8", refX: 6.5, refY: 4, markerWidth: 5.5, markerHeight: 5.5, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: cssVar("--muted", "#646c79"), opacity: 0.72 }, mkr);
+
+    const clampX = (v) => Math.min(maxX, Math.max(minX, v));
+    const clampY = (v) => Math.min(maxY, Math.max(minY, v));
+    const xOf = (v) => pad.left + ((clampX(v) - minX) / (maxX - minX)) * cw;
+    const yOf = (v) => pad.top + ((maxY - clampY(v)) / (maxY - minY)) * ch;
+
+    const px = xOf(0), py = yOf(0);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const surface = cssVar("--surface", "#ffffff");
+    const borderStrong = cssVar("--border-strong", "#ccc8bc");
+
+    const qRects = {
+      tl: { x: pad.left, y: pad.top, w: px - pad.left, h: py - pad.top, tx: pad.left + 10, ty: pad.top + 17, anchor: "start" },
+      tr: { x: px, y: pad.top, w: W - pad.right - px, h: py - pad.top, tx: W - pad.right - 10, ty: pad.top + 17, anchor: "end" },
+      bl: { x: pad.left, y: py, w: px - pad.left, h: H - pad.bottom - py, tx: pad.left + 10, ty: H - pad.bottom - 9, anchor: "start" },
+      br: { x: px, y: py, w: W - pad.right - px, h: H - pad.bottom - py, tx: W - pad.right - 10, ty: H - pad.bottom - 9, anchor: "end" }
+    };
+    quads.forEach((q) => {
+      const qr = qRects[q.pos];
+      if (!qr) return;
+      el("rect", { x: qr.x, y: qr.y, width: Math.max(0, qr.w), height: Math.max(0, qr.h), fill: isDark ? q.fillDark : q.fillLight }, svg);
+      const t = el("text", { x: qr.tx, y: qr.ty, "text-anchor": qr.anchor, fill: isDark && q.textColDark ? q.textColDark : q.textCol, "font-size": 10.1, "font-weight": 700, opacity: isDark ? 0.96 : 0.92 }, svg);
+      t.textContent = q.title;
+    });
+
+    el("rect", { x: pad.left, y: pad.top, width: cw, height: ch, fill: "none", stroke: borderStrong }, svg);
+    el("line", { x1: px, y1: pad.top, x2: px, y2: H - pad.bottom, stroke: muted, "stroke-width": 1.25, "stroke-dasharray": "5,4" }, svg);
+    el("line", { x1: pad.left, y1: py, x2: W - pad.right, y2: py, stroke: muted, "stroke-width": 1.25, "stroke-dasharray": "5,4" }, svg);
+
+    xTicks.forEach((xv) => {
+      const t = el("text", { x: xOf(xv), y: H - pad.bottom + 16, "text-anchor": "middle", fill: muted, "font-size": 10 }, svg);
+      t.textContent = signedFmt(xv, 1, lang) + "p";
+    });
+    yTicks.forEach((yv) => {
+      const t = el("text", { x: pad.left - 8, y: yOf(yv) + 3.5, "text-anchor": "end", fill: muted, "font-size": 10 }, svg);
+      t.textContent = signedFmt(yv, 0, lang) + "p";
+    });
+    const xl = el("text", { x: pad.left + cw / 2, y: H - 8, "text-anchor": "middle", fill: ink, "font-size": 10.7, "font-weight": 700 }, svg);
+    xl.textContent = xLabel;
+    const yl = el("text", { x: 16, y: pad.top + ch / 2, "text-anchor": "middle", fill: ink, "font-size": 10.7, "font-weight": 700, transform: `rotate(-90 16 ${pad.top + ch / 2})` }, svg);
+    yl.textContent = yLabel;
+
+    // 1. Subtle 2025 origin dots + directional arrows to 2026 endpoints
+    const pts = items.map((it) => {
+      const x1 = xOf(it.x25), y1 = yOf(it.y25);
+      const bx = xOf(it.x26), by = yOf(it.y26);
+      const r = it.r || 8.5;
+      return { ...it, x1, y1, bx, by, r };
+    });
+
+    pts.forEach((p) => {
+      const dist = Math.hypot(p.bx - p.x1, p.by - p.y1);
+      if (dist > p.r + 5) {
+        const ux = (p.bx - p.x1) / dist;
+        const uy = (p.by - p.y1) / dist;
+        const ex = p.bx - ux * (p.r + 2);
+        const ey = p.by - uy * (p.r + 2);
+        el("circle", { cx: p.x1, cy: p.y1, r: 3.1, fill: surface, stroke: p.color, "stroke-width": 1.3, opacity: 0.65 }, svg);
+        el("line", {
+          x1: p.x1, y1: p.y1, x2: ex, y2: ey,
+          stroke: p.color, "stroke-width": p.highlight ? 1.8 : 1.15,
+          "stroke-dasharray": p.highlight ? "" : "3,2",
+          opacity: p.highlight ? 0.9 : 0.55,
+          "marker-end": `url(#${arrowId})`
+        }, svg);
+      }
+    });
+
+    // 2. Solid 2026 endpoint bubbles
+    pts.forEach((p) => {
+      const circ = el("circle", {
+        cx: p.bx, cy: p.by, r: p.r,
+        fill: p.color, "fill-opacity": 0.78,
+        stroke: p.highlight ? "#c8102e" : surface,
+        "stroke-width": p.highlight ? 2.2 : 1.5,
+        style: onSelect ? "cursor:pointer" : ""
+      }, svg);
+      circ.addEventListener("pointermove", (e) => showTip(e, p.tipHtml));
+      circ.addEventListener("pointerleave", hideTip);
+      if (onSelect) circ.addEventListener("click", () => onSelect(p.code));
+    });
+
+    // 3. Collision-resolved ISO pill labels on 2026 endpoints
+    const nodes = pts.map((p, idx) => {
+      const angle = ((idx * 137.5) % 360) * (Math.PI / 180);
+      const dist = p.r + 13;
+      const sx = p.bx + Math.cos(angle) * dist * 0.75;
+      const sy = p.by - dist;
+      return { ...p, x: sx, y: sy, ax: p.bx, ay: sy, w: 36, h: 17 };
+    });
+    resolveLabelCollisions(nodes, { minX: pad.left + 8, maxX: W - pad.right - 8, minY: pad.top + 26, maxY: H - pad.bottom - 24 }, 70);
+
+    nodes.forEach((n) => {
+      if (Math.hypot(n.x - n.bx, n.y - n.by) > n.r + 6) {
+        el("line", { x1: n.bx, y1: n.by, x2: n.x, y2: n.y, stroke: n.color, "stroke-width": 0.85, opacity: 0.6 }, svg);
+      }
+      const g = el("g", { style: onSelect ? "cursor:pointer" : "" }, svg);
+      el("rect", {
+        x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 3.5,
+        fill: surface, "fill-opacity": 0.94,
+        stroke: n.highlight ? "#c8102e" : n.color,
+        "stroke-width": n.highlight ? 1.5 : 0.95
+      }, g);
+      const t = el("text", { x: n.x, y: n.y + 3.4, "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700 }, g);
+      t.textContent = n.code;
+      g.addEventListener("pointermove", (e) => showTip(e, n.tipHtml));
+      g.addEventListener("pointerleave", hideTip);
+      if (onSelect) g.addEventListener("click", () => onSelect(n.code));
+    });
+
+    return svg;
+  }
+
+  /* ---------- 8E. MULTI-COUNTRY SOVEREIGN YIELD CURVE OVERLAY (EFF -> 2Y -> 5Y -> 10Y -> 30Y) ---------- */
+  function renderYieldCurves(container, items, lang, onSelect) {
+    // items: [{ code, name, color, curve: { eff, y2, y5, y10, y30, s2s10_bp, s10s30_bp } }]
+    container.innerHTML = "";
+    const tenors = [
+      { key: "eff", lbl: lang === "tr" ? "Efektif" : "Eff. Rate" },
+      { key: "y2", lbl: "2Y" },
+      { key: "y5", lbl: "5Y" },
+      { key: "y10", lbl: "10Y" },
+      { key: "y30", lbl: "30Y" }
+    ];
+    const W = 740, H = 315;
+    const allVals = items.flatMap((it) => tenors.map((tn) => it.curve[tn.key])).filter((v) => typeof v === "number" && !Number.isNaN(v));
+    if (!allVals.length) return null;
+    let minV = Math.min(...allVals);
+    let maxV = Math.max(...allVals);
+    const span = Math.max(1.2, maxV - minV);
+    minV = Math.max(0, minV - span * 0.14);
+    maxV = maxV + span * 0.14;
+
+    const pad = { top: 22, right: 108, bottom: 36, left: 52 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const xOf = (i) => pad.left + (i / (tenors.length - 1)) * cw;
+    const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * ch;
+
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const surface = cssVar("--surface", "#ffffff");
+    const gridCol = cssVar("--border", "#e2dfd6");
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minV + ((maxV - minV) * i) / 4;
+      const y = yOf(val);
+      el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": "3,3" }, svg);
+      const t = el("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: muted, "font-size": 10.5 }, svg);
+      t.textContent = `%${fmt(val, 1, lang)}`;
+    }
+    tenors.forEach((tn, i) => {
+      const x = xOf(i);
+      el("line", { x1: x, y1: pad.top, x2: x, y2: H - pad.bottom, stroke: gridCol, opacity: 0.45 }, svg);
+      const t = el("text", { x, y: H - 10, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700 }, svg);
+      t.textContent = tn.lbl;
+    });
+
+    const endLabels = [];
+    items.forEach((it) => {
+      const validPts = [];
+      tenors.forEach((tn, i) => {
+        const v = it.curve[tn.key];
+        if (typeof v === "number" && !Number.isNaN(v)) validPts.push({ i, v, x: xOf(i), y: yOf(v) });
+      });
+      if (!validPts.length) return;
+      const ptsStr = validPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      el("polyline", {
+        points: ptsStr, fill: "none", stroke: it.color,
+        "stroke-width": 2.7, "stroke-linejoin": "round", "stroke-linecap": "round"
+      }, svg);
+      validPts.forEach((p) => {
+        const dot = el("circle", { cx: p.x, cy: p.y, r: 4, fill: it.color, stroke: surface, "stroke-width": 1.4, style: onSelect ? "cursor:pointer" : "" }, svg);
+        if (onSelect) dot.addEventListener("click", () => onSelect(it.code));
+      });
+      const last = validPts[validPts.length - 1];
+      endLabels.push({
+        x: last.x, y: last.y, rawY: last.y, color: it.color, code: it.code,
+        text: `${it.code} %${fmt(last.v, 2, lang)}`
+      });
+    });
+
+    // Collision-free right labels
+    endLabels.sort((a, b) => a.y - b.y);
+    for (let pass = 0; pass < 14; pass++) {
+      for (let i = 1; i < endLabels.length; i++) {
+        const diff = endLabels[i].y - endLabels[i - 1].y;
+        if (diff < 15) {
+          const shift = (15 - diff) / 2;
+          endLabels[i - 1].y -= shift;
+          endLabels[i].y += shift;
+        }
+      }
+      for (const lb of endLabels) lb.y = Math.max(pad.top + 8, Math.min(H - pad.bottom - 4, lb.y));
+    }
+    const labelAnchorX = W - pad.right + 10;
+    endLabels.forEach((lb) => {
+      el("line", { x1: lb.x + 4, y1: lb.rawY, x2: labelAnchorX - 3, y2: lb.y, stroke: lb.color, "stroke-width": 0.9, opacity: 0.55, "stroke-dasharray": lb.x < W - pad.right - 10 ? "2,2" : "" }, svg);
+      const t = el("text", { x: labelAnchorX, y: lb.y + 3.5, fill: lb.color, "font-size": 10.2, "font-weight": 700, "font-variant-numeric": "tabular-nums", style: onSelect ? "cursor:pointer" : "" }, svg);
+      t.textContent = lb.text;
+      if (onSelect) t.addEventListener("click", () => onSelect(lb.code));
+    });
+
+    // Vertical hover guide across tenors
+    const guide = el("line", { x1: 0, y1: pad.top, x2: 0, y2: H - pad.bottom, stroke: muted, "stroke-dasharray": "2,2", opacity: 0 }, svg);
+    tenors.forEach((tn, i) => {
+      const slot = cw / (tenors.length - 1);
+      const rx = Math.max(pad.left, xOf(i) - slot / 2);
+      const rw = Math.min(W - pad.right - rx, i === 0 || i === tenors.length - 1 ? slot / 2 : slot);
+      const hit = el("rect", { x: rx, y: pad.top, width: Math.max(20, rw), height: ch, fill: "transparent", style: "cursor:crosshair" }, svg);
+      hit.addEventListener("pointermove", (e) => {
+        guide.setAttribute("x1", xOf(i));
+        guide.setAttribute("x2", xOf(i));
+        guide.setAttribute("opacity", 0.72);
+        const lines = items.map((it) => {
+          const v = it.curve[tn.key];
+          const s210 = it.curve.s2s10_bp !== null && it.curve.s2s10_bp !== undefined ? ` <span style="opacity:.75">(2s10s: ${it.curve.s2s10_bp >= 0 ? "+" : ""}${it.curve.s2s10_bp}bp)</span>` : "";
+          return `<span style="color:${it.color}">●</span> ${it.code}: <b>${typeof v === "number" ? "%" + fmt(v, 2, lang) : "—"}</b>${tn.key === "y10" ? s210 : ""}`;
+        }).join("<br>");
+        showTip(e, `<strong>${lang === "tr" ? "Vade" : "Tenor"}: ${tn.lbl}</strong><br>${lines}`);
+      });
+      hit.addEventListener("pointerleave", () => { guide.setAttribute("opacity", 0); hideTip(); });
+    });
+
+    return svg;
+  }
+
+  /* ---------- 8F. CDS FAIR VALUE MODEL DIVERGING BAR CHART (MARKET - MODEL BP) ---------- */
+  function renderCdsFairValue(container, rows, lang, onSelect) {
+    const sorted = [...rows].sort((a, b) => b.diff_bp - a.diff_bp);
+    const items = sorted.map((r) => {
+      const tag = r.isG20 ? "" : " [EM]";
+      const sigTxt = r.signal === "cheap"
+        ? (lang === "tr" ? "Ucuz (Primli)" : "Cheap (Wide)")
+        : r.signal === "rich"
+          ? (lang === "tr" ? "Pahalı (Sıkı)" : "Rich (Tight)")
+          : (lang === "tr" ? "Adil Bölge" : "Fair Value");
+      return {
+        code: r.isG20 ? r.code : null,
+        label: `${r.code} · ${r.name[lang]}${tag}`,
+        value: r.diff_bp,
+        color: r.signal === "cheap" ? "#0f766e" : r.signal === "rich" ? "#c8102e" : "#64748b",
+        sub: `${lang === "tr" ? "Piyasa CDS" : "Market CDS"}: <b>${r.market_cds} bp</b> · ${lang === "tr" ? "Model Adil" : "Model Fair"}: <b>${r.model_cds} bp</b><br>${lang === "tr" ? "Sinyal" : "Signal"}: <b>${sigTxt}</b> (${r.diff_bp >= 0 ? "+" : ""}${r.diff_bp} bp · S&P ${r.sp})`
+      };
+    });
+    return renderHorizontalBars(container, items, {
+      unit: "bp", dec: 0, lang, diverging: true, signed: true,
+      posColor: "#0f766e", negColor: "#c8102e", highlightCode: "TUR", onSelect
+    });
+  }
+
   /* ---------- 9. EDITORIAL PNG EXPORT (RESOLVES CSS VARS + TITLE/BRAND FRAME) ---------- */
   function exportSvgToPng(svgEl, filename, meta = {}) {
     if (!svgEl) return;
@@ -1240,6 +1527,9 @@
     renderDebtMatrix,
     renderStackedTotalDebt,
     renderScatter2D,
+    renderTrailMatrix,
+    renderYieldCurves,
+    renderCdsFairValue,
     exportSvgToPng,
     downloadCsv,
     fmt,

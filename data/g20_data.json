@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026.12.14-v5",
+    "version": "2026.12.14-v6",
     "updated_at": "2026-12-14",
     "updated_label_tr": "14 Aralık 2026",
     "updated_label_en": "December 14, 2026",
@@ -164,8 +164,8 @@
         "type": "monetary",
         "tr": "FOMC Ocak 2027 Faiz Kararı",
         "en": "Fed FOMC Jan 2027 Policy Decision",
-        "note_tr": "9 Aralık'taki +25 bp (%4,25–4,50) artış sonrası 2027'nin ilk FOMC toplantısı",
-        "note_en": "First 2027 FOMC meeting following Dec 9 +25 bps hike to 4.25–4.50%"
+        "note_tr": "9 Aralık'taki +25 bp (%4,00–4,25) FOMC artışı sonrası 2027'nin ilk toplantısı",
+        "note_en": "First 2027 FOMC meeting following Dec 9 +25 bps hike to 4.00–4.25%"
       },
       {
         "date": "2027-02-01",
@@ -177,23 +177,110 @@
         "note_tr": "Yeni mali yıl bütçe açığı hedefi ve kamu yatırımı paketi",
         "note_en": "New fiscal year deficit target & public capex package"
       }
-    ]
+    ],
+    "scope_note_tr": "19 Egemen G20 Ülkesi + Avrupa Birliği (AB-27) ayrı izlenir. Afrika Birliği (AU) 2023’te G20 tam üyesi olmuş olup çoklu-ülke maliye istatistikleri IMF Fiscal Monitor’de standart konsolide edilmediğinden kapsam dışı not edilmiştir.",
+    "scope_note_en": "19 Sovereign G20 Nations tracked separately from the European Union (EU-27). The African Union (AU, G20 member since 2023) is noted outside harmonized IMF Fiscal Monitor country series.",
+    "provenance": {
+      "fiscal_imf": {
+        "period_tr": "2019–2025 Kesin · 2026T/2027B Tahmin",
+        "period_en": "2019–2025 Actual · 2026E/2027B Est.",
+        "source": "IMF Fiscal Monitor & WEO (Eki 2026)",
+        "kind_tr": "Karma (Kesin + Tahmin)",
+        "kind_en": "Mixed (Actual + Est.)",
+        "freq_tr": "Yılda 2 kez",
+        "freq_en": "Semi-annual",
+        "url": "https://www.imf.org/external/datamapper/"
+      },
+      "ytd_treasury": {
+        "period_tr": "Eki / Kas 2026 (ABD & AUS FY Kesin)",
+        "period_en": "Oct / Nov 2026 (US & AUS FY Final)",
+        "source": "20 Ulusal Hazine & Maliye Bakanlığı",
+        "kind_tr": "Fiilî Gerçekleşme",
+        "kind_en": "Actual Outturn",
+        "freq_tr": "Aylık / Çeyreklik",
+        "freq_en": "Monthly / Quarterly",
+        "url": "https://www.hmb.gov.tr/"
+      },
+      "policy_rates": {
+        "period_tr": "2019–2025 BIS Yıl Sonu · 14 Ara 2026 Güncel",
+        "period_en": "2019–2025 BIS Year-End · Dec 14, 2026 Live",
+        "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
+        "kind_tr": "Resmî Karar",
+        "kind_en": "Official Decision",
+        "freq_tr": "Toplantı bazlı",
+        "freq_en": "Per meeting",
+        "url": "https://data.bis.org/"
+      },
+      "cpi_latest": {
+        "period_tr": "Kasım / Ekim 2026 (Son Aylık Yıllık)",
+        "period_en": "Nov / Oct 2026 (Latest YoY)",
+        "source": "TÜİK · BLS · Eurostat · IBGE · NBS · Ulusal İstat.",
+        "kind_tr": "Fiilî Gerçekleşme",
+        "kind_en": "Actual Release",
+        "freq_tr": "Aylık",
+        "freq_en": "Monthly",
+        "url": "https://data.tuik.gov.tr/"
+      },
+      "reer_bis": {
+        "period_tr": "Ekim 2026 (10 Yıllık Seri: Kas 2016–Eki 2026)",
+        "period_en": "Oct 2026 (10Y Window: Nov 2016–Oct 2026)",
+        "source": "BIS Broad REER (FRED RB..BIS · 2020=100)",
+        "kind_tr": "Resmî Endeks + 10Y Z-Skor",
+        "kind_en": "Official Index + 10Y Z-Score",
+        "freq_tr": "Aylık",
+        "freq_en": "Monthly",
+        "url": "https://fred.stlouisfed.org/series/RBTRBIS"
+      },
+      "bis_total_credit": {
+        "period_tr": "2024-Q4 (Eş Dönem: BIS Özel + IMF 2024 Kamu)",
+        "period_en": "2024-Q4 (Same Period: BIS Private + IMF 2024 Public)",
+        "source": "BIS Total Credit (WS_TC) + IMF Fiscal Monitor",
+        "kind_tr": "Eş Dönemli Gerçekleşme",
+        "kind_en": "Same-Period Actual",
+        "freq_tr": "Çeyreklik",
+        "freq_en": "Quarterly",
+        "url": "https://data.bis.org/topics/TOTAL_CREDIT"
+      },
+      "yields_cds": {
+        "period_tr": "10–14 Aralık 2026 Kapanış",
+        "period_en": "Dec 10–14, 2026 Market Close",
+        "source": "FRED DGS2/5/10/30 · T10YIE · World Gov Bonds 5Y CDS",
+        "kind_tr": "Piyasa Kapanışı",
+        "kind_en": "Market Close",
+        "freq_tr": "Günlük",
+        "freq_en": "Daily",
+        "url": "https://fred.stlouisfed.org/series/DGS10"
+      },
+      "tur_hmb_tcmb": {
+        "period_tr": "TCMB Rezerv: 4 Ara 2026 · HMB Borç: 31 Eki 2026",
+        "period_en": "CBRT Reserves: Dec 4, 2026 · HMB Debt: Oct 31, 2026",
+        "source": "TCMB Haftalık Rezerv · HMB Kamu Borç Yönetimi Raporu",
+        "kind_tr": "Fiilî Gerçekleşme",
+        "kind_en": "Actual Release",
+        "freq_tr": "Haftalık / Aylık",
+        "freq_en": "Weekly / Monthly",
+        "url": "https://www.hmb.gov.tr/"
+      }
+    }
   },
   "glossary": {
     "cli": {
       "title_tr": "OECD Bileşik Öncü Gösterge (CLI)",
       "title_en": "OECD Composite Leading Indicator (CLI)",
-      "body_tr": "Ekonomik aktivitenin uzun vadeli trendine göre dönüm noktalarını 6–9 ay önceden yakalamak için tasarlanmış endekstir. 100 seviyesi uzun dönem trendi gösterir; >100 ve yükselen değerler genişlemeye, <100 ve düşen değerler daralmaya işaret eder. Kaynak: OECD Data Explorer."
+      "body_tr": "Ekonomik aktivitenin uzun vadeli trendine göre dönüm noktalarını 6–9 ay önceden yakalamak için tasarlanmış endekstir. 100 seviyesi uzun dönem trendi gösterir; >100 ve yükselen değerler genişlemeye, <100 ve düşen değerler daralmaya işaret eder. Kaynak: OECD Data Explorer.",
+      "body_en": "Ekonomik aktivitenin uzun vadeli trendine göre dönüm noktalarını 6–9 ay önceden yakalamak için tasarlanmış endekstir. 100 seviyesi uzun dönem trendi gösterir; >100 ve yükselen değerler genişlemeye, <100 ve düşen değerler daralmaya işaret eder. Kaynak: OECD Data Explorer."
     },
     "pmi": {
       "title_tr": "İmalat PMI (Satın Alma Yöneticileri Endeksi)",
       "title_en": "Manufacturing PMI",
-      "body_tr": "50,0 eşiği nötrdür; 50 üzeri imalat sanayisinde aylık genişlemeyi, 50 altı daralmayı gösterir. S&P Global ham serileri lisanslı olduğundan platformda açık erişimli ulusal anketler (ABD ISM, Çin NBS, Japonya/Euro Bölgesi vekilleri ve Suudi Arabistan petrol-dışı PMI) referans alınır."
+      "body_tr": "50,0 eşiği nötrdür; 50 üzeri imalat sanayisinde aylık genişlemeyi, 50 altı daralmayı gösterir. S&P Global ham serileri lisanslı olduğundan platformda açık erişimli ulusal anketler (ABD ISM, Çin NBS, Japonya/Euro Bölgesi vekilleri ve Suudi Arabistan petrol-dışı PMI) referans alınır.",
+      "body_en": "50,0 eşiği nötrdür; 50 üzeri imalat sanayisinde aylık genişlemeyi, 50 altı daralmayı gösterir. S&P Global ham serileri lisanslı olduğundan platformda açık erişimli ulusal anketler (ABD ISM, Çin NBS, Japonya/Euro Bölgesi vekilleri ve Suudi Arabistan petrol-dışı PMI) referans alınır."
     },
     "spread": {
       "title_tr": "10Y – 2Y Getiri Eğrisi Spread'i (Hesap)",
       "title_en": "10Y – 2Y Yield Curve Spread (Derived)",
-      "body_tr": "Formül: (10 Yıllık Devlet Tahvili Faizi − 2 Yıllık Tahvil Faizi) × 100 baz puan. Negatif (ters) eğri tarihsel olarak 6–18 ay içinde büyüme yavaşlaması veya resesyon riskine işaret eden öncü göstergedir."
+      "body_tr": "Formül: (10 Yıllık Devlet Tahvili Faizi − 2 Yıllık Tahvil Faizi) × 100 baz puan. Negatif (ters) eğri tarihsel olarak 6–18 ay içinde büyüme yavaşlaması veya resesyon riskine işaret eden öncü göstergedir.",
+      "body_en": "Formül: (10 Yıllık Devlet Tahvili Faizi − 2 Yıllık Tahvil Faizi) × 100 baz puan. Negatif (ters) eğri tarihsel olarak 6–18 ay içinde büyüme yavaşlaması veya resesyon riskine işaret eden öncü göstergedir."
     },
     "real_rate": {
       "title_tr": "Ex-Post Reel Faiz — Efektif Fonlama & Gerçekleşen TÜFE (Hesap)",
@@ -204,107 +291,128 @@
     "debt_gdp": {
       "title_tr": "Genel Devlet Brüt Borç Stoku / GSYH",
       "title_en": "General Government Gross Debt (% of GDP)",
-      "body_tr": "Merkezi yönetim, yerel yönetimler ve sosyal güvenlik kurumlarının konsolide brüt borcunun nominal GSYH'ye oranıdır (IMF WEO / Maastricht tanımı). Stok verisidir; yıllık akım olan bütçe açığından farklı olarak birikimli yükü ölçer."
+      "body_tr": "Merkezi yönetim, yerel yönetimler ve sosyal güvenlik kurumlarının konsolide brüt borcunun nominal GSYH'ye oranıdır (IMF WEO / Maastricht tanımı). Stok verisidir; yıllık akım olan bütçe açığından farklı olarak birikimli yükü ölçer.",
+      "body_en": "Merkezi yönetim, yerel yönetimler ve sosyal güvenlik kurumlarının konsolide brüt borcunun nominal GSYH'ye oranıdır (IMF WEO / Maastricht tanımı). Stok verisidir; yıllık akım olan bütçe açığından farklı olarak birikimli yükü ölçer."
     },
     "primary_bal": {
       "title_tr": "Faiz Dışı Denge (Primary Balance)",
       "title_en": "General Government Primary Balance",
-      "body_tr": "Formül: Genel Devlet Bütçe Dengesi + Net Faiz Giderleri (% GSYH). Geçmiş borçların faiz yükü hariç tutulduğunda mevcut maliye politikasının borç stokunu azaltıp azaltmadığını gösterir."
+      "body_tr": "Formül: Genel Devlet Bütçe Dengesi + Net Faiz Giderleri (% GSYH). Geçmiş borçların faiz yükü hariç tutulduğunda mevcut maliye politikasının borç stokunu azaltıp azaltmadığını gösterir.",
+      "body_en": "Formül: Genel Devlet Bütçe Dengesi + Net Faiz Giderleri (% GSYH). Geçmiş borçların faiz yükü hariç tutulduğunda mevcut maliye politikasının borç stokunu azaltıp azaltmadığını gösterir."
     },
     "r_minus_g": {
       "title_tr": "Borç Dinamiği Denklemi (r − g)",
       "title_en": "Debt Dynamics Equation (r − g)",
-      "body_tr": "Formül: b_t = ((1 + r) / (1 + g_nom)) · b_{t-1} − pb_t. Burada r efektif nominal borçlanma faizi, g_nom nominal GSYH büyümesi (reel büyüme + enflasyon), pb ise faiz dışı dengedir. r > g_nom ise borç/GSYH oranını sabit tutmak için faiz dışı fazla gerekir."
+      "body_tr": "Formül: b_t = ((1 + r) / (1 + g_nom)) · b_{t-1} − pb_t. Burada r efektif nominal borçlanma faizi, g_nom nominal GSYH büyümesi (reel büyüme + enflasyon), pb ise faiz dışı dengedir. r > g_nom ise borç/GSYH oranını sabit tutmak için faiz dışı fazla gerekir.",
+      "body_en": "Formül: b_t = ((1 + r) / (1 + g_nom)) · b_{t-1} − pb_t. Burada r efektif nominal borçlanma faizi, g_nom nominal GSYH büyümesi (reel büyüme + enflasyon), pb ise faiz dışı dengedir. r > g_nom ise borç/GSYH oranını sabit tutmak için faiz dışı fazla gerekir."
     },
     "lead_score": {
       "title_tr": "Bileşik Öncü Nabız Skoru (Hesap)",
       "title_en": "Composite Leading Pulse Score (Derived)",
-      "body_tr": "Formül: CLI sapması (%45 ağırlık), İmalat PMI 50 eşiği sapması (%35 ağırlık) ve Getiri Eğrisi / Sanayi Üretimi sinyali (%20 ağırlık) normalize edilerek −100 ile +100 arasında hesaplanır. Ülkelerin döngüsel ivmesini tek bakışta kıyaslamak için türetilmiştir."
+      "body_tr": "Formül: CLI sapması (%45 ağırlık), İmalat PMI 50 eşiği sapması (%35 ağırlık) ve Getiri Eğrisi / Sanayi Üretimi sinyali (%20 ağırlık) normalize edilerek −100 ile +100 arasında hesaplanır. Ülkelerin döngüsel ivmesini tek bakışta kıyaslamak için türetilmiştir.",
+      "body_en": "Formül: CLI sapması (%45 ağırlık), İmalat PMI 50 eşiği sapması (%35 ağırlık) ve Getiri Eğrisi / Sanayi Üretimi sinyali (%20 ağırlık) normalize edilerek −100 ile +100 arasında hesaplanır. Ülkelerin döngüsel ivmesini tek bakışta kıyaslamak için türetilmiştir."
     },
     "cofog": {
       "title_tr": "Fonksiyonel Kamu Harcaması (COFOG / IMF GFS)",
       "title_en": "Functional Public Spending (COFOG / IMF GFS)",
-      "body_tr": "Genel devlet harcamalarının 100 birimlik dağılımı: Sosyal Koruma, Sağlık, Eğitim, Savunma, Borç Faizi, Ekonomik İşler/Altyapı ve Genel Kamu Hizmetleri. Her kare toplam kamu harcamasının %1'ini temsil eder."
+      "body_tr": "Genel devlet harcamalarının 100 birimlik dağılımı: Sosyal Koruma, Sağlık, Eğitim, Savunma, Borç Faizi, Ekonomik İşler/Altyapı ve Genel Kamu Hizmetleri. Her kare toplam kamu harcamasının %1'ini temsil eder.",
+      "body_en": "Genel devlet harcamalarının 100 birimlik dağılımı: Sosyal Koruma, Sağlık, Eğitim, Savunma, Borç Faizi, Ekonomik İşler/Altyapı ve Genel Kamu Hizmetleri. Her kare toplam kamu harcamasının %1'ini temsil eder."
     },
     "budget_dev": {
       "title_tr": "Bütçe Hedefi vs Gerçekleşme Sapması (puan)",
       "title_en": "Budget Target vs Actual Realization Deviation (pp)",
-      "body_tr": "Formül: Gerçekleşen Bütçe Dengesi (% GSYH) − Başlangıç Bütçe Hedefi (% GSYH). Pozitif (+) değer bütçenin hedeften daha iyi kapandığını (daha az açık veya daha yüksek fazla), negatif (−) değer ise harcama aşımı veya gelir kaybı nedeniyle bütçe açığının planlanandan fazla büyüdüğünü (mali sapma) gösterir."
+      "body_tr": "Formül: Gerçekleşen Bütçe Dengesi (% GSYH) − Başlangıç Bütçe Hedefi (% GSYH). Pozitif (+) değer bütçenin hedeften daha iyi kapandığını (daha az açık veya daha yüksek fazla), negatif (−) değer ise harcama aşımı veya gelir kaybı nedeniyle bütçe açığının planlanandan fazla büyüdüğünü (mali sapma) gösterir.",
+      "body_en": "Formül: Gerçekleşen Bütçe Dengesi (% GSYH) − Başlangıç Bütçe Hedefi (% GSYH). Pozitif (+) değer bütçenin hedeften daha iyi kapandığını (daha az açık veya daha yüksek fazla), negatif (−) değer ise harcama aşımı veya gelir kaybı nedeniyle bütçe açığının planlanandan fazla büyüdüğünü (mali sapma) gösterir."
     },
     "ytd_exec": {
       "title_tr": "Yıl İçi (YTD) Fiilî Gerçekleşme Hızı (%)",
       "title_en": "Year-to-Date (YTD) Fiscal Execution Pace (%)",
-      "body_tr": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 10/12 ay = %83,3) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir."
+      "body_tr": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 10/12 ay = %83,3) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir.",
+      "body_en": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 10/12 ay = %83,3) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir."
     },
     "sovereign_rating": {
       "title_tr": "Ülke Kredi Notu & Borç Kırılganlığı",
       "title_en": "Sovereign Credit Rating & Debt Vulnerability",
-      "body_tr": "S&P, Moody's ve Fitch uzun vadeli yabancı para ülke kredi notları; ortalama borç vadesi (kısa vade = yüksek yenileme riski), yabancı yatırımcı payı ve döviz cinsi borç oranı (kur şoku hassasiyeti) ile birlikte değerlendirilir. BBB− / Baa3 ve üzeri 'Yatırım Yapılabilir' seviyedir."
+      "body_tr": "S&P, Moody's ve Fitch uzun vadeli yabancı para ülke kredi notları; ortalama borç vadesi (kısa vade = yüksek yenileme riski), yabancı yatırımcı payı ve döviz cinsi borç oranı (kur şoku hassasiyeti) ile birlikte değerlendirilir. BBB− / Baa3 ve üzeri 'Yatırım Yapılabilir' seviyedir.",
+      "body_en": "S&P, Moody's ve Fitch uzun vadeli yabancı para ülke kredi notları; ortalama borç vadesi (kısa vade = yüksek yenileme riski), yabancı yatırımcı payı ve döviz cinsi borç oranı (kur şoku hassasiyeti) ile birlikte değerlendirilir. BBB− / Baa3 ve üzeri 'Yatırım Yapılabilir' seviyedir."
     },
     "interest_rev": {
       "title_tr": "Faiz Gideri / Kamu Geliri Oranı (%)",
       "title_en": "Debt Interest / Government Revenue (%)",
-      "body_tr": "Devletin topladığı her 100 birim kamu (veya vergi) gelirinin kaç biriminin yalnızca borç faizi ödemesine gittiğini gösterir. %15 üzeri bütçe esnekliğinin daraldığına, %20 üzeri yüksek faiz baskısına işaret eder."
+      "body_tr": "Devletin topladığı her 100 birim kamu (veya vergi) gelirinin kaç biriminin yalnızca borç faizi ödemesine gittiğini gösterir. %15 üzeri bütçe esnekliğinin daraldığına, %20 üzeri yüksek faiz baskısına işaret eder.",
+      "body_en": "Devletin topladığı her 100 birim kamu (veya vergi) gelirinin kaç biriminin yalnızca borç faizi ödemesine gittiğini gösterir. %15 üzeri bütçe esnekliğinin daraldığına, %20 üzeri yüksek faiz baskısına işaret eder."
     },
     "r_minus_g_matrix": {
-      "title_tr": "Faiz − Nominal Büyüme Farkı (r − g_nom)",
-      "title_en": "Interest-Growth Differential (r − g_nom)",
-      "body_tr": "Borç sürdürülebilirliğinin temel göstergesi: Efektif tahvil faizi (10Y) ile nominal GSYH büyümesi (reel büyüme + TÜFE) arasındaki farktır. Negatif (r < g) olduğunda büyüme borç yükünü kendiliğinden eritir; pozitif (r > g) olduğunda borcun artmaması için faiz dışı fazla vermek şarttır."
+      "title_tr": "Borç Dinamiği: Stok Maliyeti (r_eff − g) vs Piyasa Faizi (r_10Y − g)",
+      "title_en": "Debt Dynamics: Effective Stock Cost (r_eff − g) vs Market Yield (r_10Y − g)",
+      "body_tr": "Borç/GSYH oranını sabitleyen faiz dışı denge (pb*) mevcut borç stokunun efektif faiz maliyeti (r_eff) ile nominal GSYH büyümesi (g_nom) farkından türetilir. Yeni borçlanmanın marjinal maliyeti olan 10Y piyasa faizi (r_10Y − g) ise gelecekte stok maliyetinin hangi yöne evrileceğini gösterir. İkisi artık tüm ekranlarda birbirinden açıkça ayrılmıştır.",
+      "body_en": "Debt-stabilizing primary balance (pb*) is driven by the effective cost of existing debt (r_eff − g_nom), whereas marginal 10Y market yields (r_10Y − g_nom) signal where average funding costs will migrate over time."
     },
     "net_debt": {
       "title_tr": "Net Kamu Borcu vs Brüt Kamu Borcu (% GSYH)",
       "title_en": "Net Public Debt vs Gross Public Debt (% GDP)",
-      "body_tr": "Brüt borç devletin tüm borç yükümlülüklerini ölçer; Net borç ise devletin elindeki nakit, mevduat ve finansal varlıklar düşüldükten sonra kalan net yüktür (IMF Fiscal Monitor). Örneğin Kanada'da brüt borç %115,6 iken emeklilik/finansal varlıklar düşülünce net borç yalnızca %9,3'e; Japonya'da %199,4'ten %127,0'ye, Güney Kore'de %47,3'ten %7,0'ye iner."
+      "body_tr": "Brüt borç devletin tüm borç yükümlülüklerini ölçer; Net borç ise devletin elindeki nakit, mevduat ve finansal varlıklar düşüldükten sonra kalan net yüktür (IMF Fiscal Monitor). Örneğin Kanada'da brüt borç %115,6 iken emeklilik/finansal varlıklar düşülünce net borç yalnızca %9,3'e; Japonya'da %199,4'ten %127,0'ye, Güney Kore'de %47,3'ten %7,0'ye iner.",
+      "body_en": "Brüt borç devletin tüm borç yükümlülüklerini ölçer; Net borç ise devletin elindeki nakit, mevduat ve finansal varlıklar düşüldükten sonra kalan net yüktür (IMF Fiscal Monitor). Örneğin Kanada'da brüt borç %115,6 iken emeklilik/finansal varlıklar düşülünce net borç yalnızca %9,3'e; Japonya'da %199,4'ten %127,0'ye, Güney Kore'de %47,3'ten %7,0'ye iner."
     },
     "capb": {
       "title_tr": "Yapısal Faiz Dışı Denge — CAPB (% Potansiyel GSYH)",
       "title_en": "Cyclically Adjusted Primary Balance — CAPB (% Potential GDP)",
-      "body_tr": "Ekonomik daralma veya canlanmanın vergi gelirleri üzerindeki geçici döngüsel etkisini ve geçmiş faiz yükünü arındırarak hükümetin kalıcı (yapısal) maliye politikası duruşunu ölçer (IMF Fiscal Monitor). Derin negatif CAPB (ör. Çin −%6,7, ABD −%4,9, Almanya −%3,0) geçici değil yapısal harcama/vergi dengesizliğine işaret eder."
+      "body_tr": "Ekonomik daralma veya canlanmanın vergi gelirleri üzerindeki geçici döngüsel etkisini ve geçmiş faiz yükünü arındırarak hükümetin kalıcı (yapısal) maliye politikası duruşunu ölçer (IMF Fiscal Monitor). Derin negatif CAPB (ör. Çin −%6,7, ABD −%4,9, Almanya −%3,0) geçici değil yapısal harcama/vergi dengesizliğine işaret eder.",
+      "body_en": "Ekonomik daralma veya canlanmanın vergi gelirleri üzerindeki geçici döngüsel etkisini ve geçmiş faiz yükünü arındırarak hükümetin kalıcı (yapısal) maliye politikası duruşunu ölçer (IMF Fiscal Monitor). Derin negatif CAPB (ör. Çin −%6,7, ABD −%4,9, Almanya −%3,0) geçici değil yapısal harcama/vergi dengesizliğine işaret eder."
     },
     "tax_gdp": {
       "title_tr": "Vergi Yükü / GSYH Oranı (OECD Revenue Statistics 2026)",
       "title_en": "Tax-to-GDP Ratio (OECD Revenue Statistics 2026)",
-      "body_tr": "Sosyal güvenlik primleri dahil tüm vergi tahsilatının GSYH'ye oranıdır. Toplam kamu gelirinden (petrol, KİT temettüsü, harç vb. vergi dışı gelirler hariç tutularak) ayrılır. OECD 2026 ortalaması %34,2; Fransa %44,2 ile zirvede, Türkiye %24,5 (+1,2 puan artış), Endonezya %10,6."
+      "body_tr": "Sosyal güvenlik primleri dahil tüm vergi tahsilatının GSYH'ye oranıdır. Toplam kamu gelirinden (petrol, KİT temettüsü, harç vb. vergi dışı gelirler hariç tutularak) ayrılır. OECD 2026 ortalaması %34,2; Fransa %44,2 ile zirvede, Türkiye %24,5 (+1,2 puan artış), Endonezya %10,6.",
+      "body_en": "Sosyal güvenlik primleri dahil tüm vergi tahsilatının GSYH'ye oranıdır. Toplam kamu gelirinden (petrol, KİT temettüsü, harç vb. vergi dışı gelirler hariç tutularak) ayrılır. OECD 2026 ortalaması %34,2; Fransa %44,2 ile zirvede, Türkiye %24,5 (+1,2 puan artış), Endonezya %10,6."
     },
     "gfn": {
-      "title_tr": "Brüt Finansman İhtiyacı — GFN (% GSYH, Hesap)",
-      "title_en": "Gross Financing Needs — GFN (% GDP, Derived)",
-      "body_tr": "Formül: max(0, −Bütçe Dengesi) + (Brüt Borç Stoku / Ortalama Borç Vadesi). Devletin bir yıl içinde hem bütçe açığını kapatmak hem de vadesi dolan eski borçları çevirmek için piyasadan bulması gereken toplam nakdi ölçer. Yüksek borç + kısa vade = yüksek yenileme baskısı."
+      "title_tr": "Tahmini Brüt Finansman İhtiyacı — GFN (% GSYH · Borç/Vade Yaklaşımı)",
+      "title_en": "Estimated Gross Financing Needs — GFN (% GDP · Debt/Maturity Proxy)",
+      "body_tr": "Yaklaşık Formül: max(0, Bütçe Açığı) + (Brüt Borç / Ortalama Kalan Vade). Her ülkenin yıllık tam anapara itfa takvimi açık veri setlerinde standart olmadığından bu seri 'Tahmini GFN' olarak işaretlenmiştir. Türkiye için HMB Kasım 2026 raporu esas alınarak ortalama vade 4,0 yıl ve 12 ayda faizi yenilenecek borç oranı %67,7 olarak modele işlenmiştir.",
+      "body_en": "Proxy Formula: max(0, Deficit) + (Gross Debt / Avg Maturity). Explicitly flagged as Estimated GFN where country-by-country multi-year redemption schedules are unavailable. Türkiye reflects HMB Nov 2026 actual 4.0y maturity & 67.7% 12M repricing exposure."
     },
     "fiscal_gap": {
       "title_tr": "Mali Uyum Boşluğu (pb − pb*, puan · Hesap)",
       "title_en": "Fiscal Adjustment Gap (pb − pb*, pp · Derived)",
-      "body_tr": "Formül: Gerçekleşen Faiz Dışı Denge (pb) − Borcu Sabitleyen Faiz Dışı Denge (pb*). Negatif değer, borç/GSYH oranının tırmanmasını durdurmak için GSYH'nin o yüzdesi kadar kalıcı vergi artışı veya harcama kesintisi gerektiğini; pozitif değer ise borcun mevcut patikada kendiliğinden gerilediğini gösterir."
+      "body_tr": "Formül: Gerçekleşen Faiz Dışı Denge (pb) − Borcu Sabitleyen Faiz Dışı Denge (pb*). Negatif değer, borç/GSYH oranının tırmanmasını durdurmak için GSYH'nin o yüzdesi kadar kalıcı vergi artışı veya harcama kesintisi gerektiğini; pozitif değer ise borcun mevcut patikada kendiliğinden gerilediğini gösterir.",
+      "body_en": "Formül: Gerçekleşen Faiz Dışı Denge (pb) − Borcu Sabitleyen Faiz Dışı Denge (pb*). Negatif değer, borç/GSYH oranının tırmanmasını durdurmak için GSYH'nin o yüzdesi kadar kalıcı vergi artışı veya harcama kesintisi gerektiğini; pozitif değer ise borcun mevcut patikada kendiliğinden gerilediğini gösterir."
     },
     "spending_quality": {
       "title_tr": "Harcama Kalitesi: Üretken vs Kilitli Bütçe Payı",
       "title_en": "Spending Quality: Productive vs Rigid Budget Share",
-      "body_tr": "Kilitli harcama payı = Sosyal Koruma & Emeklilik + Borç Faizi (% toplam harcama); yaşlanan nüfus ve yüksek borç nedeniyle bütçede hareket alanını daraltır. Üretken harcama payı = Altyapı/Ekonomik İşler + Eğitim + Sağlık; uzun vadeli büyüme potansiyelini destekler."
+      "body_tr": "Kilitli harcama payı = Sosyal Koruma & Emeklilik + Borç Faizi (% toplam harcama); yaşlanan nüfus ve yüksek borç nedeniyle bütçede hareket alanını daraltır. Üretken harcama payı = Altyapı/Ekonomik İşler + Eğitim + Sağlık; uzun vadeli büyüme potansiyelini destekler.",
+      "body_en": "Kilitli harcama payı = Sosyal Koruma & Emeklilik + Borç Faizi (% toplam harcama); yaşlanan nüfus ve yüksek borç nedeniyle bütçede hareket alanını daraltır. Üretken harcama payı = Altyapı/Ekonomik İşler + Eğitim + Sağlık; uzun vadeli büyüme potansiyelini destekler."
     },
     "defense_nato": {
       "title_tr": "Savunma Harcaması (% GSYH — NATO 2026 & SIPRI)",
       "title_en": "Defense Expenditure (% GDP — NATO 2026 & SIPRI)",
-      "body_tr": "NATO üyesi G20 ülkeleri için 2026 NATO savunma harcaması verileri (ABD %3,17, Türkiye %2,85, Almanya %2,69, İngiltere %2,56, Fransa %2,22, İtalya %2,10, Kanada %1,95), NATO dışı üyeler için SIPRI 2025/26 askeri harcama serileri (Rusya %7,1, S. Arabistan %6,3, G. Kore %2,6, Hindistan %2,3, Çin %1,7) esas alınmıştır."
+      "body_tr": "NATO üyesi G20 ülkeleri için 2026 NATO savunma harcaması verileri (ABD %3,17, Türkiye %2,85, Almanya %2,69, İngiltere %2,56, Fransa %2,22, İtalya %2,10, Kanada %1,95), NATO dışı üyeler için SIPRI 2025/26 askeri harcama serileri (Rusya %7,1, S. Arabistan %6,3, G. Kore %2,6, Hindistan %2,3, Çin %1,7) esas alınmıştır.",
+      "body_en": "NATO üyesi G20 ülkeleri için 2026 NATO savunma harcaması verileri (ABD %3,17, Türkiye %2,85, Almanya %2,69, İngiltere %2,56, Fransa %2,22, İtalya %2,10, Kanada %1,95), NATO dışı üyeler için SIPRI 2025/26 askeri harcama serileri (Rusya %7,1, S. Arabistan %6,3, G. Kore %2,6, Hindistan %2,3, Çin %1,7) esas alınmıştır."
     },
     "rate_shock": {
       "title_tr": "+100 bp Faiz Şoku Hassasiyeti (3. Yıl Etkisi, % GSYH · Hesap)",
       "title_en": "+100 bps Yield Shock Sensitivity (Year-3 Impact, % GDP · Calc)",
-      "body_tr": "Formül: Brüt Borç (% GSYH) × min(1, 3 / Ortalama Borç Vadesi) × %1. Tahvil faizleri kalıcı olarak 1 puan (100 bp) yükseldiğinde, 3 yıl içinde vadesi gelip yenilenen borç stoğu üzerinden yıllık faiz faturasının GSYH'ye oranla kaç puan artacağını gösterir. Kısa vadeli yüksek borçlu ülkeler (Brezilya, ABD, İtalya) faiz şokunu çok daha hızlı hisseder."
+      "body_tr": "Formül: Brüt Borç (% GSYH) × min(1, 3 / Ortalama Borç Vadesi) × %1. Tahvil faizleri kalıcı olarak 1 puan (100 bp) yükseldiğinde, 3 yıl içinde vadesi gelip yenilenen borç stoğu üzerinden yıllık faiz faturasının GSYH'ye oranla kaç puan artacağını gösterir. Kısa vadeli yüksek borçlu ülkeler (Brezilya, ABD, İtalya) faiz şokunu çok daha hızlı hisseder.",
+      "body_en": "Formül: Brüt Borç (% GSYH) × min(1, 3 / Ortalama Borç Vadesi) × %1. Tahvil faizleri kalıcı olarak 1 puan (100 bp) yükseldiğinde, 3 yıl içinde vadesi gelip yenilenen borç stoğu üzerinden yıllık faiz faturasının GSYH'ye oranla kaç puan artacağını gösterir. Kısa vadeli yüksek borçlu ülkeler (Brezilya, ABD, İtalya) faiz şokunu çok daha hızlı hisseder."
     },
     "fx_shock": {
       "title_tr": "%20 Kur Şoku Borç Etkisi (GSYH Puanı · Hesap)",
       "title_en": "20% FX Depreciation Debt Impact (pp of GDP · Calc)",
-      "body_tr": "Formül: Brüt Borç (% GSYH) × (Döviz Cinsi Borç Payı / 100) × %20. Yerel para birimi reel olarak %20 değer kaybettiğinde yalnızca döviz cinsi kamu borcunun yeniden değerlenmesiyle Borç/GSYH oranının anlık kaç puan sıçrayacağını ölçer. Kendi parasıyla borçlanan ABD, Japonya, Euro Bölgesi ve İngiltere'de bu etki 0,0 puandır."
+      "body_tr": "Formül: Brüt Borç (% GSYH) × (Döviz Cinsi Borç Payı / 100) × %20. Yerel para birimi reel olarak %20 değer kaybettiğinde yalnızca döviz cinsi kamu borcunun yeniden değerlenmesiyle Borç/GSYH oranının anlık kaç puan sıçrayacağını ölçer. Kendi parasıyla borçlanan ABD, Japonya, Euro Bölgesi ve İngiltere'de bu etki 0,0 puandır.",
+      "body_en": "Formül: Brüt Borç (% GSYH) × (Döviz Cinsi Borç Payı / 100) × %20. Yerel para birimi reel olarak %20 değer kaybettiğinde yalnızca döviz cinsi kamu borcunun yeniden değerlenmesiyle Borç/GSYH oranının anlık kaç puan sıçrayacağını ölçer. Kendi parasıyla borçlanan ABD, Japonya, Euro Bölgesi ve İngiltere'de bu etki 0,0 puandır."
     },
     "cds_5y": {
       "title_tr": "5 Yıllık Ülke CDS Primi (baz puan)",
       "title_en": "5-Year Sovereign CDS Spread (bps)",
-      "body_tr": "Bir ülkenin döviz cinsi tahvillerini temerrüde karşı 5 yıl sigortalamanın yıllık maliyetidir. 100 baz puan = yıllık %1 sigorta primi. Kredi notundan farklı olarak piyasanın ülke riskini günlük ve anlık fiyatlamasını gösterir."
+      "body_tr": "Bir ülkenin döviz cinsi tahvillerini temerrüde karşı 5 yıl sigortalamanın yıllık maliyetidir. 100 baz puan = yıllık %1 sigorta primi. Kredi notundan farklı olarak piyasanın ülke riskini günlük ve anlık fiyatlamasını gösterir.",
+      "body_en": "5-Year Sovereign Credit Default Swap (CDS) spread in basis points (bps). Measures the annual market insurance premium against sovereign default risk."
     },
     "real_10y": {
-      "title_tr": "10 Yıllık Reel Tahvil Getirisi — Fisher Formülü (Hesap)",
-      "title_en": "10-Year Real Sovereign Bond Yield — Exact Fisher Formula (Derived)",
-      "body_tr": "Tam Fisher Formülü: ((1 + 10Y Tahvil Faizi) / (1 + Son Yıllık TÜFE) − 1) × 100. Arjantin'de 10Y gösterge tahvil USD Eurobond olduğundan ABD Kasım 2026 TÜFE'si (%3,70) ile reel USD getiri olarak hesaplanır."
+      "title_tr": "10 Yıllık Reel Tahvil Getirisi — Uzun Vadeli Beklentiye Göre (Fisher)",
+      "title_en": "10-Year Real Bond Yield — Long-Term Expected CPI (Fisher)",
+      "body_tr": "10 yıllık tahvilin reel getirisi geçmiş 12 aylık enflasyonla değil, uzun vadeli enflasyon beklentisi / başa baş enflasyonla (ör. ABD FRED T10YIE %2,09; Euro ECB SPF %2,10; Türkiye 5Y PKA/OVP %15,0) arındırılarak hesaplanır. Karşılaştırma amacıyla tabloda gerçekleşen TÜFE bazlı Ex-Post 10Y reel getiri de ayrı sütunda sunulur.",
+      "body_en": "Computed via Exact Fisher using long-term inflation expectations / breakevens (e.g., US FRED T10YIE 2.09%, Euro ECB SPF 2.10%) rather than trailing 12M CPI. Trailing Ex-Post 10Y real yield is also reported separately."
     },
     "curve_pricing": {
       "title_tr": "Piyasa Merkez Bankası Fiyatlaması: (2Y − Efektif Fonlama, bp)",
@@ -315,37 +423,44 @@
     "twin_deficit": {
       "title_tr": "İkiz Denge / İkiz Açık (Bütçe + Cari Denge, % GSYH)",
       "title_en": "Twin Balance / Twin Deficit (Fiscal + Current Account, % GDP)",
-      "body_tr": "Formül: Genel Devlet Bütçe Dengesi (% GSYH) + Cari İşlemler Dengesi (% GSYH). Hem bütçe hem cari açık veren ekonomiler (özellikle −%6 altı) küresel likidite sıkılaştığında kur ve tahvil satışına en duyarlı gruptur."
+      "body_tr": "Formül: Genel Devlet Bütçe Dengesi (% GSYH) + Cari İşlemler Dengesi (% GSYH). Hem bütçe hem cari açık veren ekonomiler (özellikle −%6 altı) küresel likidite sıkılaştığında kur ve tahvil satışına en duyarlı gruptur.",
+      "body_en": "Sum of General Government Fiscal Balance (% GDP) and Current Account Balance (% GDP). Wide twin deficits (≤ −6% GDP) indicate simultaneous reliance on domestic and external financing."
     },
     "import_cover": {
       "title_tr": "Rezerv Yeterliliği (İthalat Karşılama & Kısa Vadeli Borç)",
       "title_en": "Reserve Adequacy (Import Cover & Short-Term Debt)",
-      "body_tr": "Merkez bankası rezervlerinin kaç aylık mal ve hizmet ithalatını karşıladığı (Dünya Bankası WDI; ≥6 ay güvenli tampon) ve gelişmekte olan ülkelerde rezervlerin 1 yıl vadeli dış borca oranıdır (Guidotti-Greenspan kuralı: ≥%100). Rezerv para ihraç eden ülkeler (USD, EUR, JPY, GBP, CAD, AUD) ayrı belirtilir."
+      "body_tr": "Merkez bankası rezervlerinin kaç aylık mal ve hizmet ithalatını karşıladığı (Dünya Bankası WDI; ≥6 ay güvenli tampon) ve gelişmekte olan ülkelerde rezervlerin 1 yıl vadeli dış borca oranıdır (Guidotti-Greenspan kuralı: ≥%100). Rezerv para ihraç eden ülkeler (USD, EUR, JPY, GBP, CAD, AUD) ayrı belirtilir.",
+      "body_en": "Gross international reserves measured in months of goods & services imports, alongside reserves-to-remaining-maturity short-term external debt (Guidotti-Greenspan benchmark ≥ 100%)."
     },
     "reer_carry": {
-      "title_tr": "Kur Değerlemesi & Reel Carry Matrisi (BIS REER × Reel Faiz)",
-      "title_en": "FX Valuation & Carry Matrix (BIS REER × Real Rate)",
-      "body_tr": "Yatay eksen BIS Reel Efektif Döviz Kuru (100 = uzun dönem ortalama; <100 ucuz/rekabetçi kur, >100 değerli kur), dikey eksen ex-post reel politika faizidir. Sol-üst kadran (ucuz kur + yüksek reel faiz) kur taşıma getirisi (FX carry) açısından en cazip bölgeyi gösterir."
+      "title_tr": "BIS REER 10 Yıllık Z-Skoru & Kur Carry",
+      "title_en": "BIS REER 10-Year Z-Score & FX Carry",
+      "body_tr": "BIS Geniş REER serisinde 100 seviyesi denge kuru değil yalnızca baz yılıdır (2020=100). Bu nedenle her ülkenin son Ekim 2026 REER seviyesi kendi 10 yıllık (Kas 2016–Eki 2026) ortalamasından kaç standart sapma ayrıştığına (Z-Skoru) ve 5 yıllık medyan sapmasına göre değerlendirilir. Negatif Z-Skoru tarihsel olarak ucuz, pozitif Z-Skoru tarihsel olarak değerli reel kuru gösterir.",
+      "body_en": "In BIS Broad REER indices, 100 is merely the 2020 base year — not equilibrium fair value. Each currency's Oct 2026 REER is therefore evaluated by its 10-year Z-Score (standard deviations from its 10-year mean) and 5-year median deviation. Negative Z-Score = historically cheap real FX; positive = historically rich."
     },
     "total_econ_debt": {
       "title_tr": "Toplam Ekonomi Borçluluğu (BIS: Kamu + Hanehalkı + Şirket)",
       "title_en": "Total Economy Leverage (BIS: Public + Household + Corporate)",
-      "body_tr": "Sadece kamu borcuna bakmak özel sektördeki gizli kaldıraç riskini saklayabilir. BIS Total Credit (2024-Q4) verisiyle hanehalkı ve finans dışı şirket borçları kamu borcuna eklenir. Örneğin Güney Kore ve Kanada’da düşük/orta kamu borcu arkasında yüksek özel borç bulunurken Türkiye toplam borçta (%70,5) G20’nin en düşük ekonomisidir."
+      "body_tr": "Sadece kamu borcuna bakmak özel sektördeki gizli kaldıraç riskini saklayabilir. BIS Total Credit (2024-Q4) verisiyle hanehalkı ve finans dışı şirket borçları kamu borcuna eklenir. Örneğin Güney Kore ve Kanada’da düşük/orta kamu borcu arkasında yüksek özel borç bulunurken Türkiye toplam borçta (%71,8; 2024-Q4 eş dönem) G20’nin en düşük ekonomisidir.",
+      "body_en": "Same-period 2024-Q4 Total Economy Leverage combining IMF 2024 Public Debt with BIS Total Credit (WS_TC 2024-Q4) household and non-financial corporate debt (% GDP). Türkiye (71.8%) has the lowest total economy leverage in the G20."
     },
     "macro_regime": {
       "title_tr": "Makro Rejim & Varlık Sınıfı Pusulası (4 Rejim)",
       "title_en": "Macro Regime & Asset Class Compass (4 Regimes)",
-      "body_tr": "Ekonomileri OECD CLI büyüme ivmesi (100 = trend) ve Enflasyon − Hedef farkına (+1,2 puan eşiği) göre 4 kurumsal varlık tahsisi rejimine ayırır: Goldilocks (Hisse/Kredi), Reflasyon (Emtia/Kısa Vade), Dezenflasyonist Yavaşlama (Uzun Vade Tahvil/Duration) ve Stagflasyon Baskısı (Defansif/Nakit)."
+      "body_tr": "Ekonomileri OECD CLI büyüme ivmesi (100 = trend) ve Enflasyon − Hedef farkına (+1,2 puan eşiği) göre 4 kurumsal varlık tahsisi rejimine ayırır: Goldilocks (Hisse/Kredi), Reflasyon (Emtia/Kısa Vade), Dezenflasyonist Yavaşlama (Uzun Vade Tahvil/Duration) ve Stagflasyon Baskısı (Defansif/Nakit).",
+      "body_en": "4-Quadrant Macro Regime mapping OECD CLI level (growth vs 100 trend) against CPI minus Central Bank target: Goldilocks, Reflation, Disinflationary Slowdown, and Stagflation Pressure."
     },
     "pm_score": {
       "title_tr": "Portföy Yöneticisi Bileşik Skoru (0–100, Şeffaf Hesap)",
       "title_en": "Portfolio Manager Composite Score (0–100, Transparent Calc)",
-      "body_tr": "Dört temel kurumsal sütunun ağırlıklı ortalamasıdır: %30 Mali Sağlık & Kredibilite (Brüt borç, açık, GFN, bütçe sapması), %25 Dış Denge & Kredi Primi (İkiz denge, rezerv yeterliliği, 5Y CDS), %25 Parasal Çıpa & Reel Getiri (Enflasyon sapması, 10Y reel getiri, reel faiz) ve %20 Büyüme & Özel Sektör Borç Alanı (Büyüme, CLI/PMI, BIS özel borç)."
+      "body_tr": "Dört temel kurumsal sütunun ağırlıklı ortalamasıdır: %30 Mali Sağlık & Kredibilite (Brüt borç, açık, GFN, bütçe sapması), %25 Dış Denge & Kredi Primi (İkiz denge, rezerv yeterliliği, 5Y CDS), %25 Parasal Çıpa & Reel Getiri (Enflasyon sapması, 10Y reel getiri, reel faiz) ve %20 Büyüme & Özel Sektör Borç Alanı (Büyüme, CLI/PMI, BIS özel borç).",
+      "body_en": "4-Pillar Institutional Portfolio Manager Composite Score (/100): 30% Fiscal Health, 25% External & CDS Buffers, 25% Monetary & Real Yield Carry, and 20% Growth & Private Debt Room."
     },
     "fiscal_credibility": {
       "title_tr": "Mali Kredibilite & Seçim Riski Skoru (0–100)",
       "title_en": "Fiscal Credibility & Event Risk Score (0–100)",
-      "body_tr": "2025 kesinleşen ve 2026 yıl içi (YTD) bütçe sapmalarının büyüklüğü, kurumsal mali kural uyumu ve 2026–2028 ulusal seçim takvimi birlikte değerlendirilerek hesaplanır. Yüksek skor bütçe hedeflerine tutarlı uyumu gösterir."
+      "body_tr": "2025 kesinleşen ve 2026 yıl içi (YTD) bütçe sapmalarının büyüklüğü, kurumsal mali kural uyumu ve 2026–2028 ulusal seçim takvimi birlikte değerlendirilerek hesaplanır. Yüksek skor bütçe hedeflerine tutarlı uyumu gösterir.",
+      "body_en": "Fiscal credibility score (/100) derived from actual 2025/2026 budget discipline vs initial budget targets alongside upcoming national election event risk."
     },
     "y2026t": {
       "title_tr": "2026T (Tahmin / Patika) vs 2026 Fiilî YTD Gerçekleşmesi Nedir?",
@@ -406,6 +521,48 @@
       "title_en": "Headline Policy Rate vs Effective Funding Rate",
       "body_tr": "Bazı merkez bankaları likiditeyi manşet politika faizinden farklı bir banttan fonlar. Türkiye'de 1 haftalık repo %36,00 iken TCMB fiilî fonlamayı %39,00 (üst bant / AOFM) üzerinden yürütmektedir. Çin'de 1Y LPR %3,00 iken PBoC para piyasası çıpası %1,50 (7G ters repo), Suudi Arabistan'da repo %4,75 iken ters repo tabanı %4,25'tir. Gerçek sıkılık ve 2Y tahvil fiyatlaması efektif fonlama üzerinden ölçülür.",
       "body_en": "Central banks often fund money markets away from their headline policy rate (e.g. Türkiye 39.00% AOFM vs 36.00% 1W repo; China 1.50% 7D repo vs 3.00% LPR; Saudi 4.25% reverse repo vs 4.75% repo). Effective funding measures true monetary tightness."
+    },
+    "fiscal_impulse": {
+      "title_tr": "Mali Dürtü (Fiscal Impulse = CAPB_{t−1} − CAPB_t)",
+      "title_en": "Fiscal Impulse (CAPB_{t−1} − CAPB_t)",
+      "body_tr": "Yapısal faiz dışı dengedeki yıllık değişimi ölçer. Pozitif (+) Mali Dürtü bütçenin bir önceki yıla göre ekonomiye net ek destek verdiğini (mali genişleme), negatif (−) Mali Dürtü ise mali sıkılaşmayı gösterir. 4 kadranlı Maliye–Para Politikası Matrisinde her ülkenin 2025 → 2026 hareket yönü oklarla izlenir.",
+      "body_en": "Measures the annual change in the Cyclically Adjusted Primary Balance (CAPB). Positive (+) = fiscal expansion injecting demand; Negative (−) = fiscal tightening. Paired with annual policy-rate shifts in the 4-quadrant Policy Mix Trail Matrix."
+    },
+    "cds_fair_value": {
+      "title_tr": "Ülke CDS Adil Değer Modeli (Çok Değişkenli OLS Regresyon)",
+      "title_en": "Sovereign CDS Fair Value Model (Multivariate OLS Regression)",
+      "body_tr": "25 yatırım yapılabilir/aktif CDS'li egemen ülke (19 G20 + 6 EM emsal) üzerinde ln(5Y CDS) değerini Kamu Borcu, Cari Denge, Enflasyon, Döviz Borç Payı, Rezerv Para statüsü ve Bütçe Dengesi ile açıklayan şeffaf doğrusal regresyon modelidir. Piyasa CDS > Model CDS (+) piyasanın temellere göre yüksek risk primi (ucuz) fiyatladığını, negatif (−) ise sıkı/pahalı fiyatlamayı gösterir. Temsili/istatistiksel değerleme aracıdır; yatırım tavsiyesi değildir.",
+      "body_en": "Transparent OLS regression of ln(5Y CDS) across 25 active sovereigns (19 G20 + 6 EM peers) on Public Debt, Current Account, Inflation, FX Debt share, Reserve Currency status, and Fiscal Balance. Positive (Market − Model) flags cheap/wide risk premia; negative flags tight/rich pricing."
+    },
+    "em_peers": {
+      "title_tr": "EM Emsal Ülkeler Gözlemevi (Türkiye + 7 EM + G20 EM)",
+      "title_en": "EM Peer Monitor (Türkiye + 7 EM Peers + G20 EMs)",
+      "body_tr": "G20 sınırının dışına çıkarak Türkiye'yi gerçek kurumsal emsalleriyle (Polonya, Macaristan, Romanya, Kolombiya, Şili, Filipinler, Mısır + Brezilya, Meksika, Güney Afrika, Endonezya, Hindistan, Arjantin) aynı IMF/BIS/CDS standardında kıyaslar.",
+      "body_en": "Extends beyond G20 to benchmark Türkiye against institutional EM peers (Poland, Hungary, Romania, Colombia, Chile, Philippines, Egypt + G20 EMs) on harmonized IMF, FRED/BIS REER, and CDS metrics."
+    },
+    "yield_curve": {
+      "title_tr": "Global Tahvil Eğrisi & 10Y Tarihsel Değerleme",
+      "title_en": "Global Yield Curve & 10Y Historical Valuation",
+      "body_tr": "Efektif Fonlama → 2Y → 5Y → 10Y → 30Y vadelerinde tam getiri eğrisini, 2s10s eğim farkını (bp) ve her ülkenin 10 yıllık faizinin son 10 yıllık kendi dağılımındaki Z-Skoru ile yüzdelik dilimini (%0–100) gösterir. 10Y Reel Getiri sütunu 10 yıllık başa baş enflasyon (ABD: FRED T10YIE %2,09) veya uzun vadeli enflasyon beklentisiyle arındırılır; gerçekleşen TÜFE bazlı Ex-Post 10Y getiri ayrıca gösterilir.",
+      "body_en": "Tracks the full curve from Effective Funding through 2Y, 5Y, 10Y, and 30Y yields alongside 2s10s slope and each country's 10Y yield Z-Score & 10-year percentile. Long-term 10Y real yields deflate nominal 10Y by 10Y breakevens (US FRED T10YIE 2.09%) or long-term CPI expectations, cleanly separated from trailing ex-post 10Y real yields."
+    },
+    "investor_base": {
+      "title_tr": "Kamu Borcu Yatırımcı Tabanı (Kim Tutuyor?)",
+      "title_en": "Sovereign Debt Investor Base (Who Holds It?)",
+      "body_tr": "Aynı borç/GSYH oranına sahip iki ülkenin kırılganlığı borcu kimin taşıdığına göre dramatik değişir: Japonya (%200 borç) neredeyse tamamen yerli yatırımcı ve BoJ tarafından tutulurken; yabancı payı yüksek veya yerli bankalara yoğunlaşmış borç profilleri küresel risk iştahı ve kur şoklarına çok daha duyarlıdır.",
+      "body_en": "Identical debt/GDP ratios carry vastly different vulnerabilities depending on ownership: domestic captive & central bank holders (e.g., Japan) anchor rollover stability, whereas heavy foreign or local-bank concentration amplifies sovereign-bank nexus and FX shock risks."
+    },
+    "imf_revisions": {
+      "title_tr": "IMF WEO Tahmin Revizyonları (Nisan → Ekim 2026)",
+      "title_en": "IMF WEO Forecast Revisions (April → October 2026)",
+      "body_tr": "Piyasalar çoğu zaman mutlak büyüme veya açık seviyesinden çok beklentilerin yönünü fiyatlar. Nisan 2026 WEO ile Ekim 2026 WEO arasındaki büyüme ve bütçe dengesi revizyonları (puan) makro ivme değişimini doğrudan yakalar.",
+      "body_en": "Markets often trade the direction of consensus revisions more than levels. Comparing April 2026 vs October 2026 IMF WEO growth and fiscal balance projections isolates improving vs deteriorating macro momentum."
+    },
+    "g20_averages": {
+      "title_tr": "19 Egemen G20 Ortalamaları: Eşit, GSYH Ağırlıklı & Medyan",
+      "title_en": "19 Sovereign G20 Averages: Equal, GDP-Weighted & Median",
+      "body_tr": "Avrupa Birliği (AB-27) çift sayımı önlemek için 19 egemen ülke ortalamalarından hariç tutulup kart alt bilgisinde ayrı gösterilir. Eşit ağırlıklı ortalama her ülkeye 1/19 ağırlık verir; GSYH ağırlıklı ortalama küresel ekonomik ağırlığı (ABD/Çin) yansıtır; Medyan ise Japonya veya Arjantin gibi uç değerlerin ortalamayı çekmesini engeller.",
+      "body_en": "EU-27 is strictly excluded from 19-country sovereign averages to avoid double-counting (shown separately in footnotes). Equal-weighted treats each nation identically; GDP-weighted reflects global economic mass; Median resists extreme outliers like Japan or Argentina."
     }
   },
   "waffleCategories": [
@@ -473,9 +630,9 @@
         "cpi": 3.7,
         "core_cpi": 2.9,
         "unemp": 4.2,
-        "policy_rate": 4.38,
-        "y10": 5.02,
-        "y2": 4.35,
+        "policy_rate": 4.13,
+        "y10": 4.93,
+        "y2": 4.78,
         "fiscal_bal": -8.5,
         "primary_bal": -4.9,
         "rev_gdp": 29.7,
@@ -484,7 +641,7 @@
         "interest_rev": 12.1,
         "ca_gdp": -3.9,
         "reserves_b": 1385.4,
-        "reer": 112.4,
+        "reer": 108.89,
         "cli": 100.8,
         "cli_mom": 0.2,
         "pmi": 52.4,
@@ -494,14 +651,14 @@
         "credit_gap": -1.8,
         "ppp_world_share": 14.55,
         "net_debt_gdp": 98.4,
-        "capb_gdp": -4.9,
-        "capb_2025": -4.4,
+        "capb_gdp": -4.88,
+        "capb_2025": -4.38,
         "tax_gdp": 25.6,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 29.6,
-        "r_eff": 3.6,
-        "pb_star": -2.85,
-        "fiscal_gap_pp": -2.05,
+        "r_eff": 2.89,
+        "pb_star": -3.72,
+        "fiscal_gap_pp": -1.18,
         "social_gdp": 11.1,
         "defense_gdp": 3.17,
         "infra_gdp": 3.1,
@@ -512,13 +669,30 @@
         "productive_share_pct": 43,
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
-        "effective_rate": 4.33,
-        "effective_rate_note_tr": "EFFR / SOFR efektif",
-        "effective_rate_note_en": "EFFR / SOFR effective",
+        "effective_rate": 4.14,
+        "effective_rate_note_tr": "EFFR efektif (10 Ara FRED · Fed %4,00–4,25)",
+        "effective_rate_note_en": "EFFR effective (Dec 10 FRED · Fed 4.00–4.25%)",
         "funding_spread_bp": -5,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Fed / IMF 2027",
-        "cpi_exp_src_en": "Fed / IMF 2027"
+        "cpi_exp_src_en": "Fed / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBUSBIS",
+        "reer_med5": 107.69,
+        "reer_med10": 101.81,
+        "reer_dev5_pct": 1.1,
+        "reer_dev10_pct": 7,
+        "reer_z10": 1.07,
+        "reer_pct10": 85,
+        "y5": 4.78,
+        "y30": 5.3,
+        "lt_cpi_exp": 2.09,
+        "lt_cpi_src": "FRED T10YIE (11 Ara 26)",
+        "g_nom": 6,
+        "r_eff_minus_g": -3.1,
+        "r_10y_minus_g": -1.1,
+        "gfn_is_est": true,
+        "capb_2024": -4.24
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Eki – 30 Eyl (FY26)",
@@ -573,8 +747,8 @@
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "9 Ara 2026: +25 bp artışla %4,25–4,50",
-        "last_move_en": "Dec 9, 2026: +25 bps hike to 4.25–4.50%"
+        "last_move_tr": "9 Ara 2026: FOMC +25 bp artışla %4,00–4,25 (EFFR %4,14)",
+        "last_move_en": "Dec 9, 2026: FOMC +25 bps hike to 4.00–4.25% (EFFR 4.14%)"
       },
       "waffle": {
         "social": 29,
@@ -648,8 +822,8 @@
           4.38,
           5.38,
           4.38,
-          3.88,
-          4.38,
+          3.63,
+          4.13,
           3.75
         ],
         "ca_gdp": [
@@ -727,8 +901,9 @@
         "rollover_3y_pct": 50,
         "rate_shock_100bp_3y": 0.63,
         "fx_shock_20pct": 0,
-        "score": 59,
-        "tier": "elevated"
+        "score": 63,
+        "tier": "elevated",
+        "repricing_12m_pct": 31
       },
       "pm": {
         "investable": true,
@@ -736,9 +911,9 @@
         "cds_5y_bp": 33,
         "spread_10y_bp": 0,
         "spread_ref": "Benchmark",
-        "real_10y_yield": 1.27,
+        "real_10y_yield": 2.78,
         "real_policy_rate": 0.61,
-        "curve_2y_policy_bp": 2,
+        "curve_2y_policy_bp": 64,
         "twin_bal_gdp": -12.4,
         "reserve_ccy": true,
         "import_cover_mo": 2.8,
@@ -747,8 +922,8 @@
         "hh_debt_gdp": 69.2,
         "corp_debt_gdp": 73.8,
         "priv_debt_gdp": 143,
-        "total_econ_debt_gdp": 269.8,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 265.3,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 1.7,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -764,17 +939,55 @@
         "credibility_score": 42,
         "fiscal_sub": 20,
         "external_sub": 52,
-        "monetary_sub": 75,
+        "monetary_sub": 77,
         "growth_priv_sub": 48,
-        "pm_score": 47,
+        "pm_score": 48,
         "tags": [
           "watch"
         ],
-        "real_expost_eff": 0.61,
-        "real_exante_eff": 1.49,
+        "real_expost_eff": 0.42,
+        "real_exante_eff": 1.3,
         "real_expost_headline": 0.66,
         "real_exante_headline": 1.54,
-        "real_10y_exante": 2.16
+        "real_10y_exante": 2.16,
+        "curve": {
+          "eff": 4.14,
+          "y2": 4.78,
+          "y5": 4.78,
+          "y10": 4.93,
+          "y30": 5.3,
+          "s2s10_bp": 15,
+          "s10s30_bp": 37,
+          "y10_med5": 4.18,
+          "y10_z10": 1.55,
+          "y10_pct10": 98,
+          "y10_hist_src": "FRED DGS10"
+        },
+        "pub_debt_2024": 122.3,
+        "real_2y_exante": 1.93,
+        "real_10y_expost": 1.19,
+        "real_10y_lt": 2.78,
+        "fiscal_impulse_2025": 0.14,
+        "fiscal_impulse_2026": 0.5,
+        "mon_chg_2025": -0.75,
+        "mon_chg_2026": 0.51,
+        "investor_base": {
+          "cb": 14,
+          "dom_bank": 11,
+          "dom_nonbank": 45,
+          "foreign": 30
+        },
+        "imf_rev": {
+          "gr_apr": 2.1,
+          "gr_oct": 2.3,
+          "fb_apr": -7.6,
+          "fb_oct": -8.5,
+          "gr_chg": 0.2,
+          "fb_chg": -0.9
+        },
+        "model_cds_bp": 43,
+        "cds_diff_bp": -10,
+        "cds_signal": "fair"
       }
     },
     {
@@ -798,7 +1011,7 @@
         "core_cpi": 1.1,
         "unemp": 5.1,
         "policy_rate": 3,
-        "y10": 1.55,
+        "y10": 1.52,
         "y2": 1.12,
         "fiscal_bal": -8,
         "primary_bal": -6.9,
@@ -808,7 +1021,7 @@
         "interest_rev": 4.5,
         "ca_gdp": 4,
         "reserves_b": 3748.7,
-        "reer": 91.8,
+        "reer": 92.92,
         "cli": 100.1,
         "cli_mom": 0.1,
         "pmi": 50.4,
@@ -819,13 +1032,13 @@
         "ppp_world_share": 19.87,
         "net_debt_gdp": null,
         "capb_gdp": -6.7,
-        "capb_2025": -6.6,
+        "capb_2025": -6.58,
         "tax_gdp": 19.2,
         "tax_src": "IMF GFS / China MoF",
         "gfn_gdp": 23.4,
-        "r_eff": 1.23,
-        "pb_star": -4.27,
-        "fiscal_gap_pp": -2.63,
+        "r_eff": 1.12,
+        "pb_star": -4.33,
+        "fiscal_gap_pp": -2.57,
         "social_gdp": 6.8,
         "defense_gdp": 1.7,
         "infra_gdp": 8.1,
@@ -842,7 +1055,24 @@
         "funding_spread_bp": -150,
         "cpi_exp_12m": 1.4,
         "cpi_exp_src_tr": "IMF WEO 2027",
-        "cpi_exp_src_en": "IMF WEO 2027"
+        "cpi_exp_src_en": "IMF WEO 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBCNBIS",
+        "reer_med5": 92.58,
+        "reer_med10": 97.57,
+        "reer_dev5_pct": 0.4,
+        "reer_dev10_pct": -4.8,
+        "reer_z10": -0.81,
+        "reer_pct10": 32,
+        "y5": 1.28,
+        "y30": 2,
+        "lt_cpi_exp": 1.6,
+        "lt_cpi_src": "IMF 5Y Ort.",
+        "g_nom": 5.5,
+        "r_eff_minus_g": -4.4,
+        "r_10y_minus_g": -4,
+        "gfn_is_est": true,
+        "capb_2024": -5.77
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -881,7 +1111,10 @@
           "primary_url": "https://www.mof.gov.cn/en/"
         },
         "y2025_dev_pp": -0.7,
-        "y2026_dev_pp": -0.4
+        "y2026_dev_pp": -0.4,
+        "scope_note_tr": "Resmî NPC Merkezi Bütçe Hedefi: −%4,0 · IMF Genişletilmiş Genel Devlet (LGFV dahil): −%8,0",
+        "scope_note_en": "Official NPC On-Budget Target: −4.0% · IMF Augmented Gen. Govt (incl. LGFV): −8.0%",
+        "official_npc_target": -4
       },
       "sovereign": {
         "sp": "A+",
@@ -1051,16 +1284,17 @@
         "rollover_3y_pct": 44,
         "rate_shock_100bp_3y": 0.46,
         "fx_shock_20pct": 0.25,
-        "score": 46,
-        "tier": "elevated"
+        "score": 54,
+        "tier": "elevated",
+        "repricing_12m_pct": 18
       },
       "pm": {
         "investable": true,
         "y10_ccy": "CNY",
         "cds_5y_bp": 35,
-        "spread_10y_bp": -347,
+        "spread_10y_bp": -341,
         "spread_ref": "UST",
-        "real_10y_yield": 0.94,
+        "real_10y_yield": -0.08,
         "real_policy_rate": 0.89,
         "curve_2y_policy_bp": -38,
         "twin_bal_gdp": -4,
@@ -1071,8 +1305,8 @@
         "hh_debt_gdp": 60,
         "corp_debt_gdp": 138.1,
         "priv_debt_gdp": 198.1,
-        "total_econ_debt_gdp": 302.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 288.6,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": -2.4,
         "regime": "goldilocks",
         "regime_tr": "Goldilocks (Dengeli Genişleme)",
@@ -1088,7 +1322,7 @@
         "credibility_score": 66,
         "fiscal_sub": 37,
         "external_sub": 66,
-        "monetary_sub": 66,
+        "monetary_sub": 65,
         "growth_priv_sub": 45,
         "pm_score": 53,
         "tags": [
@@ -1098,7 +1332,45 @@
         "real_exante_eff": 0.1,
         "real_expost_headline": 2.39,
         "real_exante_headline": 1.58,
-        "real_10y_exante": 0.15
+        "real_10y_exante": 0.15,
+        "curve": {
+          "eff": 1.5,
+          "y2": 1.12,
+          "y5": 1.28,
+          "y10": 1.52,
+          "y30": 2,
+          "s2s10_bp": 40,
+          "s10s30_bp": 48,
+          "y10_med5": 2.55,
+          "y10_z10": -2.19,
+          "y10_pct10": 2,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 90.5,
+        "real_2y_exante": -0.28,
+        "real_10y_expost": 0.91,
+        "real_10y_lt": -0.08,
+        "fiscal_impulse_2025": 0.81,
+        "fiscal_impulse_2026": 0.12,
+        "mon_chg_2025": -0.1,
+        "mon_chg_2026": -1.5,
+        "investor_base": {
+          "cb": 6,
+          "dom_bank": 64,
+          "dom_nonbank": 23,
+          "foreign": 7
+        },
+        "imf_rev": {
+          "gr_apr": 4.5,
+          "gr_oct": 4.8,
+          "fb_apr": -7.5,
+          "fb_oct": -8,
+          "gr_chg": 0.3,
+          "fb_chg": -0.5
+        },
+        "model_cds_bp": 42,
+        "cds_diff_bp": -7,
+        "cds_signal": "fair"
       }
     },
     {
@@ -1132,7 +1404,7 @@
         "interest_rev": 3.8,
         "ca_gdp": 1.2,
         "reserves_b": 1485,
-        "reer": 103.5,
+        "reer": 101.82,
         "cli": 100.5,
         "cli_mom": 0.4,
         "pmi": 52.6,
@@ -1142,14 +1414,14 @@
         "credit_gap": -3.1,
         "ppp_world_share": null,
         "net_debt_gdp": 75.1,
-        "capb_gdp": -1.7,
-        "capb_2025": -1.3,
+        "capb_gdp": -1.67,
+        "capb_2025": -1.27,
         "tax_gdp": 40.6,
         "tax_src": "Eurostat / OECD 2026",
         "gfn_gdp": 14.3,
-        "r_eff": 2.54,
-        "pb_star": -1.43,
-        "fiscal_gap_pp": -0.37,
+        "r_eff": 2.06,
+        "pb_star": -1.81,
+        "fiscal_gap_pp": 0.01,
         "social_gdp": 19.7,
         "defense_gdp": 2.15,
         "infra_gdp": 5.5,
@@ -1166,7 +1438,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.6,
         "cpi_exp_src_tr": "ECB Ara 2026 SPF",
-        "cpi_exp_src_en": "ECB Dec 2026 SPF"
+        "cpi_exp_src_en": "ECB Dec 2026 SPF",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBXMBIS",
+        "reer_med5": 101.43,
+        "reer_med10": 100.71,
+        "reer_dev5_pct": 0.4,
+        "reer_dev10_pct": 1.1,
+        "reer_z10": 0.67,
+        "reer_pct10": 73,
+        "y5": 3.1,
+        "y30": 3.85,
+        "lt_cpi_exp": 2.1,
+        "lt_cpi_src": "ECB SPF 5Y",
+        "g_nom": 4.2,
+        "r_eff_minus_g": -2.1,
+        "r_10y_minus_g": -0.8,
+        "gfn_is_est": true,
+        "capb_2024": -1.4
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Eurostat EDP)",
@@ -1290,13 +1579,13 @@
           -3.6
         ],
         "policy_rate": [
-          -0.5,
-          -0.5,
-          -0.5,
-          2,
-          4,
-          3,
+          0,
+          0,
+          0,
           2.5,
+          4.5,
+          3,
+          2,
           2.5,
           2.5
         ],
@@ -1373,18 +1662,19 @@
       },
       "stress": {
         "rollover_3y_pct": 37,
-        "rate_shock_100bp_3y": 0.32,
+        "rate_shock_100bp_3y": 0.33,
         "fx_shock_20pct": 0,
-        "score": 29,
-        "tier": "moderate"
+        "score": 34,
+        "tier": "moderate",
+        "repricing_12m_pct": 16
       },
       "pm": {
         "investable": true,
         "y10_ccy": "EUR",
         "cds_5y_bp": 26,
-        "spread_10y_bp": 33,
+        "spread_10y_bp": 35,
         "spread_ref": "Bund",
-        "real_10y_yield": -0.24,
+        "real_10y_yield": 1.32,
         "real_policy_rate": -1.16,
         "curve_2y_policy_bp": 22,
         "twin_bal_gdp": -2.4,
@@ -1395,8 +1685,8 @@
         "hh_debt_gdp": 51.5,
         "corp_debt_gdp": 105.5,
         "priv_debt_gdp": 157,
-        "total_econ_debt_gdp": 245,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 243.3,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 1.7,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -1412,9 +1702,9 @@
         "credibility_score": 82,
         "fiscal_sub": 62,
         "external_sub": 75,
-        "monetary_sub": 67,
+        "monetary_sub": 68,
         "growth_priv_sub": 36,
-        "pm_score": 61,
+        "pm_score": 62,
         "tags": [
           "defensive"
         ],
@@ -1422,7 +1712,45 @@
         "real_exante_eff": -0.1,
         "real_expost_headline": -1.16,
         "real_exante_headline": -0.1,
-        "real_10y_exante": 0.83
+        "real_10y_exante": 0.83,
+        "curve": {
+          "eff": 2.5,
+          "y2": 2.72,
+          "y5": 3.1,
+          "y10": 3.45,
+          "y30": 3.85,
+          "s2s10_bp": 73,
+          "s10s30_bp": 40,
+          "y10_med5": 3,
+          "y10_z10": 1.47,
+          "y10_pct10": 92,
+          "y10_hist_src": "FRED IRLTLT01EZM156N"
+        },
+        "pub_debt_2024": 86.3,
+        "real_2y_exante": 0.12,
+        "real_10y_expost": -0.24,
+        "real_10y_lt": 1.32,
+        "fiscal_impulse_2025": -0.13,
+        "fiscal_impulse_2026": 0.4,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.5,
+        "investor_base": {
+          "cb": 23,
+          "dom_bank": 19,
+          "dom_nonbank": 34,
+          "foreign": 24
+        },
+        "imf_rev": {
+          "gr_apr": 1.3,
+          "gr_oct": 1.1,
+          "fb_apr": -3.2,
+          "fb_oct": -3.6,
+          "gr_chg": -0.2,
+          "fb_chg": -0.4
+        },
+        "model_cds_bp": 24,
+        "cds_diff_bp": 2,
+        "cds_signal": "fair"
       }
     },
     {
@@ -1446,7 +1774,7 @@
         "core_cpi": 2.4,
         "unemp": 4,
         "policy_rate": 2.5,
-        "y10": 3.12,
+        "y10": 3.1,
         "y2": 2.65,
         "fiscal_bal": -4.3,
         "primary_bal": -3.4,
@@ -1456,7 +1784,7 @@
         "interest_rev": 1.9,
         "ca_gdp": 4.5,
         "reserves_b": 572.2,
-        "reer": 102.8,
+        "reer": 98.61,
         "cli": 100.7,
         "cli_mom": 0.6,
         "pmi": 53.6,
@@ -1466,14 +1794,14 @@
         "credit_gap": -4,
         "ppp_world_share": 2.92,
         "net_debt_gdp": 49.6,
-        "capb_gdp": -3,
-        "capb_2025": -1.4,
+        "capb_gdp": -3.03,
+        "capb_2025": -1.39,
         "tax_gdp": 39.4,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 12.9,
-        "r_eff": 2,
-        "pb_star": -1.26,
-        "fiscal_gap_pp": -2.14,
+        "r_eff": 1.44,
+        "pb_star": -1.59,
+        "fiscal_gap_pp": -1.81,
         "social_gdp": 21,
         "defense_gdp": 2.69,
         "infra_gdp": 5.6,
@@ -1490,7 +1818,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Bundesbank / IMF",
-        "cpi_exp_src_en": "Bundesbank / IMF"
+        "cpi_exp_src_en": "Bundesbank / IMF",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBDEBIS",
+        "reer_med5": 99.46,
+        "reer_med10": 99.76,
+        "reer_dev5_pct": -0.9,
+        "reer_dev10_pct": -1.2,
+        "reer_z10": -0.67,
+        "reer_pct10": 23,
+        "y5": 2.9,
+        "y30": 3.4,
+        "lt_cpi_exp": 2.1,
+        "lt_cpi_src": "ECB SPF 5Y",
+        "g_nom": 4,
+        "r_eff_minus_g": -2.6,
+        "r_10y_minus_g": -0.9,
+        "gfn_is_est": true,
+        "capb_2024": -1.3
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -1614,13 +1959,13 @@
           -4.7
         ],
         "policy_rate": [
-          -0.5,
-          -0.5,
-          -0.5,
-          2,
-          4,
-          3,
+          0,
+          0,
+          0,
           2.5,
+          4.5,
+          3,
+          2,
           2.5,
           2.5
         ],
@@ -1699,8 +2044,9 @@
         "rollover_3y_pct": 40,
         "rate_shock_100bp_3y": 0.26,
         "fx_shock_20pct": 0,
-        "score": 25,
-        "tier": "moderate"
+        "score": 29,
+        "tier": "moderate",
+        "repricing_12m_pct": 16
       },
       "pm": {
         "investable": true,
@@ -1708,7 +2054,7 @@
         "cds_5y_bp": 13,
         "spread_10y_bp": 0,
         "spread_ref": "Benchmark",
-        "real_10y_yield": 0.41,
+        "real_10y_yield": 0.98,
         "real_policy_rate": -0.19,
         "curve_2y_policy_bp": 15,
         "twin_bal_gdp": 0.2,
@@ -1719,8 +2065,8 @@
         "hh_debt_gdp": 49.9,
         "corp_debt_gdp": 89.4,
         "priv_debt_gdp": 139.3,
-        "total_econ_debt_gdp": 203.9,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 200.7,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.7,
         "regime": "goldilocks",
         "regime_tr": "Goldilocks (Dengeli Genişleme)",
@@ -1736,7 +2082,7 @@
         "credibility_score": 67,
         "fiscal_sub": 64,
         "external_sub": 86,
-        "monetary_sub": 69,
+        "monetary_sub": 71,
         "growth_priv_sub": 43,
         "pm_score": 67,
         "tags": [
@@ -1746,7 +2092,45 @@
         "real_exante_eff": -0.29,
         "real_expost_headline": -0.19,
         "real_exante_headline": -0.29,
-        "real_10y_exante": 0.31
+        "real_10y_exante": 0.31,
+        "curve": {
+          "eff": 2.5,
+          "y2": 2.65,
+          "y5": 2.9,
+          "y10": 3.1,
+          "y30": 3.4,
+          "s2s10_bp": 45,
+          "s10s30_bp": 30,
+          "y10_med5": 2.45,
+          "y10_z10": 1.54,
+          "y10_pct10": 99,
+          "y10_hist_src": "FRED IRLTLT01DEM156N"
+        },
+        "pub_debt_2024": 61.4,
+        "real_2y_exante": -0.15,
+        "real_10y_expost": 0.39,
+        "real_10y_lt": 0.98,
+        "fiscal_impulse_2025": 0.09,
+        "fiscal_impulse_2026": 1.64,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.5,
+        "investor_base": {
+          "cb": 25,
+          "dom_bank": 15,
+          "dom_nonbank": 16,
+          "foreign": 44
+        },
+        "imf_rev": {
+          "gr_apr": 0.9,
+          "gr_oct": 0.6,
+          "fb_apr": -3.3,
+          "fb_oct": -4.3,
+          "gr_chg": -0.3,
+          "fb_chg": -1
+        },
+        "model_cds_bp": 15,
+        "cds_diff_bp": -2,
+        "cds_signal": "fair"
       }
     },
     {
@@ -1770,7 +2154,7 @@
         "core_cpi": 2.2,
         "unemp": 2.5,
         "policy_rate": 1.25,
-        "y10": 2.64,
+        "y10": 2.53,
         "y2": 1.48,
         "fiscal_bal": -1.4,
         "primary_bal": -1.2,
@@ -1780,7 +2164,7 @@
         "interest_rev": 0.6,
         "ca_gdp": 4.6,
         "reserves_b": 1371.4,
-        "reer": 76.5,
+        "reer": 66.81,
         "cli": 100.9,
         "cli_mom": 0.5,
         "pmi": 53.4,
@@ -1791,13 +2175,13 @@
         "ppp_world_share": 3.27,
         "net_debt_gdp": 127,
         "capb_gdp": -1.3,
-        "capb_2025": -0.7,
+        "capb_2025": -0.67,
         "tax_gdp": 33.2,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 23.1,
-        "r_eff": 0.99,
-        "pb_star": -3.35,
-        "fiscal_gap_pp": 2.15,
+        "r_eff": 0.4,
+        "pb_star": -4.47,
+        "fiscal_gap_pp": 3.27,
         "social_gdp": 15.8,
         "defense_gdp": 1.5,
         "infra_gdp": 4.1,
@@ -1814,7 +2198,24 @@
         "funding_spread_bp": -2,
         "cpi_exp_12m": 2.4,
         "cpi_exp_src_tr": "BoJ / IMF 2027",
-        "cpi_exp_src_en": "BoJ / IMF 2027"
+        "cpi_exp_src_en": "BoJ / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBJPBIS",
+        "reer_med5": 73.29,
+        "reer_med10": 88.23,
+        "reer_dev5_pct": -8.8,
+        "reer_dev10_pct": -24.3,
+        "reer_z10": -1.48,
+        "reer_pct10": 7,
+        "y5": 2.1,
+        "y30": 3.15,
+        "lt_cpi_exp": 2,
+        "lt_cpi_src": "BoJ / IMF 5Y",
+        "g_nom": 2.7,
+        "r_eff_minus_g": -2.3,
+        "r_10y_minus_g": -0.2,
+        "gfn_is_est": true,
+        "capb_2024": -1.53
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26)",
@@ -2021,18 +2422,19 @@
       },
       "stress": {
         "rollover_3y_pct": 33,
-        "rate_shock_100bp_3y": 0.65,
+        "rate_shock_100bp_3y": 0.66,
         "fx_shock_20pct": 0,
-        "score": 52,
-        "tier": "elevated"
+        "score": 65,
+        "tier": "high",
+        "repricing_12m_pct": 15
       },
       "pm": {
         "investable": true,
         "y10_ccy": "JPY",
         "cds_5y_bp": 31,
-        "spread_10y_bp": -238,
+        "spread_10y_bp": -240,
         "spread_ref": "UST",
-        "real_10y_yield": 0.33,
+        "real_10y_yield": 0.52,
         "real_policy_rate": -1.05,
         "curve_2y_policy_bp": 25,
         "twin_bal_gdp": 3.2,
@@ -2043,8 +2445,8 @@
         "hh_debt_gdp": 65.1,
         "corp_debt_gdp": 116.3,
         "priv_debt_gdp": 181.4,
-        "total_econ_debt_gdp": 380.8,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 395,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.3,
         "regime": "goldilocks",
         "regime_tr": "Goldilocks (Dengeli Genişleme)",
@@ -2060,9 +2462,9 @@
         "credibility_score": 97,
         "fiscal_sub": 46,
         "external_sub": 90,
-        "monetary_sub": 67,
+        "monetary_sub": 68,
         "growth_priv_sub": 32,
-        "pm_score": 59,
+        "pm_score": 60,
         "tags": [
           "defensive"
         ],
@@ -2070,7 +2472,45 @@
         "real_exante_eff": -1.14,
         "real_expost_headline": -1.03,
         "real_exante_headline": -1.12,
-        "real_10y_exante": 0.23
+        "real_10y_exante": 0.23,
+        "curve": {
+          "eff": 1.23,
+          "y2": 1.48,
+          "y5": 2.1,
+          "y10": 2.53,
+          "y30": 3.15,
+          "s2s10_bp": 105,
+          "s10s30_bp": 62,
+          "y10_med5": 0.89,
+          "y10_z10": 2.47,
+          "y10_pct10": 98,
+          "y10_hist_src": "FRED IRLTLT01JPM156N"
+        },
+        "pub_debt_2024": 213.6,
+        "real_2y_exante": -0.9,
+        "real_10y_expost": 0.22,
+        "real_10y_lt": 0.52,
+        "fiscal_impulse_2025": -0.86,
+        "fiscal_impulse_2026": 0.63,
+        "mon_chg_2025": 0.5,
+        "mon_chg_2026": 0.48,
+        "investor_base": {
+          "cb": 48,
+          "dom_bank": 16,
+          "dom_nonbank": 29,
+          "foreign": 7
+        },
+        "imf_rev": {
+          "gr_apr": 1,
+          "gr_oct": 0.8,
+          "fb_apr": -1.8,
+          "fb_oct": -1.4,
+          "gr_chg": -0.2,
+          "fb_chg": 0.4
+        },
+        "model_cds_bp": 44,
+        "cds_diff_bp": -13,
+        "cds_signal": "fair"
       }
     },
     {
@@ -2094,7 +2534,7 @@
         "core_cpi": 3.8,
         "unemp": 5,
         "policy_rate": 6,
-        "y10": 7.3,
+        "y10": 7.22,
         "y2": 6.7,
         "fiscal_bal": -7.5,
         "primary_bal": -2.2,
@@ -2104,7 +2544,7 @@
         "interest_rev": 25.2,
         "ca_gdp": -1.5,
         "reserves_b": 700.1,
-        "reer": 104.2,
+        "reer": 91.28,
         "cli": 101.6,
         "cli_mom": 0.4,
         "pmi": 56.2,
@@ -2114,14 +2554,14 @@
         "credit_gap": 2.1,
         "ppp_world_share": 8.56,
         "net_debt_gdp": null,
-        "capb_gdp": -2.1,
-        "capb_2025": -2.8,
+        "capb_gdp": -2.08,
+        "capb_2025": -2.83,
         "tax_gdp": 17.8,
         "tax_src": "IMF GFS / India MoF (Centre+States)",
         "gfn_gdp": 14.4,
-        "r_eff": 6.7,
-        "pb_star": -4.18,
-        "fiscal_gap_pp": 1.98,
+        "r_eff": 6.29,
+        "pb_star": -4.52,
+        "fiscal_gap_pp": 2.32,
         "social_gdp": 4,
         "defense_gdp": 2.3,
         "infra_gdp": 6,
@@ -2138,7 +2578,24 @@
         "funding_spread_bp": -5,
         "cpi_exp_12m": 4.4,
         "cpi_exp_src_tr": "RBI / IMF 2027",
-        "cpi_exp_src_en": "RBI / IMF 2027"
+        "cpi_exp_src_en": "RBI / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBINBIS",
+        "reer_med5": 100.94,
+        "reer_med10": 100.12,
+        "reer_dev5_pct": -9.6,
+        "reer_dev10_pct": -8.8,
+        "reer_z10": -2.29,
+        "reer_pct10": 6,
+        "y5": 6.95,
+        "y30": 7.45,
+        "lt_cpi_exp": 4.2,
+        "lt_cpi_src": "RBI / IMF 5Y",
+        "g_nom": 12.4,
+        "r_eff_minus_g": -6.1,
+        "r_10y_minus_g": -5.2,
+        "gfn_is_est": true,
+        "capb_2024": -2.59
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -2268,7 +2725,7 @@
           6.25,
           6.5,
           6.5,
-          5.75,
+          5.25,
           6,
           5.25
         ],
@@ -2347,16 +2804,17 @@
         "rollover_3y_pct": 25,
         "rate_shock_100bp_3y": 0.21,
         "fx_shock_20pct": 0.75,
-        "score": 28,
-        "tier": "moderate"
+        "score": 32,
+        "tier": "moderate",
+        "repricing_12m_pct": 14
       },
       "pm": {
         "investable": true,
         "y10_ccy": "INR",
         "cds_5y_bp": 88,
-        "spread_10y_bp": 228,
+        "spread_10y_bp": 229,
         "spread_ref": "UST",
-        "real_10y_yield": 1.06,
+        "real_10y_yield": 2.9,
         "real_policy_rate": -0.21,
         "curve_2y_policy_bp": 75,
         "twin_bal_gdp": -9,
@@ -2367,8 +2825,8 @@
         "hh_debt_gdp": 41.9,
         "corp_debt_gdp": 51.1,
         "priv_debt_gdp": 93,
-        "total_econ_debt_gdp": 176.1,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 177.8,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 2.17,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -2383,8 +2841,8 @@
         "policy_risk_en": "Feb 1, 2027 Union Budget is the key policy catalyst; 4.3% deficit discipline & global bond index inflows anchor yields.",
         "credibility_score": 73,
         "fiscal_sub": 52,
-        "external_sub": 47,
-        "monetary_sub": 75,
+        "external_sub": 48,
+        "monetary_sub": 76,
         "growth_priv_sub": 89,
         "pm_score": 64,
         "tags": [
@@ -2394,7 +2852,45 @@
         "real_exante_eff": 1.48,
         "real_expost_headline": -0.16,
         "real_exante_headline": 1.53,
-        "real_10y_exante": 2.78
+        "real_10y_exante": 2.78,
+        "curve": {
+          "eff": 5.95,
+          "y2": 6.7,
+          "y5": 6.95,
+          "y10": 7.22,
+          "y30": 7.45,
+          "s2s10_bp": 52,
+          "s10s30_bp": 23,
+          "y10_med5": 7.02,
+          "y10_z10": 0.66,
+          "y10_pct10": 85,
+          "y10_hist_src": "FRED INDIRLTLT01STM"
+        },
+        "pub_debt_2024": 84.8,
+        "real_2y_exante": 2.2,
+        "real_10y_expost": 0.99,
+        "real_10y_lt": 2.9,
+        "fiscal_impulse_2025": 0.24,
+        "fiscal_impulse_2026": -0.75,
+        "mon_chg_2025": -1.25,
+        "mon_chg_2026": 0.7,
+        "investor_base": {
+          "cb": 13,
+          "dom_bank": 38,
+          "dom_nonbank": 46,
+          "foreign": 3
+        },
+        "imf_rev": {
+          "gr_apr": 6.5,
+          "gr_oct": 6.7,
+          "fb_apr": -7.3,
+          "fb_oct": -7.5,
+          "gr_chg": 0.2,
+          "fb_chg": -0.2
+        },
+        "model_cds_bp": 119,
+        "cds_diff_bp": -31,
+        "cds_signal": "rich"
       }
     },
     {
@@ -2418,7 +2914,7 @@
         "core_cpi": 3.1,
         "unemp": 5.3,
         "policy_rate": 4,
-        "y10": 5.18,
+        "y10": 4.99,
         "y2": 4.45,
         "fiscal_bal": -3.8,
         "primary_bal": -1.1,
@@ -2428,7 +2924,7 @@
         "interest_rev": 6.8,
         "ca_gdp": -3.3,
         "reserves_b": 214.4,
-        "reer": 107.1,
+        "reer": 112.62,
         "cli": 100.3,
         "cli_mom": 0.2,
         "pmi": 51.1,
@@ -2439,13 +2935,13 @@
         "ppp_world_share": 2.13,
         "net_debt_gdp": 93.4,
         "capb_gdp": -1,
-        "capb_2025": -2.5,
+        "capb_2025": -2.51,
         "tax_gdp": 34.6,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 11,
-        "r_eff": 3.53,
-        "pb_star": -1.08,
-        "fiscal_gap_pp": -0.02,
+        "r_eff": 2.64,
+        "pb_star": -1.91,
+        "fiscal_gap_pp": 0.81,
         "social_gdp": 15.2,
         "defense_gdp": 2.56,
         "infra_gdp": 3.9,
@@ -2462,7 +2958,24 @@
         "funding_spread_bp": -2,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "BoE / IMF 2027",
-        "cpi_exp_src_en": "BoE / IMF 2027"
+        "cpi_exp_src_en": "BoE / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBGBBIS",
+        "reer_med5": 109.76,
+        "reer_med10": 103.25,
+        "reer_dev5_pct": 2.6,
+        "reer_dev10_pct": 9.1,
+        "reer_z10": 1.59,
+        "reer_pct10": 96,
+        "y5": 4.75,
+        "y30": 5.2,
+        "lt_cpi_exp": 2.3,
+        "lt_cpi_src": "BoE / IMF 5Y",
+        "g_nom": 4.6,
+        "r_eff_minus_g": -2,
+        "r_10y_minus_g": 0.4,
+        "gfn_is_est": true,
+        "capb_2024": -3.87
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -2592,7 +3105,7 @@
           3.5,
           5.25,
           4.75,
-          4,
+          3.75,
           4,
           3.75
         ],
@@ -2668,19 +3181,20 @@
         "en": "Sticky services inflation keeps BoE at 4.00% and 10Y Gilt yields around 5.18%, elevating debt-service costs as gross debt hovers near 102% of GDP."
       },
       "stress": {
-        "rollover_3y_pct": 21,
-        "rate_shock_100bp_3y": 0.22,
+        "rollover_3y_pct": 26,
+        "rate_shock_100bp_3y": 0.27,
         "fx_shock_20pct": 0,
-        "score": 21,
-        "tier": "low"
+        "score": 27,
+        "tier": "low",
+        "repricing_12m_pct": 26
       },
       "pm": {
         "investable": true,
         "y10_ccy": "GBP",
         "cds_5y_bp": 24,
-        "spread_10y_bp": 206,
+        "spread_10y_bp": 189,
         "spread_ref": "Bund",
-        "real_10y_yield": 1.53,
+        "real_10y_yield": 2.63,
         "real_policy_rate": 0.37,
         "curve_2y_policy_bp": 47,
         "twin_bal_gdp": -7.1,
@@ -2691,8 +3205,8 @@
         "hh_debt_gdp": 76.3,
         "corp_debt_gdp": 61.2,
         "priv_debt_gdp": 137.5,
-        "total_econ_debt_gdp": 239.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 236.9,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 1.6,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -2708,9 +3222,9 @@
         "credibility_score": 71,
         "fiscal_sub": 59,
         "external_sub": 65,
-        "monetary_sub": 75,
+        "monetary_sub": 76,
         "growth_priv_sub": 38,
-        "pm_score": 60,
+        "pm_score": 61,
         "tags": [
           "watch"
         ],
@@ -2718,7 +3232,45 @@
         "real_exante_eff": 1.15,
         "real_expost_headline": 0.39,
         "real_exante_headline": 1.17,
-        "real_10y_exante": 2.32
+        "real_10y_exante": 2.32,
+        "curve": {
+          "eff": 3.98,
+          "y2": 4.45,
+          "y5": 4.75,
+          "y10": 4.99,
+          "y30": 5.2,
+          "s2s10_bp": 54,
+          "s10s30_bp": 21,
+          "y10_med5": 4.27,
+          "y10_z10": 1.52,
+          "y10_pct10": 100,
+          "y10_hist_src": "FRED IRLTLT01GBM156N"
+        },
+        "pub_debt_2024": 99.4,
+        "real_2y_exante": 1.61,
+        "real_10y_expost": 1.34,
+        "real_10y_lt": 2.63,
+        "fiscal_impulse_2025": -1.36,
+        "fiscal_impulse_2026": -1.51,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.23,
+        "investor_base": {
+          "cb": 24,
+          "dom_bank": 11,
+          "dom_nonbank": 35,
+          "foreign": 30
+        },
+        "imf_rev": {
+          "gr_apr": 1.4,
+          "gr_oct": 1.2,
+          "fb_apr": -3.6,
+          "fb_oct": -3.8,
+          "gr_chg": -0.2,
+          "fb_chg": -0.2
+        },
+        "model_cds_bp": 33,
+        "cds_diff_bp": -9,
+        "cds_signal": "fair"
       }
     },
     {
@@ -2742,7 +3294,7 @@
         "core_cpi": 2.3,
         "unemp": 8.4,
         "policy_rate": 2.5,
-        "y10": 4.42,
+        "y10": 4.41,
         "y2": 2.9,
         "fiscal_bal": -5.3,
         "primary_bal": -2.9,
@@ -2752,7 +3304,7 @@
         "interest_rev": 4.6,
         "ca_gdp": -0.7,
         "reserves_b": 428.2,
-        "reer": 100.6,
+        "reer": 94.14,
         "cli": 99.6,
         "cli_mom": -0.1,
         "pmi": 50.2,
@@ -2762,14 +3314,14 @@
         "credit_gap": -1.4,
         "ppp_world_share": 2.12,
         "net_debt_gdp": 111.3,
-        "capb_gdp": -2.5,
-        "capb_2025": -2.9,
+        "capb_gdp": -2.54,
+        "capb_2025": -2.89,
         "tax_gdp": 44.2,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 19.2,
-        "r_eff": 2.86,
-        "pb_star": 0.06,
-        "fiscal_gap_pp": -2.96,
+        "r_eff": 2.08,
+        "pb_star": -0.83,
+        "fiscal_gap_pp": -2.07,
         "social_gdp": 24.2,
         "defense_gdp": 2.22,
         "infra_gdp": 5.8,
@@ -2786,7 +3338,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.2,
         "cpi_exp_src_tr": "IMF WEO 2027",
-        "cpi_exp_src_en": "IMF WEO 2027"
+        "cpi_exp_src_en": "IMF WEO 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBFRBIS",
+        "reer_med5": 95.82,
+        "reer_med10": 97.68,
+        "reer_dev5_pct": -1.8,
+        "reer_dev10_pct": -3.6,
+        "reer_z10": -1.63,
+        "reer_pct10": 3,
+        "y5": 4.15,
+        "y30": 4.8,
+        "lt_cpi_exp": 2.05,
+        "lt_cpi_src": "ECB SPF 5Y",
+        "g_nom": 2.8,
+        "r_eff_minus_g": -0.7,
+        "r_10y_minus_g": 1.6,
+        "gfn_is_est": true,
+        "capb_2024": -3.76
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -2910,13 +3479,13 @@
           -5.2
         ],
         "policy_rate": [
-          -0.5,
-          -0.5,
-          -0.5,
-          2,
-          4,
-          3,
+          0,
+          0,
+          0,
           2.5,
+          4.5,
+          3,
+          2,
           2.5,
           2.5
         ],
@@ -2993,18 +3562,19 @@
       },
       "stress": {
         "rollover_3y_pct": 35,
-        "rate_shock_100bp_3y": 0.42,
+        "rate_shock_100bp_3y": 0.41,
         "fx_shock_20pct": 0,
-        "score": 39,
-        "tier": "moderate"
+        "score": 44,
+        "tier": "moderate",
+        "repricing_12m_pct": 17
       },
       "pm": {
         "investable": true,
         "y10_ccy": "EUR",
         "cds_5y_bp": 76,
-        "spread_10y_bp": 130,
+        "spread_10y_bp": 131,
         "spread_ref": "Bund",
-        "real_10y_yield": 1.18,
+        "real_10y_yield": 2.31,
         "real_policy_rate": -0.68,
         "curve_2y_policy_bp": 40,
         "twin_bal_gdp": -6,
@@ -3015,8 +3585,8 @@
         "hh_debt_gdp": 60.5,
         "corp_debt_gdp": 155,
         "priv_debt_gdp": 215.5,
-        "total_econ_debt_gdp": 334,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 328.1,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 1.2,
         "regime": "disinfl_slowdown",
         "regime_tr": "Dezenflasyonist Yavaşlama",
@@ -3032,9 +3602,9 @@
         "credibility_score": 80,
         "fiscal_sub": 46,
         "external_sub": 59,
-        "monetary_sub": 73,
+        "monetary_sub": 74,
         "growth_priv_sub": 13,
-        "pm_score": 49,
+        "pm_score": 50,
         "tags": [
           "duration",
           "watch"
@@ -3043,7 +3613,45 @@
         "real_exante_eff": 0.29,
         "real_expost_headline": -0.68,
         "real_exante_headline": 0.29,
-        "real_10y_exante": 2.17
+        "real_10y_exante": 2.17,
+        "curve": {
+          "eff": 2.5,
+          "y2": 2.9,
+          "y5": 4.15,
+          "y10": 4.41,
+          "y30": 4.8,
+          "s2s10_bp": 151,
+          "s10s30_bp": 39,
+          "y10_med5": 3.04,
+          "y10_z10": 1.91,
+          "y10_pct10": 100,
+          "y10_hist_src": "FRED IRLTLT01FRM156N"
+        },
+        "pub_debt_2024": 112.6,
+        "real_2y_exante": 0.68,
+        "real_10y_expost": 1.17,
+        "real_10y_lt": 2.31,
+        "fiscal_impulse_2025": -0.87,
+        "fiscal_impulse_2026": -0.35,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.5,
+        "investor_base": {
+          "cb": 20,
+          "dom_bank": 11,
+          "dom_nonbank": 17,
+          "foreign": 52
+        },
+        "imf_rev": {
+          "gr_apr": 1,
+          "gr_oct": 0.8,
+          "fb_apr": -4.9,
+          "fb_oct": -5.3,
+          "gr_chg": -0.2,
+          "fb_chg": -0.4
+        },
+        "model_cds_bp": 32,
+        "cds_diff_bp": 44,
+        "cds_signal": "cheap"
       }
     },
     {
@@ -3067,7 +3675,7 @@
         "core_cpi": 2.2,
         "unemp": 5.6,
         "policy_rate": 2.5,
-        "y10": 4.15,
+        "y10": 4.14,
         "y2": 2.85,
         "fiscal_bal": -2.9,
         "primary_bal": 1,
@@ -3077,7 +3685,7 @@
         "interest_rev": 8.2,
         "ca_gdp": 0.7,
         "reserves_b": 434,
-        "reer": 101.2,
+        "reer": 99.6,
         "cli": 100.2,
         "cli_mom": 0.2,
         "pmi": 51.4,
@@ -3087,14 +3695,14 @@
         "credit_gap": -6.1,
         "ppp_world_share": 1.74,
         "net_debt_gdp": 128.5,
-        "capb_gdp": 1,
-        "capb_2025": 0.5,
+        "capb_gdp": 0.97,
+        "capb_2025": 0.54,
         "tax_gdp": 43.1,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 22.6,
-        "r_eff": 3.29,
-        "pb_star": -1.11,
-        "fiscal_gap_pp": 2.11,
+        "r_eff": 2.84,
+        "pb_star": -1.67,
+        "fiscal_gap_pp": 2.67,
         "social_gdp": 21.8,
         "defense_gdp": 2.1,
         "infra_gdp": 5.1,
@@ -3111,7 +3719,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "IMF WEO 2027",
-        "cpi_exp_src_en": "IMF WEO 2027"
+        "cpi_exp_src_en": "IMF WEO 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBITBIS",
+        "reer_med5": 99.37,
+        "reer_med10": 99.85,
+        "reer_dev5_pct": 0.2,
+        "reer_dev10_pct": -0.3,
+        "reer_z10": -0.26,
+        "reer_pct10": 44,
+        "y5": 3.95,
+        "y30": 4.83,
+        "lt_cpi_exp": 2.1,
+        "lt_cpi_src": "ECB SPF 5Y",
+        "g_nom": 4.1,
+        "r_eff_minus_g": -1.3,
+        "r_10y_minus_g": 0,
+        "gfn_is_est": true,
+        "capb_2024": 0.16
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3235,13 +3860,13 @@
           -2.8
         ],
         "policy_rate": [
-          -0.5,
-          -0.5,
-          -0.5,
-          2,
-          4,
-          3,
+          0,
+          0,
+          0,
           2.5,
+          4.5,
+          3,
+          2,
           2.5,
           2.5
         ],
@@ -3320,16 +3945,17 @@
         "rollover_3y_pct": 43,
         "rate_shock_100bp_3y": 0.59,
         "fx_shock_20pct": 0,
-        "score": 49,
-        "tier": "elevated"
+        "score": 60,
+        "tier": "elevated",
+        "repricing_12m_pct": 21
       },
       "pm": {
         "investable": true,
         "y10_ccy": "EUR",
         "cds_5y_bp": 57,
-        "spread_10y_bp": 103,
+        "spread_10y_bp": 104,
         "spread_ref": "Bund",
-        "real_10y_yield": -1.37,
+        "real_10y_yield": 2,
         "real_policy_rate": -2.94,
         "curve_2y_policy_bp": 35,
         "twin_bal_gdp": -2.2,
@@ -3340,8 +3966,8 @@
         "hh_debt_gdp": 36.1,
         "corp_debt_gdp": 58.2,
         "priv_debt_gdp": 94.3,
-        "total_econ_debt_gdp": 232.2,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 229,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 3.6,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -3357,7 +3983,7 @@
         "credibility_score": 84,
         "fiscal_sub": 46,
         "external_sub": 70,
-        "monetary_sub": 61,
+        "monetary_sub": 63,
         "growth_priv_sub": 42,
         "pm_score": 55,
         "tags": [],
@@ -3365,7 +3991,45 @@
         "real_exante_eff": -0.29,
         "real_expost_headline": -2.94,
         "real_exante_headline": -0.29,
-        "real_10y_exante": 1.31
+        "real_10y_exante": 1.31,
+        "curve": {
+          "eff": 2.5,
+          "y2": 2.85,
+          "y5": 3.95,
+          "y10": 4.14,
+          "y30": 4.83,
+          "s2s10_bp": 129,
+          "s10s30_bp": 69,
+          "y10_med5": 3.73,
+          "y10_z10": 1.18,
+          "y10_pct10": 99,
+          "y10_hist_src": "FRED IRLTLT01ITM156N"
+        },
+        "pub_debt_2024": 134.7,
+        "real_2y_exante": 0.05,
+        "real_10y_expost": -1.38,
+        "real_10y_lt": 2,
+        "fiscal_impulse_2025": -0.38,
+        "fiscal_impulse_2026": -0.43,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.5,
+        "investor_base": {
+          "cb": 24,
+          "dom_bank": 25,
+          "dom_nonbank": 23,
+          "foreign": 28
+        },
+        "imf_rev": {
+          "gr_apr": 0.7,
+          "gr_oct": 0.6,
+          "fb_apr": -3,
+          "fb_oct": -2.9,
+          "gr_chg": -0.1,
+          "fb_chg": 0.1
+        },
+        "model_cds_bp": 48,
+        "cds_diff_bp": 9,
+        "cds_signal": "fair"
       }
     },
     {
@@ -3389,7 +4053,7 @@
         "core_cpi": 2.4,
         "unemp": 6.5,
         "policy_rate": 2.75,
-        "y10": 3.62,
+        "y10": 3.6,
         "y2": 3.05,
         "fiscal_bal": -2.5,
         "primary_bal": -2.5,
@@ -3399,7 +4063,7 @@
         "interest_rev": 0.2,
         "ca_gdp": -0.1,
         "reserves_b": 125.6,
-        "reer": 96.4,
+        "reer": 95.03,
         "cli": 99.9,
         "cli_mom": 0,
         "pmi": 50.1,
@@ -3409,14 +4073,14 @@
         "credit_gap": -2.6,
         "ppp_world_share": 1.3,
         "net_debt_gdp": 9.3,
-        "capb_gdp": -2.2,
-        "capb_2025": -1.5,
+        "capb_gdp": -2.16,
+        "capb_2025": -1.51,
         "tax_gdp": 33.8,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 20.6,
-        "r_eff": 1.32,
-        "pb_star": -2.9,
-        "fiscal_gap_pp": 0.4,
+        "r_eff": 0.4,
+        "pb_star": -3.89,
+        "fiscal_gap_pp": 1.39,
         "social_gdp": 11.6,
         "defense_gdp": 1.95,
         "infra_gdp": 4.9,
@@ -3433,7 +4097,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.4,
         "cpi_exp_src_tr": "BoC / IMF 2027",
-        "cpi_exp_src_en": "BoC / IMF 2027"
+        "cpi_exp_src_en": "BoC / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBCABIS",
+        "reer_med5": 100.28,
+        "reer_med10": 101,
+        "reer_dev5_pct": -5.2,
+        "reer_dev10_pct": -5.9,
+        "reer_z10": -2.16,
+        "reer_pct10": 1,
+        "y5": 3.35,
+        "y30": 3.95,
+        "lt_cpi_exp": 2.05,
+        "lt_cpi_src": "BoC / IMF 5Y",
+        "g_nom": 3.9,
+        "r_eff_minus_g": -3.5,
+        "r_10y_minus_g": -0.3,
+        "gfn_is_est": true,
+        "capb_2024": -1.82
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -3563,7 +4244,7 @@
           4.25,
           5,
           3.25,
-          2.75,
+          2.25,
           2.75,
           2.5
         ],
@@ -3625,11 +4306,11 @@
         "interest_gdp": [
           0.1,
           0.5,
-          0.1,
-          0.1,
+          -0.6,
+          -0.4,
           0.2,
           0.1,
-          0.1,
+          -0.2,
           0.1,
           0.1
         ]
@@ -3642,16 +4323,17 @@
         "rollover_3y_pct": 47,
         "rate_shock_100bp_3y": 0.54,
         "fx_shock_20pct": 0.35,
-        "score": 46,
-        "tier": "elevated"
+        "score": 60,
+        "tier": "elevated",
+        "repricing_12m_pct": 25
       },
       "pm": {
         "investable": true,
         "y10_ccy": "CAD",
         "cds_5y_bp": 40,
-        "spread_10y_bp": -140,
+        "spread_10y_bp": -133,
         "spread_ref": "UST",
-        "real_10y_yield": 1.19,
+        "real_10y_yield": 1.52,
         "real_policy_rate": 0.34,
         "curve_2y_policy_bp": 30,
         "twin_bal_gdp": -2.6,
@@ -3662,8 +4344,8 @@
         "hh_debt_gdp": 100,
         "corp_debt_gdp": 117.9,
         "priv_debt_gdp": 217.9,
-        "total_econ_debt_gdp": 333.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 327.9,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.4,
         "regime": "disinfl_slowdown",
         "regime_tr": "Dezenflasyonist Yavaşlama",
@@ -3679,7 +4361,7 @@
         "credibility_score": 84,
         "fiscal_sub": 54,
         "external_sub": 70,
-        "monetary_sub": 74,
+        "monetary_sub": 75,
         "growth_priv_sub": 18,
         "pm_score": 56,
         "tags": [
@@ -3690,7 +4372,45 @@
         "real_exante_eff": 0.34,
         "real_expost_headline": 0.34,
         "real_exante_headline": 0.34,
-        "real_10y_exante": 1.19
+        "real_10y_exante": 1.19,
+        "curve": {
+          "eff": 2.75,
+          "y2": 3.05,
+          "y5": 3.35,
+          "y10": 3.6,
+          "y30": 3.95,
+          "s2s10_bp": 55,
+          "s10s30_bp": 35,
+          "y10_med5": 3.29,
+          "y10_z10": 1.27,
+          "y10_pct10": 98,
+          "y10_hist_src": "FRED IRLTLT01CAM156N"
+        },
+        "pub_debt_2024": 110,
+        "real_2y_exante": 0.63,
+        "real_10y_expost": 1.17,
+        "real_10y_lt": 1.52,
+        "fiscal_impulse_2025": -0.31,
+        "fiscal_impulse_2026": 0.65,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.5,
+        "investor_base": {
+          "cb": 16,
+          "dom_bank": 18,
+          "dom_nonbank": 37,
+          "foreign": 29
+        },
+        "imf_rev": {
+          "gr_apr": 1.7,
+          "gr_oct": 1.4,
+          "fb_apr": -2.1,
+          "fb_oct": -2.5,
+          "gr_chg": -0.3,
+          "fb_chg": -0.4
+        },
+        "model_cds_bp": 27,
+        "cds_diff_bp": 13,
+        "cds_signal": "fair"
       }
     },
     {
@@ -3724,7 +4444,7 @@
         "interest_rev": 19.3,
         "ca_gdp": -2.4,
         "reserves_b": 358.5,
-        "reer": 93.2,
+        "reer": 118.41,
         "cli": 99.7,
         "cli_mom": -0.2,
         "pmi": 50.8,
@@ -3734,14 +4454,14 @@
         "credit_gap": 1.9,
         "ppp_world_share": 2.35,
         "net_debt_gdp": 68,
-        "capb_gdp": -0.5,
-        "capb_2025": -0.4,
+        "capb_gdp": -0.45,
+        "capb_2025": -0.44,
         "tax_gdp": 32.4,
         "tax_src": "IMF GFS / Receita Federal",
         "gfn_gdp": 31.8,
-        "r_eff": 10.06,
-        "pb_star": 3.06,
-        "fiscal_gap_pp": -3.36,
+        "r_eff": 8.36,
+        "pb_star": 1.51,
+        "fiscal_gap_pp": -1.81,
         "social_gdp": 18,
         "defense_gdp": 1.1,
         "infra_gdp": 3.9,
@@ -3758,7 +4478,24 @@
         "funding_spread_bp": -10,
         "cpi_exp_12m": 5.32,
         "cpi_exp_src_tr": "BCB Ara 2026 Focus",
-        "cpi_exp_src_en": "BCB Dec 2026 Focus"
+        "cpi_exp_src_en": "BCB Dec 2026 Focus",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBBRBIS",
+        "reer_med5": 112.16,
+        "reer_med10": 116.46,
+        "reer_dev5_pct": 5.6,
+        "reer_dev10_pct": 1.7,
+        "reer_z10": 0.14,
+        "reer_pct10": 57,
+        "y5": 13.8,
+        "y30": 14.85,
+        "lt_cpi_exp": 4.3,
+        "lt_cpi_src": "BCB Focus Uzun Vade",
+        "g_nom": 6.7,
+        "r_eff_minus_g": 1.7,
+        "r_10y_minus_g": 7.8,
+        "gfn_is_est": true,
+        "capb_2024": -0.85
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3888,7 +4625,7 @@
           13.75,
           11.75,
           12.25,
-          14.25,
+          15,
           13.75,
           12.5
         ],
@@ -3967,16 +4704,17 @@
         "rollover_3y_pct": 73,
         "rate_shock_100bp_3y": 0.71,
         "fx_shock_20pct": 0.81,
-        "score": 68,
-        "tier": "high"
+        "score": 74,
+        "tier": "high",
+        "repricing_12m_pct": 54
       },
       "pm": {
         "investable": true,
         "y10_ccy": "BRL",
         "cds_5y_bp": 145,
-        "spread_10y_bp": 948,
+        "spread_10y_bp": 957,
         "spread_ref": "UST",
-        "real_10y_yield": 9.23,
+        "real_10y_yield": 9.78,
         "real_policy_rate": 8.42,
         "curve_2y_policy_bp": 15,
         "twin_bal_gdp": -10.5,
@@ -3987,8 +4725,8 @@
         "hh_debt_gdp": 36.4,
         "corp_debt_gdp": 57.1,
         "priv_debt_gdp": 93.5,
-        "total_econ_debt_gdp": 190.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 180.5,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 1.82,
         "regime": "stagflation",
         "regime_tr": "Stagflasyon / Sıkılaşma Baskısı",
@@ -4003,10 +4741,10 @@
         "policy_risk_en": "Post-Oct 2026 election inauguration (Jan 2027): credibility of the new fiscal anchor (Arcabouço) is the main catalyst for BRL & DI rates.",
         "credibility_score": 52,
         "fiscal_sub": 29,
-        "external_sub": 40,
+        "external_sub": 42,
         "monetary_sub": 95,
         "growth_priv_sub": 48,
-        "pm_score": 52,
+        "pm_score": 53,
         "tags": [
           "carry",
           "watch"
@@ -4015,7 +4753,45 @@
         "real_exante_eff": 7.91,
         "real_expost_headline": 8.52,
         "real_exante_headline": 8,
-        "real_10y_exante": 8.72
+        "real_10y_exante": 8.72,
+        "curve": {
+          "eff": 13.65,
+          "y2": 13.8,
+          "y5": 13.8,
+          "y10": 14.5,
+          "y30": 14.85,
+          "s2s10_bp": 70,
+          "s10s30_bp": 35,
+          "y10_med5": 12.1,
+          "y10_z10": 1.73,
+          "y10_pct10": 94,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 87,
+        "real_2y_exante": 8.05,
+        "real_10y_expost": 9.23,
+        "real_10y_lt": 9.78,
+        "fiscal_impulse_2025": -0.41,
+        "fiscal_impulse_2026": 0.01,
+        "mon_chg_2025": 2.75,
+        "mon_chg_2026": -1.35,
+        "investor_base": {
+          "cb": 18,
+          "dom_bank": 29,
+          "dom_nonbank": 43,
+          "foreign": 10
+        },
+        "imf_rev": {
+          "gr_apr": 2.2,
+          "gr_oct": 2,
+          "fb_apr": -7.4,
+          "fb_oct": -8.1,
+          "gr_chg": -0.2,
+          "fb_chg": -0.7
+        },
+        "model_cds_bp": 121,
+        "cds_diff_bp": 24,
+        "cds_signal": "cheap"
       }
     },
     {
@@ -4049,7 +4825,7 @@
         "interest_rev": 0.9,
         "ca_gdp": 18.8,
         "reserves_b": 436.6,
-        "reer": 94.1,
+        "reer": 95.05,
         "cli": 101.2,
         "cli_mom": 0.5,
         "pmi": 52.9,
@@ -4060,13 +4836,13 @@
         "ppp_world_share": 1.62,
         "net_debt_gdp": 7,
         "capb_gdp": -1.3,
-        "capb_2025": -1.7,
+        "capb_2025": -1.73,
         "tax_gdp": 26.2,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 5,
-        "r_eff": 1.7,
-        "pb_star": -1.96,
-        "fiscal_gap_pp": 0.96,
+        "r_eff": 0.57,
+        "pb_star": -2.47,
+        "fiscal_gap_pp": 1.47,
         "social_gdp": 9.9,
         "defense_gdp": 2.6,
         "infra_gdp": 5.3,
@@ -4083,7 +4859,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.3,
         "cpi_exp_src_tr": "BoK / IMF 2027",
-        "cpi_exp_src_en": "BoK / IMF 2027"
+        "cpi_exp_src_en": "BoK / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBKRBIS",
+        "reer_med5": 94.73,
+        "reer_med10": 98.51,
+        "reer_dev5_pct": 0.3,
+        "reer_dev10_pct": -3.5,
+        "reer_z10": -0.54,
+        "reer_pct10": 28,
+        "y5": 3.5,
+        "y30": 3.72,
+        "lt_cpi_exp": 2,
+        "lt_cpi_src": "BoK / IMF 5Y",
+        "g_nom": 6.1,
+        "r_eff_minus_g": -5.5,
+        "r_10y_minus_g": -2.4,
+        "gfn_is_est": true,
+        "capb_2024": -2.39
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4213,7 +5006,7 @@
           3.25,
           3.5,
           3,
-          3,
+          2.5,
           3.25,
           3
         ],
@@ -4292,16 +5085,17 @@
         "rollover_3y_pct": 23,
         "rate_shock_100bp_3y": 0.11,
         "fx_shock_20pct": 0.1,
-        "score": 11,
-        "tier": "low"
+        "score": 12,
+        "tier": "low",
+        "repricing_12m_pct": 15
       },
       "pm": {
         "investable": true,
         "y10_ccy": "KRW",
         "cds_5y_bp": 23,
-        "spread_10y_bp": -134,
+        "spread_10y_bp": -125,
         "spread_ref": "UST",
-        "real_10y_yield": 0.95,
+        "real_10y_yield": 1.65,
         "real_policy_rate": 0.54,
         "curve_2y_policy_bp": 5,
         "twin_bal_gdp": 17.5,
@@ -4312,8 +5106,8 @@
         "hh_debt_gdp": 90.1,
         "corp_debt_gdp": 110.5,
         "priv_debt_gdp": 200.6,
-        "total_econ_debt_gdp": 247.9,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 250.2,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.7,
         "regime": "goldilocks",
         "regime_tr": "Goldilocks (Dengeli Genişleme)",
@@ -4328,7 +5122,7 @@
         "policy_risk_en": "Strong sovereign balance sheet, but 90.1% household debt & property PF risks constrain BoK easing; WGBI index inclusion supports KTB flows.",
         "credibility_score": 97,
         "fiscal_sub": 88,
-        "external_sub": 78,
+        "external_sub": 79,
         "monetary_sub": 75,
         "growth_priv_sub": 46,
         "pm_score": 74,
@@ -4339,7 +5133,45 @@
         "real_exante_eff": 0.93,
         "real_expost_headline": 0.54,
         "real_exante_headline": 0.93,
-        "real_10y_exante": 1.35
+        "real_10y_exante": 1.35,
+        "curve": {
+          "eff": 3.25,
+          "y2": 3.3,
+          "y5": 3.5,
+          "y10": 3.68,
+          "y30": 3.72,
+          "s2s10_bp": 38,
+          "s10s30_bp": 4,
+          "y10_med5": 3.39,
+          "y10_z10": 1.19,
+          "y10_pct10": 96,
+          "y10_hist_src": "FRED IRLTLT01KRM156N"
+        },
+        "pub_debt_2024": 49.6,
+        "real_2y_exante": 0.98,
+        "real_10y_expost": 0.95,
+        "real_10y_lt": 1.65,
+        "fiscal_impulse_2025": -0.66,
+        "fiscal_impulse_2026": -0.43,
+        "mon_chg_2025": -0.5,
+        "mon_chg_2026": 0.75,
+        "investor_base": {
+          "cb": 5,
+          "dom_bank": 23,
+          "dom_nonbank": 51,
+          "foreign": 21
+        },
+        "imf_rev": {
+          "gr_apr": 2.2,
+          "gr_oct": 3.3,
+          "fb_apr": -1.6,
+          "fb_oct": -1.3,
+          "gr_chg": 1.1,
+          "fb_chg": 0.3
+        },
+        "model_cds_bp": 24,
+        "cds_diff_bp": -1,
+        "cds_signal": "fair"
       }
     },
     {
@@ -4373,7 +5205,7 @@
         "interest_rev": 23.7,
         "ca_gdp": -0.3,
         "reserves_b": 256.2,
-        "reer": 114.6,
+        "reer": 132.34,
         "cli": 99.2,
         "cli_mom": -0.4,
         "pmi": 49.4,
@@ -4383,14 +5215,14 @@
         "credit_gap": -0.8,
         "ppp_world_share": 1.6,
         "net_debt_gdp": 53.6,
-        "capb_gdp": 1.8,
-        "capb_2025": 1.4,
+        "capb_gdp": 1.78,
+        "capb_2025": 1.37,
         "tax_gdp": 19,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 11.9,
-        "r_eff": 9.4,
-        "pb_star": 2.38,
-        "fiscal_gap_pp": -0.68,
+        "r_eff": 9.56,
+        "pb_star": 2.45,
+        "fiscal_gap_pp": -0.75,
         "social_gdp": 7.6,
         "defense_gdp": 0.7,
         "infra_gdp": 4.4,
@@ -4407,7 +5239,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 3.6,
         "cpi_exp_src_tr": "Banxico / IMF 2027",
-        "cpi_exp_src_en": "Banxico / IMF 2027"
+        "cpi_exp_src_en": "Banxico / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBMXBIS",
+        "reer_med5": 129.97,
+        "reer_med10": 110.2,
+        "reer_dev5_pct": 1.8,
+        "reer_dev10_pct": 20.1,
+        "reer_z10": 1.09,
+        "reer_pct10": 78,
+        "y5": 8.9,
+        "y30": 9.6,
+        "lt_cpi_exp": 3.5,
+        "lt_cpi_src": "Banxico Uzun Vade",
+        "g_nom": 5.4,
+        "r_eff_minus_g": 4.2,
+        "r_10y_minus_g": 3.8,
+        "gfn_is_est": true,
+        "capb_2024": 0.09
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4537,7 +5386,7 @@
           10.5,
           11.25,
           10,
-          7.5,
+          7,
           6.25,
           5.75
         ],
@@ -4616,16 +5465,17 @@
         "rollover_3y_pct": 37,
         "rate_shock_100bp_3y": 0.23,
         "fx_shock_20pct": 2.21,
-        "score": 32,
-        "tier": "moderate"
+        "score": 41,
+        "tier": "moderate",
+        "repricing_12m_pct": 28
       },
       "pm": {
         "investable": true,
         "y10_ccy": "MXN",
         "cds_5y_bp": 100,
-        "spread_10y_bp": 420,
+        "spread_10y_bp": 429,
         "spread_ref": "UST",
-        "real_10y_yield": 5.14,
+        "real_10y_yield": 5.53,
         "real_policy_rate": 2.28,
         "curve_2y_policy_bp": 155,
         "twin_bal_gdp": -4.5,
@@ -4636,8 +5486,8 @@
         "hh_debt_gdp": 16.7,
         "corp_debt_gdp": 22.3,
         "priv_debt_gdp": 39,
-        "total_econ_debt_gdp": 101.1,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 98,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.88,
         "regime": "disinfl_slowdown",
         "regime_tr": "Dezenflasyonist Yavaşlama",
@@ -4652,10 +5502,10 @@
         "policy_risk_en": "USMCA trade review, Pemex fiscal support, and Jun 2027 midterms are the primary drivers of MXN & MBono risk premia.",
         "credibility_score": 74,
         "fiscal_sub": 67,
-        "external_sub": 46,
+        "external_sub": 49,
         "monetary_sub": 91,
         "growth_priv_sub": 49,
-        "pm_score": 64,
+        "pm_score": 65,
         "tags": [
           "carry",
           "duration",
@@ -4665,7 +5515,45 @@
         "real_exante_eff": 2.56,
         "real_expost_headline": 2.28,
         "real_exante_headline": 2.56,
-        "real_10y_exante": 5.42
+        "real_10y_exante": 5.42,
+        "curve": {
+          "eff": 6.25,
+          "y2": 7.8,
+          "y5": 8.9,
+          "y10": 9.22,
+          "y30": 9.6,
+          "s2s10_bp": 142,
+          "s10s30_bp": 38,
+          "y10_med5": 9.14,
+          "y10_z10": 0.78,
+          "y10_pct10": 76,
+          "y10_hist_src": "FRED IRLTLT01MXM156N"
+        },
+        "pub_debt_2024": 59,
+        "real_2y_exante": 4.05,
+        "real_10y_expost": 5.14,
+        "real_10y_lt": 5.53,
+        "fiscal_impulse_2025": -1.28,
+        "fiscal_impulse_2026": -0.41,
+        "mon_chg_2025": -3,
+        "mon_chg_2026": -0.75,
+        "investor_base": {
+          "cb": 4,
+          "dom_bank": 19,
+          "dom_nonbank": 61,
+          "foreign": 16
+        },
+        "imf_rev": {
+          "gr_apr": 1.5,
+          "gr_oct": 1.3,
+          "fb_apr": -3.9,
+          "fb_oct": -4.2,
+          "gr_chg": -0.2,
+          "fb_chg": -0.3
+        },
+        "model_cds_bp": 83,
+        "cds_diff_bp": 17,
+        "cds_signal": "fair"
       }
     },
     {
@@ -4689,7 +5577,7 @@
         "core_cpi": 3.2,
         "unemp": 4.4,
         "policy_rate": 4.85,
-        "y10": 4.7,
+        "y10": 4.68,
         "y2": 4.48,
         "fiscal_bal": -3.2,
         "primary_bal": -2.2,
@@ -4699,7 +5587,7 @@
         "interest_rev": 2.7,
         "ca_gdp": -3.1,
         "reserves_b": 72.6,
-        "reer": 101.8,
+        "reer": 115.36,
         "cli": 100.2,
         "cli_mom": 0.1,
         "pmi": 51.5,
@@ -4709,14 +5597,14 @@
         "credit_gap": -1.1,
         "ppp_world_share": 0.94,
         "net_debt_gdp": 34,
-        "capb_gdp": -2.3,
-        "capb_2025": -2,
+        "capb_gdp": -2.25,
+        "capb_2025": -2.04,
         "tax_gdp": 29.1,
         "tax_src": "OECD Revenue Statistics 2026",
         "gfn_gdp": 11.1,
-        "r_eff": 2.88,
-        "pb_star": -1.49,
-        "fiscal_gap_pp": -0.71,
+        "r_eff": 1.93,
+        "pb_star": -1.97,
+        "fiscal_gap_pp": -0.23,
         "social_gdp": 11.1,
         "defense_gdp": 2.05,
         "infra_gdp": 5.2,
@@ -4733,7 +5621,24 @@
         "funding_spread_bp": -3,
         "cpi_exp_12m": 3.1,
         "cpi_exp_src_tr": "RBA / IMF 2027",
-        "cpi_exp_src_en": "RBA / IMF 2027"
+        "cpi_exp_src_en": "RBA / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBAUBIS",
+        "reer_med5": 107.35,
+        "reer_med10": 106.87,
+        "reer_dev5_pct": 7.5,
+        "reer_dev10_pct": 7.9,
+        "reer_z10": 1.96,
+        "reer_pct10": 98,
+        "y5": 4.4,
+        "y30": 5,
+        "lt_cpi_exp": 2.5,
+        "lt_cpi_src": "RBA / IMF 5Y",
+        "g_nom": 5.9,
+        "r_eff_minus_g": -4,
+        "r_10y_minus_g": -1.2,
+        "gfn_is_est": true,
+        "capb_2024": -1.39
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Tem – 30 Haz (FY25-26 / FY26-27)",
@@ -4863,7 +5768,7 @@
           3.1,
           4.35,
           4.35,
-          4.35,
+          3.6,
           4.85,
           4.35
         ],
@@ -4942,16 +5847,17 @@
         "rollover_3y_pct": 45,
         "rate_shock_100bp_3y": 0.24,
         "fx_shock_20pct": 0,
-        "score": 22,
-        "tier": "low"
+        "score": 26,
+        "tier": "low",
+        "repricing_12m_pct": 18
       },
       "pm": {
         "investable": true,
         "y10_ccy": "AUD",
         "cds_5y_bp": 16,
-        "spread_10y_bp": -32,
+        "spread_10y_bp": -25,
         "spread_ref": "UST",
-        "real_10y_yield": -0.19,
+        "real_10y_yield": 2.13,
         "real_policy_rate": -0.08,
         "curve_2y_policy_bp": -34,
         "twin_bal_gdp": -6.3,
@@ -4962,8 +5868,8 @@
         "hh_debt_gdp": 112.1,
         "corp_debt_gdp": 60.8,
         "priv_debt_gdp": 172.9,
-        "total_econ_debt_gdp": 225.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 223.8,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 2.4,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -4979,9 +5885,9 @@
         "credibility_score": 79,
         "fiscal_sub": 74,
         "external_sub": 70,
-        "monetary_sub": 71,
+        "monetary_sub": 73,
         "growth_priv_sub": 35,
-        "pm_score": 64,
+        "pm_score": 65,
         "tags": [
           "defensive",
           "watch"
@@ -4990,7 +5896,45 @@
         "real_exante_eff": 1.67,
         "real_expost_headline": -0.05,
         "real_exante_headline": 1.7,
-        "real_10y_exante": 1.55
+        "real_10y_exante": 1.55,
+        "curve": {
+          "eff": 4.82,
+          "y2": 4.48,
+          "y5": 4.4,
+          "y10": 4.68,
+          "y30": 5,
+          "s2s10_bp": 20,
+          "s10s30_bp": 32,
+          "y10_med5": 4.23,
+          "y10_z10": 1.31,
+          "y10_pct10": 99,
+          "y10_hist_src": "FRED IRLTLT01AUM156N"
+        },
+        "pub_debt_2024": 50.9,
+        "real_2y_exante": 1.34,
+        "real_10y_expost": -0.21,
+        "real_10y_lt": 2.13,
+        "fiscal_impulse_2025": 0.65,
+        "fiscal_impulse_2026": 0.21,
+        "mon_chg_2025": -0.75,
+        "mon_chg_2026": 1.22,
+        "investor_base": {
+          "cb": 22,
+          "dom_bank": 15,
+          "dom_nonbank": 17,
+          "foreign": 46
+        },
+        "imf_rev": {
+          "gr_apr": 2.1,
+          "gr_oct": 1.9,
+          "fb_apr": -2.8,
+          "fb_oct": -3.2,
+          "gr_chg": -0.2,
+          "fb_chg": -0.4
+        },
+        "model_cds_bp": 25,
+        "cds_diff_bp": -9,
+        "cds_signal": "fair"
       }
     },
     {
@@ -5024,7 +5968,7 @@
         "interest_rev": 3,
         "ca_gdp": 3.8,
         "reserves_b": 608.4,
-        "reer": 95,
+        "reer": 119.55,
         "cli": 98.8,
         "cli_mom": -0.5,
         "pmi": 49.1,
@@ -5034,14 +5978,14 @@
         "credit_gap": 3.4,
         "ppp_world_share": 3.36,
         "net_debt_gdp": null,
-        "capb_gdp": -2.2,
-        "capb_2025": -4.3,
+        "capb_gdp": -2.22,
+        "capb_2025": -4.32,
         "tax_gdp": 28.4,
         "tax_src": "IMF GFS / MinFin",
         "gfn_gdp": 6.4,
-        "r_eff": 9.75,
-        "pb_star": 0.49,
-        "fiscal_gap_pp": -2.59,
+        "r_eff": 6.63,
+        "pb_star": -0.08,
+        "fiscal_gap_pp": -2.02,
         "social_gdp": 12.2,
         "defense_gdp": 7.1,
         "infra_gdp": 5.1,
@@ -5058,7 +6002,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 4.8,
         "cpi_exp_src_tr": "CBR / IMF 2027",
-        "cpi_exp_src_en": "CBR / IMF 2027"
+        "cpi_exp_src_en": "CBR / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBRUBIS",
+        "reer_med5": 114.83,
+        "reer_med10": 108.06,
+        "reer_dev5_pct": 4.1,
+        "reer_dev10_pct": 10.6,
+        "reer_z10": 0.73,
+        "reer_pct10": 82,
+        "y5": 17.05,
+        "y30": null,
+        "lt_cpi_exp": 4.5,
+        "lt_cpi_src": "CBR / IMF 5Y",
+        "g_nom": 7.1,
+        "r_eff_minus_g": -0.5,
+        "r_10y_minus_g": 10.2,
+        "gfn_is_est": true,
+        "capb_2024": -2.43
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -5188,7 +6149,7 @@
           7.5,
           16,
           21,
-          18,
+          16,
           14,
           14.5
         ],
@@ -5267,8 +6228,9 @@
         "rollover_3y_pct": 49,
         "rate_shock_100bp_3y": 0.09,
         "fx_shock_20pct": 0.56,
-        "score": 13,
-        "tier": "low"
+        "score": 16,
+        "tier": "low",
+        "repricing_12m_pct": 42
       },
       "pm": {
         "investable": false,
@@ -5276,7 +6238,7 @@
         "cds_5y_bp": null,
         "spread_10y_bp": null,
         "spread_ref": "NR",
-        "real_10y_yield": 9.7,
+        "real_10y_yield": 12.22,
         "real_policy_rate": 6.64,
         "curve_2y_policy_bp": 280,
         "twin_bal_gdp": 0.6,
@@ -5287,8 +6249,8 @@
         "hh_debt_gdp": 22.1,
         "corp_debt_gdp": 76.3,
         "priv_debt_gdp": 98.4,
-        "total_econ_debt_gdp": 117.7,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 113.2,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 2.9,
         "regime": "stagflation",
         "regime_tr": "Stagflasyon / Sıkılaşma Baskısı",
@@ -5304,7 +6266,7 @@
         "credibility_score": 34,
         "fiscal_sub": 76,
         "external_sub": 36,
-        "monetary_sub": 90,
+        "monetary_sub": 91,
         "growth_priv_sub": 32,
         "pm_score": 31,
         "tags": [
@@ -5314,7 +6276,45 @@
         "real_exante_eff": 8.78,
         "real_expost_headline": 6.64,
         "real_exante_headline": 8.78,
-        "real_10y_exante": 11.9
+        "real_10y_exante": 11.9,
+        "curve": {
+          "eff": 14,
+          "y2": 16.8,
+          "y5": 17.05,
+          "y10": 17.27,
+          "y30": null,
+          "s2s10_bp": 47,
+          "s10s30_bp": null,
+          "y10_med5": 11.4,
+          "y10_z10": 2.08,
+          "y10_pct10": 96,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 14.8,
+        "real_2y_exante": 11.45,
+        "real_10y_expost": 9.7,
+        "real_10y_lt": 12.22,
+        "fiscal_impulse_2025": 1.89,
+        "fiscal_impulse_2026": -2.1,
+        "mon_chg_2025": -5,
+        "mon_chg_2026": -2,
+        "investor_base": {
+          "cb": 10,
+          "dom_bank": 68,
+          "dom_nonbank": 19,
+          "foreign": 3
+        },
+        "imf_rev": {
+          "gr_apr": 1.5,
+          "gr_oct": 1.2,
+          "fb_apr": -2.4,
+          "fb_oct": -3.2,
+          "gr_chg": -0.3,
+          "fb_chg": -0.8
+        },
+        "model_cds_bp": null,
+        "cds_diff_bp": null,
+        "cds_signal": "nr"
       }
     },
     {
@@ -5330,7 +6330,7 @@
         "tr": "Türkiye Cumhuriyet Merkez Bankası (TCMB)",
         "en": "Central Bank of Türkiye (CBRT)"
       },
-      "pop_m": 85.9,
+      "pop_m": 86.25,
       "latest": {
         "gdp_usd_b": 1818,
         "gdp_growth": 2.7,
@@ -5344,11 +6344,11 @@
         "primary_bal": -0.4,
         "rev_gdp": 29.5,
         "exp_gdp": 32.6,
-        "debt_gdp": 22.3,
-        "interest_rev": 22.1,
-        "ca_gdp": -2.3,
-        "reserves_b": 136.7,
-        "reer": 74.8,
+        "debt_gdp": 22.5,
+        "interest_rev": 19,
+        "ca_gdp": -2.9,
+        "reserves_b": 140.25,
+        "reer": 110.33,
         "cli": 98.9,
         "cli_mom": -0.3,
         "pmi": 48.2,
@@ -5357,12 +6357,12 @@
         "cci": 97.4,
         "credit_gap": -3.5,
         "ppp_world_share": 1.79,
-        "net_debt_gdp": 18.3,
-        "capb_gdp": -0.2,
-        "capb_2025": -0.3,
+        "net_debt_gdp": 13.8,
+        "capb_gdp": -0.24,
+        "capb_2025": -0.26,
         "tax_gdp": 24.5,
         "tax_src": "OECD Revenue Statistics 2026 (+1,2p)",
-        "gfn_gdp": 6.8,
+        "gfn_gdp": 8.7,
         "r_eff": 19.95,
         "pb_star": -2.46,
         "fiscal_gap_pp": 2.06,
@@ -5382,7 +6382,30 @@
         "funding_spread_bp": 300,
         "cpi_exp_12m": 24.11,
         "cpi_exp_src_tr": "TCMB Ara 2026 PKA (12A)",
-        "cpi_exp_src_en": "CBRT Dec 2026 Survey (12M)"
+        "cpi_exp_src_en": "CBRT Dec 2026 Survey (12M)",
+        "reserves_prev_b": 136.66,
+        "reserves_date_tr": "4 Ara 2026 (TCMB Haftalık)",
+        "reserves_date_en": "Dec 4, 2026 (CBRT Weekly)",
+        "hmb_eu_debt_gdp": 22.3,
+        "interest_tax": 22.1,
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBTRBIS",
+        "reer_med5": 95.23,
+        "reer_med10": 102.6,
+        "reer_dev5_pct": 15.9,
+        "reer_dev10_pct": 7.5,
+        "reer_z10": 0.51,
+        "reer_pct10": 73,
+        "reer_tcmb_nov26": 107.34,
+        "y5": 36.4,
+        "y30": null,
+        "lt_cpi_exp": 15,
+        "lt_cpi_src": "TCMB 5Y PKA / OVP Orta Vade",
+        "g_nom": 34.7,
+        "r_eff_minus_g": -14.8,
+        "r_10y_minus_g": -0.1,
+        "gfn_is_est": true,
+        "capb_2024": -3.25
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Merkezi Yönetim / OVP)",
@@ -5404,7 +6427,7 @@
         },
         "y2026_budget": -3.5,
         "y2026_est": -3.1,
-        "y2027_budget": -3.9,
+        "y2027_budget": -3.5,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Ekim 2026 Kesin (HMB 10 Ay)",
@@ -5421,7 +6444,8 @@
           "primary_url": "https://mfgyatirim.github.io/kamu-hesabi/"
         },
         "y2025_dev_pp": 0.3,
-        "y2026_dev_pp": 0.4
+        "y2026_dev_pp": 0.4,
+        "imf_2027_gen_bal": -3.9
       },
       "sovereign": {
         "sp": "BB-",
@@ -5429,11 +6453,13 @@
         "fitch": "BB-",
         "outlook": "Stable",
         "rating_score": 9,
-        "avg_maturity_yr": 6.1,
+        "avg_maturity_yr": 4,
         "foreign_held_pct": 24.5,
-        "fx_debt_pct": 55.2,
+        "fx_debt_pct": 49.95,
         "fiscal_rule_tr": "OVP 2026–2028 (Deprem Azalımı + Dezenflasyon)",
-        "fiscal_rule_en": "MTP 2026–2028 (Quake Tapering + Disinflation)"
+        "fiscal_rule_en": "MTP 2026–2028 (Quake Tapering + Disinflation)",
+        "dom_maturity_yr": 2.5,
+        "ext_maturity_yr": 6.5
       },
       "monetary": {
         "cpi_target": 5,
@@ -5491,7 +6517,7 @@
           28.3,
           23.6,
           23.7,
-          22.3,
+          22.5,
           22.6
         ],
         "fiscal_bal": [
@@ -5512,7 +6538,7 @@
           9,
           42.5,
           47.5,
-          40,
+          38,
           36,
           26
         ],
@@ -5524,7 +6550,7 @@
           -3.6,
           -1,
           -1.9,
-          -2.3,
+          -2.9,
           -2.4
         ],
         "cli": [
@@ -5584,35 +6610,36 @@
         ]
       },
       "notes": {
-        "tr": "Kamu Hesabı (14 Ara 2026) & IMF Fiscal Monitor ile senkron: AB tanımlı borç (%22,3; net %18,3) G20'nin en düşükleri arasında, ancak merkezi bütçede verginin %22,1'i faize gidiyor. IMF genel devlet açığı -%3,1 (merkezi bütçe Oca–Eki -2,32 tr TL). TCMB 10 Ara PPK %36,0 sabit; brüt rezerv $136,7 mr.",
-        "en": "Synced with Kamu Hesabı (Dec 14, 2026) & IMF Fiscal Monitor: EU-defined gross debt (22.3%, net 18.3%) is among the lowest in the G20, yet interest absorbs 22.1% of central tax receipts. IMF general govt deficit is -3.1% (10M central balance -TRY 2.32T). CBRT held at 36.0% on Dec 10; gross reserves $136.7B."
+        "tr": "HMB 10 aylık gerçekleşme: 15,73 tr TL harcama, 13,41 tr TL gelir, −2,32 tr TL açık; faiz/toplam gelir %19,0 (faiz/vergi %22,1). HMB borç vadesi 4,0 yıl (iç 2,5y / dış 6,5y), döviz payı %49,95, kamu net borcu %13,8 (IMF brüt %22,5). TCMB 4 Ara brüt rezerv $140,25 mr; kalan vadeli dış borca oran %69,1. BIS geniş REER 110,33 (5Y medyanın +%15,9 üstünde).",
+        "en": "HMB 10M actuals: TRY 15.73T outlays, 13.41T revenue, −2.32T deficit; interest/total revenue 19.0% (interest/tax 22.1%). HMB avg maturity 4.0y (dom 2.5y / ext 6.5y), FX share 49.95%, HMB net debt 13.8% (IMF gross 22.5%). CBRT Dec 4 gross reserves $140.25B; reserves/remaining-mat ST debt 69.1%. BIS Broad REER 110.33 (+15.9% above 5Y median)."
       },
       "stress": {
-        "rollover_3y_pct": 49,
-        "rate_shock_100bp_3y": 0.11,
-        "fx_shock_20pct": 2.46,
-        "score": 23,
-        "tier": "low"
+        "rollover_3y_pct": 75,
+        "rate_shock_100bp_3y": 0.17,
+        "fx_shock_20pct": 2.25,
+        "score": 35,
+        "tier": "moderate",
+        "repricing_12m_pct": 67.7
       },
       "pm": {
         "investable": true,
         "y10_ccy": "TRY",
         "cds_5y_bp": 282,
-        "spread_10y_bp": 2959,
+        "spread_10y_bp": 2968,
         "spread_ref": "UST",
-        "real_10y_yield": 3.48,
+        "real_10y_yield": 17.05,
         "real_policy_rate": 6.86,
         "curve_2y_policy_bp": -20,
-        "twin_bal_gdp": -5.4,
+        "twin_bal_gdp": -6,
         "reserve_ccy": false,
         "import_cover_mo": 5.1,
-        "res_st_debt_pct": 87,
-        "res_st_src": "World Bank WDI (2024)",
+        "res_st_debt_pct": 69.1,
+        "res_st_src": "TCMB Eyl 2026 (Kalan Vade · Guidotti-Greenspan)",
         "hh_debt_gdp": 9.7,
         "corp_debt_gdp": 38.5,
         "priv_debt_gdp": 48.2,
-        "total_econ_debt_gdp": 70.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 71.8,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 25.08,
         "regime": "stagflation",
         "regime_tr": "Stagflasyon / Sıkılaşma Baskısı",
@@ -5623,14 +6650,14 @@
         "next_election_tr": "May 2028 (Cumhurbaşkanlığı & TBMM)",
         "next_election_en": "May 2028 (Presidential & Parliament)",
         "election_risk_tier": "low",
-        "policy_risk_tr": "2028’e kadar seçimsiz takvim dezenflasyon programı için güçlü pencere sunuyor; kamu+özel toplam borç (%70,5) G20’nin en düşük seviyesinde. Asgari ücret/mali uyum hızı ana izleme başlığı.",
-        "policy_risk_en": "Election-free runway through May 2028 supports disinflation policy; total economy debt (70.5% GDP) is the lowest in the G20.",
+        "policy_risk_tr": "2028’e kadar seçimsiz takvim dezenflasyon programı için güçlü pencere sunuyor; kamu+özel toplam borç (%71,8 — 2024-Q4 eş dönem) G20’nin en düşük seviyesinde. Asgari ücret/mali uyum hızı ana izleme başlığı.",
+        "policy_risk_en": "Election-free runway through May 2028 supports disinflation policy; total economy debt (71.8% GDP — 2024-Q4 same-period) is the lowest in the G20.",
         "credibility_score": 88,
-        "fiscal_sub": 87,
-        "external_sub": 26,
-        "monetary_sub": 56,
+        "fiscal_sub": 85,
+        "external_sub": 24,
+        "monetary_sub": 50,
         "growth_priv_sub": 53,
-        "pm_score": 57,
+        "pm_score": 55,
         "tags": [
           "carry",
           "watch"
@@ -5639,7 +6666,45 @@
         "real_exante_eff": 12,
         "real_expost_headline": 4.55,
         "real_exante_headline": 9.58,
-        "real_10y_exante": 8.46
+        "real_10y_exante": 8.46,
+        "curve": {
+          "eff": 39,
+          "y2": 38.8,
+          "y5": 36.4,
+          "y10": 34.61,
+          "y30": null,
+          "s2s10_bp": -419,
+          "s10s30_bp": null,
+          "y10_med5": 24.5,
+          "y10_z10": 1.52,
+          "y10_pct10": 89,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 23.6,
+        "real_2y_exante": 11.84,
+        "real_10y_expost": 3.48,
+        "real_10y_lt": 17.05,
+        "fiscal_impulse_2025": -2.99,
+        "fiscal_impulse_2026": -0.02,
+        "mon_chg_2025": -9.5,
+        "mon_chg_2026": 1,
+        "investor_base": {
+          "cb": 11,
+          "dom_bank": 56,
+          "dom_nonbank": 24,
+          "foreign": 9
+        },
+        "imf_rev": {
+          "gr_apr": 2.9,
+          "gr_oct": 2.7,
+          "fb_apr": -3.5,
+          "fb_oct": -3.1,
+          "gr_chg": -0.2,
+          "fb_chg": 0.4
+        },
+        "model_cds_bp": 299,
+        "cds_diff_bp": -17,
+        "cds_signal": "fair"
       }
     },
     {
@@ -5673,7 +6738,7 @@
         "interest_rev": 16.4,
         "ca_gdp": -1.6,
         "reserves_b": 156.5,
-        "reer": 96.8,
+        "reer": 86.89,
         "cli": 100.6,
         "cli_mom": 0.2,
         "pmi": 51.8,
@@ -5683,14 +6748,14 @@
         "credit_gap": -0.4,
         "ppp_world_share": 2.44,
         "net_debt_gdp": 39.5,
-        "capb_gdp": -0.6,
-        "capb_2025": -0.7,
+        "capb_gdp": -0.63,
+        "capb_2025": -0.73,
         "tax_gdp": 10.6,
         "tax_src": "IMF GFS / Kemenkeu",
         "gfn_gdp": 8.1,
-        "r_eff": 6.38,
-        "pb_star": -0.84,
-        "fiscal_gap_pp": 0.24,
+        "r_eff": 5.62,
+        "pb_star": -1.14,
+        "fiscal_gap_pp": 0.54,
         "social_gdp": 2.7,
         "defense_gdp": 0.8,
         "infra_gdp": 3.4,
@@ -5707,7 +6772,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "BI / IMF 2027",
-        "cpi_exp_src_en": "BI / IMF 2027"
+        "cpi_exp_src_en": "BI / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBIDBIS",
+        "reer_med5": 99.23,
+        "reer_med10": 99.75,
+        "reer_dev5_pct": -12.4,
+        "reer_dev10_pct": -12.9,
+        "reer_z10": -2.98,
+        "reer_pct10": 1,
+        "y5": 7.72,
+        "y30": 8.2,
+        "lt_cpi_exp": 2.8,
+        "lt_cpi_src": "BI / IMF 5Y",
+        "g_nom": 8.6,
+        "r_eff_minus_g": -3,
+        "r_10y_minus_g": -0.6,
+        "gfn_is_est": true,
+        "capb_2024": -0.03
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (APBN Takvim)",
@@ -5837,7 +6919,7 @@
           5.5,
           6,
           6,
-          5.75,
+          4.75,
           6,
           5.5
         ],
@@ -5916,16 +6998,17 @@
         "rollover_3y_pct": 38,
         "rate_shock_100bp_3y": 0.16,
         "fx_shock_20pct": 2.37,
-        "score": 26,
-        "tier": "moderate"
+        "score": 34,
+        "tier": "moderate",
+        "repricing_12m_pct": 16
       },
       "pm": {
         "investable": true,
         "y10_ccy": "IDR",
         "cds_5y_bp": 109,
-        "spread_10y_bp": 296,
+        "spread_10y_bp": 305,
         "spread_ref": "UST",
-        "real_10y_yield": 4.82,
+        "real_10y_yield": 5.04,
         "real_policy_rate": 2.9,
         "curve_2y_policy_bp": 145,
         "twin_bal_gdp": -4.5,
@@ -5936,8 +7019,8 @@
         "hh_debt_gdp": 16.2,
         "corp_debt_gdp": 23.6,
         "priv_debt_gdp": 39.8,
-        "total_econ_debt_gdp": 81.5,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 80,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.51,
         "regime": "goldilocks",
         "regime_tr": "Goldilocks (Dengeli Genişleme)",
@@ -5952,7 +7035,7 @@
         "policy_risk_en": "Statutory 3.0% deficit cap (2026E −2.9%) anchors IndoGBs and IDR; markets closely watch social spending outlays against the cap.",
         "credibility_score": 76,
         "fiscal_sub": 79,
-        "external_sub": 43,
+        "external_sub": 44,
         "monetary_sub": 92,
         "growth_priv_sub": 83,
         "pm_score": 74,
@@ -5964,7 +7047,45 @@
         "real_exante_eff": 3.11,
         "real_expost_headline": 2.9,
         "real_exante_headline": 3.11,
-        "real_10y_exante": 5.04
+        "real_10y_exante": 5.04,
+        "curve": {
+          "eff": 6,
+          "y2": 7.45,
+          "y5": 7.72,
+          "y10": 7.98,
+          "y30": 8.2,
+          "s2s10_bp": 53,
+          "s10s30_bp": 22,
+          "y10_med5": 6.85,
+          "y10_z10": 1.19,
+          "y10_pct10": 87,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 40.2,
+        "real_2y_exante": 4.52,
+        "real_10y_expost": 4.82,
+        "real_10y_lt": 5.04,
+        "fiscal_impulse_2025": 0.7,
+        "fiscal_impulse_2026": -0.1,
+        "mon_chg_2025": -1.25,
+        "mon_chg_2026": 1.25,
+        "investor_base": {
+          "cb": 21,
+          "dom_bank": 24,
+          "dom_nonbank": 40,
+          "foreign": 15
+        },
+        "imf_rev": {
+          "gr_apr": 5.1,
+          "gr_oct": 5,
+          "fb_apr": -2.7,
+          "fb_oct": -2.9,
+          "gr_chg": -0.1,
+          "fb_chg": -0.2
+        },
+        "model_cds_bp": 71,
+        "cds_diff_bp": 38,
+        "cds_signal": "cheap"
       }
     },
     {
@@ -5998,7 +7119,7 @@
         "interest_rev": 2.8,
         "ca_gdp": -3.5,
         "reserves_b": 505.2,
-        "reer": 105.6,
+        "reer": 100.07,
         "cli": 99.4,
         "cli_mom": -0.2,
         "pmi": 53.2,
@@ -6013,9 +7134,9 @@
         "tax_gdp": 9.4,
         "tax_src": "IMF GFS / Saudi MoF (Petrol dışı vergi)",
         "gfn_gdp": 10.5,
-        "r_eff": 2.97,
-        "pb_star": 1.59,
-        "fiscal_gap_pp": -7.49,
+        "r_eff": 1.89,
+        "pb_star": 1.22,
+        "fiscal_gap_pp": -7.12,
         "social_gdp": 4,
         "defense_gdp": 6.3,
         "infra_gdp": 4.8,
@@ -6032,7 +7153,24 @@
         "funding_spread_bp": -50,
         "cpi_exp_12m": 2.2,
         "cpi_exp_src_tr": "IMF WEO 2027",
-        "cpi_exp_src_en": "IMF WEO 2027"
+        "cpi_exp_src_en": "IMF WEO 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBSABIS",
+        "reer_med5": 101.63,
+        "reer_med10": 100.31,
+        "reer_dev5_pct": -1.5,
+        "reer_dev10_pct": -0.2,
+        "reer_z10": -0.11,
+        "reer_pct10": 44,
+        "y5": 5.05,
+        "y30": 5.95,
+        "lt_cpi_exp": 2,
+        "lt_cpi_src": "IMF 5Y Ort.",
+        "g_nom": -1.5,
+        "r_eff_minus_g": 3.4,
+        "r_10y_minus_g": 6.8,
+        "gfn_is_est": true,
+        "capb_2024": null
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -6052,9 +7190,9 @@
           "local_tr": "MoF 2025 kesin: Açık -SAR 276,6 mr (-%5,3 GSYH), başlangıç planının 2 katından fazla",
           "local_en": "MoF 2025 actual: Deficit widened to -SAR 276.6B (-5.3% GDP), more than double initial plan"
         },
-        "y2026_budget": -3.5,
-        "y2026_est": -6.5,
-        "y2027_budget": -4,
+        "y2026_budget": -3.3,
+        "y2026_est": -4.9,
+        "y2027_budget": -3.6,
         "ytd": {
           "status": "ytd",
           "period_tr": "Ocak–Eylül 2026 (MoF 9 Ay)",
@@ -6071,7 +7209,10 @@
           "primary_url": "https://www.mof.gov.sa/en/budget/Pages/default.aspx"
         },
         "y2025_dev_pp": -3.5,
-        "y2026_dev_pp": -3
+        "y2026_dev_pp": -1.6,
+        "scope_note_tr": "Ulusal Merkezi Bütçe (MoF: −%3,3 → −%4,9, sapma −1,6p) · IMF Genel Devlet: −%6,5",
+        "scope_note_en": "National Central Budget (MoF: −3.3% → −4.9%, dev −1.6pp) · IMF Gen. Govt: −6.5%",
+        "imf_2026_gen_bal": -6.5
       },
       "sovereign": {
         "sp": "A",
@@ -6162,7 +7303,7 @@
           5,
           6,
           5,
-          4.5,
+          4.25,
           4.75,
           4
         ],
@@ -6223,9 +7364,9 @@
         ],
         "interest_gdp": [
           0.1,
-          0.1,
+          -1.7,
           0.2,
-          0.1,
+          -0.1,
           0.1,
           0.1,
           0.2,
@@ -6241,16 +7382,17 @@
         "rollover_3y_pct": 34,
         "rate_shock_100bp_3y": 0.12,
         "fx_shock_20pct": 2.94,
-        "score": 30,
-        "tier": "moderate"
+        "score": 38,
+        "tier": "moderate",
+        "repricing_12m_pct": 19
       },
       "pm": {
         "investable": true,
         "y10_ccy": "SAR",
         "cds_5y_bp": 74,
-        "spread_10y_bp": 33,
+        "spread_10y_bp": 42,
         "spread_ref": "UST",
-        "real_10y_yield": 3.59,
+        "real_10y_yield": 3.28,
         "real_policy_rate": 2.51,
         "curve_2y_policy_bp": 40,
         "twin_bal_gdp": -10,
@@ -6261,8 +7403,8 @@
         "hh_debt_gdp": 35.3,
         "corp_debt_gdp": 46.6,
         "priv_debt_gdp": 81.9,
-        "total_econ_debt_gdp": 117.3,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 107.8,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": -0.3,
         "regime": "disinfl_slowdown",
         "regime_tr": "Dezenflasyonist Yavaşlama",
@@ -6275,7 +7417,7 @@
         "election_risk_tier": "low",
         "policy_risk_tr": "Siyasi süreklilik ve 15,6 aylık ithalat karşılığı dev rezerv tamponu; ana hassasiyet mali başabaş petrol fiyatı (~$90+) ve Vision 2030 Eurobond ihraç temposu.",
         "policy_risk_en": "Policy continuity & massive 15.6-month reserve buffer; primary sensitivity is fiscal breakeven oil price & Vision 2030 Eurobond supply.",
-        "credibility_score": 18,
+        "credibility_score": 19,
         "fiscal_sub": 58,
         "external_sub": 56,
         "monetary_sub": 85,
@@ -6289,7 +7431,45 @@
         "real_exante_eff": 2.01,
         "real_expost_headline": 3,
         "real_exante_headline": 2.5,
-        "real_10y_exante": 3.08
+        "real_10y_exante": 3.08,
+        "curve": {
+          "eff": 4.25,
+          "y2": 4.65,
+          "y5": 5.05,
+          "y10": 5.35,
+          "y30": 5.95,
+          "s2s10_bp": 70,
+          "s10s30_bp": 60,
+          "y10_med5": 4.6,
+          "y10_z10": 1.41,
+          "y10_pct10": 88,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 25.9,
+        "real_2y_exante": 2.4,
+        "real_10y_expost": 3.59,
+        "real_10y_lt": 3.28,
+        "fiscal_impulse_2025": 3.2,
+        "fiscal_impulse_2026": 0.3,
+        "mon_chg_2025": -0.75,
+        "mon_chg_2026": 0,
+        "investor_base": {
+          "cb": 8,
+          "dom_bank": 42,
+          "dom_nonbank": 22,
+          "foreign": 28
+        },
+        "imf_rev": {
+          "gr_apr": 4.1,
+          "gr_oct": 3.8,
+          "fb_apr": -5.4,
+          "fb_oct": -6.5,
+          "gr_chg": -0.3,
+          "fb_chg": -1.1
+        },
+        "model_cds_bp": 65,
+        "cds_diff_bp": 9,
+        "cds_signal": "fair"
       }
     },
     {
@@ -6323,7 +7503,7 @@
         "interest_rev": 4.2,
         "ca_gdp": 0.6,
         "reserves_b": 41,
-        "reer": 118.2,
+        "reer": 146.71,
         "cli": 100.4,
         "cli_mom": 0.6,
         "pmi": 50.6,
@@ -6333,14 +7513,14 @@
         "credit_gap": -4.8,
         "ppp_world_share": 0.7,
         "net_debt_gdp": null,
-        "capb_gdp": 2.4,
-        "capb_2025": 2,
+        "capb_gdp": 2.41,
+        "capb_2025": 1.97,
         "tax_gdp": 27.6,
         "tax_src": "IMF GFS / OECD LAC",
         "gfn_gdp": 10.8,
-        "r_eff": 5.14,
-        "pb_star": -15.44,
-        "fiscal_gap_pp": 17.14,
+        "r_eff": 1.62,
+        "pb_star": -17.25,
+        "fiscal_gap_pp": 18.95,
         "social_gdp": 12.8,
         "defense_gdp": 0.65,
         "infra_gdp": 3,
@@ -6357,7 +7537,24 @@
         "funding_spread_bp": 250,
         "cpi_exp_12m": 21.2,
         "cpi_exp_src_tr": "BCRA Ara 2026 REM (12A)",
-        "cpi_exp_src_en": "BCRA Dec 2026 REM (12M)"
+        "cpi_exp_src_en": "BCRA Dec 2026 REM (12M)",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBARBIS",
+        "reer_med5": 131.98,
+        "reer_med10": 126.71,
+        "reer_dev5_pct": 11.2,
+        "reer_dev10_pct": 15.8,
+        "reer_z10": 1.4,
+        "reer_pct10": 95,
+        "y5": 10.85,
+        "y30": null,
+        "lt_cpi_exp": 2.09,
+        "lt_cpi_src": "USD Eurobond · US T10YIE",
+        "g_nom": 35.3,
+        "r_eff_minus_g": -33.7,
+        "r_10y_minus_g": -24.1,
+        "gfn_is_est": true,
+        "capb_2024": 3.49
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
@@ -6563,19 +7760,20 @@
         "en": "The only G20 economy running an overall fiscal surplus (+0.4% of GDP) in 2026. Rapid disinflation and a +2.1% primary surplus drive steep deleveraging. (10Y yield reflects restructured USD sovereign benchmark.)"
       },
       "stress": {
-        "rollover_3y_pct": 47,
-        "rate_shock_100bp_3y": 0.32,
+        "rollover_3y_pct": 62,
+        "rate_shock_100bp_3y": 0.43,
         "fx_shock_20pct": 10.19,
-        "score": 50,
-        "tier": "elevated"
+        "score": 96,
+        "tier": "high",
+        "repricing_12m_pct": 62
       },
       "pm": {
         "investable": true,
         "y10_ccy": "USD",
         "cds_5y_bp": 535,
-        "spread_10y_bp": 618,
+        "spread_10y_bp": 627,
         "spread_ref": "UST",
-        "real_10y_yield": 7.23,
+        "real_10y_yield": 8.92,
         "real_policy_rate": -1.2,
         "curve_2y_policy_bp": null,
         "twin_bal_gdp": 1,
@@ -6586,8 +7784,8 @@
         "hh_debt_gdp": 4.7,
         "corp_debt_gdp": 18.7,
         "priv_debt_gdp": 23.4,
-        "total_econ_debt_gdp": 92.7,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 108,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 15.1,
         "regime": "reflation",
         "regime_tr": "Reflasyon / Isınma",
@@ -6614,7 +7812,45 @@
         "real_exante_eff": 8.5,
         "real_expost_headline": -3.08,
         "real_exante_headline": 6.44,
-        "real_10y_exante": 8.17
+        "real_10y_exante": 8.17,
+        "curve": {
+          "eff": 31.5,
+          "y2": 10.4,
+          "y5": 10.85,
+          "y10": 11.2,
+          "y30": null,
+          "s2s10_bp": 80,
+          "s10s30_bp": null,
+          "y10_med5": 16.5,
+          "y10_z10": -0.69,
+          "y10_pct10": 28,
+          "y10_hist_src": "Ulusal Hazine / 10Y Referans"
+        },
+        "pub_debt_2024": 84.6,
+        "real_2y_exante": 7.39,
+        "real_10y_expost": 7.23,
+        "real_10y_lt": 8.92,
+        "fiscal_impulse_2025": 1.52,
+        "fiscal_impulse_2026": -0.44,
+        "mon_chg_2025": -3,
+        "mon_chg_2026": 2.5,
+        "investor_base": {
+          "cb": 28,
+          "dom_bank": 24,
+          "dom_nonbank": 14,
+          "foreign": 34
+        },
+        "imf_rev": {
+          "gr_apr": 4.2,
+          "gr_oct": 4.5,
+          "fb_apr": 0.1,
+          "fb_oct": 0.4,
+          "gr_chg": 0.3,
+          "fb_chg": 0.3
+        },
+        "model_cds_bp": 516,
+        "cds_diff_bp": 19,
+        "cds_signal": "fair"
       }
     },
     {
@@ -6648,7 +7884,7 @@
         "interest_rev": 19.1,
         "ca_gdp": -0.7,
         "reserves_b": 76,
-        "reer": 94.5,
+        "reer": 112.71,
         "cli": 99.5,
         "cli_mom": 0.1,
         "pmi": 49.7,
@@ -6658,14 +7894,14 @@
         "credit_gap": -2.2,
         "ppp_world_share": 0.48,
         "net_debt_gdp": 76,
-        "capb_gdp": 1.1,
+        "capb_gdp": 1.12,
         "capb_2025": -0.1,
         "tax_gdp": 25.8,
         "tax_src": "IMF GFS / SARS National Treasury",
         "gfn_gdp": 11.8,
-        "r_eff": 7.66,
-        "pb_star": 1.64,
-        "fiscal_gap_pp": -0.54,
+        "r_eff": 7.02,
+        "pb_star": 1.2,
+        "fiscal_gap_pp": -0.1,
         "social_gdp": 7,
         "defense_gdp": 0.75,
         "infra_gdp": 3.6,
@@ -6682,7 +7918,24 @@
         "funding_spread_bp": 0,
         "cpi_exp_12m": 3.9,
         "cpi_exp_src_tr": "SARB / IMF 2027",
-        "cpi_exp_src_en": "SARB / IMF 2027"
+        "cpi_exp_src_en": "SARB / IMF 2027",
+        "reer_date": "2026-10-01",
+        "reer_sid": "RBZABIS",
+        "reer_med5": 103.73,
+        "reer_med10": 107.93,
+        "reer_dev5_pct": 8.7,
+        "reer_dev10_pct": 4.4,
+        "reer_z10": 0.85,
+        "reer_pct10": 81,
+        "y5": 8.25,
+        "y30": 9.85,
+        "lt_cpi_exp": 4.2,
+        "lt_cpi_src": "SARB / IMF 5Y",
+        "g_nom": 5.4,
+        "r_eff_minus_g": 1.6,
+        "r_10y_minus_g": 3.4,
+        "gfn_is_est": true,
+        "capb_2024": -0.53
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -6812,7 +8065,7 @@
           7,
           8.25,
           7.75,
-          7.75,
+          6.75,
           7.25,
           7.5
         ],
@@ -6891,16 +8144,17 @@
         "rollover_3y_pct": 28,
         "rate_shock_100bp_3y": 0.22,
         "fx_shock_20pct": 1.68,
-        "score": 29,
-        "tier": "moderate"
+        "score": 37,
+        "tier": "moderate",
+        "repricing_12m_pct": 19
       },
       "pm": {
         "investable": true,
         "y10_ccy": "ZAR",
         "cds_5y_bp": 140,
-        "spread_10y_bp": 378,
+        "spread_10y_bp": 387,
         "spread_ref": "UST",
-        "real_10y_yield": 3.42,
+        "real_10y_yield": 4.41,
         "real_policy_rate": 1.95,
         "curve_2y_policy_bp": 65,
         "twin_bal_gdp": -5.1,
@@ -6911,8 +8165,8 @@
         "hh_debt_gdp": 33.7,
         "corp_debt_gdp": 33.1,
         "priv_debt_gdp": 66.8,
-        "total_econ_debt_gdp": 144.8,
-        "credit_period": "BIS 2024-Q4",
+        "total_econ_debt_gdp": 142.8,
+        "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
         "cpi_target_gap": 0.7,
         "regime": "disinfl_slowdown",
         "regime_tr": "Dezenflasyonist Yavaşlama",
@@ -6927,8 +8181,8 @@
         "policy_risk_en": "GNU coalition reforms & grid/logistics progress rallied SAGBs; coalition budget cohesion and high interest-to-revenue remain key watchpoints.",
         "credibility_score": 65,
         "fiscal_sub": 61,
-        "external_sub": 36,
-        "monetary_sub": 90,
+        "external_sub": 37,
+        "monetary_sub": 89,
         "growth_priv_sub": 43,
         "pm_score": 58,
         "tags": [
@@ -6940,8 +8194,652 @@
         "real_exante_eff": 3.22,
         "real_expost_headline": 1.95,
         "real_exante_headline": 3.22,
-        "real_10y_exante": 4.72
+        "real_10y_exante": 4.72,
+        "curve": {
+          "eff": 7.25,
+          "y2": 7.9,
+          "y5": 8.25,
+          "y10": 8.8,
+          "y30": 9.85,
+          "s2s10_bp": 90,
+          "s10s30_bp": 105,
+          "y10_med5": 10.7,
+          "y10_z10": -1.11,
+          "y10_pct10": 18,
+          "y10_hist_src": "FRED IRLTLT01ZAM156N"
+        },
+        "pub_debt_2024": 76,
+        "real_2y_exante": 3.85,
+        "real_10y_expost": 3.42,
+        "real_10y_lt": 4.41,
+        "fiscal_impulse_2025": -0.43,
+        "fiscal_impulse_2026": -1.22,
+        "mon_chg_2025": -1,
+        "mon_chg_2026": 0.5,
+        "investor_base": {
+          "cb": 3,
+          "dom_bank": 22,
+          "dom_nonbank": 50,
+          "foreign": 25
+        },
+        "imf_rev": {
+          "gr_apr": 1.4,
+          "gr_oct": 1.3,
+          "fb_apr": -4.1,
+          "fb_oct": -4.4,
+          "gr_chg": -0.1,
+          "fb_chg": -0.3
+        },
+        "model_cds_bp": 106,
+        "cds_diff_bp": 34,
+        "cds_signal": "cheap"
       }
+    }
+  ],
+  "cds_model": {
+    "n": 25,
+    "r2": 0.885,
+    "adj_r2": 0.847,
+    "formula_tr": "ln(5Y CDS) = β0 + β1·Borç + β2·Cari + β3·ln(1+TÜFE) + β4·DövizBorç + β5·RezervPara + β6·BütçeDengesi",
+    "formula_en": "ln(5Y CDS) = β0 + β1·Debt + β2·CA + β3·ln(1+CPI) + β4·FXDebt + β5·ReserveCcy + β6·FiscalBal",
+    "betas": {
+      "intercept": 2.65,
+      "debt_100": 0.863,
+      "ca_10": -0.397,
+      "ln_cpi": 0.65,
+      "fx_debt_100": 0.993,
+      "reserve_ccy": -1.183,
+      "fbal_10": -0.037
+    },
+    "rows": [
+      {
+        "code": "USA",
+        "name": {
+          "tr": "ABD",
+          "en": "United States"
+        },
+        "isG20": true,
+        "sp": "AA+",
+        "market_cds": 33,
+        "model_cds": 43,
+        "diff_bp": -10,
+        "diff_pct": -23.3,
+        "signal": "fair"
+      },
+      {
+        "code": "CHN",
+        "name": {
+          "tr": "Çin",
+          "en": "China"
+        },
+        "isG20": true,
+        "sp": "A+",
+        "market_cds": 35,
+        "model_cds": 42,
+        "diff_bp": -7,
+        "diff_pct": -16.7,
+        "signal": "fair"
+      },
+      {
+        "code": "EUN",
+        "name": {
+          "tr": "Avrupa Birliği",
+          "en": "European Union"
+        },
+        "isG20": true,
+        "sp": "AA+",
+        "market_cds": 26,
+        "model_cds": 24,
+        "diff_bp": 2,
+        "diff_pct": 8.3,
+        "signal": "fair"
+      },
+      {
+        "code": "DEU",
+        "name": {
+          "tr": "Almanya",
+          "en": "Germany"
+        },
+        "isG20": true,
+        "sp": "AAA",
+        "market_cds": 13,
+        "model_cds": 15,
+        "diff_bp": -2,
+        "diff_pct": -13.3,
+        "signal": "fair"
+      },
+      {
+        "code": "JPN",
+        "name": {
+          "tr": "Japonya",
+          "en": "Japan"
+        },
+        "isG20": true,
+        "sp": "A+",
+        "market_cds": 31,
+        "model_cds": 44,
+        "diff_bp": -13,
+        "diff_pct": -29.5,
+        "signal": "fair"
+      },
+      {
+        "code": "IND",
+        "name": {
+          "tr": "Hindistan",
+          "en": "India"
+        },
+        "isG20": true,
+        "sp": "BBB",
+        "market_cds": 88,
+        "model_cds": 119,
+        "diff_bp": -31,
+        "diff_pct": -26.1,
+        "signal": "rich"
+      },
+      {
+        "code": "GBR",
+        "name": {
+          "tr": "Birleşik Krallık",
+          "en": "United Kingdom"
+        },
+        "isG20": true,
+        "sp": "AA",
+        "market_cds": 24,
+        "model_cds": 33,
+        "diff_bp": -9,
+        "diff_pct": -27.3,
+        "signal": "fair"
+      },
+      {
+        "code": "FRA",
+        "name": {
+          "tr": "Fransa",
+          "en": "France"
+        },
+        "isG20": true,
+        "sp": "A+",
+        "market_cds": 76,
+        "model_cds": 32,
+        "diff_bp": 44,
+        "diff_pct": 137.5,
+        "signal": "cheap"
+      },
+      {
+        "code": "ITA",
+        "name": {
+          "tr": "İtalya",
+          "en": "Italy"
+        },
+        "isG20": true,
+        "sp": "BBB+",
+        "market_cds": 57,
+        "model_cds": 48,
+        "diff_bp": 9,
+        "diff_pct": 18.8,
+        "signal": "fair"
+      },
+      {
+        "code": "CAN",
+        "name": {
+          "tr": "Kanada",
+          "en": "Canada"
+        },
+        "isG20": true,
+        "sp": "AAA",
+        "market_cds": 40,
+        "model_cds": 27,
+        "diff_bp": 13,
+        "diff_pct": 48.1,
+        "signal": "fair"
+      },
+      {
+        "code": "BRA",
+        "name": {
+          "tr": "Brezilya",
+          "en": "Brazil"
+        },
+        "isG20": true,
+        "sp": "BB",
+        "market_cds": 145,
+        "model_cds": 121,
+        "diff_bp": 24,
+        "diff_pct": 19.8,
+        "signal": "cheap"
+      },
+      {
+        "code": "KOR",
+        "name": {
+          "tr": "Güney Kore",
+          "en": "South Korea"
+        },
+        "isG20": true,
+        "sp": "AA",
+        "market_cds": 23,
+        "model_cds": 24,
+        "diff_bp": -1,
+        "diff_pct": -4.2,
+        "signal": "fair"
+      },
+      {
+        "code": "MEX",
+        "name": {
+          "tr": "Meksika",
+          "en": "Mexico"
+        },
+        "isG20": true,
+        "sp": "BBB",
+        "market_cds": 100,
+        "model_cds": 83,
+        "diff_bp": 17,
+        "diff_pct": 20.5,
+        "signal": "fair"
+      },
+      {
+        "code": "AUS",
+        "name": {
+          "tr": "Avustralya",
+          "en": "Australia"
+        },
+        "isG20": true,
+        "sp": "AAA",
+        "market_cds": 16,
+        "model_cds": 25,
+        "diff_bp": -9,
+        "diff_pct": -36,
+        "signal": "fair"
+      },
+      {
+        "code": "TUR",
+        "name": {
+          "tr": "Türkiye",
+          "en": "Türkiye"
+        },
+        "isG20": true,
+        "sp": "BB-",
+        "market_cds": 282,
+        "model_cds": 299,
+        "diff_bp": -17,
+        "diff_pct": -5.7,
+        "signal": "fair"
+      },
+      {
+        "code": "IDN",
+        "name": {
+          "tr": "Endonezya",
+          "en": "Indonesia"
+        },
+        "isG20": true,
+        "sp": "BBB",
+        "market_cds": 109,
+        "model_cds": 71,
+        "diff_bp": 38,
+        "diff_pct": 53.5,
+        "signal": "cheap"
+      },
+      {
+        "code": "SAU",
+        "name": {
+          "tr": "Suudi Arabistan",
+          "en": "Saudi Arabia"
+        },
+        "isG20": true,
+        "sp": "A",
+        "market_cds": 74,
+        "model_cds": 65,
+        "diff_bp": 9,
+        "diff_pct": 13.8,
+        "signal": "fair"
+      },
+      {
+        "code": "ARG",
+        "name": {
+          "tr": "Arjantin",
+          "en": "Argentina"
+        },
+        "isG20": true,
+        "sp": "CCC+",
+        "market_cds": 535,
+        "model_cds": 516,
+        "diff_bp": 19,
+        "diff_pct": 3.7,
+        "signal": "fair"
+      },
+      {
+        "code": "ZAF",
+        "name": {
+          "tr": "Güney Afrika",
+          "en": "South Africa"
+        },
+        "isG20": true,
+        "sp": "BB+",
+        "market_cds": 140,
+        "model_cds": 106,
+        "diff_bp": 34,
+        "diff_pct": 32.1,
+        "signal": "cheap"
+      },
+      {
+        "code": "POL",
+        "name": {
+          "tr": "Polonya",
+          "en": "Poland"
+        },
+        "isG20": false,
+        "sp": "A−",
+        "market_cds": 151,
+        "model_cds": 108,
+        "diff_bp": 43,
+        "diff_pct": 39.8,
+        "signal": "cheap"
+      },
+      {
+        "code": "HUN",
+        "name": {
+          "tr": "Macaristan",
+          "en": "Hungary"
+        },
+        "isG20": false,
+        "sp": "BBB−",
+        "market_cds": 86,
+        "model_cds": 115,
+        "diff_bp": -29,
+        "diff_pct": -25.2,
+        "signal": "rich"
+      },
+      {
+        "code": "COL",
+        "name": {
+          "tr": "Kolombiya",
+          "en": "Colombia"
+        },
+        "isG20": false,
+        "sp": "BB+",
+        "market_cds": 149,
+        "model_cds": 126,
+        "diff_bp": 23,
+        "diff_pct": 18.3,
+        "signal": "cheap"
+      },
+      {
+        "code": "CHL",
+        "name": {
+          "tr": "Şili",
+          "en": "Chile"
+        },
+        "isG20": false,
+        "sp": "A",
+        "market_cds": 67,
+        "model_cds": 85,
+        "diff_bp": -18,
+        "diff_pct": -21.2,
+        "signal": "fair"
+      },
+      {
+        "code": "PHL",
+        "name": {
+          "tr": "Filipinler",
+          "en": "Philippines"
+        },
+        "isG20": false,
+        "sp": "BBB+",
+        "market_cds": 57,
+        "model_cds": 101,
+        "diff_bp": -44,
+        "diff_pct": -43.6,
+        "signal": "rich"
+      },
+      {
+        "code": "EGY",
+        "name": {
+          "tr": "Mısır",
+          "en": "Egypt"
+        },
+        "isG20": false,
+        "sp": "B−",
+        "market_cds": 364,
+        "model_cds": 380,
+        "diff_bp": -16,
+        "diff_pct": -4.2,
+        "signal": "fair"
+      }
+    ]
+  },
+  "em_peers": [
+    {
+      "code": "POL",
+      "name": {
+        "tr": "Polonya",
+        "en": "Poland"
+      },
+      "sp": "A−",
+      "rating_score": 16,
+      "cds_5y_bp": 151,
+      "policy_rate": 4.75,
+      "effective_rate": 4.75,
+      "cpi": 4.6,
+      "cpi_exp_12m": 3.8,
+      "real_exante": 0.92,
+      "real_expost": 0.14,
+      "y2": 5.2,
+      "y10": 6.04,
+      "debt_gdp": 66.6,
+      "fiscal_bal": -7.2,
+      "ca_gdp": -1.9,
+      "twin_bal_gdp": -9.1,
+      "gdp_growth": 3.4,
+      "fx_debt_pct": 24,
+      "import_cover_mo": 6.2,
+      "res_st_debt_pct": 240,
+      "reer": 121.95,
+      "reer_z10": 1.1,
+      "reer_dev5_pct": 0,
+      "groups": [
+        "ceemea",
+        "credit"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+    },
+    {
+      "code": "HUN",
+      "name": {
+        "tr": "Macaristan",
+        "en": "Hungary"
+      },
+      "sp": "BBB−",
+      "rating_score": 13,
+      "cds_5y_bp": 86,
+      "policy_rate": 6.25,
+      "effective_rate": 6.25,
+      "cpi": 4.3,
+      "cpi_exp_12m": 3.7,
+      "real_exante": 2.46,
+      "real_expost": 1.87,
+      "y2": 5.1,
+      "y10": 5.31,
+      "debt_gdp": 78.7,
+      "fiscal_bal": -7.3,
+      "ca_gdp": -0.5,
+      "twin_bal_gdp": -7.8,
+      "gdp_growth": 1.9,
+      "fx_debt_pct": 29,
+      "import_cover_mo": 3.8,
+      "res_st_debt_pct": 135,
+      "reer": 118.08,
+      "reer_z10": 1.81,
+      "reer_dev5_pct": 7.4,
+      "groups": [
+        "ceemea",
+        "credit"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+    },
+    {
+      "code": "ROU",
+      "name": {
+        "tr": "Romanya",
+        "en": "Romania"
+      },
+      "sp": "BBB−",
+      "rating_score": 13,
+      "cds_5y_bp": null,
+      "policy_rate": 6.5,
+      "effective_rate": 6.5,
+      "cpi": 5.4,
+      "cpi_exp_12m": 4.5,
+      "real_exante": 1.91,
+      "real_expost": 1.04,
+      "y2": 6.4,
+      "y10": 7.16,
+      "debt_gdp": 62.6,
+      "fiscal_bal": -6.2,
+      "ca_gdp": -7,
+      "twin_bal_gdp": -13.2,
+      "gdp_growth": -0.5,
+      "fx_debt_pct": 52,
+      "import_cover_mo": 5.4,
+      "res_st_debt_pct": 165,
+      "reer": 116.48,
+      "reer_z10": 1.35,
+      "reer_dev5_pct": 3.3,
+      "groups": [
+        "ceemea"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+    },
+    {
+      "code": "COL",
+      "name": {
+        "tr": "Kolombiya",
+        "en": "Colombia"
+      },
+      "sp": "BB+",
+      "rating_score": 11,
+      "cds_5y_bp": 149,
+      "policy_rate": 9.25,
+      "effective_rate": 9.25,
+      "cpi": 5.2,
+      "cpi_exp_12m": 4.1,
+      "real_exante": 4.95,
+      "real_expost": 3.85,
+      "y2": 11.4,
+      "y10": 13.19,
+      "debt_gdp": 59.5,
+      "fiscal_bal": -6.8,
+      "ca_gdp": -2.6,
+      "twin_bal_gdp": -9.4,
+      "gdp_growth": 2.2,
+      "fx_debt_pct": 36,
+      "import_cover_mo": 9.1,
+      "res_st_debt_pct": 290,
+      "reer": 145.15,
+      "reer_z10": 3.09,
+      "reer_dev5_pct": 33,
+      "groups": [
+        "carry",
+        "credit"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+    },
+    {
+      "code": "CHL",
+      "name": {
+        "tr": "Şili",
+        "en": "Chile"
+      },
+      "sp": "A",
+      "rating_score": 17,
+      "cds_5y_bp": 67,
+      "policy_rate": 5,
+      "effective_rate": 5,
+      "cpi": 4.1,
+      "cpi_exp_12m": 3.2,
+      "real_exante": 1.74,
+      "real_expost": 0.86,
+      "y2": 5.3,
+      "y10": 6.06,
+      "debt_gdp": 42.8,
+      "fiscal_bal": -2,
+      "ca_gdp": -0.3,
+      "twin_bal_gdp": -2.3,
+      "gdp_growth": 0.6,
+      "fx_debt_pct": 35,
+      "import_cover_mo": 5.2,
+      "res_st_debt_pct": 148,
+      "reer": 96.3,
+      "reer_z10": -1.44,
+      "reer_dev5_pct": -5,
+      "groups": [
+        "credit"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+    },
+    {
+      "code": "PHL",
+      "name": {
+        "tr": "Filipinler",
+        "en": "Philippines"
+      },
+      "sp": "BBB+",
+      "rating_score": 15,
+      "cds_5y_bp": 57,
+      "policy_rate": 5.5,
+      "effective_rate": 5.5,
+      "cpi": 3.1,
+      "cpi_exp_12m": 3,
+      "real_exante": 2.43,
+      "real_expost": 2.33,
+      "y2": 5.75,
+      "y10": 6.18,
+      "debt_gdp": 60.5,
+      "fiscal_bal": -4.2,
+      "ca_gdp": -4.8,
+      "twin_bal_gdp": -9,
+      "gdp_growth": 3.4,
+      "fx_debt_pct": 32,
+      "import_cover_mo": 7.8,
+      "res_st_debt_pct": 410,
+      "reer": 95.43,
+      "reer_z10": -0.56,
+      "reer_dev5_pct": -4.7,
+      "groups": [
+        "energy_imp"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
+    },
+    {
+      "code": "EGY",
+      "name": {
+        "tr": "Mısır",
+        "en": "Egypt"
+      },
+      "sp": "B−",
+      "rating_score": 6,
+      "cds_5y_bp": 364,
+      "policy_rate": 21,
+      "effective_rate": 21.25,
+      "cpi": 16.8,
+      "cpi_exp_12m": 13.5,
+      "real_exante": 6.83,
+      "real_expost": 3.81,
+      "y2": 22.8,
+      "y10": 21.4,
+      "debt_gdp": 84,
+      "fiscal_bal": -11.4,
+      "ca_gdp": -4.4,
+      "twin_bal_gdp": -15.8,
+      "gdp_growth": 5.1,
+      "fx_debt_pct": 48,
+      "import_cover_mo": 5.8,
+      "res_st_debt_pct": 112,
+      "reer": 100,
+      "reer_z10": 0,
+      "reer_dev5_pct": 0,
+      "groups": [
+        "carry",
+        "fragile",
+        "energy_imp"
+      ],
+      "source": "IMF WEO/FM (Eki 2026) · FRED/BIS REER · WGB CDS"
     }
   ]
 }

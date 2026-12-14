@@ -22,7 +22,14 @@
     IDN: `<rect width="24" height="8" fill="#ce1126"/><rect y="8" width="24" height="8" fill="#fff"/>`,
     SAU: `<rect width="24" height="16" fill="#006c35"/><line x1="6" y1="11.2" x2="18" y2="11.2" stroke="#fff" stroke-width="1.1"/><path d="M7,6.2 H17 M8.5,8.3 H15.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>`,
     ARG: `<rect width="24" height="5.35" fill="#74acdf"/><rect y="5.35" width="24" height="5.35" fill="#fff"/><rect y="10.7" width="24" height="5.3" fill="#74acdf"/><circle cx="12" cy="8" r="1.8" fill="#f6b40e"/>`,
-    ZAF: `<rect width="24" height="5.5" fill="#e03c31"/><rect y="10.5" width="24" height="5.5" fill="#001489"/><rect y="5.5" width="24" height="5" fill="#fff"/><path d="M0,0 L10,8 L0,16 Z" fill="#111"/><path d="M0,1.5 L8.3,8 L0,14.5" fill="none" stroke="#ffb81c" stroke-width="1.3"/><path d="M0,0 L10.5,8 L0,16 M10.5,8 H24" fill="none" stroke="#007749" stroke-width="3.2"/>`
+    ZAF: `<rect width="24" height="5.5" fill="#e03c31"/><rect y="10.5" width="24" height="5.5" fill="#001489"/><rect y="5.5" width="24" height="5" fill="#fff"/><path d="M0,0 L10,8 L0,16 Z" fill="#111"/><path d="M0,1.5 L8.3,8 L0,14.5" fill="none" stroke="#ffb81c" stroke-width="1.3"/><path d="M0,0 L10.5,8 L0,16 M10.5,8 H24" fill="none" stroke="#007749" stroke-width="3.2"/>`,
+    POL: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/>`,
+    HUN: `<rect width="24" height="5.35" fill="#ce2939"/><rect y="5.35" width="24" height="5.35" fill="#fff"/><rect y="10.7" width="24" height="5.3" fill="#477050"/>`,
+    ROU: `<rect width="8" height="16" fill="#002b7f"/><rect x="8" width="8" height="16" fill="#fcd116"/><rect x="16" width="8" height="16" fill="#ce1126"/>`,
+    COL: `<rect width="24" height="8" fill="#fcd116"/><rect y="8" width="24" height="4" fill="#003893"/><rect y="12" width="24" height="4" fill="#ce1126"/>`,
+    CHL: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#d52b1e"/><rect width="8" height="8" fill="#0039a6"/><polygon points="4,2 4.6,3.8 6.4,3.8 5,4.9 5.5,6.6 4,5.6 2.5,6.6 3,4.9 1.6,3.8 3.4,3.8" fill="#fff"/>`,
+    PHL: `<rect width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><polygon points="0,0 10.5,8 0,16" fill="#fff"/><circle cx="3.8" cy="8" r="1.7" fill="#fcd116"/>`,
+    EGY: `<rect width="24" height="5.35" fill="#ce1126"/><rect y="5.35" width="24" height="5.35" fill="#fff"/><rect y="10.7" width="24" height="5.3" fill="#111"/><circle cx="12" cy="8" r="1.4" fill="#c09300"/>`
   };
 
   window.flagSvg = function (code, size = 18) {

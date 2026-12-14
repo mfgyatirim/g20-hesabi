@@ -1475,6 +1475,153 @@ button, input, select { font-family: inherit; }
 }
 .compact-table .g20-table th { font-size: 0.68rem; }
 
+/* ==================== INSTITUTIONAL AUDIT & ALPHA MODULES (v6) ==================== */
+.avg-toggle-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 13px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.77rem;
+  color: var(--ink-2);
+}
+.avg-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scope-note-pill {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--amber-soft);
+  border-left: 3px solid var(--amber);
+  font-size: 0.73rem;
+  color: var(--ink-2);
+  line-height: 1.38;
+}
+.model-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.model-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.model-stat-chip.hi { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+.model-formula {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+.holder-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 126px;
+}
+.holder-bar {
+  display: flex;
+  height: 9px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.holder-seg { height: 100%; }
+.holder-seg.cb { background: #64748b; }
+.holder-seg.bank { background: #1d4ed8; }
+.holder-seg.nonbank { background: #0f766e; }
+.holder-seg.foreign { background: #c8102e; }
+.holder-lbl {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.67rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.audit-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  border-left: 4px solid var(--green);
+  color: var(--ink);
+  font-size: 0.83rem;
+}
+.provenance-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.peer-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  background: var(--blue-soft);
+  color: var(--blue);
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+.pm-dossier-foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+@media (max-width: 720px) {
+  .pm-dossier-foot-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .howto-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
 .ic-print-header { display: none; }
 
 @media (max-width: 1120px) {
