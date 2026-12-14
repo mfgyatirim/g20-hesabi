@@ -1508,6 +1508,115 @@
     return svg;
   }
 
+  /* ---------- 8F. 10-YEAR SOVEREIGN DEBT MATURITY WALL (2027-2036 STACKED + GROSS BORROWING LINE) ---------- */
+  function renderMaturityWall10Y(container, country, lang = "tr") {
+    container.innerHTML = "";
+    const mw = country && country.maturity_wall;
+    if (!mw || !mw.schedule || !mw.schedule.length) return null;
+    const rows = mw.schedule;
+    const W = 740, H = 315;
+    const pad = { top: 28, right: 20, bottom: 38, left: 60 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const gridCol = cssVar("--border", "#e2dfd6");
+    const surface = cssVar("--surface", "#ffffff");
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+    const maxBar = Math.max(...rows.map(r => Math.max(r.principal_b + r.interest_b, r.gross_borrowing_b)), 10);
+    const step = maxBar > 5000 ? 2500 : maxBar > 2000 ? 1000 : maxBar > 1000 ? 500 : maxBar > 500 ? 200 : maxBar > 200 ? 100 : maxBar > 80 ? 40 : 20;
+    const maxY = Math.ceil((maxBar * 1.12) / step) * step;
+    const yOf = (v) => pad.top + ((maxY - v) / maxY) * ch;
+
+    const fmtUsd = (v) => v >= 1000 ? `$${fmt(v / 1000, 1, lang)}T` : `$${fmt(v, 0, lang)}B`;
+
+    // Horizontal gridlines
+    for (let v = 0; v <= maxY + 1e-6; v += step) {
+      const y = yOf(v);
+      el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": v === 0 ? "" : "3,3" }, svg);
+      const t = el("text", { x: pad.left - 8, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.8 }, svg);
+      t.textContent = v === 0 ? "$0" : fmtUsd(v);
+    }
+
+    const slot = cw / rows.length;
+    const bw = Math.min(40, slot * 0.64);
+    const COL_DOM = "#1d4ed8";
+    const COL_FX = "#d97706";
+    const COL_INT = "#c8102e";
+    const COL_LINE = isDark ? "#2dd4bf" : "#0b5d63";
+
+    const linePts = [];
+
+    rows.forEach((r, i) => {
+      const cx = pad.left + i * slot + slot / 2;
+      const x = cx - bw / 2;
+      const g = el("g", { style: "cursor:pointer" }, svg);
+
+      const segs = [
+        { v: r.principal_dom_b, col: COL_DOM },
+        { v: r.principal_fx_b, col: COL_FX },
+        { v: r.interest_b, col: COL_INT }
+      ];
+      let acc = 0;
+      segs.forEach((s) => {
+        if (s.v <= 0.05) return;
+        const yTop = yOf(acc + s.v);
+        const yBot = yOf(acc);
+        const h = Math.max(1.2, yBot - yTop);
+        el("rect", { x, y: yTop, width: bw, height: h, rx: 1.5, fill: s.col, opacity: 0.9 }, g);
+        acc += s.v;
+      });
+
+      const gx = cx;
+      const gy = yOf(r.gross_borrowing_b);
+      linePts.push([gx, gy, r]);
+
+      // Bar top label on key years to keep SVG zero-overlap on mobile & desktop
+      const showTop = i === 0 || i === 1 || i === 2 || i === 4 || i === 9;
+      if (showTop) {
+        const topRef = Math.max(acc, r.gross_borrowing_b);
+        const tl = el("text", {
+          x: cx, y: Math.max(pad.top - 4, yOf(topRef) - 7),
+          "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700
+        }, g);
+        tl.textContent = fmtUsd(r.principal_b);
+      }
+
+      // X-axis year label (skip odd years on tight widths? 10 years at 740px = 66px/slot, plenty for 4-digit year!)
+      const xt = el("text", { x: cx, y: H - 14, "text-anchor": "middle", fill: i < 3 ? ink : muted, "font-size": 10.2, "font-weight": i < 3 ? 700 : 500 }, g);
+      xt.textContent = String(r.year);
+
+      g.addEventListener("pointermove", (e) => {
+        const totServ = +(r.principal_b + r.interest_b).toFixed(1);
+        showTip(e,
+          `<strong>${country.name[lang]} (${country.code}) — ${r.year}</strong><br>` +
+          `<span style="color:#60a5fa">●</span> ${lang === "tr" ? "Yurtiçi Anapara İtfası" : "Local Principal"}: <b>$${fmt(r.principal_dom_b, 1, lang)} mr</b><br>` +
+          (r.principal_fx_b > 0 ? `<span style="color:#fbbf24">●</span> ${lang === "tr" ? "Döviz Anapara İtfası" : "FX Principal"}: <b>$${fmt(r.principal_fx_b, 1, lang)} mr</b><br>` : "") +
+          `<span style="color:#f87171">●</span> ${lang === "tr" ? "Faiz Ödemesi" : "Interest Bill"}: <b>$${fmt(r.interest_b, 1, lang)} mr</b><br>` +
+          `${lang === "tr" ? "Toplam Borç Servisi" : "Total Debt Service"}: <b>$${fmt(totServ, 1, lang)} mr</b><br>` +
+          `${lang === "tr" ? "Net Tahvil Arzı (Açık)" : "Net Bond Supply (Deficit)"}: <b>${signedFmt(r.net_supply_b, 1, lang)} mr $</b><br>` +
+          `<span style="color:#2dd4bf">◆</span> ${lang === "tr" ? "Brüt Yeni Borçlanma (GFN)" : "Gross Borrowing Need"}: <b>$${fmt(r.gross_borrowing_b, 1, lang)} mr</b>`
+        );
+      });
+      g.addEventListener("pointerleave", hideTip);
+    });
+
+    // Gross Borrowing Need dashed overlay line + diamonds
+    const dStr = linePts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+    el("path", { d: dStr, fill: "none", stroke: COL_LINE, "stroke-width": 2.1, "stroke-dasharray": "5,3" }, svg);
+    linePts.forEach(([px, py]) => {
+      el("polygon", {
+        points: `${px},${py - 4.2} ${px + 4.2},${py} ${px},${py + 4.2} ${px - 4.2},${py}`,
+        fill: COL_LINE, stroke: surface, "stroke-width": 1.1, "pointer-events": "none"
+      }, svg);
+    });
+
+    return svg;
+  }
+
   /* ---------- 9. EDITORIAL PNG EXPORT (RESOLVES CSS VARS + TITLE/BRAND FRAME) ---------- */
   function exportSvgToPng(svgEl, filename, meta = {}) {
     if (!svgEl) return;
@@ -1612,6 +1721,7 @@
     renderYieldCurves,
     renderCdsFairValue,
     renderG4Liquidity,
+    renderMaturityWall10Y,
     exportSvgToPng,
     downloadCsv,
     fmt,

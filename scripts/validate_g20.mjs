@@ -55,12 +55,42 @@ for (const c of d.countries) {
   // 7. Twin balance arithmetic
   const twinCalc = +(L.fiscal_bal + L.ca_gdp).toFixed(1);
   check(Math.abs(twinCalc - m.twin_bal_gdp) <= 0.15, `${c.code}: Twin balance mismatch ${twinCalc} vs ${m.twin_bal_gdp}`);
+
+  // 8. 10-Year Sovereign Maturity Wall (2027-2036) identities (v8)
+  const mw = c.maturity_wall;
+  check(mw && Array.isArray(mw.schedule) && mw.schedule.length === 10, `${c.code}: Missing 10Y maturity wall schedule`);
+  if (mw && mw.schedule) {
+    mw.schedule.forEach((r) => {
+      const pSum = +(r.principal_dom_b + r.principal_fx_b).toFixed(1);
+      check(Math.abs(pSum - r.principal_b) <= 0.15, `${c.code} ${r.year}: dom+fx(${pSum}) != principal(${r.principal_b})`);
+      const gbCalc = +(r.principal_b + Math.max(0, r.net_supply_b)).toFixed(1);
+      check(Math.abs(gbCalc - r.gross_borrowing_b) <= 0.15, `${c.code} ${r.year}: gross_borr(${r.gross_borrowing_b}) != ${gbCalc}`);
+    });
+    const w3Calc = +(mw.schedule[0].principal_b + mw.schedule[1].principal_b + mw.schedule[2].principal_b).toFixed(1);
+    check(Math.abs(w3Calc - mw.wall_3y_b) <= 0.2, `${c.code}: 3Y wall mismatch ${w3Calc} vs ${mw.wall_3y_b}`);
+  }
+
+  // 9. 5Y Seasonality YTD check (v8)
+  const ytd = c.fiscal_actuals.ytd;
+  check(typeof ytd.med5_pct === 'number' && Math.abs(+(ytd.exec_pct - ytd.med5_pct).toFixed(1) - ytd.dev_vs_med5_pp) <= 0.15, `${c.code}: 5Y seasonality dev mismatch`);
 }
 
-// 8. Spot-check critical audited anchors (USA Dec 9 Fed & TUR Dec 2026 HMB/TCMB/BIS)
+// 10. Turkey 7-item HMB Seasonality identities (v8)
+check(d.seasonality && Array.isArray(d.seasonality.tur_items) && d.seasonality.tur_items.length === 7, 'Missing 7-item TUR HMB seasonality table');
+if (d.seasonality?.tur_items) {
+  d.seasonality.tur_items.forEach((it) => {
+    const execC = +(it.actual_10m_bn / it.budget_2026_bn * 100).toFixed(1);
+    check(Math.abs(execC - it.actual_exec_pct) <= 0.15, `TUR ${it.key}: exec% mismatch ${execC} vs ${it.actual_exec_pct}`);
+    const devC = +(it.actual_exec_pct - it.med5_pct).toFixed(1);
+    check(Math.abs(devC - it.dev_vs_med5_pp) <= 0.15, `TUR ${it.key}: dev mismatch ${devC} vs ${it.dev_vs_med5_pp}`);
+  });
+}
+
+// 11. Spot-check critical audited anchors (USA Dec 9 Fed + Live 465-CUSIP MSPD & TUR Dec 2026 HMB/TCMB/BIS)
 const usa = d.countries.find(c => c.code === 'USA');
 const tur = d.countries.find(c => c.code === 'TUR');
 check(usa.latest.policy_rate === 4.13 && usa.latest.effective_rate === 4.14, 'USA Fed Dec 9 rate check failed');
+check(usa.maturity_wall.wall_2027_b === 8298.4 && usa.maturity_wall.source_type === 'official_schedule', 'USA MSPD live 2027 wall anchor check failed');
 check(tur.latest.reer === 110.33 && tur.sovereign.avg_maturity_yr === 4.0 && tur.sovereign.fx_debt_pct === 49.95, 'TUR HMB/BIS anchor check failed');
 check(tur.latest.reserves_b === 140.25 && tur.pm.res_st_debt_pct === 69.1, 'TUR TCMB Dec 4 reserves/ST debt check failed');
 

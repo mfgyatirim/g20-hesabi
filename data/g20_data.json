@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026.12.14-v7",
+    "version": "2026.12.14-v8",
     "updated_at": "2026-12-14",
     "updated_label_tr": "14 Aralık 2026",
     "updated_label_en": "December 14, 2026",
@@ -270,8 +270,29 @@
         "freq_tr": "Haftalık",
         "freq_en": "Weekly",
         "url": "https://fred.stlouisfed.org/series/WALCL"
+      },
+      "maturity_wall": {
+        "period_tr": "30 Kas 2026 (ABD MSPD Canlı 465 CUSIP) · Ara 2026 (HMB/AFT/MEF/MoF/STN)",
+        "period_en": "Nov 30, 2026 (US MSPD Live 465 CUSIPs) · Dec 2026 (HMB/AFT/MEF/MoF/STN)",
+        "source": "US Treasury Fiscal Data API · HMB · AFT · MEF · MoF · Tesouro · OECD 2026",
+        "url": "https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/",
+        "kind_tr": "Resmî Takvim (6) + Profil Modeli (14)",
+        "kind_en": "Official Schedule (6) + Profile Model (14)",
+        "freq_tr": "Aylık / Çeyreklik",
+        "freq_en": "Monthly / Quarterly"
+      },
+      "budget_seasonality": {
+        "period_tr": "Ocak–Ekim 2026 vs 2021–2025 (5Y) Aynı Dönem Medyanı",
+        "period_en": "Jan–Oct 2026 vs 2021–2025 (5Y) Same-Period Median",
+        "source": "HMB Muhasebat (2021–2026) · Ulusal Hazineler · IMF FM",
+        "url": "https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html#kalibrasyon",
+        "kind_tr": "Gerçekleşme + 5Y Medyan Hesap",
+        "kind_en": "Actuals + 5Y Median Calc",
+        "freq_tr": "Aylık",
+        "freq_en": "Monthly"
       }
-    }
+    },
+    "updated": "2026-12-14"
   },
   "glossary": {
     "cli": {
@@ -597,6 +618,18 @@
       "title_en": "Foreign Bond Positioning & Global Index Flows (WGBI / GBI-EM)",
       "body_tr": "Ülke tahvillerindeki güncel yabancı sahiplik oranını son 10 yıllık kendi tarihsel medyanıyla karşılaştırır. Yabancı payının tarihsel dibinde olması (ör. Türkiye, Endonezya, Meksika) küresel satışlarda stop-out riskini azaltır ve giriş alanı yaratır; aşırı kalabalık yabancı sahipliği (ör. Fransa %52) riskten kaçış dönemlerinde yüksek beta üretir.",
       "body_en": "Compares current foreign sovereign bond ownership against each country's 10-year historical median alongside FTSE WGBI / JPM GBI-EM / EMBI index membership. Underowned markets carry lower stop-out risk and higher inflow optionality; crowded markets exhibit higher sell-off beta."
+    },
+    "maturity_wall_10y": {
+      "title_tr": "10 Yıllık Ülke Borç İtfa Duvarı (2027–2036)",
+      "title_en": "10-Year Sovereign Debt Maturity Wall (2027–2036)",
+      "body_tr": "Her ülkenin önümüzdeki 10 yılda vadesi dolacak anapara itfalarını (yurtiçi + döviz), faiz ödemelerini, bütçe açığından doğan net tahvil arzını ve toplam brüt yeni borçlanma ihtiyacını gösterir. ABD (canlı 465 CUSIP MSPD API), Türkiye (HMB), Fransa (AFT), İtalya (MEF), Japonya (MoF) ve Brezilya (Tesouro) resmî hazine itfa takvimlerine; diğer 14 ekonomi OECD Sovereign Borrowing Outlook 2026 profil modeline dayanır.",
+      "body_en": "Maps each sovereign's next 10 years of principal redemptions (domestic + FX), interest bills, net bond supply from fiscal deficits, and gross borrowing needs. USA (live 465-CUSIP MSPD API), Türkiye (HMB), France (AFT), Italy (MEF), Japan (MoF), and Brazil (Tesouro) use official Treasury schedules; the remaining 14 use calibrated OECD 2026 maturity profiles."
+    },
+    "budget_seasonality": {
+      "title_tr": "5 Yıllık Bütçe Mevsimsellik Sapması (Düz 10/12 Yerine)",
+      "title_en": "5-Year Budget Seasonality Deviation (Beyond Linear Pace)",
+      "body_tr": "10 aylık bütçe harcamasını düz 10/12 (%83,3) takvim hızıyla kıyaslamak, Aralık ayında yatırım ve transferlerin sıçradığı Türkiye, Fransa veya Brezilya gibi ülkelerde yanıltıcıdır. Bu modül her ülkenin (ve Türkiye'de kalem kalem HMB Muhasebat'ın) güncel gerçekleşmesini 2021–2025 aynı dönem medyanıyla kıyaslayarak mevsimsellik ima edilen yıl sonu bütçe açığını üretir.",
+      "body_en": "Comparing 10M spending to a naive 10/12 (83.3%) linear pace misleads wherever year-end capex and transfers spike (e.g., Türkiye, France, Brazil). This desk benchmarks actual YTD execution against each country's 2021–2025 same-period historical median to derive a seasonality-implied full-year fiscal balance."
     }
   },
   "waffleCategories": [
@@ -762,7 +795,13 @@
           "source_en": "U.S. Treasury (MTS) & CBO",
           "note_tr": "FY2026 federal açığı %12,2 artarak $1.992,5 milyara ulaştı. Net faiz gideri ilk kez ~$1,08 trilyonu (federal gelirin ~%19'u) aşarak savunma harcamasını geride bıraktı.",
           "note_en": "FY2026 federal deficit rose 12.2% YoY to $1,992.5B. Net interest surpassed ~$1.08T (~19% of federal receipts) for the first time, overtaking defense outlays.",
-          "primary_url": "https://www.fiscal.treasury.gov/reports-statements/mts/"
+          "primary_url": "https://www.fiscal.treasury.gov/reports-statements/mts/",
+          "med5_pct": 100,
+          "dev_vs_med5_pp": 8.4,
+          "linear_bias_pp": 0,
+          "implied_fy_bal_gdp": -8.5,
+          "seasonality_note_tr": "FY2026 tamamlandı (Eki 25–Eyl 26); tam yıl kesinleşme %100 referansı.",
+          "seasonality_note_en": "FY2026 complete (Oct 25–Sep 26); 100% final year benchmark."
         },
         "y2025_dev_pp": -0.7,
         "y2026_dev_pp": -2
@@ -1053,6 +1092,119 @@
           "index_membership": "WGBI %42,5 · Global Agg",
           "index_tier": "DM Core"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 41390.1,
+        "wall_2027_b": 8298.4,
+        "wall_2027_gdp_pct": 25.4,
+        "wall_3y_b": 14985,
+        "wall_3y_debt_pct": 36.2,
+        "wall_10y_b": 23458.5,
+        "net_supply_2027_b": 2546.1,
+        "net_supply_2027_gdp_pct": 7.8,
+        "gross_borr_2027_b": 10844.5,
+        "gross_borr_2027_gdp_pct": 33.2,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 70.2,
+        "ext_fin_share_pct": 29.8,
+        "source_type": "official_schedule",
+        "source_tr": "U.S. Treasury MSPD Tablo 3 Canlı API (30 Kas 2026 · 465 CUSIP)",
+        "source_en": "U.S. Treasury MSPD Table 3 Live API (Nov 30, 2026 · 465 CUSIPs)",
+        "note_tr": "465 piyasa tahvili/bonosunun gerçek CUSIP vade dağılımı ($32,49 tr stok). 2027'deki $8,30 tr duvarın büyük kısmı 1 yıldan kısa T-Bill çevrimlerinden oluşur; 2028–2030 kuponlu tahvil itfası $8,75 tr'dir.",
+        "note_en": "Exact CUSIP-by-CUSIP maturity schedule across 465 marketable Treasury securities ($32.49T stock). 2027's $8.30T wall reflects heavy T-Bill rollovers; 2028–2030 coupon notes/bonds total $8.75T.",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 8298.4,
+            "principal_fx_b": 0,
+            "principal_b": 8298.4,
+            "interest_b": 1240.4,
+            "net_supply_b": 2546.1,
+            "gross_borrowing_b": 10844.5
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 3951.2,
+            "principal_fx_b": 0,
+            "principal_b": 3951.2,
+            "interest_b": 1275.1,
+            "net_supply_b": 2586.7,
+            "gross_borrowing_b": 6537.9
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 2735.4,
+            "principal_fx_b": 0,
+            "principal_b": 2735.4,
+            "interest_b": 1310.8,
+            "net_supply_b": 2627.9,
+            "gross_borrowing_b": 5363.3
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 2058.8,
+            "principal_fx_b": 0,
+            "principal_b": 2058.8,
+            "interest_b": 1347.5,
+            "net_supply_b": 2669.9,
+            "gross_borrowing_b": 4728.7
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 2182.2,
+            "principal_fx_b": 0,
+            "principal_b": 2182.2,
+            "interest_b": 1385.3,
+            "net_supply_b": 2712.4,
+            "gross_borrowing_b": 4894.6
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 1201,
+            "principal_fx_b": 0,
+            "principal_b": 1201,
+            "interest_b": 1424.1,
+            "net_supply_b": 2755.7,
+            "gross_borrowing_b": 3956.7
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 1108.6,
+            "principal_fx_b": 0,
+            "principal_b": 1108.6,
+            "interest_b": 1463.9,
+            "net_supply_b": 2799.7,
+            "gross_borrowing_b": 3908.3
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 635.5,
+            "principal_fx_b": 0,
+            "principal_b": 635.5,
+            "interest_b": 1504.9,
+            "net_supply_b": 2844.3,
+            "gross_borrowing_b": 3479.8
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 676.4,
+            "principal_fx_b": 0,
+            "principal_b": 676.4,
+            "interest_b": 1547.1,
+            "net_supply_b": 2889.7,
+            "gross_borrowing_b": 3566.1
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 611,
+            "principal_fx_b": 0,
+            "principal_b": 611,
+            "interest_b": 1590.4,
+            "net_supply_b": 2935.8,
+            "gross_borrowing_b": 3546.8
+          }
+        ]
       }
     },
     {
@@ -1173,7 +1325,13 @@
           "source_en": "China Ministry of Finance (MoF) & IMF",
           "note_tr": "Genel kamu bütçe geliri ilk 10 ayda %4,9 artışla 19,57 tr CNY (vergi +%6,0), gider %1,0 artışla 22,80 tr CNY oldu. Yerel özel tahviller ve LGFV dahil IMF geniş açığı -%8,0 bandında.",
           "note_en": "10M general public revenue rose 4.9% YoY to CNY 19.57T (tax +6.0%), outlays +1.0% to CNY 22.80T. Including special bonds and LGFVs, IMF augmented deficit tracks near -8.0% of GDP.",
-          "primary_url": "https://www.mof.gov.cn/en/"
+          "primary_url": "https://www.mof.gov.cn/en/",
+          "med5_pct": 80.6,
+          "dev_vs_med5_pp": -1.2,
+          "linear_bias_pp": -2.7,
+          "implied_fy_bal_gdp": -7.67,
+          "seasonality_note_tr": "Çin'de 10A harcamalar Aralık yerel tahvil/yatırım hızlanması nedeniyle %80,6 medyanda kalır.",
+          "seasonality_note_en": "China 10M outlays average 80.6% due to December local bond & capex push."
         },
         "y2025_dev_pp": -0.7,
         "y2026_dev_pp": -0.4,
@@ -1467,6 +1625,119 @@
           "index_membership": "WGBI %10,2 · GBI-EM %10,0",
           "index_tier": "DM+EM Dual"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 22494,
+        "wall_2027_b": 3982.4,
+        "wall_2027_gdp_pct": 18.5,
+        "wall_3y_b": 9713.1,
+        "wall_3y_debt_pct": 43.2,
+        "wall_10y_b": 21144.4,
+        "net_supply_2027_b": 1788.3,
+        "net_supply_2027_gdp_pct": 8.3,
+        "gross_borr_2027_b": 5770.7,
+        "gross_borr_2027_gdp_pct": 26.8,
+        "fx_redemption_2027_b": 47.8,
+        "fx_share_pct": 1.2,
+        "dom_fin_share_pct": 93.6,
+        "ext_fin_share_pct": 6.4,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 6.8 yıl vade, %44 3 yıllık yenileme oranı ve %1.2 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 6.8-yr avg maturity, 44% 3-yr rollover share, and 1.2% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 3934.6,
+            "principal_fx_b": 47.8,
+            "principal_b": 3982.4,
+            "interest_b": 258.6,
+            "net_supply_b": 1788.3,
+            "gross_borrowing_b": 5770.7
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 3057.5,
+            "principal_fx_b": 37.1,
+            "principal_b": 3094.6,
+            "interest_b": 265.8,
+            "net_supply_b": 1816.8,
+            "gross_borrowing_b": 4911.4
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 2604.5,
+            "principal_fx_b": 31.6,
+            "principal_b": 2636.1,
+            "interest_b": 273.3,
+            "net_supply_b": 1845.8,
+            "gross_borrowing_b": 4481.9
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 2292,
+            "principal_fx_b": 27.8,
+            "principal_b": 2319.8,
+            "interest_b": 280.9,
+            "net_supply_b": 1875.3,
+            "gross_borrowing_b": 4195.1
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 2016.9,
+            "principal_fx_b": 24.5,
+            "principal_b": 2041.4,
+            "interest_b": 288.8,
+            "net_supply_b": 1905.2,
+            "gross_borrowing_b": 3946.6
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 1774.9,
+            "principal_fx_b": 21.6,
+            "principal_b": 1796.5,
+            "interest_b": 296.9,
+            "net_supply_b": 1935.6,
+            "gross_borrowing_b": 3732.1
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 1561.9,
+            "principal_fx_b": 19,
+            "principal_b": 1580.9,
+            "interest_b": 305.2,
+            "net_supply_b": 1966.4,
+            "gross_borrowing_b": 3547.3
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 1374.5,
+            "principal_fx_b": 16.7,
+            "principal_b": 1391.2,
+            "interest_b": 313.7,
+            "net_supply_b": 1997.8,
+            "gross_borrowing_b": 3389
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 1209.5,
+            "principal_fx_b": 14.7,
+            "principal_b": 1224.2,
+            "interest_b": 322.5,
+            "net_supply_b": 2029.7,
+            "gross_borrowing_b": 3253.9
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 1064.4,
+            "principal_fx_b": 12.9,
+            "principal_b": 1077.3,
+            "interest_b": 331.6,
+            "net_supply_b": 2062,
+            "gross_borrowing_b": 3139.3
+          }
+        ]
       }
     },
     {
@@ -1587,7 +1858,13 @@
           "source_en": "Eurostat (EDP Notification) & European Commission",
           "note_tr": "12 AB üyesi %60 borç eşiğini aşıyor; Fransa, İtalya ve Belçika dahil 8 ülke Aşırı Açık Prosedürü (EDP) altında. 2026'da savunma muafiyeti açığı %3,4'e taşıyor.",
           "note_en": "12 EU members exceed the 60% debt threshold; 8 states including France and Italy remain under Excessive Deficit Procedures (EDP). Defense flexibility widens 2026 balance to -3.4%.",
-          "primary_url": "https://ec.europa.eu/eurostat/web/government-finance-statistics"
+          "primary_url": "https://ec.europa.eu/eurostat/web/government-finance-statistics",
+          "med5_pct": 49.2,
+          "dev_vs_med5_pp": 3.2,
+          "linear_bias_pp": -0.8,
+          "implied_fy_bal_gdp": -3.41,
+          "seasonality_note_tr": "AB genel devlette ilk yarı harcaması son çeyrek AB fon çekimleri öncesi %49,2 medyandadır.",
+          "seasonality_note_en": "EU general govt H1 execution averages 49.2% ahead of Q4 cohesion disbursements."
         },
         "y2025_dev_pp": 0,
         "y2026_dev_pp": -0.5
@@ -1878,6 +2155,119 @@
           "index_membership": "WGBI %26,8 · Euro Agg",
           "index_tier": "DM Core"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 20069.3,
+        "wall_2027_b": 3044.5,
+        "wall_2027_gdp_pct": 13.3,
+        "wall_3y_b": 7425.6,
+        "wall_3y_debt_pct": 37,
+        "wall_10y_b": 16164.8,
+        "net_supply_2027_b": 821,
+        "net_supply_2027_gdp_pct": 3.6,
+        "gross_borr_2027_b": 3865.5,
+        "gross_borr_2027_gdp_pct": 16.9,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 62,
+        "ext_fin_share_pct": 38,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 8.2 yıl vade, %37 3 yıllık yenileme oranı ve %0 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 8.2-yr avg maturity, 37% 3-yr rollover share, and 0% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 3044.5,
+            "principal_fx_b": 0,
+            "principal_b": 3044.5,
+            "interest_b": 456.1,
+            "net_supply_b": 821,
+            "gross_borrowing_b": 3865.5
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 2365.8,
+            "principal_fx_b": 0,
+            "principal_b": 2365.8,
+            "interest_b": 468.9,
+            "net_supply_b": 834.1,
+            "gross_borrowing_b": 3199.9
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 2015.3,
+            "principal_fx_b": 0,
+            "principal_b": 2015.3,
+            "interest_b": 482,
+            "net_supply_b": 847.4,
+            "gross_borrowing_b": 2862.7
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 1773.5,
+            "principal_fx_b": 0,
+            "principal_b": 1773.5,
+            "interest_b": 495.5,
+            "net_supply_b": 860.9,
+            "gross_borrowing_b": 2634.4
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 1560.7,
+            "principal_fx_b": 0,
+            "principal_b": 1560.7,
+            "interest_b": 509.4,
+            "net_supply_b": 874.7,
+            "gross_borrowing_b": 2435.4
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 1373.4,
+            "principal_fx_b": 0,
+            "principal_b": 1373.4,
+            "interest_b": 523.6,
+            "net_supply_b": 888.6,
+            "gross_borrowing_b": 2262
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 1208.6,
+            "principal_fx_b": 0,
+            "principal_b": 1208.6,
+            "interest_b": 538.3,
+            "net_supply_b": 902.8,
+            "gross_borrowing_b": 2111.4
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 1063.5,
+            "principal_fx_b": 0,
+            "principal_b": 1063.5,
+            "interest_b": 553.4,
+            "net_supply_b": 917.2,
+            "gross_borrowing_b": 1980.7
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 935.9,
+            "principal_fx_b": 0,
+            "principal_b": 935.9,
+            "interest_b": 568.9,
+            "net_supply_b": 931.8,
+            "gross_borrowing_b": 1867.7
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 823.6,
+            "principal_fx_b": 0,
+            "principal_b": 823.6,
+            "interest_b": 584.8,
+            "net_supply_b": 946.7,
+            "gross_borrowing_b": 1770.3
+          }
+        ]
       }
     },
     {
@@ -1998,7 +2388,13 @@
           "source_en": "Destatis & Federal Ministry of Finance (BMF)",
           "note_tr": "H1 2026 genel devlet açığı €71,3 mr (-%3,1 GSYH) ile Maastricht eşiğini aştı. Artan savunma, altyapı ve sosyal güvenlik giderleri yıl sonu açığını -%3,8'e çekiyor.",
           "note_en": "H1 2026 general government deficit reached €71.3B (-3.1% GDP), breaching Maastricht mid-year as defense, infrastructure, and social security outlays lift the 2026 track to -3.8%.",
-          "primary_url": "https://www.destatis.de/EN/Themes/Government/Public-Finance/_node.html"
+          "primary_url": "https://www.destatis.de/EN/Themes/Government/Public-Finance/_node.html",
+          "med5_pct": 47.5,
+          "dev_vs_med5_pp": 7.3,
+          "linear_bias_pp": -2.5,
+          "implied_fy_bal_gdp": -3.9,
+          "seasonality_note_tr": "Almanya'da H1 harcama medyanı %47,5; %54,8 gerçekleşme savunma/altyapı fon hızlanmasını gösterir.",
+          "seasonality_note_en": "Germany H1 median is 47.5%; 54.8% actual pace confirms defense/infra fund ramp-up."
         },
         "y2025_dev_pp": -0.6,
         "y2026_dev_pp": -1.1
@@ -2289,6 +2685,119 @@
           "index_membership": "WGBI %5,4 · Bund Benchmark",
           "index_tier": "DM Safe Haven"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 3534.3,
+        "wall_2027_b": 579.6,
+        "wall_2027_gdp_pct": 10.6,
+        "wall_3y_b": 1413.7,
+        "wall_3y_debt_pct": 40,
+        "wall_10y_b": 3077.5,
+        "net_supply_2027_b": 257.1,
+        "net_supply_2027_gdp_pct": 4.7,
+        "gross_borr_2027_b": 836.7,
+        "gross_borr_2027_gdp_pct": 15.3,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 55.8,
+        "ext_fin_share_pct": 44.2,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 7.5 yıl vade, %40 3 yıllık yenileme oranı ve %0 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 7.5-yr avg maturity, 40% 3-yr rollover share, and 0% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 579.6,
+            "principal_fx_b": 0,
+            "principal_b": 579.6,
+            "interest_b": 60.2,
+            "net_supply_b": 257.1,
+            "gross_borrowing_b": 836.7
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 450.4,
+            "principal_fx_b": 0,
+            "principal_b": 450.4,
+            "interest_b": 61.9,
+            "net_supply_b": 261.2,
+            "gross_borrowing_b": 711.6
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 383.7,
+            "principal_fx_b": 0,
+            "principal_b": 383.7,
+            "interest_b": 63.6,
+            "net_supply_b": 265.4,
+            "gross_borrowing_b": 649.1
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 337.6,
+            "principal_fx_b": 0,
+            "principal_b": 337.6,
+            "interest_b": 65.4,
+            "net_supply_b": 269.6,
+            "gross_borrowing_b": 607.2
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 297.1,
+            "principal_fx_b": 0,
+            "principal_b": 297.1,
+            "interest_b": 67.2,
+            "net_supply_b": 273.9,
+            "gross_borrowing_b": 571
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 261.5,
+            "principal_fx_b": 0,
+            "principal_b": 261.5,
+            "interest_b": 69.1,
+            "net_supply_b": 278.3,
+            "gross_borrowing_b": 539.8
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 230.1,
+            "principal_fx_b": 0,
+            "principal_b": 230.1,
+            "interest_b": 71,
+            "net_supply_b": 282.7,
+            "gross_borrowing_b": 512.8
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 202.5,
+            "principal_fx_b": 0,
+            "principal_b": 202.5,
+            "interest_b": 73,
+            "net_supply_b": 287.3,
+            "gross_borrowing_b": 489.8
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 178.2,
+            "principal_fx_b": 0,
+            "principal_b": 178.2,
+            "interest_b": 75.1,
+            "net_supply_b": 291.8,
+            "gross_borrowing_b": 470
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 156.8,
+            "principal_fx_b": 0,
+            "principal_b": 156.8,
+            "interest_b": 77.2,
+            "net_supply_b": 296.5,
+            "gross_borrowing_b": 453.3
+          }
+        ]
       }
     },
     {
@@ -2409,7 +2918,13 @@
           "source_en": "Ministry of Finance Japan (MoF)",
           "note_tr": "FY25 vergi geliri ¥84,22 trilyonla üst üste 6. yıl rekor kırdı. FY26 başlangıç bütçesi ¥122,3 trilyon gider, ¥83,7 trilyon vergi ve ¥29,6 trilyon yeni tahvil ihracı öngörüyor.",
           "note_en": "FY25 tax revenue hit a 6th consecutive record (¥84.22T). FY26 initial budget plans ¥122.3T spending, ¥83.7T tax receipts, and ¥29.6T in new JGB issuance (below ¥30T).",
-          "primary_url": "https://www.mof.go.jp/english/policy/budget/index.html"
+          "primary_url": "https://www.mof.go.jp/english/policy/budget/index.html",
+          "med5_pct": 54.8,
+          "dev_vs_med5_pp": 1.5,
+          "linear_bias_pp": -3.5,
+          "implied_fy_bal_gdp": -1.76,
+          "seasonality_note_tr": "Japonya'da Nis–Eki (7A) medyanı %54,8 (ek bütçe harcamaları Q4'e yığılır).",
+          "seasonality_note_en": "Japan Apr–Oct (7M) median is 54.8% as supplementary budgets back-load Q4."
         },
         "y2025_dev_pp": 2.2,
         "y2026_dev_pp": 0.5
@@ -2700,6 +3215,119 @@
           "index_membership": "WGBI %10,4 · Global Agg",
           "index_tier": "DM Domestic"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 8657.9,
+        "wall_2027_b": 945,
+        "wall_2027_gdp_pct": 21.8,
+        "wall_3y_b": 2250,
+        "wall_3y_debt_pct": 26,
+        "wall_10y_b": 5615,
+        "net_supply_2027_b": 91.2,
+        "net_supply_2027_gdp_pct": 2.1,
+        "gross_borr_2027_b": 1036.2,
+        "gross_borr_2027_gdp_pct": 23.9,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 87.9,
+        "ext_fin_share_pct": 12.1,
+        "source_type": "official_schedule",
+        "source_tr": "Japonya Maliye Bakanlığı (MoF) JGB & Hazine Bonosu İtfa Profili",
+        "source_en": "Japan Ministry of Finance (MoF) JGB & T-Bill Redemption Profile",
+        "note_tr": "MoF \"60 yıllık itfa kuralı\" kapsamında yıllık ¥100–150 trilyon arası JGB/T-Bill çevrimi yapıyor; %87,9 yerli & BoJ sahipliği sayesinde büyük hacim tamamen yen içi finansmanla karşılanıyor.",
+        "note_en": "Under MoF's 60-year redemption rule, annual JGB/T-Bill rollovers span ¥100–150T; 87.9% domestic & BoJ ownership absorbs supply internally, though BoJ QT increases private absorption needs.",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 945,
+            "principal_fx_b": 0,
+            "principal_b": 945,
+            "interest_b": 26.1,
+            "net_supply_b": 91.2,
+            "gross_borrowing_b": 1036.2
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 685,
+            "principal_fx_b": 0,
+            "principal_b": 685,
+            "interest_b": 26.8,
+            "net_supply_b": 92.6,
+            "gross_borrowing_b": 777.6
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 620,
+            "principal_fx_b": 0,
+            "principal_b": 620,
+            "interest_b": 27.6,
+            "net_supply_b": 94.1,
+            "gross_borrowing_b": 714.1
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 580,
+            "principal_fx_b": 0,
+            "principal_b": 580,
+            "interest_b": 28.4,
+            "net_supply_b": 95.6,
+            "gross_borrowing_b": 675.6
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 545,
+            "principal_fx_b": 0,
+            "principal_b": 545,
+            "interest_b": 29.1,
+            "net_supply_b": 97.1,
+            "gross_borrowing_b": 642.1
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 510,
+            "principal_fx_b": 0,
+            "principal_b": 510,
+            "interest_b": 30,
+            "net_supply_b": 98.7,
+            "gross_borrowing_b": 608.7
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 480,
+            "principal_fx_b": 0,
+            "principal_b": 480,
+            "interest_b": 30.8,
+            "net_supply_b": 100.3,
+            "gross_borrowing_b": 580.3
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 445,
+            "principal_fx_b": 0,
+            "principal_b": 445,
+            "interest_b": 31.7,
+            "net_supply_b": 101.9,
+            "gross_borrowing_b": 546.9
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 415,
+            "principal_fx_b": 0,
+            "principal_b": 415,
+            "interest_b": 32.6,
+            "net_supply_b": 103.5,
+            "gross_borrowing_b": 518.5
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 390,
+            "principal_fx_b": 0,
+            "principal_b": 390,
+            "interest_b": 33.5,
+            "net_supply_b": 105.1,
+            "gross_borrowing_b": 495.1
+          }
+        ]
       }
     },
     {
@@ -2820,7 +3448,13 @@
           "source_en": "Controller General of Accounts (CGA) & Union Budget",
           "note_tr": "FY26-27 merkezi bütçe açığı hedefi %4,3 (₹16,96 lakh cr). İlk 7 ayda açık ₹9,54 lakh cr ile yıllık hedefin %56,3'ünde (geçen yıl %52,6). Eyaletler dahil IMF konsolide açığı -%7,5.",
           "note_en": "FY26-27 Union deficit target is 4.3% (₹16.96 lakh cr). Apr–Oct deficit reached ₹9.54 lakh cr (56.3% of full-year target vs 52.6% a year ago). Combined central+state deficit sits near -7.5%.",
-          "primary_url": "https://cga.nic.in/"
+          "primary_url": "https://cga.nic.in/",
+          "med5_pct": 55.4,
+          "dev_vs_med5_pp": 0.9,
+          "linear_bias_pp": -2.9,
+          "implied_fy_bal_gdp": -7.45,
+          "seasonality_note_tr": "Hindistan CGA 7A (Nis–Eki) harcama medyanı %55,4; %56,3 gerçekleşme disiplinle uyumlu.",
+          "seasonality_note_en": "India CGA 7M (Apr–Oct) median is 55.4%; 56.3% pace stays tightly on target."
         },
         "y2025_dev_pp": 0.3,
         "y2026_dev_pp": -0.2
@@ -3111,6 +3745,119 @@
           "index_membership": "GBI-EM %10,0 (Dahil 2024–25) · WGBI İzleme",
           "index_tier": "EM Inflow"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 3373.9,
+        "wall_2027_b": 303.7,
+        "wall_2027_gdp_pct": 7.5,
+        "wall_3y_b": 843.5,
+        "wall_3y_debt_pct": 25,
+        "wall_10y_b": 2106.3,
+        "net_supply_2027_b": 296.4,
+        "net_supply_2027_gdp_pct": 7.3,
+        "gross_borr_2027_b": 600.1,
+        "gross_borr_2027_gdp_pct": 14.8,
+        "fx_redemption_2027_b": 13.7,
+        "fx_share_pct": 4.5,
+        "dom_fin_share_pct": 95.5,
+        "ext_fin_share_pct": 4.5,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 12.1 yıl vade, %25 3 yıllık yenileme oranı ve %4.5 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 12.1-yr avg maturity, 25% 3-yr rollover share, and 4.5% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 290,
+            "principal_fx_b": 13.7,
+            "principal_b": 303.7,
+            "interest_b": 223.3,
+            "net_supply_b": 296.4,
+            "gross_borrowing_b": 600.1
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 278.4,
+            "principal_fx_b": 13.1,
+            "principal_b": 291.5,
+            "interest_b": 229.6,
+            "net_supply_b": 301.1,
+            "gross_borrowing_b": 592.6
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 237.1,
+            "principal_fx_b": 11.2,
+            "principal_b": 248.3,
+            "interest_b": 236,
+            "net_supply_b": 305.9,
+            "gross_borrowing_b": 554.2
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 218.2,
+            "principal_fx_b": 10.3,
+            "principal_b": 228.5,
+            "interest_b": 242.6,
+            "net_supply_b": 310.8,
+            "gross_borrowing_b": 539.3
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 200.7,
+            "principal_fx_b": 9.5,
+            "principal_b": 210.2,
+            "interest_b": 249.4,
+            "net_supply_b": 315.7,
+            "gross_borrowing_b": 525.9
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 184.7,
+            "principal_fx_b": 8.7,
+            "principal_b": 193.4,
+            "interest_b": 256.4,
+            "net_supply_b": 320.8,
+            "gross_borrowing_b": 514.2
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 169.9,
+            "principal_fx_b": 8,
+            "principal_b": 177.9,
+            "interest_b": 263.5,
+            "net_supply_b": 325.9,
+            "gross_borrowing_b": 503.8
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 156.3,
+            "principal_fx_b": 7.4,
+            "principal_b": 163.7,
+            "interest_b": 270.9,
+            "net_supply_b": 331.1,
+            "gross_borrowing_b": 494.8
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 143.8,
+            "principal_fx_b": 6.8,
+            "principal_b": 150.6,
+            "interest_b": 278.5,
+            "net_supply_b": 336.4,
+            "gross_borrowing_b": 487
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 132.3,
+            "principal_fx_b": 6.2,
+            "principal_b": 138.5,
+            "interest_b": 286.3,
+            "net_supply_b": 341.7,
+            "gross_borrowing_b": 480.2
+          }
+        ]
       }
     },
     {
@@ -3231,7 +3978,13 @@
           "source_en": "UK ONS & Office for Budget Responsibility",
           "note_tr": "Nisan–Ekim 2026 net kamu borçlanması £111,3 mr (yalnız Ekim £17,0 mr). Enflasyona endeksli Gilt'lerin £4,2 mr'lık Ekim kupon artışı ve %5,2'lik 10Y faiz baskı yaratıyor.",
           "note_en": "Apr–Oct 2026 public sector net borrowing reached £111.3B (Oct alone £17.0B), pressured by a £4.2B index-linked gilt inflation uplift and 5.18% 10Y Gilt yields.",
-          "primary_url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance"
+          "primary_url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance",
+          "med5_pct": 56.8,
+          "dev_vs_med5_pp": 4.4,
+          "linear_bias_pp": -1.5,
+          "implied_fy_bal_gdp": -3.78,
+          "seasonality_note_tr": "İngiltere ONS 7A (Nis–Eki) medyanı %56,8; Ocak öz-beyan vergi zirvesi açığı son çeyrekte daraltır.",
+          "seasonality_note_en": "UK ONS 7M median is 56.8%; January self-assessment tax surge narrows Q4 borrowing."
         },
         "y2025_dev_pp": -1.4,
         "y2026_dev_pp": -0.3
@@ -3522,6 +4275,119 @@
           "index_membership": "WGBI %4,8 · Gilt Benchmark",
           "index_tier": "DM Core"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 4353.4,
+        "wall_2027_b": 407.5,
+        "wall_2027_gdp_pct": 9.5,
+        "wall_3y_b": 1131.9,
+        "wall_3y_debt_pct": 26,
+        "wall_10y_b": 2826.3,
+        "net_supply_2027_b": 128,
+        "net_supply_2027_gdp_pct": 3,
+        "gross_borr_2027_b": 535.5,
+        "gross_borr_2027_gdp_pct": 12.5,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 68.6,
+        "ext_fin_share_pct": 31.4,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 14.1 yıl vade, %26 3 yıllık yenileme oranı ve %0 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 14.1-yr avg maturity, 26% 3-yr rollover share, and 0% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 407.5,
+            "principal_fx_b": 0,
+            "principal_b": 407.5,
+            "interest_b": 115.2,
+            "net_supply_b": 128,
+            "gross_borrowing_b": 535.5
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 391.2,
+            "principal_fx_b": 0,
+            "principal_b": 391.2,
+            "interest_b": 118.4,
+            "net_supply_b": 130.1,
+            "gross_borrowing_b": 521.3
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 333.2,
+            "principal_fx_b": 0,
+            "principal_b": 333.2,
+            "interest_b": 121.7,
+            "net_supply_b": 132.2,
+            "gross_borrowing_b": 465.4
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 306.6,
+            "principal_fx_b": 0,
+            "principal_b": 306.6,
+            "interest_b": 125.2,
+            "net_supply_b": 134.3,
+            "gross_borrowing_b": 440.9
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 282,
+            "principal_fx_b": 0,
+            "principal_b": 282,
+            "interest_b": 128.7,
+            "net_supply_b": 136.4,
+            "gross_borrowing_b": 418.4
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 259.5,
+            "principal_fx_b": 0,
+            "principal_b": 259.5,
+            "interest_b": 132.3,
+            "net_supply_b": 138.6,
+            "gross_borrowing_b": 398.1
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 238.7,
+            "principal_fx_b": 0,
+            "principal_b": 238.7,
+            "interest_b": 136,
+            "net_supply_b": 140.8,
+            "gross_borrowing_b": 379.5
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 219.6,
+            "principal_fx_b": 0,
+            "principal_b": 219.6,
+            "interest_b": 139.8,
+            "net_supply_b": 143,
+            "gross_borrowing_b": 362.6
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 202.1,
+            "principal_fx_b": 0,
+            "principal_b": 202.1,
+            "interest_b": 143.7,
+            "net_supply_b": 145.3,
+            "gross_borrowing_b": 347.4
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 185.9,
+            "principal_fx_b": 0,
+            "principal_b": 185.9,
+            "interest_b": 147.7,
+            "net_supply_b": 147.6,
+            "gross_borrowing_b": 333.5
+          }
+        ]
       }
     },
     {
@@ -3642,7 +4508,13 @@
           "source_en": "French Treasury (DGFiP) & European Commission",
           "note_tr": "Parlamento parçalanması ilk -%4,7 hedefinin -%5,4–5,5'e revize edilmesine yol açtı. GSYH'nin %57'lik harcaması G20 rekoru; 3 kredi kuruluşu da görünümü Negatif tutuyor.",
           "note_en": "Parliamentary deadlock forced revision from an initial -4.7% goal to -5.4–5.5%. Spending at 57% of GDP leads the G20; all three rating agencies hold Negative outlooks.",
-          "primary_url": "https://www.insee.fr/en/statistiques"
+          "primary_url": "https://www.insee.fr/en/statistiques",
+          "med5_pct": 81.8,
+          "dev_vs_med5_pp": 9.4,
+          "linear_bias_pp": -1.5,
+          "implied_fy_bal_gdp": -5.26,
+          "seasonality_note_tr": "Fransa 10A merkezi bütçe medyanı %81,8; %91,2 fiilî hız +9,4 puan harcama aşımı sinyali veriyor.",
+          "seasonality_note_en": "France 10M central state median is 81.8%; 91.2% actual pace flags +9.4pp overrun."
         },
         "y2025_dev_pp": -0.1,
         "y2026_dev_pp": -0.6
@@ -3934,6 +4806,119 @@
           "index_membership": "WGBI %7,6 · OAT (Yüksek Beta)",
           "index_tier": "DM Crowded"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 4211.5,
+        "wall_2027_b": 349.1,
+        "wall_2027_gdp_pct": 9.8,
+        "wall_3y_b": 931.3,
+        "wall_3y_debt_pct": 22.1,
+        "wall_10y_b": 2274.6,
+        "net_supply_2027_b": 184.8,
+        "net_supply_2027_gdp_pct": 5.2,
+        "gross_borr_2027_b": 533.9,
+        "gross_borr_2027_gdp_pct": 15,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 47.2,
+        "ext_fin_share_pct": 52.8,
+        "source_type": "official_schedule",
+        "source_tr": "Agence France Trésor (AFT) OAT/BTF İtfa Takvimi (Ara 2026)",
+        "source_en": "Agence France Trésor (AFT) OAT/BTF Redemption Schedule (Dec 2026)",
+        "note_tr": "AFT orta-uzun vadeli OAT itfaları 2027'de €202 mr (+BTF çevrimi), 2028'de €247 mr ve 2029'da €290 mr ile zirve yapıyor. %52,8 yabancı payı nedeniyle yüksek net tahvil arzı OAT–Bund makasında ana risktir.",
+        "note_en": "AFT medium/long-term OAT redemptions climb from €202B (+BTFs) in 2027 to €247B in 2028 and €290B in 2029. With 52.8% foreign ownership, heavy net OAT supply is the key OAT–Bund spread risk.",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 349.1,
+            "principal_fx_b": 0,
+            "principal_b": 349.1,
+            "interest_b": 96,
+            "net_supply_b": 184.8,
+            "gross_borrowing_b": 533.9
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 267.8,
+            "principal_fx_b": 0,
+            "principal_b": 267.8,
+            "interest_b": 98.7,
+            "net_supply_b": 187.8,
+            "gross_borrowing_b": 455.6
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 314.4,
+            "principal_fx_b": 0,
+            "principal_b": 314.4,
+            "interest_b": 101.5,
+            "net_supply_b": 190.8,
+            "gross_borrowing_b": 505.2
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 233.1,
+            "principal_fx_b": 0,
+            "principal_b": 233.1,
+            "interest_b": 104.3,
+            "net_supply_b": 193.8,
+            "gross_borrowing_b": 426.9
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 218.5,
+            "principal_fx_b": 0,
+            "principal_b": 218.5,
+            "interest_b": 107.2,
+            "net_supply_b": 196.9,
+            "gross_borrowing_b": 415.4
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 204.2,
+            "principal_fx_b": 0,
+            "principal_b": 204.2,
+            "interest_b": 110.2,
+            "net_supply_b": 200,
+            "gross_borrowing_b": 404.2
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 191.8,
+            "principal_fx_b": 0,
+            "principal_b": 191.8,
+            "interest_b": 113.3,
+            "net_supply_b": 203.2,
+            "gross_borrowing_b": 395
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 178.4,
+            "principal_fx_b": 0,
+            "principal_b": 178.4,
+            "interest_b": 116.5,
+            "net_supply_b": 206.5,
+            "gross_borrowing_b": 384.9
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 165,
+            "principal_fx_b": 0,
+            "principal_b": 165,
+            "interest_b": 119.7,
+            "net_supply_b": 209.7,
+            "gross_borrowing_b": 374.7
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 152.3,
+            "principal_fx_b": 0,
+            "principal_b": 152.3,
+            "interest_b": 123.1,
+            "net_supply_b": 213.1,
+            "gross_borrowing_b": 365.4
+          }
+        ]
       }
     },
     {
@@ -4054,7 +5039,13 @@
           "source_en": "ISTAT & Ministry of Economy and Finance (MEF)",
           "note_tr": "2025'te -%3,1 ile EDP eşiğini kıl payı kaçıran İtalya, +%1,1 faiz dışı fazla disipliniyle 2026'da -%2,9'a inerek EDP'den çıkış yolunda; 10Y BTP Fransa OAT'ının altına geriledi.",
           "note_en": "After narrowly missing 3.0% in 2025 (-3.1%), Italy's +1.1% primary surplus brings 2026 to -2.9% toward an EDP exit; 10Y BTP yields now trade below French OATs.",
-          "primary_url": "https://www.istat.it/en/economy/"
+          "primary_url": "https://www.istat.it/en/economy/",
+          "med5_pct": 80.2,
+          "dev_vs_med5_pp": 1.9,
+          "linear_bias_pp": -3.1,
+          "implied_fy_bal_gdp": -2.88,
+          "seasonality_note_tr": "İtalya MEF 10A nakit medyanı %80,2; %82,1 fiilî hız kontrol altında ılımlı sapma gösteriyor.",
+          "seasonality_note_en": "Italy MEF 10M cash median is 80.2%; 82.1% actual pace shows contained execution."
         },
         "y2025_dev_pp": 0.2,
         "y2026_dev_pp": -0.1
@@ -4343,6 +5334,119 @@
           "index_membership": "WGBI %7,1 · BTP (Yerli BTP Valore)",
           "index_tier": "DM Retail Shift"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 3726.1,
+        "wall_2027_b": 384.2,
+        "wall_2027_gdp_pct": 14.2,
+        "wall_3y_b": 903.5,
+        "wall_3y_debt_pct": 24.2,
+        "wall_10y_b": 2090.1,
+        "net_supply_2027_b": 75.7,
+        "net_supply_2027_gdp_pct": 2.8,
+        "gross_borr_2027_b": 459.9,
+        "gross_borr_2027_gdp_pct": 17,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 71.5,
+        "ext_fin_share_pct": 28.5,
+        "source_type": "official_schedule",
+        "source_tr": "İtalya MEF Dipartimento del Tesoro BTP/BOT İtfa Takvimi (Ara 2026)",
+        "source_en": "Italy MEF Dipartimento del Tesoro BTP/BOT Maturity Schedule (Dec 2026)",
+        "note_tr": "MEF verisine göre 2027'de €239,4 mr orta-uzun vadeli BTP (+BOT çevrimi), 2028'de €268,1 mr ve 2029'da €211 mr itfa bulunuyor; ancak güçlü yerli bireysel (BTP Valore) taban ve faiz dışı fazla yeniden finansman riskini dengeliyor.",
+        "note_en": "MEF schedules €239.4B M/LT BTPs (+BOTs) in 2027, €268.1B in 2028, and €211B in 2029; strong domestic retail (BTP Valore) demand and a primary surplus anchor rollover risk.",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 384.2,
+            "principal_fx_b": 0,
+            "principal_b": 384.2,
+            "interest_b": 108.1,
+            "net_supply_b": 75.7,
+            "gross_borrowing_b": 459.9
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 290.6,
+            "principal_fx_b": 0,
+            "principal_b": 290.6,
+            "interest_b": 111.1,
+            "net_supply_b": 76.9,
+            "gross_borrowing_b": 367.5
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 228.7,
+            "principal_fx_b": 0,
+            "principal_b": 228.7,
+            "interest_b": 114.2,
+            "net_supply_b": 78.1,
+            "gross_borrowing_b": 306.8
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 213.6,
+            "principal_fx_b": 0,
+            "principal_b": 213.6,
+            "interest_b": 117.4,
+            "net_supply_b": 79.3,
+            "gross_borrowing_b": 292.9
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 198.4,
+            "principal_fx_b": 0,
+            "principal_b": 198.4,
+            "interest_b": 120.7,
+            "net_supply_b": 80.6,
+            "gross_borrowing_b": 279
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 182.1,
+            "principal_fx_b": 0,
+            "principal_b": 182.1,
+            "interest_b": 124.1,
+            "net_supply_b": 81.9,
+            "gross_borrowing_b": 264
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 168.9,
+            "principal_fx_b": 0,
+            "principal_b": 168.9,
+            "interest_b": 127.6,
+            "net_supply_b": 83.2,
+            "gross_borrowing_b": 252.1
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 154.2,
+            "principal_fx_b": 0,
+            "principal_b": 154.2,
+            "interest_b": 131.2,
+            "net_supply_b": 84.5,
+            "gross_borrowing_b": 238.7
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 141,
+            "principal_fx_b": 0,
+            "principal_b": 141,
+            "interest_b": 134.8,
+            "net_supply_b": 85.9,
+            "gross_borrowing_b": 226.9
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 128.4,
+            "principal_fx_b": 0,
+            "principal_b": 128.4,
+            "interest_b": 138.6,
+            "net_supply_b": 87.2,
+            "gross_borrowing_b": 215.6
+          }
+        ]
       }
     },
     {
@@ -4463,7 +5567,13 @@
           "source_en": "Department of Finance Canada (Fiscal Monitor)",
           "note_tr": "FY25-26 federal açığı yıl sonu düzeltmeleriyle C$39,3 milyarda kapandı. FY26-27'de ticaret gerilimleri ve eyalet harcamaları genel devlet açığını -%2,5'e taşıyor; net borç brüt borcun çok altında.",
           "note_en": "FY25-26 federal operating deficit closed at C$39.3B. Trade frictions and provincial deficits nudge FY26-27 general government balance to -2.5%, though net debt stays far below gross.",
-          "primary_url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html"
+          "primary_url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html",
+          "med5_pct": 48.2,
+          "dev_vs_med5_pp": 3.6,
+          "linear_bias_pp": -1.8,
+          "implied_fy_bal_gdp": -2.34,
+          "seasonality_note_tr": "Kanada 6A (Nis–Eyl) medyanı %48,2; %51,8 hız mali yıl sonu (Mart) tahakkuklarıyla dengelenir.",
+          "seasonality_note_en": "Canada 6M (Apr–Sep) median is 48.2%; 51.8% pace moderates before March year-end."
         },
         "y2025_dev_pp": 0.1,
         "y2026_dev_pp": -0.4
@@ -4755,6 +5865,119 @@
           "index_membership": "WGBI %2,0 · Global Agg",
           "index_tier": "DM Core"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 2878.4,
+        "wall_2027_b": 608.7,
+        "wall_2027_gdp_pct": 24.4,
+        "wall_3y_b": 1352.7,
+        "wall_3y_debt_pct": 47,
+        "wall_10y_b": 2619.3,
+        "net_supply_2027_b": 59.8,
+        "net_supply_2027_gdp_pct": 2.4,
+        "gross_borr_2027_b": 668.5,
+        "gross_borr_2027_gdp_pct": 26.8,
+        "fx_redemption_2027_b": 9.1,
+        "fx_share_pct": 1.5,
+        "dom_fin_share_pct": 73.2,
+        "ext_fin_share_pct": 26.8,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 6.4 yıl vade, %47 3 yıllık yenileme oranı ve %1.5 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 6.4-yr avg maturity, 47% 3-yr rollover share, and 1.5% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 599.6,
+            "principal_fx_b": 9.1,
+            "principal_b": 608.7,
+            "interest_b": 2.5,
+            "net_supply_b": 59.8,
+            "gross_borrowing_b": 668.5
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 395.8,
+            "principal_fx_b": 6,
+            "principal_b": 401.8,
+            "interest_b": 2.6,
+            "net_supply_b": 60.7,
+            "gross_borrowing_b": 462.5
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 337.1,
+            "principal_fx_b": 5.1,
+            "principal_b": 342.2,
+            "interest_b": 2.6,
+            "net_supply_b": 61.7,
+            "gross_borrowing_b": 403.9
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 283.2,
+            "principal_fx_b": 4.3,
+            "principal_b": 287.5,
+            "interest_b": 2.7,
+            "net_supply_b": 62.7,
+            "gross_borrowing_b": 350.2
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 237.9,
+            "principal_fx_b": 3.6,
+            "principal_b": 241.5,
+            "interest_b": 2.8,
+            "net_supply_b": 63.7,
+            "gross_borrowing_b": 305.2
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 199.8,
+            "principal_fx_b": 3,
+            "principal_b": 202.8,
+            "interest_b": 2.9,
+            "net_supply_b": 64.7,
+            "gross_borrowing_b": 267.5
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 167.9,
+            "principal_fx_b": 2.6,
+            "principal_b": 170.5,
+            "interest_b": 3,
+            "net_supply_b": 65.7,
+            "gross_borrowing_b": 236.2
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 141,
+            "principal_fx_b": 2.1,
+            "principal_b": 143.1,
+            "interest_b": 3,
+            "net_supply_b": 66.8,
+            "gross_borrowing_b": 209.9
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 118.4,
+            "principal_fx_b": 1.8,
+            "principal_b": 120.2,
+            "interest_b": 3.1,
+            "net_supply_b": 67.8,
+            "gross_borrowing_b": 188
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 99.5,
+            "principal_fx_b": 1.5,
+            "principal_b": 101,
+            "interest_b": 3.2,
+            "net_supply_b": 68.9,
+            "gross_borrowing_b": 169.9
+          }
+        ]
       }
     },
     {
@@ -4875,7 +6098,13 @@
           "source_en": "Central Bank of Brazil (BCB) & Treasury (STN)",
           "note_tr": "Merkezi hükümet faiz dışı açığı ~R$89,3 mr (-%0,7) patikasında; ancak %14,0 Selic nedeniyle yıllık faiz faturası 1 trilyon realin (~%8 GSYH) üstünde kalarak IMF brüt borcunu %97'ye itiyor.",
           "note_en": "Central primary deficit tracks ~R$89.3B (-0.7% GDP), yet 14.0% Selic keeps annual nominal interest above R$1T (~8% GDP), pushing IMF gross debt toward 97% of GDP.",
-          "primary_url": "https://www.bcb.gov.br/en/statistics"
+          "primary_url": "https://www.bcb.gov.br/en/statistics",
+          "med5_pct": 80.5,
+          "dev_vs_med5_pp": 8.9,
+          "linear_bias_pp": -2.8,
+          "implied_fy_bal_gdp": -8.03,
+          "seasonality_note_tr": "Brezilya 10A medyanı %80,5; %89,4 hız (+8,9p) yüksek Selic faizi ve 13. maaş/transfer baskısını yansıtır.",
+          "seasonality_note_en": "Brazil 10M median is 80.5%; 89.4% pace (+8.9pp) reflects Selic interest & transfer pressure."
         },
         "y2025_dev_pp": -0.6,
         "y2026_dev_pp": -0.9
@@ -5167,6 +6396,119 @@
           "index_membership": "GBI-EM %8,8 · EMBI %3,2",
           "index_tier": "EM Core"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 2575.3,
+        "wall_2027_b": 445,
+        "wall_2027_gdp_pct": 16.8,
+        "wall_3y_b": 1115,
+        "wall_3y_debt_pct": 43.3,
+        "wall_10y_b": 2034,
+        "net_supply_2027_b": 204.4,
+        "net_supply_2027_gdp_pct": 7.7,
+        "gross_borr_2027_b": 649.4,
+        "gross_borr_2027_gdp_pct": 24.5,
+        "fx_redemption_2027_b": 18.7,
+        "fx_share_pct": 4.2,
+        "dom_fin_share_pct": 90.2,
+        "ext_fin_share_pct": 9.8,
+        "source_type": "official_schedule",
+        "source_tr": "Brezilya Tesouro Nacional PAF & RMD Ek 3.4 İtfa Profili",
+        "source_en": "Brazil Tesouro Nacional PAF & RMD Annex 3.4 Maturity Profile",
+        "note_tr": "4,1 yıllık kısa ortalama vade ve %46–52 Selic-endeksli (LFT) payı nedeniyle 2027–2029 döneminde borcun %43'ü yeniden fiyatlanıp çevrilecek; Hazine'nin 6–8 aylık likidite tamponu (colchão de liquidez) kısa vadeli kalkan sağlıyor.",
+        "note_en": "Short 4.1-yr maturity and 46–52% Selic-linked LFT share put ~43% of debt into 2027–2029 refinancing; Tesouro's 6–8 month cash liquidity buffer (colchão de liquidez) cushions near-term volatility.",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 426.3,
+            "principal_fx_b": 18.7,
+            "principal_b": 445,
+            "interest_b": 201.8,
+            "net_supply_b": 204.4,
+            "gross_borrowing_b": 649.4
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 356.4,
+            "principal_fx_b": 15.6,
+            "principal_b": 372,
+            "interest_b": 207.5,
+            "net_supply_b": 207.7,
+            "gross_borrowing_b": 579.7
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 285.5,
+            "principal_fx_b": 12.5,
+            "principal_b": 298,
+            "interest_b": 213.3,
+            "net_supply_b": 211,
+            "gross_borrowing_b": 509
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 226.1,
+            "principal_fx_b": 9.9,
+            "principal_b": 236,
+            "interest_b": 219.2,
+            "net_supply_b": 214.4,
+            "gross_borrowing_b": 450.4
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 177.2,
+            "principal_fx_b": 7.8,
+            "principal_b": 185,
+            "interest_b": 225.4,
+            "net_supply_b": 217.8,
+            "gross_borrowing_b": 402.8
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 141.8,
+            "principal_fx_b": 6.2,
+            "principal_b": 148,
+            "interest_b": 231.7,
+            "net_supply_b": 221.3,
+            "gross_borrowing_b": 369.3
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 113,
+            "principal_fx_b": 5,
+            "principal_b": 118,
+            "interest_b": 238.2,
+            "net_supply_b": 224.8,
+            "gross_borrowing_b": 342.8
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 90.1,
+            "principal_fx_b": 3.9,
+            "principal_b": 94,
+            "interest_b": 244.8,
+            "net_supply_b": 228.4,
+            "gross_borrowing_b": 322.4
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 72.8,
+            "principal_fx_b": 3.2,
+            "principal_b": 76,
+            "interest_b": 251.7,
+            "net_supply_b": 232,
+            "gross_borrowing_b": 308
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 59.4,
+            "principal_fx_b": 2.6,
+            "principal_b": 62,
+            "interest_b": 258.7,
+            "net_supply_b": 235.7,
+            "gross_borrowing_b": 297.7
+          }
+        ]
       }
     },
     {
@@ -5287,7 +6629,13 @@
           "source_en": "Ministry of Economy and Finance (MOEF)",
           "note_tr": "2026 bütçesi 109 tr KRW yönetilen açık hedeflese de yapay zekâ bellek (HBM) kaynaklı kurumlar vergisi sıçraması Ekim itibarıyla kümülatif açığı 14,2 tr KRW'ye daralttı.",
           "note_en": "Despite a budgeted KRW 109T managed deficit, a surge in semiconductor corporate tax collections narrowed the cumulative Jan–Oct deficit sharply to KRW 14.2T.",
-          "primary_url": "https://english.moef.go.kr/"
+          "primary_url": "https://english.moef.go.kr/",
+          "med5_pct": 81.5,
+          "dev_vs_med5_pp": -33.3,
+          "linear_bias_pp": -1.8,
+          "implied_fy_bal_gdp": -1.3,
+          "seasonality_note_tr": "Güney Kore 10A medyanı %81,5; yarı iletken vergi patlamasıyla net açık hedefin çok altında (%48,2).",
+          "seasonality_note_en": "Korea 10M median is 81.5%; semiconductor tax windfall kept deficit execution at just 48.2%."
         },
         "y2025_dev_pp": -0.5,
         "y2026_dev_pp": 0.9
@@ -5578,6 +6926,119 @@
           "index_membership": "WGBI %2,2 (2026 Dahil Edildi!)",
           "index_tier": "WGBI Inflow"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 1062.4,
+        "wall_2027_b": 88,
+        "wall_2027_gdp_pct": 3.9,
+        "wall_3y_b": 244.3,
+        "wall_3y_debt_pct": 23,
+        "wall_10y_b": 610.1,
+        "net_supply_2027_b": -31.4,
+        "net_supply_2027_gdp_pct": -1.4,
+        "gross_borr_2027_b": 88,
+        "gross_borr_2027_gdp_pct": 3.9,
+        "fx_redemption_2027_b": 1,
+        "fx_share_pct": 1.1,
+        "dom_fin_share_pct": 78.6,
+        "ext_fin_share_pct": 21.4,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 12.8 yıl vade, %23 3 yıllık yenileme oranı ve %1.1 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 12.8-yr avg maturity, 23% 3-yr rollover share, and 1.1% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 87,
+            "principal_fx_b": 1,
+            "principal_b": 88,
+            "interest_b": 4.5,
+            "net_supply_b": -31.4,
+            "gross_borrowing_b": 88
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 83.5,
+            "principal_fx_b": 0.9,
+            "principal_b": 84.4,
+            "interest_b": 4.6,
+            "net_supply_b": -31.9,
+            "gross_borrowing_b": 84.4
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 71.1,
+            "principal_fx_b": 0.8,
+            "principal_b": 71.9,
+            "interest_b": 4.8,
+            "net_supply_b": -32.5,
+            "gross_borrowing_b": 71.9
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 65.5,
+            "principal_fx_b": 0.7,
+            "principal_b": 66.2,
+            "interest_b": 4.9,
+            "net_supply_b": -33,
+            "gross_borrowing_b": 66.2
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 60.2,
+            "principal_fx_b": 0.7,
+            "principal_b": 60.9,
+            "interest_b": 5,
+            "net_supply_b": -33.5,
+            "gross_borrowing_b": 60.9
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 55.4,
+            "principal_fx_b": 0.6,
+            "principal_b": 56,
+            "interest_b": 5.2,
+            "net_supply_b": -34,
+            "gross_borrowing_b": 56
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 51,
+            "principal_fx_b": 0.6,
+            "principal_b": 51.6,
+            "interest_b": 5.3,
+            "net_supply_b": -34.6,
+            "gross_borrowing_b": 51.6
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 46.9,
+            "principal_fx_b": 0.5,
+            "principal_b": 47.4,
+            "interest_b": 5.5,
+            "net_supply_b": -35.1,
+            "gross_borrowing_b": 47.4
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 43.1,
+            "principal_fx_b": 0.5,
+            "principal_b": 43.6,
+            "interest_b": 5.6,
+            "net_supply_b": -35.7,
+            "gross_borrowing_b": 43.6
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 39.7,
+            "principal_fx_b": 0.4,
+            "principal_b": 40.1,
+            "interest_b": 5.8,
+            "net_supply_b": -36.3,
+            "gross_borrowing_b": 40.1
+          }
+        ]
       }
     },
     {
@@ -5698,7 +7159,13 @@
           "source_en": "Ministry of Finance & Public Credit (SHCP)",
           "note_tr": "2024'teki -%5,9'luk zirvenin ardından konsolidasyon sürüyor; ilk 9 ayda kamu açığı 969 milyar MXN ile -%4,1 hedefine yakın (-%4,2) ilerliyor. Pemex transferleri ve faiz risk unsuru.",
           "note_en": "Consolidation continues from 2024's -5.9% peak; 9M deficit of MXN 969B tracks closely to the -4.1% budget package (-4.2% est.), though Pemex support and debt costs linger.",
-          "primary_url": "https://www.finanzaspublicas.hacienda.gob.mx/"
+          "primary_url": "https://www.finanzaspublicas.hacienda.gob.mx/",
+          "med5_pct": 74.2,
+          "dev_vs_med5_pp": 10.1,
+          "linear_bias_pp": -0.8,
+          "implied_fy_bal_gdp": -4.5,
+          "seasonality_note_tr": "Meksika SHCP 9A (Oca–Eyl) medyanı %74,2; %84,3 hız Pemex desteği ve borç faizi baskısını gösteriyor.",
+          "seasonality_note_en": "Mexico SHCP 9M median is 74.2%; 84.3% pace highlights Pemex & debt-service pressure."
         },
         "y2025_dev_pp": -1,
         "y2026_dev_pp": -0.1
@@ -5991,6 +7458,119 @@
           "index_membership": "WGBI %0,8 · GBI-EM %10,0",
           "index_tier": "EM Underowned"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 1351.3,
+        "wall_2027_b": 205,
+        "wall_2027_gdp_pct": 9.4,
+        "wall_3y_b": 500,
+        "wall_3y_debt_pct": 37,
+        "wall_10y_b": 1088.6,
+        "net_supply_2027_b": 84.9,
+        "net_supply_2027_gdp_pct": 3.9,
+        "gross_borr_2027_b": 289.9,
+        "gross_borr_2027_gdp_pct": 13.3,
+        "fx_redemption_2027_b": 36.5,
+        "fx_share_pct": 17.8,
+        "dom_fin_share_pct": 80.5,
+        "ext_fin_share_pct": 19.5,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 8.1 yıl vade, %37 3 yıllık yenileme oranı ve %17.8 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 8.1-yr avg maturity, 37% 3-yr rollover share, and 17.8% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 168.5,
+            "principal_fx_b": 36.5,
+            "principal_b": 205,
+            "interest_b": 124,
+            "net_supply_b": 84.9,
+            "gross_borrowing_b": 289.9
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 130.9,
+            "principal_fx_b": 28.4,
+            "principal_b": 159.3,
+            "interest_b": 127.5,
+            "net_supply_b": 86.2,
+            "gross_borrowing_b": 245.5
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 111.5,
+            "principal_fx_b": 24.2,
+            "principal_b": 135.7,
+            "interest_b": 131,
+            "net_supply_b": 87.6,
+            "gross_borrowing_b": 223.3
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 98.2,
+            "principal_fx_b": 21.3,
+            "principal_b": 119.5,
+            "interest_b": 134.7,
+            "net_supply_b": 89,
+            "gross_borrowing_b": 208.5
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 86.4,
+            "principal_fx_b": 18.7,
+            "principal_b": 105.1,
+            "interest_b": 138.5,
+            "net_supply_b": 90.4,
+            "gross_borrowing_b": 195.5
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 76,
+            "principal_fx_b": 16.5,
+            "principal_b": 92.5,
+            "interest_b": 142.4,
+            "net_supply_b": 91.9,
+            "gross_borrowing_b": 184.4
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 66.9,
+            "principal_fx_b": 14.5,
+            "principal_b": 81.4,
+            "interest_b": 146.3,
+            "net_supply_b": 93.3,
+            "gross_borrowing_b": 174.7
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 58.9,
+            "principal_fx_b": 12.7,
+            "principal_b": 71.6,
+            "interest_b": 150.4,
+            "net_supply_b": 94.8,
+            "gross_borrowing_b": 166.4
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 51.8,
+            "principal_fx_b": 11.2,
+            "principal_b": 63,
+            "interest_b": 154.7,
+            "net_supply_b": 96.3,
+            "gross_borrowing_b": 159.3
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 45.6,
+            "principal_fx_b": 9.9,
+            "principal_b": 55.5,
+            "interest_b": 159,
+            "net_supply_b": 97.9,
+            "gross_borrowing_b": 153.4
+          }
+        ]
       }
     },
     {
@@ -6111,7 +7691,13 @@
           "source_en": "Australian Treasury (Final Budget Outcome)",
           "note_tr": "Federal nakit açığı FY25-26'da A$22,3 mr (-%0,8 GSYH) ile ara dönem tahminlerinden iyi gerçekleşti; ancak eyalet altyapı açıkları genel devlet açığını -%3,0'a çıkarıyor.",
           "note_en": "Federal underlying cash deficit beat mid-year projections at -A$22.3B (-0.8% GDP), though state infrastructure deficits keep general government balance near -3.0%.",
-          "primary_url": "https://budget.gov.au/"
+          "primary_url": "https://budget.gov.au/",
+          "med5_pct": 100,
+          "dev_vs_med5_pp": -15.5,
+          "linear_bias_pp": 0,
+          "implied_fy_bal_gdp": -3.2,
+          "seasonality_note_tr": "FY2025–26 tamamlandı (Tem 25–Haz 26); tam yıl kesinleşme %100 referansı.",
+          "seasonality_note_en": "FY2025–26 complete (Jul 25–Jun 26); 100% final year benchmark."
         },
         "y2025_dev_pp": -0.5,
         "y2026_dev_pp": -0.4
@@ -6403,6 +7989,119 @@
           "index_membership": "WGBI %1,6 · ACGB",
           "index_tier": "DM High Foreign"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 1110.4,
+        "wall_2027_b": 196.6,
+        "wall_2027_gdp_pct": 9.3,
+        "wall_3y_b": 479.5,
+        "wall_3y_debt_pct": 43.2,
+        "wall_10y_b": 1043.8,
+        "net_supply_2027_b": 63.3,
+        "net_supply_2027_gdp_pct": 3,
+        "gross_borr_2027_b": 259.9,
+        "gross_borr_2027_gdp_pct": 12.3,
+        "fx_redemption_2027_b": 0,
+        "fx_share_pct": 0,
+        "dom_fin_share_pct": 51.8,
+        "ext_fin_share_pct": 48.2,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 6.7 yıl vade, %45 3 yıllık yenileme oranı ve %0 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 6.7-yr avg maturity, 45% 3-yr rollover share, and 0% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 196.6,
+            "principal_fx_b": 0,
+            "principal_b": 196.6,
+            "interest_b": 23.2,
+            "net_supply_b": 63.3,
+            "gross_borrowing_b": 259.9
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 152.8,
+            "principal_fx_b": 0,
+            "principal_b": 152.8,
+            "interest_b": 23.8,
+            "net_supply_b": 64.3,
+            "gross_borrowing_b": 217.1
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 130.1,
+            "principal_fx_b": 0,
+            "principal_b": 130.1,
+            "interest_b": 24.5,
+            "net_supply_b": 65.4,
+            "gross_borrowing_b": 195.5
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 114.5,
+            "principal_fx_b": 0,
+            "principal_b": 114.5,
+            "interest_b": 25.2,
+            "net_supply_b": 66.4,
+            "gross_borrowing_b": 180.9
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 100.8,
+            "principal_fx_b": 0,
+            "principal_b": 100.8,
+            "interest_b": 25.9,
+            "net_supply_b": 67.5,
+            "gross_borrowing_b": 168.3
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 88.7,
+            "principal_fx_b": 0,
+            "principal_b": 88.7,
+            "interest_b": 26.6,
+            "net_supply_b": 68.5,
+            "gross_borrowing_b": 157.2
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 78,
+            "principal_fx_b": 0,
+            "principal_b": 78,
+            "interest_b": 27.4,
+            "net_supply_b": 69.6,
+            "gross_borrowing_b": 147.6
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 68.7,
+            "principal_fx_b": 0,
+            "principal_b": 68.7,
+            "interest_b": 28.1,
+            "net_supply_b": 70.7,
+            "gross_borrowing_b": 139.4
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 60.4,
+            "principal_fx_b": 0,
+            "principal_b": 60.4,
+            "interest_b": 28.9,
+            "net_supply_b": 71.9,
+            "gross_borrowing_b": 132.3
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 53.2,
+            "principal_fx_b": 0,
+            "principal_b": 53.2,
+            "interest_b": 29.7,
+            "net_supply_b": 73,
+            "gross_borrowing_b": 126.2
+          }
+        ]
       }
     },
     {
@@ -6523,7 +8222,13 @@
           "source_en": "Ministry of Finance of Russia (MinFin) Prelim.",
           "note_tr": "İlk 2026 bütçe yasası 3,79 tr RUB (-%1,6 GSYH) açık planladı; ancak Ocak–Kasım açığı 4,72 tr RUB'a (-%2,0 GSYH) ulaşarak ilk hedefi aştı. Yıl sonu beklentisi ~-%2,8.",
           "note_en": "Initial 2026 law targeted RUB 3.79T (-1.6% GDP), yet Jan–Nov actuals already reached RUB 4.72T (-2.0% GDP), pushing full-year official guidance toward -2.8%.",
-          "primary_url": "https://minfin.gov.ru/en/"
+          "primary_url": "https://minfin.gov.ru/en/",
+          "med5_pct": 86.4,
+          "dev_vs_med5_pp": 38.1,
+          "linear_bias_pp": -5.3,
+          "implied_fy_bal_gdp": -2.62,
+          "seasonality_note_tr": "Rusya MinFin 11A medyanı %86,4 (Aralık savunma avansları yüksek); %124,5 fiilî açık hedefi sert aştı.",
+          "seasonality_note_en": "Russia MinFin 11M median is 86.4%; 124.5% actual deficit pace marks heavy war-spending overshoot."
         },
         "y2025_dev_pp": -2.2,
         "y2026_dev_pp": -1.6
@@ -6814,6 +8519,119 @@
           "index_membership": "Endeks Dışı (2022 Çıkarıldı)",
           "index_tier": "Excluded (NR)"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 552.2,
+        "wall_2027_b": 120.6,
+        "wall_2027_gdp_pct": 4.2,
+        "wall_3y_b": 268,
+        "wall_3y_debt_pct": 48.5,
+        "wall_10y_b": 519.1,
+        "net_supply_2027_b": 91.6,
+        "net_supply_2027_gdp_pct": 3.2,
+        "gross_borr_2027_b": 212.2,
+        "gross_borr_2027_gdp_pct": 7.4,
+        "fx_redemption_2027_b": 17.5,
+        "fx_share_pct": 14.5,
+        "dom_fin_share_pct": 87.1,
+        "ext_fin_share_pct": 12.9,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 6.1 yıl vade, %49 3 yıllık yenileme oranı ve %14.5 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 6.1-yr avg maturity, 49% 3-yr rollover share, and 14.5% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 103.1,
+            "principal_fx_b": 17.5,
+            "principal_b": 120.6,
+            "interest_b": 22.9,
+            "net_supply_b": 91.6,
+            "gross_borrowing_b": 212.2
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 68.1,
+            "principal_fx_b": 11.5,
+            "principal_b": 79.6,
+            "interest_b": 23.5,
+            "net_supply_b": 93,
+            "gross_borrowing_b": 172.6
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 58,
+            "principal_fx_b": 9.8,
+            "principal_b": 67.8,
+            "interest_b": 24.2,
+            "net_supply_b": 94.5,
+            "gross_borrowing_b": 162.3
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 48.7,
+            "principal_fx_b": 8.3,
+            "principal_b": 57,
+            "interest_b": 24.9,
+            "net_supply_b": 96,
+            "gross_borrowing_b": 153
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 40.9,
+            "principal_fx_b": 6.9,
+            "principal_b": 47.8,
+            "interest_b": 25.6,
+            "net_supply_b": 97.5,
+            "gross_borrowing_b": 145.3
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 34.4,
+            "principal_fx_b": 5.8,
+            "principal_b": 40.2,
+            "interest_b": 26.3,
+            "net_supply_b": 99.1,
+            "gross_borrowing_b": 139.3
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 28.9,
+            "principal_fx_b": 4.9,
+            "principal_b": 33.8,
+            "interest_b": 27,
+            "net_supply_b": 100.7,
+            "gross_borrowing_b": 134.5
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 24.3,
+            "principal_fx_b": 4.1,
+            "principal_b": 28.4,
+            "interest_b": 27.8,
+            "net_supply_b": 102.3,
+            "gross_borrowing_b": 130.7
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 20.4,
+            "principal_fx_b": 3.5,
+            "principal_b": 23.9,
+            "interest_b": 28.6,
+            "net_supply_b": 103.9,
+            "gross_borrowing_b": 127.8
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 17.1,
+            "principal_fx_b": 2.9,
+            "principal_b": 20,
+            "interest_b": 29.4,
+            "net_supply_b": 105.6,
+            "gross_borrowing_b": 125.6
+          }
+        ]
       }
     },
     {
@@ -6938,9 +8756,15 @@
           "pace_ref_pct": 83.3,
           "source_tr": "T.C. Hazine ve Maliye Bakanlığı (Muhasebat) · Kamu Hesabı",
           "source_en": "Ministry of Treasury and Finance (HMB) · Kamu Hesabı",
-          "note_tr": "İlk 10 ayda harcama 15,73 tr TL (18,98 tr başlangıç ödeneğinin %82,9'u), gelir 13,41 tr TL, faiz gideri 2,55 tr TL (%93,1; iç borç faizi %100,3). Verginin %22,1'i faize gitti; AB tanımlı borç %22,3, TCMB brüt rezerv $136,7 mr.",
-          "note_en": "10M outlays hit TRY 15.73T (82.9% of TRY 18.98T budget), revenue TRY 13.41T, interest TRY 2.55T (93.1% of allocation; 22.1% of tax receipts). EU-defined debt is 22.3%, CBRT gross reserves $136.7B.",
-          "primary_url": "https://mfgyatirim.github.io/kamu-hesabi/"
+          "note_tr": "İlk 10 ayda harcama 15,73 tr TL (18,98 tr başlangıç ödeneğinin %82,9'u), gelir 13,41 tr TL, faiz gideri 2,55 tr TL (%93,1; iç borç faizi %100,3). Verginin %22,1'i faize gitti; AB tanımlı borç %22,3, TCMB brüt rezerv $140,25 mr (4 Ara).",
+          "note_en": "10M outlays hit TRY 15.73T (82.9% of TRY 18.98T budget), revenue TRY 13.41T, interest TRY 2.55T (93.1% of allocation; 22.1% of tax receipts). EU-defined debt is 22.3%, CBRT gross reserves $140.25B (Dec 4).",
+          "primary_url": "https://mfgyatirim.github.io/kamu-hesabi/",
+          "med5_pct": 75.3,
+          "dev_vs_med5_pp": 7.6,
+          "linear_bias_pp": -8,
+          "implied_fy_bal_gdp": -3.18,
+          "seasonality_note_tr": "HMB 2021–2025 10A medyanı %75,3 (deprem hariç normal yıllar %79,2); düz 10/12 (%83,3) Aralık yığılmasını gizler.",
+          "seasonality_note_en": "HMB 2021–2025 10M median is 75.3% (79.2% ex-quake years); naive 10/12 (83.3%) masks Dec surge."
         },
         "y2025_dev_pp": 0.3,
         "y2026_dev_pp": 0.4,
@@ -7235,6 +9059,119 @@
           "index_membership": "GBI-EM %1,8 · EMBI %4,4 (HMB DİBS %6,4)",
           "index_tier": "EM Underowned"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 409.1,
+        "wall_2027_b": 70.8,
+        "wall_2027_gdp_pct": 3.9,
+        "wall_3y_b": 171.3,
+        "wall_3y_debt_pct": 41.9,
+        "wall_10y_b": 339.4,
+        "net_supply_2027_b": 63.6,
+        "net_supply_2027_gdp_pct": 3.5,
+        "gross_borr_2027_b": 134.4,
+        "gross_borr_2027_gdp_pct": 7.4,
+        "fx_redemption_2027_b": 12.7,
+        "fx_share_pct": 49.95,
+        "dom_fin_share_pct": 54,
+        "ext_fin_share_pct": 46,
+        "source_type": "official_schedule",
+        "source_tr": "HMB 1 Kas 2026 Borç Ödeme Projeksiyonu & 2027 Finansman Programı",
+        "source_en": "Türkiye HMB Nov 1, 2026 Debt Redemption Projection & 2027 Financing Plan",
+        "note_tr": "2027 resmî programında 7,92 tr TL toplam borç servisi (3,95 tr anapara + 3,97 tr faiz); iç borç çevirme hedefi %100, Eurobond ihracı $13 mr. 2030'da dış borç anapara itfası $15,66 mr ile lokal zirve yapar.",
+        "note_en": "2027 Financing Plan schedules TRY 7.92T total service (TRY 3.95T principal + TRY 3.97T interest; 100% domestic rollover, $13B Eurobond target). External principal peaks locally at $15.66B in 2030.",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 58.1,
+            "principal_fx_b": 12.7,
+            "principal_b": 70.8,
+            "interest_b": 69.9,
+            "net_supply_b": 63.6,
+            "gross_borrowing_b": 134.4
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 46.3,
+            "principal_fx_b": 11.1,
+            "principal_b": 57.4,
+            "interest_b": 55.8,
+            "net_supply_b": 64.6,
+            "gross_borrowing_b": 122
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 32.5,
+            "principal_fx_b": 10.6,
+            "principal_b": 43.1,
+            "interest_b": 49.2,
+            "net_supply_b": 65.7,
+            "gross_borrowing_b": 108.8
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 22,
+            "principal_fx_b": 15.7,
+            "principal_b": 37.7,
+            "interest_b": 46.5,
+            "net_supply_b": 66.7,
+            "gross_borrowing_b": 104.4
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 17.5,
+            "principal_fx_b": 13.4,
+            "principal_b": 30.9,
+            "interest_b": 44,
+            "net_supply_b": 67.8,
+            "gross_borrowing_b": 98.7
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 13.8,
+            "principal_fx_b": 12.2,
+            "principal_b": 26,
+            "interest_b": 42.2,
+            "net_supply_b": 68.9,
+            "gross_borrowing_b": 94.9
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 11.2,
+            "principal_fx_b": 11.5,
+            "principal_b": 22.7,
+            "interest_b": 40.5,
+            "net_supply_b": 70,
+            "gross_borrowing_b": 92.7
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 9.2,
+            "principal_fx_b": 10.4,
+            "principal_b": 19.6,
+            "interest_b": 39,
+            "net_supply_b": 71.1,
+            "gross_borrowing_b": 90.7
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 7.6,
+            "principal_fx_b": 9.2,
+            "principal_b": 16.8,
+            "interest_b": 37.8,
+            "net_supply_b": 72.2,
+            "gross_borrowing_b": 89
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 6.2,
+            "principal_fx_b": 8.2,
+            "principal_b": 14.4,
+            "interest_b": 36.5,
+            "net_supply_b": 73.4,
+            "gross_borrowing_b": 87.8
+          }
+        ]
       }
     },
     {
@@ -7355,7 +9292,13 @@
           "source_en": "Ministry of Finance Indonesia (APBN KiTa)",
           "note_tr": "Kasım 2026 itibarıyla APBN açığı 464,7 tr IDR (-%1,8 GSYH). Aralık ödemeleriyle yıl sonu beklentisi 598–600 tr IDR (-%2,85 GSYH) ile %3 yasal tavanının altında kalıyor.",
           "note_en": "APBN deficit through November reached IDR 464.7T (-1.8% GDP). Year-end disbursements are projected to lift the full-year deficit to IDR 598–600T (-2.85% GDP), below the 3% legal cap.",
-          "primary_url": "https://www.kemenkeu.go.id/en/home"
+          "primary_url": "https://www.kemenkeu.go.id/en/home",
+          "med5_pct": 82.5,
+          "dev_vs_med5_pp": -5,
+          "linear_bias_pp": -9.2,
+          "implied_fy_bal_gdp": -2.54,
+          "seasonality_note_tr": "Endonezya APBN 11A medyanı %82,5; %77,5 fiilî hız (−5,0p) sıkı bütçe disiplini sinyali veriyor.",
+          "seasonality_note_en": "Indonesia APBN 11M median is 82.5%; 77.5% pace (−5.0pp) signals tight fiscal discipline."
         },
         "y2025_dev_pp": -0.4,
         "y2026_dev_pp": -0.4
@@ -7647,6 +9590,119 @@
           "index_membership": "GBI-EM %10,0 · EMBI %4,3",
           "index_tier": "EM Underowned"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 617.2,
+        "wall_2027_b": 96.2,
+        "wall_2027_gdp_pct": 6.5,
+        "wall_3y_b": 234.6,
+        "wall_3y_debt_pct": 38,
+        "wall_10y_b": 510.6,
+        "net_supply_2027_b": 42.9,
+        "net_supply_2027_gdp_pct": 2.9,
+        "gross_borr_2027_b": 139.1,
+        "gross_borr_2027_gdp_pct": 9.4,
+        "fx_redemption_2027_b": 27.3,
+        "fx_share_pct": 28.4,
+        "dom_fin_share_pct": 73.6,
+        "ext_fin_share_pct": 26.4,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 8 yıl vade, %38 3 yıllık yenileme oranı ve %28.4 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 8-yr avg maturity, 38% 3-yr rollover share, and 28.4% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 68.9,
+            "principal_fx_b": 27.3,
+            "principal_b": 96.2,
+            "interest_b": 34,
+            "net_supply_b": 42.9,
+            "gross_borrowing_b": 139.1
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 53.5,
+            "principal_fx_b": 21.2,
+            "principal_b": 74.7,
+            "interest_b": 35,
+            "net_supply_b": 43.6,
+            "gross_borrowing_b": 118.3
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 45.6,
+            "principal_fx_b": 18.1,
+            "principal_b": 63.7,
+            "interest_b": 35.9,
+            "net_supply_b": 44.3,
+            "gross_borrowing_b": 108
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 40.1,
+            "principal_fx_b": 15.9,
+            "principal_b": 56,
+            "interest_b": 36.9,
+            "net_supply_b": 45,
+            "gross_borrowing_b": 101
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 35.3,
+            "principal_fx_b": 14,
+            "principal_b": 49.3,
+            "interest_b": 38,
+            "net_supply_b": 45.7,
+            "gross_borrowing_b": 95
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 31.1,
+            "principal_fx_b": 12.3,
+            "principal_b": 43.4,
+            "interest_b": 39,
+            "net_supply_b": 46.5,
+            "gross_borrowing_b": 89.9
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 27.3,
+            "principal_fx_b": 10.8,
+            "principal_b": 38.1,
+            "interest_b": 40.1,
+            "net_supply_b": 47.2,
+            "gross_borrowing_b": 85.3
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 24.1,
+            "principal_fx_b": 9.5,
+            "principal_b": 33.6,
+            "interest_b": 41.3,
+            "net_supply_b": 47.9,
+            "gross_borrowing_b": 81.5
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 21.2,
+            "principal_fx_b": 8.4,
+            "principal_b": 29.6,
+            "interest_b": 42.4,
+            "net_supply_b": 48.7,
+            "gross_borrowing_b": 78.3
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 18.6,
+            "principal_fx_b": 7.4,
+            "principal_b": 26,
+            "interest_b": 43.6,
+            "net_supply_b": 49.5,
+            "gross_borrowing_b": 75.5
+          }
+        ]
       }
     },
     {
@@ -7767,7 +9823,13 @@
           "source_en": "Saudi Ministry of Finance (Quarterly Budget)",
           "note_tr": "2026 başlangıç bütçesi SAR 165,4 mr açık öngördü; ancak Vizyon 2030 yatırımları ve düşük petrol geliriyle yıl sonu beklentisi SAR 244,3 mr'a (~$65,3 mr, -%6,0 GSYH) yükseldi.",
           "note_en": "Initial 2026 budget targeted SAR 165.4B deficit, but Vision 2030 capex and softer oil receipts pushed full-year Ministry guidance to SAR 244.3B (~$65.3B, -6.0% GDP).",
-          "primary_url": "https://www.mof.gov.sa/en/budget/Pages/default.aspx"
+          "primary_url": "https://www.mof.gov.sa/en/budget/Pages/default.aspx",
+          "med5_pct": 74.5,
+          "dev_vs_med5_pp": 43.4,
+          "linear_bias_pp": -0.5,
+          "implied_fy_bal_gdp": -5.11,
+          "seasonality_note_tr": "Suudi Arabistan 9A medyanı %74,5; %117,9 açık hızı petrol geliri düşüşü ve giga-proje harcamasıyla sert taştı.",
+          "seasonality_note_en": "Saudi 9M median is 74.5%; 117.9% deficit pace signals large overshoot on lower oil & capex."
         },
         "y2025_dev_pp": -3.5,
         "y2026_dev_pp": -1.6,
@@ -8062,6 +10124,119 @@
           "index_membership": "EMBI %4,9 · WGBI İzleme",
           "index_tier": "EM Hard Ccy"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 475.4,
+        "wall_2027_b": 66.3,
+        "wall_2027_gdp_pct": 4.9,
+        "wall_3y_b": 161.7,
+        "wall_3y_debt_pct": 34,
+        "wall_10y_b": 351.9,
+        "net_supply_2027_b": 48.3,
+        "net_supply_2027_gdp_pct": 3.6,
+        "gross_borr_2027_b": 114.6,
+        "gross_borr_2027_gdp_pct": 8.5,
+        "fx_redemption_2027_b": 27.5,
+        "fx_share_pct": 41.5,
+        "dom_fin_share_pct": 54.7,
+        "ext_fin_share_pct": 45.3,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 8.9 yıl vade, %34 3 yıllık yenileme oranı ve %41.5 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 8.9-yr avg maturity, 34% 3-yr rollover share, and 41.5% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 38.8,
+            "principal_fx_b": 27.5,
+            "principal_b": 66.3,
+            "interest_b": 9.4,
+            "net_supply_b": 48.3,
+            "gross_borrowing_b": 114.6
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 30.1,
+            "principal_fx_b": 21.4,
+            "principal_b": 51.5,
+            "interest_b": 9.7,
+            "net_supply_b": 49.1,
+            "gross_borrowing_b": 100.6
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 25.7,
+            "principal_fx_b": 18.2,
+            "principal_b": 43.9,
+            "interest_b": 9.9,
+            "net_supply_b": 49.9,
+            "gross_borrowing_b": 93.8
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 22.6,
+            "principal_fx_b": 16,
+            "principal_b": 38.6,
+            "interest_b": 10.2,
+            "net_supply_b": 50.7,
+            "gross_borrowing_b": 89.3
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 19.9,
+            "principal_fx_b": 14.1,
+            "principal_b": 34,
+            "interest_b": 10.5,
+            "net_supply_b": 51.5,
+            "gross_borrowing_b": 85.5
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 17.5,
+            "principal_fx_b": 12.4,
+            "principal_b": 29.9,
+            "interest_b": 10.8,
+            "net_supply_b": 52.3,
+            "gross_borrowing_b": 82.2
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 15.4,
+            "principal_fx_b": 10.9,
+            "principal_b": 26.3,
+            "interest_b": 11.1,
+            "net_supply_b": 53.2,
+            "gross_borrowing_b": 79.5
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 13.5,
+            "principal_fx_b": 9.6,
+            "principal_b": 23.1,
+            "interest_b": 11.4,
+            "net_supply_b": 54,
+            "gross_borrowing_b": 77.1
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 11.9,
+            "principal_fx_b": 8.5,
+            "principal_b": 20.4,
+            "interest_b": 11.7,
+            "net_supply_b": 54.9,
+            "gross_borrowing_b": 75.3
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 10.5,
+            "principal_fx_b": 7.4,
+            "principal_b": 17.9,
+            "interest_b": 12.1,
+            "net_supply_b": 55.7,
+            "gross_borrowing_b": 73.6
+          }
+        ]
       }
     },
     {
@@ -8182,7 +10357,13 @@
           "source_en": "Argentina Ministry of Economy & IMF",
           "note_tr": "G20'de genel devlet fazlası veren tek ekonomi. Yalnız Ekim 2026'da 1,93 tr ARS faiz dışı ve 1,58 tr ARS finansal fazla verildi; yıllık faiz dışı fazla %1,5 IMF hedefini aşıyor.",
           "note_en": "Sole G20 country running an overall fiscal surplus. Oct 2026 alone delivered ARS 1.93T primary and ARS 1.58T financial surplus, beating the 1.5% GDP IMF primary target.",
-          "primary_url": "https://www.argentina.gob.ar/economia"
+          "primary_url": "https://www.argentina.gob.ar/economia",
+          "med5_pct": 81,
+          "dev_vs_med5_pp": 28,
+          "linear_bias_pp": -2.3,
+          "implied_fy_bal_gdp": 0.27,
+          "seasonality_note_tr": "Arjantin 10A medyanı %81,0; %109,0 fazla hızı (+28p) sıkı mali çıpayla hedefin üstünde fazla üretildiğini gösterir.",
+          "seasonality_note_en": "Argentina 10M median is 81.0%; 109.0% surplus execution (+28pp) beats primary surplus target."
         },
         "y2025_dev_pp": -0.2,
         "y2026_dev_pp": 0.2
@@ -8474,6 +10655,119 @@
           "index_membership": "EMBI %2,4 (Eurobond)",
           "index_tier": "EM Frontier"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 532.2,
+        "wall_2027_b": 116.3,
+        "wall_2027_gdp_pct": 15.1,
+        "wall_3y_b": 258.3,
+        "wall_3y_debt_pct": 48.5,
+        "wall_10y_b": 500.3,
+        "net_supply_2027_b": -6.1,
+        "net_supply_2027_gdp_pct": -0.8,
+        "gross_borr_2027_b": 116.3,
+        "gross_borr_2027_gdp_pct": 15.1,
+        "fx_redemption_2027_b": 85.5,
+        "fx_share_pct": 73.5,
+        "dom_fin_share_pct": 27,
+        "ext_fin_share_pct": 73,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 6.4 yıl vade, %62 3 yıllık yenileme oranı ve %73.5 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 6.4-yr avg maturity, 62% 3-yr rollover share, and 73.5% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 30.8,
+            "principal_fx_b": 85.5,
+            "principal_b": 116.3,
+            "interest_b": 10,
+            "net_supply_b": -6.1,
+            "gross_borrowing_b": 116.3
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 20.3,
+            "principal_fx_b": 56.4,
+            "principal_b": 76.7,
+            "interest_b": 10.3,
+            "net_supply_b": -6.2,
+            "gross_borrowing_b": 76.7
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 17.3,
+            "principal_fx_b": 48,
+            "principal_b": 65.3,
+            "interest_b": 10.6,
+            "net_supply_b": -6.3,
+            "gross_borrowing_b": 65.3
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 14.6,
+            "principal_fx_b": 40.4,
+            "principal_b": 55,
+            "interest_b": 10.9,
+            "net_supply_b": -6.4,
+            "gross_borrowing_b": 55
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 12.2,
+            "principal_fx_b": 33.9,
+            "principal_b": 46.1,
+            "interest_b": 11.2,
+            "net_supply_b": -6.5,
+            "gross_borrowing_b": 46.1
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 10.3,
+            "principal_fx_b": 28.5,
+            "principal_b": 38.8,
+            "interest_b": 11.5,
+            "net_supply_b": -6.6,
+            "gross_borrowing_b": 38.8
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 8.6,
+            "principal_fx_b": 23.9,
+            "principal_b": 32.5,
+            "interest_b": 11.8,
+            "net_supply_b": -6.8,
+            "gross_borrowing_b": 32.5
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 7.2,
+            "principal_fx_b": 20.1,
+            "principal_b": 27.3,
+            "interest_b": 12.1,
+            "net_supply_b": -6.9,
+            "gross_borrowing_b": 27.3
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 6.1,
+            "principal_fx_b": 16.9,
+            "principal_b": 23,
+            "interest_b": 12.5,
+            "net_supply_b": -7,
+            "gross_borrowing_b": 23
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 5.1,
+            "principal_fx_b": 14.2,
+            "principal_b": 19.3,
+            "interest_b": 12.8,
+            "net_supply_b": -7.1,
+            "gross_borrowing_b": 19.3
+          }
+        ]
       }
     },
     {
@@ -8594,7 +10888,13 @@
           "source_en": "South African National Treasury (MTBPS)",
           "note_tr": "Faiz dışı fazla (+%1,0) büyüse de vergi gelirlerinin %19,2'si borç faizine gidiyor. FY26-27 konsolide açığı -%4,0–4,2 patikasında; kredi notunda pozitif ivme (S&P BB+).",
           "note_en": "Despite a growing +1.0% primary surplus, debt service absorbs 19.2% of revenue. FY26-27 consolidated deficit narrows toward -4.0–4.2%, supporting positive sovereign rating momentum.",
-          "primary_url": "https://www.treasury.gov.za/"
+          "primary_url": "https://www.treasury.gov.za/",
+          "med5_pct": 57.2,
+          "dev_vs_med5_pp": 3.2,
+          "linear_bias_pp": -1.1,
+          "implied_fy_bal_gdp": -4.29,
+          "seasonality_note_tr": "Güney Afrika 7A (Nis–Eki) medyanı %57,2; %60,4 gerçekleşme Eskom/faiz kaynaklı hafif yukarı sapma gösteriyor.",
+          "seasonality_note_en": "South Africa 7M median is 57.2%; 60.4% pace reflects modest Eskom & debt-service drift."
         },
         "y2025_dev_pp": -1,
         "y2026_dev_pp": -0.4
@@ -8887,6 +11187,119 @@
           "index_membership": "GBI-EM %7,8 · EMBI %2,8",
           "index_tier": "EM Underowned"
         }
+      },
+      "maturity_wall": {
+        "debt_usd_b": 381.4,
+        "wall_2027_b": 38.5,
+        "wall_2027_gdp_pct": 7.9,
+        "wall_3y_b": 106.8,
+        "wall_3y_debt_pct": 28,
+        "wall_10y_b": 266.5,
+        "net_supply_2027_b": 19.1,
+        "net_supply_2027_gdp_pct": 3.9,
+        "gross_borr_2027_b": 57.6,
+        "gross_borr_2027_gdp_pct": 11.8,
+        "fx_redemption_2027_b": 4.2,
+        "fx_share_pct": 10.8,
+        "dom_fin_share_pct": 74.9,
+        "ext_fin_share_pct": 25.1,
+        "source_type": "oecd_imf_profile",
+        "source_tr": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profil Modeli",
+        "source_en": "OECD Sovereign Borrowing Outlook 2026 & IMF FM Profile Model",
+        "note_tr": "Ortalama 10.6 yıl vade, %28 3 yıllık yenileme oranı ve %10.8 döviz borç payı üzerinden kalibre edilmiş 10 yıllık itfa profili (model).",
+        "note_en": "10-year maturity wall calibrated from 10.6-yr avg maturity, 28% 3-yr rollover share, and 10.8% FX debt share (profile model).",
+        "schedule": [
+          {
+            "year": 2027,
+            "principal_dom_b": 34.3,
+            "principal_fx_b": 4.2,
+            "principal_b": 38.5,
+            "interest_b": 26.4,
+            "net_supply_b": 19.1,
+            "gross_borrowing_b": 57.6
+          },
+          {
+            "year": 2028,
+            "principal_dom_b": 32.9,
+            "principal_fx_b": 4,
+            "principal_b": 36.9,
+            "interest_b": 27.1,
+            "net_supply_b": 19.4,
+            "gross_borrowing_b": 56.3
+          },
+          {
+            "year": 2029,
+            "principal_dom_b": 28,
+            "principal_fx_b": 3.4,
+            "principal_b": 31.4,
+            "interest_b": 27.9,
+            "net_supply_b": 19.7,
+            "gross_borrowing_b": 51.1
+          },
+          {
+            "year": 2030,
+            "principal_dom_b": 25.8,
+            "principal_fx_b": 3.1,
+            "principal_b": 28.9,
+            "interest_b": 28.7,
+            "net_supply_b": 20,
+            "gross_borrowing_b": 48.9
+          },
+          {
+            "year": 2031,
+            "principal_dom_b": 23.7,
+            "principal_fx_b": 2.9,
+            "principal_b": 26.6,
+            "interest_b": 29.5,
+            "net_supply_b": 20.3,
+            "gross_borrowing_b": 46.9
+          },
+          {
+            "year": 2032,
+            "principal_dom_b": 21.8,
+            "principal_fx_b": 2.6,
+            "principal_b": 24.4,
+            "interest_b": 30.3,
+            "net_supply_b": 20.6,
+            "gross_borrowing_b": 45
+          },
+          {
+            "year": 2033,
+            "principal_dom_b": 20.1,
+            "principal_fx_b": 2.4,
+            "principal_b": 22.5,
+            "interest_b": 31.2,
+            "net_supply_b": 21,
+            "gross_borrowing_b": 43.5
+          },
+          {
+            "year": 2034,
+            "principal_dom_b": 18.5,
+            "principal_fx_b": 2.2,
+            "principal_b": 20.7,
+            "interest_b": 32,
+            "net_supply_b": 21.3,
+            "gross_borrowing_b": 42
+          },
+          {
+            "year": 2035,
+            "principal_dom_b": 17,
+            "principal_fx_b": 2.1,
+            "principal_b": 19.1,
+            "interest_b": 32.9,
+            "net_supply_b": 21.6,
+            "gross_borrowing_b": 40.7
+          },
+          {
+            "year": 2036,
+            "principal_dom_b": 15.6,
+            "principal_fx_b": 1.9,
+            "principal_b": 17.5,
+            "interest_b": 33.8,
+            "net_supply_b": 22,
+            "gross_borrowing_b": 39.5
+          }
+        ]
       }
     }
   ],
@@ -10145,6 +12558,179 @@
         "dxy_broad": 124.6,
         "yoy_usd_t": -0.42,
         "yoy_pct": -1.7
+      }
+    ]
+  },
+  "seasonality": {
+    "period_tr": "2026 YTD Gerçekleşme vs 2021–2025 (5 Yıllık) Aynı Ay Medyanı",
+    "period_en": "2026 YTD Realization vs 2021–2025 (5-Year) Same-Period Median",
+    "tur_summary": {
+      "gdp_2026_bn": 85346,
+      "implied_rev_bn": 17143.2,
+      "implied_exp_raw_bn": 20886.5,
+      "implied_bal_raw_bn": -3743.3,
+      "implied_bal_raw_gdp": -4.39,
+      "implied_exp_norm_bn": 19858,
+      "implied_bal_norm_bn": -2714.8,
+      "implied_bal_norm_gdp": -3.18,
+      "ovp_2026_bal_gdp": -3.1,
+      "kamu_hesabi_model_bal_gdp": -3.3
+    },
+    "tur_items": [
+      {
+        "key": "tax",
+        "name_tr": "Vergi Gelirleri",
+        "name_en": "Tax Revenue",
+        "side": "rev",
+        "actual_10m_bn": 11543.1,
+        "budget_2026_bn": 13833.1,
+        "years_21_25": [
+          77.9,
+          78.3,
+          75.4,
+          78,
+          79
+        ],
+        "med5_pct": 78,
+        "note_tr": "Kasım 3. geçici kurumlar + Aralık yıl sonu KDV tahsilatı son 2 aya %22 pay bırakır.",
+        "note_en": "Nov Q3 provisional CIT + Dec year-end VAT leave 22% of annual tax receipts in Nov–Dec.",
+        "actual_exec_pct": 83.4,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 5.4,
+        "implied_fy_bn": 14798.8
+      },
+      {
+        "key": "rev",
+        "name_tr": "Toplam Bütçe Geliri",
+        "name_en": "Total Budget Revenue",
+        "side": "rev",
+        "actual_10m_bn": 13406,
+        "budget_2026_bn": 16216.1,
+        "years_21_25": [
+          77.8,
+          78.5,
+          75.6,
+          78.2,
+          79.1
+        ],
+        "med5_pct": 78.2,
+        "note_tr": "5Y medyana göre +4,5p önde seyrediyor; mevsimsellik 17,14 tr TL yıl sonu geliri ima ediyor.",
+        "note_en": "Tracking +4.5pp ahead of 5Y median; seasonality implies TRY 17.14T full-year revenue.",
+        "actual_exec_pct": 82.7,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 4.5,
+        "implied_fy_bn": 17143.2
+      },
+      {
+        "key": "pers",
+        "name_tr": "Personel Giderleri",
+        "name_en": "Personnel Expenditure",
+        "side": "exp",
+        "actual_10m_bn": 4283,
+        "budget_2026_bn": 4907.3,
+        "years_21_25": [
+          84.5,
+          81.9,
+          83,
+          84.3,
+          84.5
+        ],
+        "med5_pct": 84.3,
+        "note_tr": "15 Aralık maaşının yarısı Ocak'a devrettiği için personel ilk 10 ayda %84,3 medyanla önden yüklenir.",
+        "note_en": "Half of Dec 15 payroll carries into Jan, front-loading 10M median to 84.3%.",
+        "actual_exec_pct": 87.3,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 3,
+        "implied_fy_bn": 5080.7
+      },
+      {
+        "key": "interest",
+        "name_tr": "Faiz Giderleri",
+        "name_en": "Interest Expenditure",
+        "side": "exp",
+        "actual_10m_bn": 2552.4,
+        "budget_2026_bn": 2741.7,
+        "years_21_25": [
+          86.3,
+          86.3,
+          79.7,
+          82.6,
+          88.6
+        ],
+        "med5_pct": 86.3,
+        "note_tr": "Ocak ve Temmuz ağır kupon ayları nedeniyle 10A medyan %86,3; 2026'da %93,1 ile ödenek aşıldı.",
+        "note_en": "Heavy Jan/Jul coupons lift 10M median to 86.3%; 2026 reached 93.1%, exceeding allocation.",
+        "actual_exec_pct": 93.1,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 6.8,
+        "implied_fy_bn": 2957.6
+      },
+      {
+        "key": "curr_tr",
+        "name_tr": "Cari Transferler",
+        "name_en": "Current Transfers",
+        "side": "exp",
+        "actual_10m_bn": 5646,
+        "budget_2026_bn": 6870.8,
+        "years_21_25": [
+          78.5,
+          78.1,
+          76.4,
+          78,
+          80
+        ],
+        "med5_pct": 78.1,
+        "note_tr": "SGK açık kapatma ve BOTAŞ/EÜAŞ görev zararları yıl sonunda yoğunlaşır (10A medyan %78,1).",
+        "note_en": "Social security & BOTAŞ/EÜAŞ duty-loss transfers concentrate in Nov–Dec (10M median 78.1%).",
+        "actual_exec_pct": 82.2,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 4.1,
+        "implied_fy_bn": 7229.2
+      },
+      {
+        "key": "capex",
+        "name_tr": "Sermaye Giderleri (Yatırım)",
+        "name_en": "Capital Expenditure (Capex)",
+        "side": "exp",
+        "actual_10m_bn": 1037.7,
+        "budget_2026_bn": 1312.3,
+        "years_21_25": [
+          59.2,
+          55.4,
+          55,
+          67.4,
+          60.2
+        ],
+        "med5_pct": 59.2,
+        "note_tr": "En sert mevsimsellik! Müteahhit hakedişleri Aralık'a yığıldığı için 10A medyan sadece %59,2 (düz 10/12'den −24,1p sapma).",
+        "note_en": "Extreme seasonality! Year-end contractor billing keeps 10M median at just 59.2% (−24.1pp vs linear 83.3%).",
+        "actual_exec_pct": 79.1,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 19.9,
+        "implied_fy_bn": 1752.9
+      },
+      {
+        "key": "exp_tot",
+        "name_tr": "Toplam Bütçe Gideri",
+        "name_en": "Total Budget Expenditure",
+        "side": "exp",
+        "actual_10m_bn": 15727.5,
+        "budget_2026_bn": 18978.8,
+        "years_21_25": [
+          74,
+          79.2,
+          70.8,
+          75.3,
+          79.2
+        ],
+        "med5_pct": 75.3,
+        "normal_ex_quake_pct": 79.2,
+        "note_tr": "Ham 5Y medyan (2023–24 deprem Aralıkları dahil) %75,3; normal yıllar (2022/2025) %79,2. Düz %83,3 ile kıyaslamak yanıltıcıdır!",
+        "note_en": "Raw 5Y median (incl. 2023–24 quake Decembers) is 75.3%; normal years (2022/2025) 79.2%. Naive 83.3% linear pace misleads!",
+        "actual_exec_pct": 82.9,
+        "linear_pct": 83.3,
+        "dev_vs_med5_pp": 7.6,
+        "implied_fy_bn": 20886.5
       }
     ]
   }

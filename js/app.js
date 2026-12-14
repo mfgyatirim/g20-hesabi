@@ -30,6 +30,7 @@
     curveCodes: ["TUR", "BRA", "MEX", "ZAF"],
     shockOil: 110,
     shockDxy: 10,
+    wallCountry: "TUR",
     emPeerGroup: "ALL",
     realRateMode: "exante",
     compareCodes: ["TUR", "BRA", "ITA", "USA"],
@@ -38,6 +39,7 @@
     sorts: {
       matrix: { key: "gdp_usd_b", dir: "desc" },
       actuals: { key: "dev26", dir: "asc" },
+      seasonality_g20: { key: "dev_med5", dir: "desc" },
       spending: { key: "defense_gdp", dir: "desc" },
       stress: { key: "score", dir: "desc" },
       sovereign: { key: "rating", dir: "desc" },
@@ -48,6 +50,7 @@
       pm_external: { key: "twin_bal", dir: "asc" },
       pm_impulse: { key: "imp26", dir: "desc" },
       pm_shocks: { key: "net_impact", dir: "desc" },
+      pm_wall: { key: "wall_27_gdp", dir: "desc" },
       pm_totaldebt: { key: "total", dir: "desc" },
       pm_positioning: { key: "pos_z10", dir: "asc" },
       pm_em_peers: { key: "cds_5y", dir: "desc" },
@@ -831,6 +834,7 @@
       <nav class="jump-strip" aria-label="${t("Rapor bölümleri", "Report sections")}">
         <span class="context-label" style="margin-right:4px">${t("BÖLÜMLER:", "SECTIONS:")}</span>
         <a href="#actualsTableCard">${t("20 Ülke YTD Gerçekleşmeleri", "20-Country YTD Actuals")}</a>
+        <a href="#secSeasonality">${t("5Y Mevsimsellik Sapması", "5Y Seasonality")}</a>
         <a href="#devChartCard">${t("Sapma & Net Borç", "Deviation & Net Debt")}</a>
         <a href="#gfnCard">${t("GFN & Mali Uyum", "GFN & Fiscal Gap")}</a>
         <a href="#taxCard">${t("Vergi & CAPB", "Tax & CAPB")}</a>
@@ -871,6 +875,46 @@
           </div>
         </div>
         <div id="actualsHost"></div>
+      </section>
+
+      <!-- NEW v8 LAYER B: 5-YEAR MONTHLY BUDGET SEASONALITY & IMPLIED YEAR-END DEFICIT -->
+      <section class="card" id="secSeasonality">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">${t("Bütçe Gerçekleşmelerinde 5 Yıllık Mevsimsellik Sapması & İma Edilen Yıl Sonu Dengesi", "5-Year Budget Seasonality Deviation & Seasonality-Implied Full-Year Balance")} ${infoBadge("budget_seasonality", true)}</h2>
+            <p class="card-sub">${t("Düz takvim hızı (10/12 = %83,3) yerine 2021–2025 aynı dönem medyanıyla kıyaslama — Aralık harcama yığılmalarını arındıran gerçek mali tempo", "Benchmark actual YTD execution against each country's 2021–2025 same-period median instead of naive linear calendar pace (10/12 = 83.3%)")}</p>
+          </div>
+          <div class="card-tools">
+            <button class="pill-btn" id="btnPngSeas">↓ PNG</button>
+            <button class="pill-btn" id="btnCsvSeas">↓ CSV</button>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:18px">
+          <div>
+            <div style="font-size:.82rem;font-weight:700;margin-bottom:6px">${t("2026 YTD Gerçekleşme Hızı − 5Y Aynı Dönem Medyanı (puan)", "2026 YTD Execution Pace minus 5Y Same-Period Median (pp)")}</div>
+            <div class="svg-host" id="seasChartHost"></div>
+          </div>
+          <div>
+            <div class="howto-bar" style="margin-bottom:8px"><span class="howto-tag">${t("Sıralanabilir", "Sortable")}</span><span>${t("Pozitif (+) sapma (kırmızı): 5Y mevsimsel normalden hızlı açık/harcama · İma Edilen 2026 sütunu mevsimsel yıl sonu açığını verir.", "Positive (+) deviation (red): running hotter than 5Y seasonal norm · Implied 2026 column projects full-year fiscal balance.")}</span></div>
+            <div class="table-wrap compact-table" id="seasTableWrap" style="max-height:520px;overflow:auto"></div>
+          </div>
+        </div>
+
+        <!-- Turkey Item-by-Item 5Y Seasonality Scorecard (HMB Muhasebat 2021–2025 vs Oct 2026) -->
+        <div style="padding-top:16px;border-top:1px solid var(--border)" id="secTurSeasonality">
+          <div class="card-head" style="margin-bottom:10px">
+            <div>
+              <h3 class="card-title" style="font-size:1.04rem">${flag("TUR", 18)} ${t("Türkiye (HMB Muhasebat) Kalem Kalem 5 Yıllık Mevsimsellik Masası — Ocak–Ekim 2026 vs 2021–2025 Medyanı", "Türkiye (HMB) Item-by-Item 5-Year Budget Seasonality — Jan–Oct 2026 vs 2021–2025 Median")}</h3>
+              <p class="card-sub">${t("Neden düz %83,3 yanıltıcı? Türkiye'de sermaye giderlerinin 5Y 10 aylık medyanı yalnızca %59,2 iken faiz %86,3, personel %84,3'tür.", "Why naive 83.3% misleads: Türkiye's 5Y 10M median is just 59.2% for capex vs 86.3% for interest and 84.3% for payroll.")}</p>
+            </div>
+            <div class="card-tools">
+              <a class="pill-btn teal" href="https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html#kalibrasyon" target="_blank" rel="noopener">${t("15 Ara Kalibratörünü Aç ↗", "Open Dec 15 Calibrator ↗")}</a>
+            </div>
+          </div>
+          <div class="grid-4" id="turSeasKpis" style="margin-bottom:12px"></div>
+          <div class="table-wrap compact-table" id="turSeasTableWrap"></div>
+          <div class="chart-footnote"><span>${t("Kaynak: HMB Muhasebat 2021–2026 kesin gerçekleşmeleri ve 2026 Bütçe Kanunu. Ham 5Y gider medyanı (%75,3) 2023–2024 Aralık deprem harcama sıçramalarını içerir; normal yıllar (2022/2025 medyanı %79,2) baz alındığında mevsimsellik ima edilen 2026 açığı −2.715 mr TL (−%3,18 GSYH) ile OVP (−%3,10) patikasına yakınsar.", "Source: HMB Muhasebat 2021–2026 actuals & 2026 Budget Law. Raw 5Y spending median (75.3%) includes 2023–24 earthquake December surges; quake-adjusted normal-year pace (79.2%) implies −TRY 2,715B (−3.18% GDP), closely tracking the −3.10% MTP target.")}</span></div>
+        </div>
       </section>
 
       <!-- Pair 1: Budget Deviation + Gross vs Net Debt -->
@@ -1109,6 +1153,95 @@
       renderActualsContent();
     }));
 
+    // 5-Year Monthly Budget Seasonality Desk (v8 Layer B)
+    const seasRows = DATA.countries.map((c) => {
+      const ytd = c.fiscal_actuals.ytd;
+      const isGoodOver = c.code === "ARG";
+      return {
+        code: c.code, name: c.name, ytd, fa: c.fiscal_actuals,
+        dev_med5: ytd.dev_vs_med5_pp,
+        exec_pct: ytd.exec_pct,
+        pace_ref: ytd.pace_ref_pct,
+        med5: ytd.med5_pct,
+        implied_bal: ytd.implied_fy_bal_gdp,
+        isGoodOver
+      };
+    });
+    const seasChartItems = [...seasRows].filter((r) => r.ytd.status !== "final").map((r) => ({
+      code: r.code, label: `${r.code} · ${r.name[state.lang]}`, value: r.dev_med5,
+      color: r.isGoodOver ? "#0f766e" : (r.dev_med5 > 3 ? "#c8102e" : r.dev_med5 < -2 ? "#0f766e" : "#d97706"),
+      sub: `${t(r.ytd.period_tr, r.ytd.period_en)} · ${t("Fiilî", "Actual")}: <b>%${fmt(r.exec_pct, 1)}</b> vs 5Y Med: <b>%${fmt(r.med5, 1)}</b> (${t("Düz Takvim", "Linear")}: %${fmt(r.pace_ref, 1)})<br>${t("Mevsimsellik İma Edilen 2026:", "Seasonality-Implied 2026:")} <b>${signedFmt(r.implied_bal, 2)}%</b>`
+    })).sort((a, b) => b.value - a.value);
+    const seasSvg = C.renderHorizontalBars(document.getElementById("seasChartHost"), seasChartItems, { unit: t("p", "pp"), dec: 1, lang: state.lang, diverging: true, signed: true, posColor: "#c8102e", negColor: "#0f766e", onSelect: (code) => navigate(`ulke/${code}`) });
+    document.getElementById("btnPngSeas").addEventListener("click", () => C.exportSvgToPng(seasSvg, "g20-5y-mevsimsellik-sapmasi", { title: t("G20 2026 YTD Gerçekleşme vs 5Y Aynı Dönem Medyanı (puan)", "G20 2026 YTD Execution vs 5-Year Same-Period Median (pp)") }));
+    document.getElementById("btnCsvSeas").addEventListener("click", () => {
+      C.downloadCsv(
+        [t("Ülke", "Country"), t("Dönem", "Period"), t("Fiilî YTD %", "Actual %"), t("Düz Takvim %", "Linear %"), t("5Y Medyan %", "5Y Med %"), t("Sapma (p)", "Dev (pp)"), t("2026 Hedef %", "2026 Plan %"), t("İma 2026 %", "Implied 2026 %")],
+        seasRows.map((r) => [r.name[state.lang], t(r.ytd.period_tr, r.ytd.period_en), r.exec_pct, r.pace_ref, r.med5, r.dev_med5, r.fa.y2026_budget, r.implied_bal]),
+        "g20-butce-mevsimsellik-2026"
+      );
+      showToast(t("Mevsimsellik tablosu CSV indirildi", "Seasonality CSV downloaded"));
+    });
+
+    renderSortableTable(document.getElementById("seasTableWrap"), {
+      tableId: "seasonality_g20",
+      rows: seasRows,
+      rowClass: (r) => (r.code === "TUR" ? "row-tur" : ""),
+      onRowClick: (code) => navigate(`ulke/${code}`),
+      cols: [
+        { key: "name", label: t("Ülke", "Country"), num: false, sortVal: (r) => r.name[state.lang], render: (r) => `<strong>${flag(r.code, 15)} ${r.code}</strong>` },
+        { key: "exec_pct", label: t("Fiilî %", "Act %"), num: true, sortVal: (r) => r.exec_pct, render: (r) => `<strong>%${fmt(r.exec_pct, 1)}</strong>` },
+        { key: "pace_ref", label: t("Düz %", "Lin %"), num: true, sortVal: (r) => r.pace_ref, render: (r) => `<span style="color:var(--muted)">%${fmt(r.pace_ref, 0)}</span>` },
+        { key: "med5", label: t("5Y Med", "5Y Med"), num: true, sortVal: (r) => r.med5, render: (r) => `<strong>%${fmt(r.med5, 1)}</strong>` },
+        { key: "dev_med5", label: t("Sapma", "Dev"), num: true, sortVal: (r) => r.dev_med5, cellClass: (r) => (r.isGoodOver ? "cell-pos" : r.dev_med5 >= 4 ? "cell-neg" : r.dev_med5 <= -2 ? "cell-pos" : ""), render: (r) => `${signedFmt(r.dev_med5, 1)}p` },
+        { key: "bud26", label: t("Hedef", "Plan"), num: true, sortVal: (r) => r.fa.y2026_budget, render: (r) => `${signedFmt(r.fa.y2026_budget, 1)}%` },
+        { key: "implied_bal", label: t("İma 26", "Imp 26"), num: true, sortVal: (r) => r.implied_bal, cellClass: (r) => (r.implied_bal < r.fa.y2026_budget - 0.5 ? "cell-neg" : r.implied_bal >= r.fa.y2026_budget ? "cell-pos" : ""), render: (r) => `<strong>${signedFmt(r.implied_bal, 2)}%</strong>` }
+      ]
+    });
+
+    // Turkey 7-Item HMB Seasonality Scorecard
+    if (DATA.seasonality) {
+      const ts = DATA.seasonality.tur_summary;
+      document.getElementById("turSeasKpis").innerHTML = `
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("Düz 10/12 Yanılsaması", "Naive 10/12 Illusion")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--muted)">%82,9 <span style="font-size:.82rem">vs %83,3</span></div><div class="lead-tile-foot">${t("Doğrusal bakınca −0,4p bütçe altı gibi görünür", "Linear pace falsely suggests −0.4pp underspend")}</div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("5Y Medyan Gerçeği (Gider)", "5Y Median Reality (Exp)")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--red)">+7,6 <span style="font-size:.85rem">${t("puan", "pp")}</span></div><div class="lead-tile-foot">${t("Ham 5Y medyan %75,3 · Deprem hariç %79,2 (+3,7p)", "Raw 5Y median 75.3% · Ex-quake 79.2% (+3.7pp)")}</div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("Ham 5Y İma 2026 Açığı", "Raw 5Y Implied Deficit")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--red)">${signedFmt(ts.implied_bal_raw_gdp, 2)}%</div><div class="lead-tile-foot">${signedFmt(ts.implied_bal_raw_bn, 0)} mr TL (${t("2023–24 Aralık şoku riski", "2023–24 Dec surge risk")})</div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("Normal Yıl İma 2026 Açığı", "Ex-Quake Implied 2026")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--teal)">${signedFmt(ts.implied_bal_norm_gdp, 2)}%</div><div class="lead-tile-foot">${signedFmt(ts.implied_bal_norm_bn, 0)} mr TL · OVP: <strong>${signedFmt(ts.ovp_2026_bal_gdp, 2)}%</strong></div></div>
+      `;
+      document.getElementById("turSeasTableWrap").innerHTML = `
+        <table class="g20-table">
+          <thead>
+            <tr>
+              <th class="sticky-col">${t("Bütçe Kalemi (HMB)", "Budget Line (HMB)")}</th>
+              <th class="num">${t("Oca–Eki 26 (mr TL)", "10M 2026 (TRY B)")}</th>
+              <th class="num">${t("Gerç. (% Bütçe)", "Exec (% Budget)")}</th>
+              <th class="num">${t("Düz 10/12", "Linear 10/12")}</th>
+              <th class="num">${t("5Y Medyan (21–25)", "5Y Median (21–25)")}</th>
+              <th class="num">${t("Mevsim Sapması", "Seasonal Dev")}</th>
+              <th class="num">${t("İma Edilen 2026 (mr TL)", "Implied FY26 (TRY B)")}</th>
+              <th>${t("Mevsimsellik Analizi", "Seasonality Note")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${DATA.seasonality.tur_items.map((it) => {
+              const isGood = it.side === "rev" ? it.dev_vs_med5_pp >= 0 : it.dev_vs_med5_pp <= 0;
+              const rng = `${fmt(Math.min(...it.years_21_25), 1)}–${fmt(Math.max(...it.years_21_25), 1)}%`;
+              return `<tr class="${it.key === "exp_tot" || it.key === "rev" ? "row-tur" : ""}">
+                <td class="sticky-col"><strong>${t(it.name_tr, it.name_en)}</strong><br><span style="font-size:.68rem;color:var(--muted)">21–25: ${rng}</span></td>
+                <td class="num">${fmt(it.actual_10m_bn, 1)}</td>
+                <td class="num"><strong>%${fmt(it.actual_exec_pct, 1)}</strong></td>
+                <td class="num" style="color:var(--muted)">%83,3</td>
+                <td class="num"><strong>%${fmt(it.med5_pct, 1)}</strong>${it.normal_ex_quake_pct ? `<br><span style="font-size:.67rem;color:var(--teal)">${t("norm:", "norm:")} %${fmt(it.normal_ex_quake_pct, 1)}</span>` : ""}</td>
+                <td class="num ${isGood ? "cell-pos" : "cell-neg"}"><strong>${signedFmt(it.dev_vs_med5_pp, 1)} p</strong></td>
+                <td class="num"><strong>${fmt(it.implied_fy_bn, 0)}</strong></td>
+                <td style="white-space:normal;min-width:210px;font-size:.73rem;color:var(--ink-2)">${t(it.note_tr, it.note_en)}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
     // Deviation Chart
     const is26 = state.devYear === "2026";
     const devItems = [...DATA.countries].map((c) => {
@@ -1304,12 +1437,12 @@
     root.innerHTML = `
       <section class="hero-head">
         <div class="hero-kicker">
-          <span>${t("KURUMSAL PORTFÖY YÖNETİCİSİ MASASI · v7 ALFA", "INSTITUTIONAL PORTFOLIO MANAGER WORKSTATION · v7 ALPHA")}</span>
+          <span>${t("KURUMSAL PORTFÖY YÖNETİCİSİ MASASI · v8 TAM PAKET", "INSTITUTIONAL PORTFOLIO MANAGER WORKSTATION · v8 FULL SUITE")}</span>
           <span>·</span>
-          <span>${t("GETİRİ EĞRİSİ · CDS-NOT RADARI · G4 LİKİDİTE · PETROL/DXY ŞOKU · YABANCI POZİSYONLANMA", "YIELD CURVES · CDS-IMPLIED RATING · G4 LIQUIDITY · OIL/DXY SHOCKS · POSITIONING")}</span>
+          <span>${t("GETİRİ EĞRİSİ · CDS-NOT · G4 LİKİDİTE · PETROL/DXY · 10Y İTFA DUVARI · POZİSYONLANMA", "YIELD CURVES · CDS-IMPLIED · G4 LIQUIDITY · OIL/DXY · 10Y MATURITY WALL · POSITIONING")}</span>
         </div>
-        <h1 class="editorial-h1">${t("Global Tahvil Değerleme, CDS Göreli Değer, G4 Likidite, Petrol/Dolar Şokları ve Pozisyonlanma Masası", "Global Yield Curves, CDS Relative Value, G4 Liquidity, Oil/USD Shocks & Positioning Workstation")}</h1>
-        <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 10 kurumsal karar masası: serbest 4'lü getiri eğrisi & vade primi, OLS CDS adil değer + CDS-ima edilen not radarı, canlı FRED G4 merkez bankası bilançosu, Petrol ($60/$85/$110) & DXY (±%10) şok matrisi, yabancı pozisyonlanma (WGBI/GBI-EM) ve 14 ülkeli EM Emsal Gözlemevi.", "Ten institutional desks for Fixed Income, FX & Multi-Asset PMs: interactive 4-country yield curves & term premium, OLS CDS fair value + CDS-implied rating radar, live FRED G4 central bank liquidity, Oil ($60/$85/$110) & DXY (±10%) shock simulator, foreign bond positioning (WGBI/GBI-EM), and 14-nation EM Peer Monitor.")}</p>
+        <h1 class="editorial-h1">${t("Global Tahvil Değerleme, CDS Göreli Değer, G4 Likidite, Petrol/Dolar Şokları ve 10 Yıllık İtfa Duvarı Masası", "Global Yield Curves, CDS Relative Value, G4 Liquidity, Oil/USD Shocks & 10-Year Maturity Wall Workstation")}</h1>
+        <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 11 kurumsal karar masası: serbest 4'lü getiri eğrisi & vade primi, OLS CDS + CDS-ima edilen not radarı, canlı FRED G4 bilançosu, Petrol & DXY şok matrisi, 2027–2036 10 yıllık ülke borç itfa duvarı (canlı 465 CUSIP ABD + HMB/AFT/MEF/MoF/STN), yabancı pozisyonlanma (WGBI/GBI-EM) ve 14 ülkeli EM Emsal Gözlemevi.", "Eleven institutional desks for Fixed Income, FX & Multi-Asset PMs: interactive 4-country yield curves & term premium, OLS CDS + CDS-implied rating radar, live FRED G4 balance sheet, Oil & DXY shock simulator, 2027–2036 10-year sovereign maturity wall (live 465-CUSIP USA + HMB/AFT/MEF/MoF/STN), foreign positioning (WGBI/GBI-EM), and 14-nation EM Peer Monitor.")}</p>
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlPmCsv">↓ ${t("Portföy Masası Matrisi (CSV)", "Portfolio Desk Matrix (CSV)")}</button>
           <button class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (PDF)", "Print (PDF)")}</button>
@@ -1317,7 +1450,7 @@
         </div>
       </section>
 
-      <!-- In-Page Jump Strip (10 Institutional Desks) -->
+      <!-- In-Page Jump Strip (11 Institutional Desks) -->
       <nav class="jump-strip" aria-label="${t("Portföy masası bölümleri", "Portfolio desk sections")}">
         <span class="context-label" style="margin-right:4px">${t("MASALAR:", "DESKS:")}</span>
         <a href="#pmScreener">${t("1. PM Karar", "1. Screener")}</a>
@@ -1328,8 +1461,9 @@
         <a href="#pmExternal">${t("6. İkiz Açık & REER Z", "6. Twin & REER Z")}</a>
         <a href="#pmImpulse">${t("7. Mali Dürtü & İz", "7. Fiscal Impulse")}</a>
         <a href="#pmTotalDebt">${t("8. BIS Borç & Pozisyon", "8. BIS & Positioning")}</a>
-        <a href="#pmEmPeers">${t("9. EM Emsal (14)", "9. EM Peers (14)")}</a>
-        <a href="#pmRegime">${t("10. Rejim & Seçim", "10. Regimes")}</a>
+        <a href="#pmMaturityWall">${t("9. 10Y İtfa Duvarı", "9. 10Y Maturity Wall")}</a>
+        <a href="#pmEmPeers">${t("10. EM Emsal (14)", "10. EM Peers (14)")}</a>
+        <a href="#pmRegime">${t("11. Rejim & Seçim", "11. Regimes")}</a>
       </nav>
 
       <!-- 4 Executive PM KPIs -->
@@ -1644,11 +1778,56 @@
         </div>
       </section>
 
-      <!-- DESK 7: EM PEER MONITOR (14 EMERGING ECONOMIES — TÜRKIYE'S REAL PEERS) -->
+      <!-- DESK 9 (v8 LAYER A): 10-YEAR SOVEREIGN DEBT MATURITY WALL (2027–2036) -->
+      <section class="card" id="pmMaturityWall">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">${t("9 · 10 Yıllık Ülke Borç İtfa Duvarı Takvimi (2027–2036)", "9 · 10-Year Sovereign Debt Maturity Wall Schedule (2027–2036)")} ${infoBadge("maturity_wall_10y", true)}</h2>
+            <p class="card-sub">${t("Anapara itfaları (yurtiçi + döviz), faiz ödemeleri, bütçe açığından doğan net tahvil arzı ve brüt yeni borçlanma ihtiyacı — ABD (canlı 465 CUSIP), Türkiye (HMB), Fransa (AFT), İtalya (MEF), Japonya (MoF), Brezilya (STN) resmî takvimleriyle", "Annual principal redemptions (local + FX), interest bills, net bond supply from deficits, and gross borrowing needs — anchored to official Treasury schedules for USA (live 465 CUSIPs), Türkiye, France, Italy, Japan & Brazil")}</p>
+          </div>
+          <div class="card-tools">
+            <button class="pill-btn" id="btnPngWall">↓ PNG</button>
+            <button class="pill-btn" id="btnCsvWall">↓ CSV</button>
+          </div>
+        </div>
+        <div class="shock-toolbar" style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="context-label">${t("ODAK ÜLKELER (RESMÎ TAKVİM):", "FOCUS TREASURIES (OFFICIAL):")}</span>
+            <div class="segmented" id="wallFocusBar">
+              ${["TUR", "USA", "JPN", "FRA", "ITA", "BRA"].map((code) => `<button type="button" class="seg-btn ${state.wallCountry === code ? "active" : ""}" data-wc="${code}">${flag(code, 14)} ${code}</button>`).join("")}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="context-label">${t("TÜM G20:", "ALL G20:")}</span>
+            <select id="wallCountrySel" class="ui-select" aria-label="${t("Ülke seç", "Select country")}" style="padding:5px 9px;font-size:.77rem">
+              ${DATA.countries.map((c) => `<option value="${c.code}" ${c.code === state.wallCountry ? "selected" : ""}>${c.code} — ${c.name[state.lang]}${c.maturity_wall.source_type === "official_schedule" ? " ★" : ""}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div class="pm-dossier-grid" id="pmWallKpis" style="margin-bottom:14px"></div>
+        <div class="grid-2" style="margin-bottom:0">
+          <div>
+            <div class="chart-legend-bar" style="margin-bottom:8px">
+              <span class="lg-item"><span class="lg-dot" style="background:#1d4ed8"></span> ${t("Yurtiçi Anapara", "Local Principal")}</span>
+              <span class="lg-item"><span class="lg-dot" style="background:#d97706"></span> ${t("Döviz Anapara", "FX Principal")}</span>
+              <span class="lg-item"><span class="lg-dot" style="background:#c8102e"></span> ${t("Faiz Ödemesi", "Interest Bill")}</span>
+              <span class="lg-item"><span class="lg-dot" style="background:#0b5d63"></span> ${t("Brüt Yeni Borçlanma (Kesikli)", "Gross Borrowing (Dashed)")}</span>
+            </div>
+            <div class="svg-host" id="pmWallChartHost"></div>
+            <div class="editorial-note" id="pmWallNote" style="margin-top:10px;font-size:.78rem"></div>
+          </div>
+          <div>
+            <div class="howto-bar" style="margin-bottom:8px"><span class="howto-tag">${t("Tıkla → Grafiği Yükle", "Click Row → Load Wall")}</span><span>${t("20 G20 ekonomisinin 2027 itfa duvarı, 3Y yenileme oranı, net tahvil arzı ve döviz itfa payı (★ Resmî Hazine Takvimi).", "Compare 2027 maturity walls, 3Y rollover shares, net bond supply & FX share across all 20 economies (★ Official Schedule).")}</span></div>
+            <div class="table-wrap compact-table" id="pmWallTableWrap" style="max-height:420px;overflow:auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESK 10: EM PEER MONITOR (14 EMERGING ECONOMIES — TÜRKIYE'S REAL PEERS) -->
       <section class="card" id="pmEmPeers">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("9 · EM Emsal Ülkeler Gözlemevi (Türkiye + 13 Yatırım Yapılabilir Gelişmekte Olan Ülke)", "9 · EM Peer Monitor (Türkiye + 13 Investable Emerging Market Peers)")} ${infoBadge("em_peers")}</h2>
+            <h2 class="card-title">${t("10 · EM Emsal Ülkeler Gözlemevi (Türkiye + 13 Yatırım Yapılabilir Gelişmekte Olan Ülke)", "10 · EM Peer Monitor (Türkiye + 13 Investable Emerging Market Peers)")} ${infoBadge("em_peers")}</h2>
             <p class="card-sub">${t("G20 sınırlarının ötesinde Polonya, Macaristan, Romanya, Kolombiya, Şili, Filipinler ve Mısır ile doğrudan CDS, Ex-Ante reel faiz, REER Z-skoru ve ikiz açık kıyaslaması", "Benchmark Türkiye beyond G20 against Poland, Hungary, Romania, Colombia, Chile, Philippines & Egypt across CDS, Ex-Ante real rates, REER Z-scores & twin balances")}</p>
           </div>
           <div class="card-tools">
@@ -1667,11 +1846,11 @@
         <div class="table-wrap compact-table" id="pmEmPeersWrap"></div>
       </section>
 
-      <!-- DESK 8A: MACRO REGIME & ASSET ALLOCATION COMPASS -->
+      <!-- DESK 11: MACRO REGIME & ASSET ALLOCATION COMPASS -->
       <section class="card" id="pmRegime">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("10 · Makro Rejim & Varlık Sınıfı Pusulası (4 Rejim)", "10 · Macro Regime & Asset Class Allocation Compass (4 Regimes)")} ${infoBadge("macro_regime", true)}</h2>
+            <h2 class="card-title">${t("11 · Makro Rejim & Varlık Sınıfı Pusulası (4 Rejim)", "11 · Macro Regime & Asset Class Allocation Compass (4 Regimes)")} ${infoBadge("macro_regime", true)}</h2>
             <p class="card-sub">${t("Yatay eksen: OECD CLI Büyüme Seviyesi (100 = Trend) · Dikey eksen: TÜFE − Merkez Bankası Hedefi (puan farkı; uç değerler üst sınırda ↑ ile işaretlenir)", "X-axis: OECD CLI Growth Level (100 = Trend) · Y-axis: CPI minus Central Bank Target (pp; extreme outliers pinned at top edge with ↑)")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png">↓ PNG</button></div>
@@ -2117,6 +2296,65 @@
       ]
     });
 
+    // DESK 9 (v8 LAYER A): 10-YEAR SOVEREIGN DEBT MATURITY WALL INTERACTIVE CONTROLLER
+    let latestWallSvg = null;
+    const renderMaturityWallDesk = () => {
+      const selC = getCountry(state.wallCountry) || getCountry("TUR");
+      const mw = selC.maturity_wall;
+      const isOff = mw.source_type === "official_schedule";
+      const fUsd = (v) => Math.abs(v) >= 1000 ? `${v < 0 ? "−" : ""}$${fmt(Math.abs(v) / 1000, 2)} tr` : `${v < 0 ? "−" : ""}$${fmt(Math.abs(v), 1)} mr`;
+      document.getElementById("pmWallKpis").innerHTML = `
+        <div class="pm-mini"><div class="pm-mini-k">${t("2027 Anapara İtfası", "2027 Principal Wall")}</div><div class="pm-mini-v" style="color:var(--blue)">${fUsd(mw.wall_2027_b)}</div><div class="pm-mini-s">%${fmt(mw.wall_2027_gdp_pct, 1)} GSYH · ${t("Faiz:", "Int:")} ${fUsd(mw.schedule[0].interest_b)}</div></div>
+        <div class="pm-mini"><div class="pm-mini-k">${t("3Y (27–29) İtfa Duvarı", "3Y (27–29) Wall")}</div><div class="pm-mini-v" style="color:${mw.wall_3y_debt_pct >= 35 ? "var(--red)" : "var(--ink)"}">${fUsd(mw.wall_3y_b)}</div><div class="pm-mini-s">${t("Mevcut borcun", "Of debt stock:")} <strong>%${fmt(mw.wall_3y_debt_pct, 1)}</strong></div></div>
+        <div class="pm-mini"><div class="pm-mini-k">${t("2027 Brüt Borçlanma", "2027 Gross Borr.")}</div><div class="pm-mini-v">${fUsd(mw.gross_borr_2027_b)}</div><div class="pm-mini-s">%${fmt(mw.gross_borr_2027_gdp_pct, 1)} GSYH (${t("İtfa + Açık", "Roll + Def.")})</div></div>
+        <div class="pm-mini"><div class="pm-mini-k">${t("2027 Net Tahvil Arzı", "2027 Net Supply")}</div><div class="pm-mini-v" style="color:${mw.net_supply_2027_gdp_pct >= 5 ? "var(--red)" : mw.net_supply_2027_gdp_pct <= 0 ? "var(--green)" : "var(--ink)"}">${signedFmt(mw.net_supply_2027_b, 0)} mr $</div><div class="pm-mini-s">${signedFmt(mw.net_supply_2027_gdp_pct, 1)}% GSYH (${mw.net_supply_2027_b > 0 ? t("Net arz", "Net issuance") : t("Net itfa/fazla", "Net paydown")})</div></div>
+        <div class="pm-mini"><div class="pm-mini-k">${t("Döviz İtfa (2027)", "FX Redemp. (2027)")}</div><div class="pm-mini-v" style="color:${mw.fx_share_pct >= 30 ? "var(--amber)" : "var(--teal)"}">${fUsd(mw.fx_redemption_2027_b)}</div><div class="pm-mini-s">${t("Stokta döviz payı:", "FX debt share:")} <strong>%${fmt(mw.fx_share_pct, 1)}</strong></div></div>
+        <div class="pm-mini"><div class="pm-mini-k">${t("Yurtiçi / Yurtdışı Fin.", "Dom. / Ext. Funding")}</div><div class="pm-mini-v">%${fmt(mw.dom_fin_share_pct, 0)} <span style="font-size:.82rem;color:var(--muted)">/ %${fmt(mw.ext_fin_share_pct, 0)}</span></div><div class="pm-mini-s"><span class="status-pill ${isOff ? "st-exp" : "st-rec"}" style="padding:1px 6px;font-size:.63rem">${isOff ? t("★ Resmî Takvim", "★ Official Sched.") : t("OECD/IMF Profili", "OECD/IMF Profile")}</span></div></div>
+      `;
+      latestWallSvg = C.renderMaturityWall10Y(document.getElementById("pmWallChartHost"), selC, state.lang);
+      document.getElementById("pmWallNote").innerHTML = `<strong>${flag(selC.code, 15)} ${selC.name[state.lang]} (${t(mw.source_tr, mw.source_en)}):</strong> ${t(mw.note_tr, mw.note_en)}`;
+      document.querySelectorAll("#wallFocusBar button").forEach((b) => b.classList.toggle("active", b.dataset.wc === selC.code));
+      const wSel = document.getElementById("wallCountrySel");
+      if (wSel) wSel.value = selC.code;
+
+      renderSortableTable(document.getElementById("pmWallTableWrap"), {
+        tableId: "pm_wall",
+        rows: DATA.countries,
+        rowClass: (c) => (c.code === selC.code ? "row-tur" : ""),
+        onRowClick: (code) => { state.wallCountry = code; renderMaturityWallDesk(); },
+        cols: [
+          { key: "name", label: t("Ülke", "Country"), num: false, sortVal: (c) => c.name[state.lang], render: (c) => `<strong>${flag(c.code, 15)} ${c.code}</strong>${c.maturity_wall.source_type === "official_schedule" ? ' <span style="color:var(--teal);font-size:.7rem" title="Resmî Hazine Takvimi">★</span>' : ""}` },
+          { key: "wall_27_b", label: "2027 $mr", num: true, sortVal: (c) => c.maturity_wall.wall_2027_b, render: (c) => fmt(c.maturity_wall.wall_2027_b, 0) },
+          { key: "wall_27_gdp", label: "27 %GSYH", num: true, sortVal: (c) => c.maturity_wall.wall_2027_gdp_pct, cellClass: (c) => (c.maturity_wall.wall_2027_gdp_pct >= 18 ? "cell-neg" : ""), render: (c) => `<strong>%${fmt(c.maturity_wall.wall_2027_gdp_pct, 1)}</strong>` },
+          { key: "wall_3y", label: t("3Y %Borç", "3Y %Debt"), num: true, sortVal: (c) => c.maturity_wall.wall_3y_debt_pct, cellClass: (c) => (c.maturity_wall.wall_3y_debt_pct >= 38 ? "cell-neg" : ""), render: (c) => `%${fmt(c.maturity_wall.wall_3y_debt_pct, 1)}` },
+          { key: "net_sup", label: t("Net Arz", "Net Sup"), num: true, sortVal: (c) => c.maturity_wall.net_supply_2027_gdp_pct, cellClass: (c) => (c.maturity_wall.net_supply_2027_gdp_pct >= 5 ? "cell-neg" : c.maturity_wall.net_supply_2027_gdp_pct <= 0 ? "cell-pos" : ""), render: (c) => `${signedFmt(c.maturity_wall.net_supply_2027_gdp_pct, 1)}%` },
+          { key: "fx_sh", label: t("Döviz %", "FX %"), num: true, sortVal: (c) => c.maturity_wall.fx_share_pct, cellClass: (c) => (c.maturity_wall.fx_share_pct >= 30 ? "cell-warn" : ""), render: (c) => `%${fmt(c.maturity_wall.fx_share_pct, 1)}` }
+        ]
+      });
+    };
+    renderMaturityWallDesk();
+    document.querySelectorAll("#wallFocusBar button").forEach((b) => b.addEventListener("click", () => {
+      state.wallCountry = b.dataset.wc;
+      renderMaturityWallDesk();
+    }));
+    document.getElementById("wallCountrySel").addEventListener("change", (e) => {
+      state.wallCountry = e.target.value;
+      renderMaturityWallDesk();
+    });
+    document.getElementById("btnPngWall").addEventListener("click", () => {
+      const selC = getCountry(state.wallCountry);
+      C.exportSvgToPng(latestWallSvg, `g20-10y-itfa-duvari-${selC.code.toLowerCase()}`, { title: `${selC.name[state.lang]}: ${t("10 Yıllık Borç İtfa Duvarı (2027–2036)", "10-Year Sovereign Maturity Wall (2027–2036)")}`, sub: t(selC.maturity_wall.source_tr, selC.maturity_wall.source_en) });
+    });
+    document.getElementById("btnCsvWall").addEventListener("click", () => {
+      const selC = getCountry(state.wallCountry);
+      C.downloadCsv(
+        [t("Yıl", "Year"), t("Yurtiçi Anapara ($mr)", "Local Principal ($B)"), t("Döviz Anapara ($mr)", "FX Principal ($B)"), t("Toplam Anapara ($mr)", "Total Principal ($B)"), t("Faiz ($mr)", "Interest ($B)"), t("Net Tahvil Arzı ($mr)", "Net Supply ($B)"), t("Brüt Borçlanma ($mr)", "Gross Borrowing ($B)")],
+        selC.maturity_wall.schedule.map((r) => [r.year, r.principal_dom_b, r.principal_fx_b, r.principal_b, r.interest_b, r.net_supply_b, r.gross_borrowing_b]),
+        `g20-itfa-duvari-${selC.code.toLowerCase()}-2027-2036`
+      );
+      showToast(t("10 yıllık itfa takvimi CSV indirildi", "10Y maturity schedule CSV downloaded"));
+    });
+
     // 7. EM Peer Monitor (14 Emerging Economies — Türkiye + 6 G20 EMs + 7 Non-G20 EM Peers)
     const cdsDiffByCode = Object.fromEntries(cdsM.rows.map((r) => [r.code, r.diff_bp]));
     const g20EmGroups = {
@@ -2358,7 +2596,7 @@
         </div>
         <div class="provenance-foot">
           <span>${t("Veri Dönemleri:", "Data As-Of:")} IMF Eki 26 · BIS REER Eki 26 (${L.reer_sid || "BIS"}${L.reer_tcmb_nov26 ? ` · TCMB Kas 26 REK ${fmt(L.reer_tcmb_nov26, 2)}` : ""}) · BIS Kredi 2024-Q4 · ${L.reserves_date_tr ? t(L.reserves_date_tr, L.reserves_date_en) : t("Piyasa 11–14 Ara 26", "Market Dec 11–14, 26")}</span>
-          <a href="#yontem" style="font-weight:600">${t("Hücre Bazlı Kaynak & 487/487 Denetim Raporu →", "Cell-Level Provenance & 487/487 Audit →")}</a>
+          <a href="#yontem" style="font-weight:600">${t("Hücre Bazlı Kaynak & 963/963 Denetim Raporu →", "Cell-Level Provenance & 963/963 Audit →")}</a>
         </div>
       </section>
 
@@ -2387,7 +2625,7 @@
             <div class="actual-stat-val" style="color:${overPace ? "var(--red)" : "var(--teal)"}">%${fmt(ytd.exec_pct, 1)}</div>
             <div class="exec-meter-wrap">
               <div class="exec-meter"><div class="exec-fill" style="width:${execClamped}%;background:${overPace ? "#c8102e" : "#0b5d63"}"></div><div class="exec-pace-mark" style="left:${paceClamped}%"></div></div>
-              <div class="actual-stat-sub" style="margin-top:4px">${t("Takvim referansı:", "Calendar pace:")} %${fmt(ytd.pace_ref_pct, 1)}</div>
+              <div class="actual-stat-sub" style="margin-top:4px">${t("Takvim:", "Linear:")} %${fmt(ytd.pace_ref_pct, 1)} · <strong>5Y Med: %${fmt(ytd.med5_pct, 1)}</strong> (${signedFmt(ytd.dev_vs_med5_pp, 1)}p)</div>
             </div>
           </div>
         </div>
@@ -2440,6 +2678,25 @@
         <section class="card" id="ccCaCard"><div class="card-head"><div><h2 class="card-title">${t("Cari İşlemler Dengesi (2019–2027B)", "Current Account Balance (2019–2027B)")}</h2><p class="card-sub" id="ccCaSub"></p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div><div class="svg-host" id="ccCaHost"></div><div class="chart-table-box" style="display:none"></div></section>
       </div>
 
+      <!-- Country-Specific 10-Year Debt Maturity Wall (v8) -->
+      <section class="card" id="secMaturityWall">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">${t(`${c.name.tr}: 10 Yıllık Borç İtfa Duvarı Takvimi (2027–2036)`, `${c.name.en}: 10-Year Sovereign Maturity Wall (2027–2036)`)} ${infoBadge("maturity_wall_10y")}</h2>
+            <p class="card-sub">${t(c.maturity_wall.source_tr, c.maturity_wall.source_en)} · ${t("2027 Anapara:", "2027 Principal:")} <strong>$${fmt(c.maturity_wall.wall_2027_b, 1)} mr</strong> (%${fmt(c.maturity_wall.wall_2027_gdp_pct, 1)} GSYH) · ${t("3Y Yenileme:", "3Y Rollover:")} <strong>%${fmt(c.maturity_wall.wall_3y_debt_pct, 1)}</strong> · ${t("2027 Net Arz:", "2027 Net Supply:")} <strong>${signedFmt(c.maturity_wall.net_supply_2027_b, 0)} mr $</strong></p>
+          </div>
+          <div class="card-tools"><button class="pill-btn" id="btnCcWallPng">↓ PNG</button></div>
+        </div>
+        <div class="chart-legend-bar">
+          <span class="lg-item"><span class="lg-dot" style="background:#1d4ed8"></span> ${t("Yurtiçi Anapara", "Local Principal")}</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#d97706"></span> ${t("Döviz Anapara", "FX Principal")}</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#c8102e"></span> ${t("Faiz Ödemesi", "Interest Bill")}</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#0b5d63"></span> ${t("Brüt Yeni Borçlanma (Kesikli)", "Gross Borrowing (Dashed)")}</span>
+        </div>
+        <div class="svg-host" id="ccWallHost"></div>
+        <div class="chart-footnote"><span>${t(c.maturity_wall.note_tr, c.maturity_wall.note_en)}</span></div>
+      </section>
+
       <section class="card" id="secAnnual">
         <div class="card-head">
           <div><h2 class="card-title">${t(`${c.name.tr}: 2019–2027 Yıllık Kesin Gerçekleşme & Tahmin Tablosu`, `${c.name.en}: 2019–2027 Annual Actuals & Forecast Table`)}</h2><p class="card-sub">${t("Tüm sütunlar tıklanarak sıralanabilir · IMF WEO & Fiscal Monitor (Eki 2026)", "Click any column header to sort · IMF WEO & Fiscal Monitor (Oct 2026)")}</p></div>
@@ -2489,6 +2746,11 @@
     document.getElementById("ccCaSub").textContent = `${t("Birim:", "Unit:")} ${caS.unit}`;
     const caSvg = C.renderBarChart(document.getElementById("ccCaHost"), { labels: yrs, values: caS.values, unit: caS.unit, diverging: true, posColor: "#0b5d63", negColor: "#d97706", forecastFromIdx: fcIdx, dec: caS.dec, lang: state.lang });
     attachChartTools(document.getElementById("ccCaCard"), () => caSvg, () => ({ headers: [t("Yıl", "Year"), `${t("Cari Denge", "Current Account")} (${caS.unit})`], rows: yrs.map((y, i) => [y, caS.values[i]]) }), `${c.code.toLowerCase()}-cari-denge`, { title: `${c.name[state.lang]}: ${t("Cari Denge", "Current Account")}`, sub: caS.unit });
+
+    // Country 10Y Maturity Wall Chart
+    const ccWallSvg = C.renderMaturityWall10Y(document.getElementById("ccWallHost"), c, state.lang);
+    const btnCcWall = document.getElementById("btnCcWallPng");
+    if (btnCcWall) btnCcWall.addEventListener("click", () => C.exportSvgToPng(ccWallSvg, `${c.code.toLowerCase()}-10y-itfa-duvari`, { title: `${c.name[state.lang]}: ${t("10 Yıllık Borç İtfa Duvarı (2027–2036)", "10-Year Maturity Wall (2027–2036)")}` }));
 
     const annualRows = [
       [t("Nominal GSYH ($ mr)", "Nominal GDP ($B)"), c.series.gdp_usd_b, 0],
@@ -2724,7 +2986,9 @@
       bis_total_credit: { tr: "Toplam Ekonomi Borcu (Kamu + Hanehalkı + Şirket)", en: "Total Economy Leverage (Public + HH + Corp)" },
       yields_cds: { tr: "Tahvil Getiri Eğrileri (2Y/5Y/10Y/30Y) & 5Y CDS", en: "Sovereign Yield Curves (2Y–30Y) & 5Y CDS" },
       tur_hmb_tcmb: { tr: "Türkiye HMB Borç Yapısı & TCMB Haftalık Rezerv", en: "Türkiye HMB Debt Profile & CBRT Weekly Reserves" },
-      g4_liquidity: { tr: "G4 Merkez Bankası Bilançosu (Fed+ECB+BoJ+PBoC) & Brent", en: "G4 Central Bank Balance Sheets & Brent Crude" }
+      g4_liquidity: { tr: "G4 Merkez Bankası Bilançosu (Fed+ECB+BoJ+PBoC) & Brent", en: "G4 Central Bank Balance Sheets & Brent Crude" },
+      maturity_wall: { tr: "10 Yıllık Ülke Borç İtfa Duvarı (2027–2036)", en: "10-Year Sovereign Debt Maturity Wall (2027–2036)" },
+      budget_seasonality: { tr: "5 Yıllık Bütçe Mevsimsellik Sapması (2021–2025)", en: "5-Year Budget Seasonality Deviation (2021–2025)" }
     };
     const provRows = Object.entries(DATA.meta.provenance || {}).map(([k, p]) => ({
       id: k,
@@ -2741,8 +3005,8 @@
 
       <div class="audit-banner">
         <div>
-          <strong>🟢 ${t("Otomatik Veri Bütünlüğü Denetimi Geçti: 487 / 487 Kontrol · 0 Hata · 0 Uyarı", "Automated Data Integrity Audit Passed: 487 / 487 Checks · 0 Errors · 0 Warnings")}</strong>
-          <div style="font-size:.77rem;color:var(--ink-2);margin-top:2px">${t("Kapsam: 180/180 ülke-yıl bütçe/faiz/faiz-dışı özdeşliği · 2024-Q4 eş dönem BIS toplam borç · 2019–2025 BIS yıl sonu faizleri · 26 ülke FRED BIS REER Z-skoru · 25 ülke OLS CDS (R²=0,885) · HMB/TCMB/Fed birincil kontrolü.", "Covers: 180/180 country-year fiscal/primary identities · Same-period 2024-Q4 BIS total debt · 2019–2025 BIS year-end rates · 26-economy FRED BIS REER Z-scores · 25-sovereign OLS CDS (R²=0.885) · HMB/CBRT/Fed primary checks.")}</div>
+          <strong>🟢 ${t("Otomatik Veri Bütünlüğü Denetimi Geçti: 963 / 963 Kontrol · 0 Hata · 0 Uyarı", "Automated Data Integrity Audit Passed: 963 / 963 Checks · 0 Errors · 0 Warnings")}</strong>
+          <div style="font-size:.77rem;color:var(--ink-2);margin-top:2px">${t("Kapsam: 180/180 ülke-yıl bütçe/faiz/faiz-dışı özdeşliği · 200 ülke-yıl 10Y itfa duvarı (canlı 465 CUSIP ABD + 5 resmî hazine) · 5Y bütçe mevsimsellik sapması · 2024-Q4 eş dönem BIS toplam borç · 26 ülke FRED BIS REER Z-skoru · 25 ülke OLS CDS (R²=0,885).", "Covers: 180/180 country-year fiscal identities · 200 country-year 10Y maturity wall (live 465-CUSIP USA + 5 Treasuries) · 5Y budget seasonality · Same-period 2024-Q4 BIS total debt · 26-economy FRED BIS REER Z-scores · 25-sovereign OLS CDS (R²=0.885).")}</div>
         </div>
         <span class="status-pill st-exp">${DATA.meta.version} · ${t(DATA.meta.updated_label_tr, DATA.meta.updated_label_en)}</span>
       </div>
@@ -2793,7 +3057,7 @@
         </section>
         <section class="card">
           <h2 class="card-title" style="margin-bottom:12px">${t("Otomatik Doğrulama Betiği & Açık Veri", "Automated Validation Suite & Open Data")}</h2>
-          <p style="font-size:.87rem;color:var(--ink-2);margin-top:0">${t("Her güncelleme sonrası aşağıdaki doğrulama betiği 487 kuralı (aritmetik özdeşlik, eş dönem, OLS model tutarlılığı, ABD/Türkiye birincil referansları) otomatik denetler.", "Every data refresh is gated by a 487-check validation suite covering arithmetic identities, same-period alignment, OLS model integrity, and primary-source benchmarks.")}</p>
+          <p style="font-size:.87rem;color:var(--ink-2);margin-top:0">${t("Her güncelleme sonrası aşağıdaki doğrulama betiği 963 kuralı (aritmetik özdeşlik, 10Y itfa duvarı, 5Y mevsimsellik, eş dönem BIS borç, OLS model tutarlılığı, ABD/Türkiye birincil referansları) otomatik denetler.", "Every data refresh is gated by a 963-check validation suite covering arithmetic identities, 10Y maturity walls, 5Y budget seasonality, same-period BIS debt, OLS model integrity, and primary-source benchmarks.")}</p>
           <pre style="background:var(--surface-2);padding:11px 13px;border-radius:8px;overflow:auto;font-size:.79rem;font-family:var(--mono);border:1px solid var(--border)">node scripts/validate_g20.mjs</pre>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
             <button class="pill-btn teal" id="btnMethodLive">↻ ${t("Canlı IMF Fiscal Monitor Senkronize Et", "Sync Live IMF Fiscal Monitor")}</button>
@@ -2803,7 +3067,7 @@
         </section>
       </div>
       <section class="card">
-        <h2 class="card-title" style="margin-bottom:14px">${t("Kamu Maliyesi, Tahvil & Portföy Sözlüğü (50 Terim · Sade Türkçe)", "Public Finance, Fixed Income & PM Glossary (50 Terms)")}</h2>
+        <h2 class="card-title" style="margin-bottom:14px">${t(`Kamu Maliyesi, Tahvil & Portföy Sözlüğü (${Object.keys(DATA.glossary).length} Terim · Sade Türkçe)`, `Public Finance, Fixed Income & PM Glossary (${Object.keys(DATA.glossary).length} Terms)`)}</h2>
         <div class="grid-2">${Object.entries(DATA.glossary).map(([k, g]) => `<div style="padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg)"><div style="font-weight:700;margin-bottom:4px;color:var(--ink)">${state.lang === "tr" ? g.title_tr : g.title_en}</div><div style="font-size:.83rem;color:var(--ink-2)">${state.lang === "tr" ? g.body_tr : g.body_en}</div></div>`).join("")}</div>
       </section>
     `;
