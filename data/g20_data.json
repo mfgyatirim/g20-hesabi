@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026.12.14-v3-primary",
+    "version": "2026.12.14-v4",
     "updated_at": "2026-12-14",
     "updated_label_tr": "14 Aralık 2026",
     "updated_label_en": "December 14, 2026",
@@ -50,7 +50,129 @@
         "url": "https://www.spglobal.com/ratings/"
       }
     ],
-    "imf_fm_synced": true
+    "imf_fm_synced": true,
+    "calendar": [
+      {
+        "date": "2026-12-15",
+        "code": "TUR",
+        "inst": "HMB Muhasebat",
+        "type": "fiscal",
+        "tr": "Kasım 2026 Merkezi Yönetim Bütçe Gerçekleşmesi",
+        "en": "Nov 2026 Central Government Budget Actuals",
+        "note_tr": "İlk 11 ay harcama, vergi ve faiz gerçekleşmeleri (Kamu Hesabı kalibrasyonu)",
+        "note_en": "11M outlays, tax revenue & interest actuals"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "EUN",
+        "inst": "ECB",
+        "type": "monetary",
+        "tr": "Avrupa Merkez Bankası Faiz Kararı",
+        "en": "ECB Monetary Policy Decision",
+        "note_tr": "Mevcut mevduat faizi %2,50; piyasa beklentisi +25 bp artış",
+        "note_en": "Current deposit rate 2.50%; consensus expects +25 bps hike"
+      },
+      {
+        "date": "2026-12-17",
+        "code": "GBR",
+        "inst": "BoE",
+        "type": "monetary",
+        "tr": "İngiltere Merkez Bankası (BoE) Faiz Kararı",
+        "en": "Bank of England Bank Rate Decision",
+        "note_tr": "Mevcut %4,00; enerji enflasyonu baskısıyla +25 bp fiyatlanıyor",
+        "note_en": "Current 4.00%; +25 bps hike widely priced on energy inflation"
+      },
+      {
+        "date": "2026-12-18",
+        "code": "JPN",
+        "inst": "BoJ",
+        "type": "monetary",
+        "tr": "Japonya Merkez Bankası (BoJ) Faiz Kararı",
+        "en": "Bank of Japan Policy Rate Decision",
+        "note_tr": "Mevcut %1,25; normalleşme döngüsünde %1,50 beklentisi öne çıkıyor",
+        "note_en": "Current 1.25%; strong consensus for hike to 1.50%"
+      },
+      {
+        "date": "2026-12-18",
+        "code": "RUS",
+        "inst": "CBR",
+        "type": "monetary",
+        "tr": "Rusya Merkez Bankası Faiz Kararı",
+        "en": "Bank of Russia Key Rate Decision",
+        "note_tr": "Mevcut politika faizi %14,00; enflasyon görünümü değerlendirilecek",
+        "note_en": "Current key rate 14.00%; tight inflation stance under review"
+      },
+      {
+        "date": "2026-12-22",
+        "code": "GBR",
+        "inst": "UK ONS",
+        "type": "fiscal",
+        "tr": "Kasım 2026 Kamu Sektörü Net Borçlanması (PSNB)",
+        "en": "Nov 2026 Public Sector Net Borrowing (PSNB)",
+        "note_tr": "Nis–Kas 8 aylık gerçekleşme ve £3 trilyon borç stoku takibi",
+        "note_en": "Apr–Nov 8M actuals & £3T net debt tracking"
+      },
+      {
+        "date": "2026-12-31",
+        "code": "IND",
+        "inst": "India CGA",
+        "type": "fiscal",
+        "tr": "Nis–Kas 2026 (8 Ay) Merkezi Bütçe Gerçekleşmesi",
+        "en": "Apr–Nov 2026 (8M) Union Fiscal Deficit Actuals",
+        "note_tr": "FY26-27 %4,3 hedefi karşısında kümülatif gerçekleşme hızı",
+        "note_en": "Cumulative deficit pace vs FY26-27 4.3% target"
+      },
+      {
+        "date": "2027-01-13",
+        "code": "USA",
+        "inst": "U.S. Treasury",
+        "type": "fiscal",
+        "tr": "Aralık 2026 (FY27 Q1) Aylık Hazine Bütçe Raporu",
+        "en": "Dec 2026 (FY27 Q1) Monthly Treasury Statement",
+        "note_tr": "FY2027 ilk çeyrek açığı ve net faiz ödemeleri seyri",
+        "note_en": "FY2027 Q1 federal deficit & net interest trajectory"
+      },
+      {
+        "date": "2027-01-15",
+        "code": "TUR",
+        "inst": "HMB Muhasebat",
+        "type": "fiscal",
+        "tr": "2026 Tam Yıl Bütçe Gerçekleşmesi (12 Ay)",
+        "en": "Full-Year 2026 Central Budget Outturn (12M)",
+        "note_tr": "2026 yılı kesinleşmemiş toplam harcama, vergi ve açık sonucu",
+        "note_en": "Preliminary full-year 2026 expenditure, revenue & deficit"
+      },
+      {
+        "date": "2027-01-21",
+        "code": "EUN",
+        "inst": "Eurostat",
+        "type": "fiscal",
+        "tr": "2026 Q3 AB-27 & Euro Bölgesi Kamu Borcu / Açığı",
+        "en": "2026 Q3 EU-27 & Euro Area Govt Debt & Deficit",
+        "note_tr": "Fransa, İtalya ve Almanya çeyreklik EDP takibi",
+        "note_en": "Quarterly EDP monitoring for France, Italy & Germany"
+      },
+      {
+        "date": "2027-01-27",
+        "code": "USA",
+        "inst": "Federal Reserve",
+        "type": "monetary",
+        "tr": "FOMC Ocak 2027 Faiz Kararı",
+        "en": "Fed FOMC Jan 2027 Policy Decision",
+        "note_tr": "Aralık'taki +25 bp (%4,00–4,25) artış sonrası ilk toplantı",
+        "note_en": "First meeting after Dec +25 bps hike to 4.00–4.25%"
+      },
+      {
+        "date": "2027-02-01",
+        "code": "IND",
+        "inst": "India MoF",
+        "type": "fiscal",
+        "tr": "FY2027–28 Hindistan Birlik Bütçesi (Union Budget)",
+        "en": "India FY2027–28 Union Budget Presentation",
+        "note_tr": "Yeni mali yıl bütçe açığı hedefi ve kamu yatırımı paketi",
+        "note_en": "New fiscal year deficit target & public capex package"
+      }
+    ]
   },
   "glossary": {
     "cli": {
@@ -147,6 +269,26 @@
       "title_tr": "Mali Uyum Boşluğu (pb − pb*, puan · Hesap)",
       "title_en": "Fiscal Adjustment Gap (pb − pb*, pp · Derived)",
       "body_tr": "Formül: Gerçekleşen Faiz Dışı Denge (pb) − Borcu Sabitleyen Faiz Dışı Denge (pb*). Negatif değer, borç/GSYH oranının tırmanmasını durdurmak için GSYH'nin o yüzdesi kadar kalıcı vergi artışı veya harcama kesintisi gerektiğini; pozitif değer ise borcun mevcut patikada kendiliğinden gerilediğini gösterir."
+    },
+    "spending_quality": {
+      "title_tr": "Harcama Kalitesi: Üretken vs Kilitli Bütçe Payı",
+      "title_en": "Spending Quality: Productive vs Rigid Budget Share",
+      "body_tr": "Kilitli harcama payı = Sosyal Koruma & Emeklilik + Borç Faizi (% toplam harcama); yaşlanan nüfus ve yüksek borç nedeniyle bütçede hareket alanını daraltır. Üretken harcama payı = Altyapı/Ekonomik İşler + Eğitim + Sağlık; uzun vadeli büyüme potansiyelini destekler."
+    },
+    "defense_nato": {
+      "title_tr": "Savunma Harcaması (% GSYH — NATO 2026 & SIPRI)",
+      "title_en": "Defense Expenditure (% GDP — NATO 2026 & SIPRI)",
+      "body_tr": "NATO üyesi G20 ülkeleri için 2026 NATO savunma harcaması verileri (ABD %3,17, Türkiye %2,85, Almanya %2,69, İngiltere %2,56, Fransa %2,22, İtalya %2,10, Kanada %1,95), NATO dışı üyeler için SIPRI 2025/26 askeri harcama serileri (Rusya %7,1, S. Arabistan %6,3, G. Kore %2,6, Hindistan %2,3, Çin %1,7) esas alınmıştır."
+    },
+    "rate_shock": {
+      "title_tr": "+100 bp Faiz Şoku Hassasiyeti (3. Yıl Etkisi, % GSYH · Hesap)",
+      "title_en": "+100 bps Yield Shock Sensitivity (Year-3 Impact, % GDP · Calc)",
+      "body_tr": "Formül: Brüt Borç (% GSYH) × min(1, 3 / Ortalama Borç Vadesi) × %1. Tahvil faizleri kalıcı olarak 1 puan (100 bp) yükseldiğinde, 3 yıl içinde vadesi gelip yenilenen borç stoğu üzerinden yıllık faiz faturasının GSYH'ye oranla kaç puan artacağını gösterir. Kısa vadeli yüksek borçlu ülkeler (Brezilya, ABD, İtalya) faiz şokunu çok daha hızlı hisseder."
+    },
+    "fx_shock": {
+      "title_tr": "%20 Kur Şoku Borç Etkisi (GSYH Puanı · Hesap)",
+      "title_en": "20% FX Depreciation Debt Impact (pp of GDP · Calc)",
+      "body_tr": "Formül: Brüt Borç (% GSYH) × (Döviz Cinsi Borç Payı / 100) × %20. Yerel para birimi reel olarak %20 değer kaybettiğinde yalnızca döviz cinsi kamu borcunun yeniden değerlenmesiyle Borç/GSYH oranının anlık kaç puan sıçrayacağını ölçer. Kendi parasıyla borçlanan ABD, Japonya, Euro Bölgesi ve İngiltere'de bu etki 0,0 puandır."
     }
   },
   "waffleCategories": [
@@ -244,8 +386,13 @@
         "pb_star": -2.85,
         "fiscal_gap_pp": -2.05,
         "social_gdp": 11.1,
-        "defense_gdp": 3.8,
-        "infra_gdp": 3.1
+        "defense_gdp": 3.17,
+        "infra_gdp": 3.1,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 1034.8,
+        "edu_health_gdp": 13.4,
+        "rigid_share_pct": 39,
+        "productive_share_pct": 43
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Eki – 30 Eyl (FY26)",
@@ -449,6 +596,13 @@
       "notes": {
         "tr": "Yapay zekâ ve veri merkezi yatırımları büyümeyi ve ISM imalatını 50 üzerinde tutarken, %8,5'lik genel devlet açığı ve %5'i aşan 10Y tahvil faizleri faiz yükünü hızla yukarı çekiyor.",
         "en": "AI and data-center capex keep growth and ISM manufacturing in expansion, while an 8.5% fiscal deficit and 5%+ 10Y yields push net interest costs steadily higher."
+      },
+      "stress": {
+        "rollover_3y_pct": 50,
+        "rate_shock_100bp_3y": 0.63,
+        "fx_shock_20pct": 0,
+        "score": 59,
+        "tier": "elevated"
       }
     },
     {
@@ -501,8 +655,13 @@
         "pb_star": -4.27,
         "fiscal_gap_pp": -2.63,
         "social_gdp": 6.8,
-        "defense_gdp": 2.3,
-        "infra_gdp": 8.1
+        "defense_gdp": 1.7,
+        "infra_gdp": 8.1,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 366.3,
+        "edu_health_gdp": 8.1,
+        "rigid_share_pct": 25,
+        "productive_share_pct": 50
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -706,6 +865,13 @@
       "notes": {
         "tr": "IMF genel devlet borç tanımı yerel yönetim finansman araçlarını (LGFV) kapsadığından borç/GSYH %104'e ulaşıyor. Güçlü teknoloji/yeşil enerji ihracatı dış fazla verirken iç tüketim güveni temkinli.",
         "en": "IMF broad fiscal perimeter includes local government financing vehicles (LGFVs), lifting gross debt above 104% of GDP. Export strength offsets cautious domestic consumer confidence."
+      },
+      "stress": {
+        "rollover_3y_pct": 44,
+        "rate_shock_100bp_3y": 0.46,
+        "fx_shock_20pct": 0.25,
+        "score": 46,
+        "tier": "elevated"
       }
     },
     {
@@ -758,8 +924,13 @@
         "pb_star": -1.43,
         "fiscal_gap_pp": -0.37,
         "social_gdp": 19.7,
-        "defense_gdp": 2,
-        "infra_gdp": 5.5
+        "defense_gdp": 2.15,
+        "infra_gdp": 5.5,
+        "defense_src": "EDA / NATO Europe 2026",
+        "defense_usd_b": 490.3,
+        "edu_health_gdp": 12.6,
+        "rigid_share_pct": 43,
+        "productive_share_pct": 36
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Eurostat EDP)",
@@ -963,6 +1134,13 @@
       "notes": {
         "tr": "Nominal GSYH ve ticaret AB-27 toplamını; politika faizi, bütçe/borç ve öncü göstergeler ise IMF/OECD standartlarına uygun olarak Euro Bölgesi çekirdek bileşiğini referans alır. Savunma harcamaları mali kuralları zorluyor.",
         "en": "Nominal GDP reflects the EU-27 bloc, while policy rate, debt, and CLI follow the Euro Area benchmark per IMF/OECD convention. Rising defense spending stretches EU fiscal rules."
+      },
+      "stress": {
+        "rollover_3y_pct": 37,
+        "rate_shock_100bp_3y": 0.32,
+        "fx_shock_20pct": 0,
+        "score": 29,
+        "tier": "moderate"
       }
     },
     {
@@ -1015,8 +1193,13 @@
         "pb_star": -1.26,
         "fiscal_gap_pp": -2.14,
         "social_gdp": 21,
-        "defense_gdp": 2,
-        "infra_gdp": 5.6
+        "defense_gdp": 2.69,
+        "infra_gdp": 5.6,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 147.2,
+        "edu_health_gdp": 12.8,
+        "rigid_share_pct": 43,
+        "productive_share_pct": 36
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -1220,6 +1403,13 @@
       "notes": {
         "tr": "İki yıllık durgunluğun ardından imalat PMI 53,6 ve CLI 100,7 ile güçlü bir döngüsel toparlanmaya geçti; ancak savunma ve altyapı harcamaları bütçe açığını %4,3'e genişletti.",
         "en": "Rebounding strongly from stagnation (PMI 53.6, CLI 100.7) on industrial orders and fiscal stimulus, though higher defense and infrastructure outlays pushed the deficit to 4.3% of GDP."
+      },
+      "stress": {
+        "rollover_3y_pct": 40,
+        "rate_shock_100bp_3y": 0.26,
+        "fx_shock_20pct": 0,
+        "score": 25,
+        "tier": "moderate"
       }
     },
     {
@@ -1272,8 +1462,13 @@
         "pb_star": -3.35,
         "fiscal_gap_pp": 2.15,
         "social_gdp": 15.8,
-        "defense_gdp": 1.1,
-        "infra_gdp": 4.1
+        "defense_gdp": 1.5,
+        "infra_gdp": 4.1,
+        "defense_src": "SIPRI / MoD 2026",
+        "defense_usd_b": 65.1,
+        "edu_health_gdp": 10.1,
+        "rigid_share_pct": 45,
+        "productive_share_pct": 38
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26)",
@@ -1477,6 +1672,13 @@
       "notes": {
         "tr": "Nominal GSYH enflasyonu borç/GSYH oranını %200'ün altına indirdi. BoJ'un normalleşmesiyle 10Y JGB faizinin %2,64'e yükselmesi uzun vadeli borç servis hassasiyetini artırıyor; yarı iletken ekipman döngüsü PMI'ı destekliyor.",
         "en": "Nominal GDP growth helped lower debt below 200% of GDP. BoJ normalization pushed 10Y JGB yields to 2.64%, raising sensitivity to refinancing costs, while semiconductor capex boosts PMI."
+      },
+      "stress": {
+        "rollover_3y_pct": 33,
+        "rate_shock_100bp_3y": 0.65,
+        "fx_shock_20pct": 0,
+        "score": 52,
+        "tier": "elevated"
       }
     },
     {
@@ -1529,8 +1731,13 @@
         "pb_star": -4.18,
         "fiscal_gap_pp": 1.98,
         "social_gdp": 4,
-        "defense_gdp": 2.6,
-        "infra_gdp": 6
+        "defense_gdp": 2.3,
+        "infra_gdp": 6,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 93.4,
+        "edu_health_gdp": 6.6,
+        "rigid_share_pct": 33,
+        "productive_share_pct": 44
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -1734,6 +1941,13 @@
       "notes": {
         "tr": "G20'nin en hızlı büyüyen büyük ekonomisi (PMI 56,2; CLI 101,6). Ancak merkezi + eyalet konsolide açığı (-%7,5) ve kamu gelirlerinin %26'sını aşan faiz ödemeleri mali alanı kısıtlıyor.",
         "en": "Fastest-growing major G20 economy (PMI 56.2, CLI 101.6), yet combined central+state deficits (-7.5%) and interest absorbing over 26% of public revenue constrain fiscal headroom."
+      },
+      "stress": {
+        "rollover_3y_pct": 25,
+        "rate_shock_100bp_3y": 0.21,
+        "fx_shock_20pct": 0.75,
+        "score": 28,
+        "tier": "moderate"
       }
     },
     {
@@ -1786,8 +2000,13 @@
         "pb_star": -1.08,
         "fiscal_gap_pp": -0.02,
         "social_gdp": 15.2,
-        "defense_gdp": 2.6,
-        "infra_gdp": 3.9
+        "defense_gdp": 2.56,
+        "infra_gdp": 3.9,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 109.3,
+        "edu_health_gdp": 13.5,
+        "rigid_share_pct": 42,
+        "productive_share_pct": 40
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -1991,6 +2210,13 @@
       "notes": {
         "tr": "Hizmet enflasyonundaki katılık BoE'yi %4,00 politika faizinde tutarken 10Y Gilt faizi %5,18 ile bütçe faiz yükünü artırıyor; borç/GSYH %102 bandında dengeleniyor.",
         "en": "Sticky services inflation keeps BoE at 4.00% and 10Y Gilt yields around 5.18%, elevating debt-service costs as gross debt hovers near 102% of GDP."
+      },
+      "stress": {
+        "rollover_3y_pct": 21,
+        "rate_shock_100bp_3y": 0.22,
+        "fx_shock_20pct": 0,
+        "score": 21,
+        "tier": "low"
       }
     },
     {
@@ -2043,8 +2269,13 @@
         "pb_star": 0.06,
         "fiscal_gap_pp": -2.96,
         "social_gdp": 24.2,
-        "defense_gdp": 2.3,
-        "infra_gdp": 5.8
+        "defense_gdp": 2.22,
+        "infra_gdp": 5.8,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 78.9,
+        "edu_health_gdp": 15,
+        "rigid_share_pct": 46,
+        "productive_share_pct": 36
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -2248,6 +2479,13 @@
       "notes": {
         "tr": "GSYH'nin %57'sine ulaşan kamu harcama oranı G20'nin en yükseği. %5,4'lük açık ve siyasi bütçe belirsizliği OAT–Bund 10Y makasını 130 baz puana açmış durumda.",
         "en": "Public spending at 57% of GDP is the highest in the G20. Persistent 5.4% deficits and fiscal fragmentation widened the 10Y OAT–Bund spread to 130 bps."
+      },
+      "stress": {
+        "rollover_3y_pct": 35,
+        "rate_shock_100bp_3y": 0.42,
+        "fx_shock_20pct": 0,
+        "score": 39,
+        "tier": "moderate"
       }
     },
     {
@@ -2300,8 +2538,13 @@
         "pb_star": -1.11,
         "fiscal_gap_pp": 2.11,
         "social_gdp": 21.8,
-        "defense_gdp": 1.5,
-        "infra_gdp": 5.1
+        "defense_gdp": 2.1,
+        "infra_gdp": 5.1,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 56.7,
+        "edu_health_gdp": 11.2,
+        "rigid_share_pct": 51,
+        "productive_share_pct": 32
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -2505,6 +2748,13 @@
       "notes": {
         "tr": "Bütçe açığının %3'ün altına çekilmesi ve +%1,1 faiz dışı fazla verilmesiyle BTP faizleri Fransa'nın altına geriledi; ancak %137,9'luk borç stoku r − g hassasiyetini yüksek tutuyor.",
         "en": "Bringing the deficit below 3% with a +1.1% primary surplus pushed 10Y BTP yields below France, though 137.9% debt/GDP maintains high sensitivity to r − g dynamics."
+      },
+      "stress": {
+        "rollover_3y_pct": 43,
+        "rate_shock_100bp_3y": 0.59,
+        "fx_shock_20pct": 0,
+        "score": 49,
+        "tier": "elevated"
       }
     },
     {
@@ -2557,8 +2807,13 @@
         "pb_star": -2.9,
         "fiscal_gap_pp": 0.4,
         "social_gdp": 11.6,
-        "defense_gdp": 1.8,
-        "infra_gdp": 4.9
+        "defense_gdp": 1.95,
+        "infra_gdp": 4.9,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 48.6,
+        "edu_health_gdp": 15.2,
+        "rigid_share_pct": 31,
+        "productive_share_pct": 45
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -2762,6 +3017,13 @@
       "notes": {
         "tr": "IMF brüt borç verisi eyaletleri ve sosyal güvenlik karşılıklarını içerir (net borç çok daha düşüktür). ABD ticaret gerilimleri imalat PMI'ını 50 sınırında tutuyor.",
         "en": "IMF gross debt includes provincial liabilities and pension accounts (net debt is substantially lower). Cross-border trade frictions keep manufacturing PMI right near 50."
+      },
+      "stress": {
+        "rollover_3y_pct": 47,
+        "rate_shock_100bp_3y": 0.54,
+        "fx_shock_20pct": 0.35,
+        "score": 46,
+        "tier": "elevated"
       }
     },
     {
@@ -2814,8 +3076,13 @@
         "pb_star": 3.06,
         "fiscal_gap_pp": -3.36,
         "social_gdp": 18,
-        "defense_gdp": 1.5,
-        "infra_gdp": 3.9
+        "defense_gdp": 1.1,
+        "infra_gdp": 3.9,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 29.2,
+        "edu_health_gdp": 11.7,
+        "rigid_share_pct": 53,
+        "productive_share_pct": 32
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3019,6 +3286,13 @@
       "notes": {
         "tr": "%9,7'lik reel politika faizi G20'nin en sıkı duruşlarından biri. Faiz dışı denge sıfıra yakın olsa da yüksek faiz faturası (GSYH'nin %7,7'si) toplam açığı -%8,1'de ve borcu %97'de tutuyor.",
         "en": "A 9.7% ex-post real Selic rate is among the tightest in the G20. Near-balanced primary accounts are overwhelmed by a massive interest bill (~7.7% of GDP), keeping debt rising toward 97%."
+      },
+      "stress": {
+        "rollover_3y_pct": 73,
+        "rate_shock_100bp_3y": 0.71,
+        "fx_shock_20pct": 0.81,
+        "score": 68,
+        "tier": "high"
       }
     },
     {
@@ -3071,8 +3345,13 @@
         "pb_star": -1.96,
         "fiscal_gap_pp": 0.96,
         "social_gdp": 9.9,
-        "defense_gdp": 3.2,
-        "infra_gdp": 5.3
+        "defense_gdp": 2.6,
+        "infra_gdp": 5.3,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 58.4,
+        "edu_health_gdp": 11.4,
+        "rigid_share_pct": 32,
+        "productive_share_pct": 47
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3276,6 +3555,13 @@
       "notes": {
         "tr": "Yapay zekâ bellek (HBM) ve yarı iletken ihracat döngüsü sanayi üretimini (+%5,8) ve cari fazlayı güçlü taşıyor. Düşük kamu borcu (%47,3) ve dar bütçe açığı mali tamponu koruyor.",
         "en": "AI memory (HBM) and semiconductor exports drive strong industrial output (+5.8%) and a wide current account surplus, backed by disciplined public debt (47.3% of GDP)."
+      },
+      "stress": {
+        "rollover_3y_pct": 23,
+        "rate_shock_100bp_3y": 0.11,
+        "fx_shock_20pct": 0.1,
+        "score": 11,
+        "tier": "low"
       }
     },
     {
@@ -3328,8 +3614,13 @@
         "pb_star": 2.38,
         "fiscal_gap_pp": -0.68,
         "social_gdp": 7.6,
-        "defense_gdp": 1.2,
-        "infra_gdp": 4.4
+        "defense_gdp": 0.7,
+        "infra_gdp": 4.4,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 15.2,
+        "edu_health_gdp": 7.9,
+        "rigid_share_pct": 40,
+        "productive_share_pct": 42
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3533,6 +3824,13 @@
       "notes": {
         "tr": "ABD ile ticaret/tarife belirsizlikleri imalat PMI'ını 50'nin hafif altına (49,4) ve CLI ivmesini negatife çekti. Mali konsolidasyon süreciyle açık -%5,9'dan -%4,2'ye indiriliyor.",
         "en": "US trade and tariff frictions weighed on manufacturing PMI (49.4) and CLI momentum. Ongoing fiscal consolidation is narrowing the deficit from 2024 highs toward 4.2%."
+      },
+      "stress": {
+        "rollover_3y_pct": 37,
+        "rate_shock_100bp_3y": 0.23,
+        "fx_shock_20pct": 2.21,
+        "score": 32,
+        "tier": "moderate"
       }
     },
     {
@@ -3585,8 +3883,13 @@
         "pb_star": -1.49,
         "fiscal_gap_pp": -0.71,
         "social_gdp": 11.1,
-        "defense_gdp": 2.4,
-        "infra_gdp": 5.2
+        "defense_gdp": 2.05,
+        "infra_gdp": 5.2,
+        "defense_src": "AU Defence Budget 2026",
+        "defense_usd_b": 43.3,
+        "edu_health_gdp": 13.9,
+        "rigid_share_pct": 32,
+        "productive_share_pct": 48
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Tem – 30 Haz (FY25-26 / FY26-27)",
@@ -3790,6 +4093,13 @@
       "notes": {
         "tr": "RBA'nın %4,85'e yükselttiği politika faiziyle getiri eğrisi oldukça yatay (+22 bp). Kamu borcu %52,6 ile G7/gelişmiş akranlarının oldukça altında, ancak emtia/enerji dalgalanması cari açığı genişletti.",
         "en": "RBA's hawkish 4.85% cash rate keeps the yield curve relatively flat (+22 bps). Public debt at 52.6% remains well below advanced-economy peers despite a wider current account deficit."
+      },
+      "stress": {
+        "rollover_3y_pct": 45,
+        "rate_shock_100bp_3y": 0.24,
+        "fx_shock_20pct": 0,
+        "score": 22,
+        "tier": "low"
       }
     },
     {
@@ -3842,8 +4152,13 @@
         "pb_star": 0.49,
         "fiscal_gap_pp": -2.59,
         "social_gdp": 12.2,
-        "defense_gdp": 8.3,
-        "infra_gdp": 5.1
+        "defense_gdp": 7.1,
+        "infra_gdp": 5.1,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 203.1,
+        "edu_health_gdp": 7.5,
+        "rigid_share_pct": 35,
+        "productive_share_pct": 32
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4047,6 +4362,13 @@
       "notes": {
         "tr": "Raporlama kısıtı notu: IMF Fiscal Monitor ve OECD CLI serilerinde uluslararası raporlama kesintisi bulunduğundan maliye/öncü veriler ulusal Maliye Bakanlığı, CBR ve vekil sanayi serilerinden derlenmiştir. Yüksek savunma payı ve %17 politika faizi sivil büyümeyi frenliyor.",
         "en": "Reporting caveat: Due to international statistical gaps in IMF Fiscal Monitor and OECD CLI, figures incorporate national Ministry of Finance, CBR, and proxy industrial data. High defense outlays and 17% rates cool civilian activity."
+      },
+      "stress": {
+        "rollover_3y_pct": 49,
+        "rate_shock_100bp_3y": 0.09,
+        "fx_shock_20pct": 0.56,
+        "score": 13,
+        "tier": "low"
       }
     },
     {
@@ -4099,8 +4421,13 @@
         "pb_star": -2.46,
         "fiscal_gap_pp": 2.06,
         "social_gdp": 8.5,
-        "defense_gdp": 2.6,
-        "infra_gdp": 3.6
+        "defense_gdp": 2.85,
+        "infra_gdp": 3.6,
+        "defense_src": "NATO 2026",
+        "defense_usd_b": 51.8,
+        "edu_health_gdp": 9.1,
+        "rigid_share_pct": 40,
+        "productive_share_pct": 39
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Merkezi Yönetim / OVP)",
@@ -4304,6 +4631,13 @@
       "notes": {
         "tr": "Kamu Hesabı (14 Ara 2026) & IMF Fiscal Monitor ile senkron: AB tanımlı borç (%22,3; net %18,3) G20'nin en düşükleri arasında, ancak merkezi bütçede verginin %22,1'i faize gidiyor. IMF genel devlet açığı -%3,1 (merkezi bütçe Oca–Eki -2,32 tr TL). TCMB 10 Ara PPK %36,0 sabit; brüt rezerv $136,7 mr.",
         "en": "Synced with Kamu Hesabı (Dec 14, 2026) & IMF Fiscal Monitor: EU-defined gross debt (22.3%, net 18.3%) is among the lowest in the G20, yet interest absorbs 22.1% of central tax receipts. IMF general govt deficit is -3.1% (10M central balance -TRY 2.32T). CBRT held at 36.0% on Dec 10; gross reserves $136.7B."
+      },
+      "stress": {
+        "rollover_3y_pct": 49,
+        "rate_shock_100bp_3y": 0.11,
+        "fx_shock_20pct": 2.46,
+        "score": 23,
+        "tier": "low"
       }
     },
     {
@@ -4356,8 +4690,13 @@
         "pb_star": -0.84,
         "fiscal_gap_pp": 0.24,
         "social_gdp": 2.7,
-        "defense_gdp": 1,
-        "infra_gdp": 3.4
+        "defense_gdp": 0.8,
+        "infra_gdp": 3.4,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 11.8,
+        "edu_health_gdp": 4.7,
+        "rigid_share_pct": 30,
+        "productive_share_pct": 48
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (APBN Takvim)",
@@ -4561,6 +4900,13 @@
       "notes": {
         "tr": "Yasal %3 bütçe açığı tavanına yakın mali disiplin ve %5,1 istikrarlı büyüme öne çıkıyor. Ancak %14,8'lik düşük kamu geliri/GSYH oranı nedeniyle faiz giderleri gelirlerin %15,5'ini oluşturuyor.",
         "en": "Steady 5.1% growth anchored by the statutory 3% fiscal deficit ceiling. Still, a narrow revenue base (14.8% of GDP) means interest payments consume ~15.5% of government revenues."
+      },
+      "stress": {
+        "rollover_3y_pct": 38,
+        "rate_shock_100bp_3y": 0.16,
+        "fx_shock_20pct": 2.37,
+        "score": 26,
+        "tier": "moderate"
       }
     },
     {
@@ -4613,8 +4959,13 @@
         "pb_star": 1.59,
         "fiscal_gap_pp": -7.49,
         "social_gdp": 4,
-        "defense_gdp": 5.9,
-        "infra_gdp": 4.8
+        "defense_gdp": 6.3,
+        "infra_gdp": 4.8,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 84.6,
+        "edu_health_gdp": 9.6,
+        "rigid_share_pct": 18,
+        "productive_share_pct": 51
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4818,6 +5169,13 @@
       "notes": {
         "tr": "USD kur çıpası nedeniyle SAMA faizi Fed ile paralel hareket ediyor. Vizyon 2030 yatırımları petrol-dışı PMI'ı güçlü (53,2) tutarken petrol üretim/fiyat oynaklığı mali açığı (-%6,5) genişletti.",
         "en": "USD currency peg ties SAMA rates closely to the Fed. Vision 2030 capex keeps non-oil PMI buoyant (53.2), while oil output dynamics widened the fiscal deficit to -6.5% of GDP."
+      },
+      "stress": {
+        "rollover_3y_pct": 34,
+        "rate_shock_100bp_3y": 0.12,
+        "fx_shock_20pct": 2.94,
+        "score": 30,
+        "tier": "moderate"
       }
     },
     {
@@ -4870,8 +5228,13 @@
         "pb_star": -15.44,
         "fiscal_gap_pp": 17.14,
         "social_gdp": 12.8,
-        "defense_gdp": 0.9,
-        "infra_gdp": 3
+        "defense_gdp": 0.65,
+        "infra_gdp": 3,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 5,
+        "edu_health_gdp": 8.2,
+        "rigid_share_pct": 48,
+        "productive_share_pct": 37
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
@@ -5075,6 +5438,13 @@
       "notes": {
         "tr": "G20 içinde 2026'da genel devlet bütçe fazlası (+%0,4) veren tek ekonomi. Sert dezenflasyon (%220'den %28,5'e) ve +%2,1 faiz dışı fazla borç/GSYH oranını hızla düşürüyor. (10Y getiri: yeniden yapılandırılmış USD tahvil referansı.)",
         "en": "The only G20 economy running an overall fiscal surplus (+0.4% of GDP) in 2026. Rapid disinflation and a +2.1% primary surplus drive steep deleveraging. (10Y yield reflects restructured USD sovereign benchmark.)"
+      },
+      "stress": {
+        "rollover_3y_pct": 47,
+        "rate_shock_100bp_3y": 0.32,
+        "fx_shock_20pct": 10.19,
+        "score": 50,
+        "tier": "elevated"
       }
     },
     {
@@ -5127,8 +5497,13 @@
         "pb_star": 1.64,
         "fiscal_gap_pp": -0.54,
         "social_gdp": 7,
-        "defense_gdp": 1.3,
-        "infra_gdp": 3.6
+        "defense_gdp": 0.75,
+        "infra_gdp": 3.6,
+        "defense_src": "SIPRI 2025/26",
+        "defense_usd_b": 3.7,
+        "edu_health_gdp": 11.3,
+        "rigid_share_pct": 38,
+        "productive_share_pct": 45
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -5332,6 +5707,13 @@
       "notes": {
         "tr": "Faiz dışı fazla (+%0,9) verilmesine rağmen vergi gelirlerinin %19,2'si borç faizine gidiyor. %33,2'lik yapısal işsizlik ve düşük potansiyel büyüme (%1,0) mali esnekliği sınırlıyor.",
         "en": "Despite returning to a +0.9% primary surplus, debt service absorbs 19.2% of revenue. Structural unemployment (33.2%) and muted 1.0% growth weigh on medium-term fiscal flexibility."
+      },
+      "stress": {
+        "rollover_3y_pct": 28,
+        "rate_shock_100bp_3y": 0.22,
+        "fx_shock_20pct": 1.68,
+        "score": 29,
+        "tier": "moderate"
       }
     }
   ]
