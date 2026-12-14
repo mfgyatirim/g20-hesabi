@@ -1530,7 +1530,7 @@
           <span>·</span>
           <span>${t("GETİRİ EĞRİSİ · CDS-NOT · G4 LİKİDİTE · PETROL/DXY · 10Y İTFA DUVARI · POZİSYONLANMA", "YIELD CURVES · CDS-IMPLIED · G4 LIQUIDITY · OIL/DXY · 10Y MATURITY WALL · POSITIONING")}</span>
         </div>
-        <h1 class="editorial-h1">${t("Global Tahvil Değerleme, CDS Göreli Değer, G4 Likidite, Petrol/Dolar Şokları ve 10 Yıllık İtfa Duvarı Masası", "Global Yield Curves, CDS Relative Value, G4 Liquidity, Oil/USD Shocks & 10-Year Maturity Wall Workstation")}</h1>
+        <h1 class="editorial-h1">${t("Küresel Tahvil Değerleme, CDS Göreli Değer, G4 Likidite, Petrol/Dolar Şokları ve 10 Yıllık İtfa Duvarı Masası", "Global Yield Curves, CDS Relative Value, G4 Liquidity, Oil/USD Shocks & 10-Year Maturity Wall Workstation")}</h1>
         <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 11 kurumsal karar masası: serbest 4'lü getiri eğrisi & vade primi, OLS CDS + CDS-ima edilen not radarı, canlı FRED G4 bilançosu, Petrol & DXY şok matrisi, 2027–2036 10 yıllık ülke borç itfa duvarı (canlı 465 CUSIP ABD + HMB/AFT/MEF/MoF/STN), yabancı pozisyonlanma (WGBI/GBI-EM) ve 14 ülkeli EM Emsal Gözlemevi.", "Eleven institutional desks for Fixed Income, FX & Multi-Asset PMs: interactive 4-country yield curves & term premium, OLS CDS + CDS-implied rating radar, live FRED G4 balance sheet, Oil & DXY shock simulator, 2027–2036 10-year sovereign maturity wall (live 465-CUSIP USA + HMB/AFT/MEF/MoF/STN), foreign positioning (WGBI/GBI-EM), and 14-nation EM Peer Monitor.")}</p>
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlPmCsv">↓ ${t("Portföy Masası Matrisi (CSV)", "Portfolio Desk Matrix (CSV)")}</button>
@@ -1609,7 +1609,7 @@
       <section class="card" id="pmYieldCurve">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("2 · Global Tahvil Eğrisi & 10Y Tarihsel Değerleme Ekranı (Eff → 30Y)", "2 · Global Yield Curve & 10Y Historical Bond Valuation Desk (Eff → 30Y)")} ${infoBadge("yield_curve", true)} ${infoBadge("curve_pricing", true)}</h2>
+            <h2 class="card-title">${t("2 · Küresel Tahvil Eğrisi & 10Y Tarihsel Değerleme Ekranı (Eff → 30Y)", "2 · Global Yield Curve & 10Y Historical Bond Valuation Desk (Eff → 30Y)")} ${infoBadge("yield_curve", true)} ${infoBadge("curve_pricing", true)}</h2>
             <p class="card-sub">${t("ABD 10–11 Aralık 2026 FRED kapanışı (Fed %4,00–4,25 · 2Y %4,78 · 10Y %4,93 · 30Y %5,30 · 10Y Başa Baş %2,09) dahil tüm G20 getiri eğrileri, 10Y Z-skoru ve 4 ayrı reel faiz sütunu", "Full G20 yield curves anchored on Dec 10–11, 2026 FRED closes (Fed 4.00–4.25%, 2Y 4.78%, 10Y 4.93%, 30Y 5.30%, T10YIE 2.09%), 10Y historical Z-scores & 4 distinct real-yield columns")}</p>
           </div>
           <div class="card-tools">
@@ -2055,7 +2055,7 @@
       document.querySelectorAll("#curvePresetBar button").forEach((x) => x.classList.remove("active"));
       renderActiveCurves();
     }));
-    document.getElementById("btnPngCurve").addEventListener("click", () => C.exportSvgToPng(curveSvg, `g20-getiri-egrisi-${state.curveCodes.join("-")}`, { title: t("Global Devlet Tahvili Getiri Eğrileri (Efektif → 30Y)", "Global Sovereign Yield Curves (Eff → 30Y)") }));
+    document.getElementById("btnPngCurve").addEventListener("click", () => C.exportSvgToPng(curveSvg, `g20-getiri-egrisi-${state.curveCodes.join("-")}`, { title: t("Küresel Devlet Tahvili Getiri Eğrileri (Efektif → 30Y)", "Global Sovereign Yield Curves (Eff → 30Y)") }));
 
     const prItems = DATA.countries.filter((c) => c.pm.curve_2y_policy_bp !== null).sort((a, b) => b.pm.curve_2y_policy_bp - a.pm.curve_2y_policy_bp).map((c) => ({
       code: c.code, label: `${c.code} · ${c.name[state.lang]}`, value: c.pm.curve_2y_policy_bp,
