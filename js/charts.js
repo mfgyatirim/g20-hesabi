@@ -131,10 +131,11 @@
     const buildTip = (c) => {
       const val = metricCfg.get(c);
       const act = c.fiscal_actuals;
+      const extraLine = metricCfg.tipExtra ? `<div style="margin-top:3px;opacity:.92">${metricCfg.tipExtra(c)}</div>` : "";
       const ytdLine = act && act.ytd
         ? `<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.16);opacity:.9">${act.ytd.period_tr ? (lang === "tr" ? act.ytd.period_tr : act.ytd.period_en) : ""}: <b>${act.ytd.bal_local}</b></div>`
         : "";
-      return `<strong>${c.name[lang]} (${c.code})</strong><br>${metricCfg.label}: <b>${metricCfg.fmt(val)}</b><br>${lang === "tr" ? "Borç" : "Debt"}: %${fmt(c.latest.debt_gdp, 1, lang)} · ${lang === "tr" ? "Kredi Notu" : "Rating"}: ${c.sovereign.sp}${ytdLine}`;
+      return `<strong>${c.name[lang]} (${c.code})</strong><br>${metricCfg.label}: <b>${metricCfg.fmt(val)}</b>${extraLine}<br>${lang === "tr" ? "Borç" : "Debt"}: %${fmt(c.latest.debt_gdp, 1, lang)} · ${lang === "tr" ? "Kredi Notu" : "Rating"}: ${c.sovereign.sp}${ytdLine}`;
     };
 
     /* --- Main World Map (Robinson 960x470) --- */
@@ -338,8 +339,9 @@
     let maxV = Math.max(0, ...allNums);
     if (minV === maxV) maxV += 1;
     const span = maxV - minV;
-    minV = minV < 0 ? minV - span * 0.18 : 0;
-    maxV = maxV > 0 ? maxV + span * 0.18 : 0;
+    const extraPad = targetDots ? 0.25 : 0.18;
+    minV = minV < 0 ? minV - span * extraPad : 0;
+    maxV = maxV > 0 ? maxV + span * extraPad : 0;
 
     // Dynamic left margin from longest Y-axis tick
     const sampleTick = fmt(Math.max(Math.abs(minV), Math.abs(maxV)), Math.abs(maxV - minV) < 5 ? 1 : 0, lang);
@@ -393,23 +395,36 @@
       el("rect", { x: cx - barW / 2, y: yTop, width: barW, height: bh, rx: 3, fill: fillCol, opacity: isFc ? 0.84 : 0.95 }, g);
       if (isFc) el("rect", { x: cx - barW / 2, y: yTop, width: barW, height: bh, rx: 3, fill: `url(#${patId})` }, g);
 
-      // Value label clamped inside SVG
-      const rawY = v >= 0 ? yTop - 6 : yTop + bh + 13;
-      const clampedY = Math.max(pad.top + 8, Math.min(H - pad.bottom - 3, rawY));
+      // Optional target diamond marker (drawn first, and value label positioned strictly clear of it!)
+      let ty = null;
+      if (targetDots && targetDots[i] !== null && targetDots[i] !== undefined) {
+        ty = yOf(targetDots[i]);
+        // Subtle crisp horizontal tick + diamond so target stands out cleanly
+        el("line", { x1: cx - barW * 0.56, y1: ty, x2: cx + barW * 0.56, y2: ty, stroke: "#f59e0b", "stroke-width": 1.4, opacity: 0.9 }, g);
+        el("polygon", {
+          points: `${cx},${ty - 4.8} ${cx + 4.8},${ty} ${cx},${ty + 4.8} ${cx - 4.8},${ty}`,
+          fill: "#f59e0b", stroke: "#111827", "stroke-width": 1.15
+        }, g);
+      }
+
+      // Value label guaranteed collision-free against target diamond & clamped inside SVG
+      let rawY = v >= 0 ? yTop - 7 : yTop + bh + 13;
+      if (ty !== null && Math.abs(ty - rawY) < 15) {
+        if (v < 0) {
+          // Push label strictly below the diamond (or inside upper bar if no room below)
+          const belowDiamond = Math.max(yTop + bh + 13, ty + 16);
+          rawY = belowDiamond <= H - pad.bottom - 3 ? belowDiamond : Math.max(pad.top + 10, zeroY - 6);
+        } else {
+          const aboveDiamond = Math.min(yTop - 7, ty - 11);
+          rawY = aboveDiamond >= pad.top + 9 ? aboveDiamond : zeroY + 13;
+        }
+      }
+      const clampedY = Math.max(pad.top + 9, Math.min(H - pad.bottom - 3, rawY));
       const valTxt = el("text", {
         x: cx, y: clampedY, "text-anchor": "middle", fill: ink,
         "font-size": 10, "font-weight": 700, "font-variant-numeric": "tabular-nums"
       }, g);
       valTxt.textContent = fmt(v, dec, lang);
-
-      // Optional target diamond marker (e.g. Budget Target)
-      if (targetDots && targetDots[i] !== null && targetDots[i] !== undefined) {
-        const ty = yOf(targetDots[i]);
-        el("polygon", {
-          points: `${cx},${ty - 5.5} ${cx + 5.5},${ty} ${cx},${ty + 5.5} ${cx - 5.5},${ty}`,
-          fill: "#f59e0b", stroke: "#111827", "stroke-width": 1.2
-        }, g);
-      }
 
       const xTxt = el("text", {
         x: cx, y: H - 10, "text-anchor": "middle", fill: muted, "font-size": 10.5,

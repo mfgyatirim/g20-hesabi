@@ -49,7 +49,8 @@
   const flag = (code, size = 18) => (window.flagSvg ? window.flagSvg(code, size) : code);
   const getCountry = (code) => DATA.countries.find((c) => c.code === code) || DATA.countries[0];
 
-  const realRate = (c) => +(c.latest.policy_rate - c.latest.cpi).toFixed(2);
+  // Exact Fisher real policy rate: ((1 + i) / (1 + cpi) - 1) * 100
+  const realRate = (c) => +((((1 + c.latest.policy_rate / 100) / (1 + c.latest.cpi / 100)) - 1) * 100).toFixed(2);
   const spreadBps = (c) => Math.round((c.latest.y10 - c.latest.y2) * 100);
   const gdpPerCapita = (c) => Math.round((c.latest.gdp_usd_b * 1000) / c.pop_m);
   const nominalGrowth = (c) => +((((1 + c.latest.gdp_growth / 100) * (1 + c.latest.cpi / 100) - 1) * 100)).toFixed(1);
@@ -438,7 +439,7 @@
       real_10y: { infoKey: "real_10y", isCalc: true, label: t("10Y Reel Tahvil Getirisi (%)", "10Y Real Bond Yield (%)"), get: (c) => c.pm.real_10y_yield, domain: [0, 8], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Düşük (<%1)", "Low (<1%)"), highLbl: t("Yüksek (>%4)", "High (>4%)") },
       twin_bal: { infoKey: "twin_deficit", isCalc: true, label: t("İkiz Denge: Bütçe + Cari (% GSYH)", "Twin Balance: Fiscal + CA (% GDP)"), get: (c) => c.pm.twin_bal_gdp, domain: [-11.5, 4.0], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Geniş İkiz Açık", "Wide Twin Deficit"), highLbl: t("İkiz Fazla", "Twin Surplus") },
       total_debt: { infoKey: "total_econ_debt", label: t("Toplam Ekonomi Borcu: Kamu+Özel (BIS)", "Total Economy Debt: Public+Private (BIS)"), get: (c) => c.pm.total_econ_debt_gdp, domain: [70, 345], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%110)", "Low (<110%)"), highLbl: t("Yüksek (>%280)", "High (>280%)") },
-      real_rate: { infoKey: "real_rate", isCalc: true, label: t("Reel Politika Faizi (%)", "Real Policy Rate (%)"), get: (c) => realRate(c), domain: [-3, 9], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%5)", "Tight") },
+      real_rate: { infoKey: "real_rate", isCalc: true, label: t("Reel Politika Faizi — Fisher (%)", "Real Policy Rate — Fisher (%)"), get: (c) => realRate(c), domain: [-3, 8.5], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 2)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, tipExtra: (c) => `${t("Politika", "Policy")}: %${fmt(c.latest.policy_rate, 2)} · ${t(c.latest.cpi_period_tr || "TÜFE", c.latest.cpi_period_en || "CPI")}: %${fmt(c.latest.cpi, 2)}`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%4,5)", "Tight") },
       cli: { infoKey: "cli", label: t("OECD Öncü Gösterge (CLI)", "OECD Leading Indicator (CLI)"), get: (c) => c.latest.cli, domain: [98.8, 101.4], stops: PAL_GOOD_HIGH, fmt: (v) => fmt(v, 1), shortFmt: (v) => fmt(v, 1), lowLbl: t("Trend Altı", "Below Trend"), highLbl: t("Genişleme", "Expanding") }
     };
 
@@ -1333,7 +1334,7 @@
               <button class="pill-btn" data-act="png" style="padding:3px 8px;font-size:.71rem">PNG</button>
             </div>
             <div class="svg-host" id="pmFxHost"></div>
-            <div class="chart-footnote"><span>${t("Sol-üst (REER < 100 & Yüksek Reel Faiz): Cazip FX Carry. Türkiye (REER 74,8 · Reel +%4,8) ve Brezilya (REER 93,2 · Reel +%9,3) en yüksek reel carry tamponuna sahip.", "Top-left (REER < 100 & High Real Rate): Attractive FX Carry. Türkiye (REER 74.8, Real +4.8%) & Brazil (REER 93.2, Real +9.3%) lead carry buffers.")}</span></div>
+            <div class="chart-footnote"><span>${t("Sol-üst (REER < 100 & Yüksek Reel Faiz): Cazip FX Carry. Brezilya (REER 93,2 · Fisher +%8,5) ve Türkiye (REER 74,8 · Fisher +%4,6) en yüksek reel carry tamponuna sahip.", "Top-left (REER < 100 & High Real Rate): Attractive FX Carry. Brazil (REER 93.2, Fisher +8.5%) & Türkiye (REER 74.8, Fisher +4.6%) lead carry buffers.")}</span></div>
           </div>
         </div>
         <div class="table-wrap" id="pmExternalTableWrap" style="margin-top:14px"></div>
@@ -1938,7 +1939,7 @@
         </section>
 
         <section class="card" id="realRateCard">
-          <div class="card-head"><div><h2 class="card-title">${t("Ex-Post Reel Politika Faizi (14 Ara 2026)", "Ex-Post Real Policy Rate (Dec 14, 2026)")} ${infoBadge("real_rate", true)}</h2><p class="card-sub">${t("Güncel merkez bankası politika faizi − IMF 2026 TÜFE", "Latest central bank policy rate minus IMF 2026 CPI")}</p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div>
+          <div class="card-head"><div><h2 class="card-title">${t("Ex-Post Reel Politika Faizi — Fisher (14 Ara 2026)", "Ex-Post Real Policy Rate — Fisher (Dec 14, 2026)")} ${infoBadge("real_rate", true)}</h2><p class="card-sub">${t("((1 + Politika Faizi) / (1 + Son Yıllık TÜFE) − 1) · Güncel Kas/Eki 2026 TÜFE verileriyle", "((1 + Policy Rate) / (1 + Latest YoY CPI) − 1) · Using Nov/Oct 2026 headline CPI")}</p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div>
           <div class="svg-host" id="realRateHost"></div><div class="chart-table-box" style="display:none"></div>
         </section>
       </div>
