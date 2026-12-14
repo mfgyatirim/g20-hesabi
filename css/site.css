@@ -153,12 +153,12 @@ button, input, select { font-family: inherit; }
 .topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 18px;
   min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 .brand {
   display: flex;
@@ -211,10 +211,10 @@ button, input, select { font-family: inherit; }
 .nav-btn {
   background: transparent;
   border: 0;
-  color: rgba(255, 255, 255, 0.86);
-  padding: 7px 11px;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 6px 9px;
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -1364,10 +1364,142 @@ button, input, select { font-family: inherit; }
   .editorial-h1 { font-size: 1.42rem; }
 }
 
-/* ==================== PRINT (VECTOR PDF) ==================== */
+/* ==================== PORTFOLIO MANAGER DESK (v5) ==================== */
+.pm-score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pm-high { background: var(--green-soft); color: var(--green); border: 1px solid rgba(15, 118, 110, 0.25); }
+.pm-mid  { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(29, 78, 216, 0.22); }
+.pm-low  { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180, 83, 9, 0.25); }
+.pm-nr   { background: var(--red-soft); color: var(--red); border: 1px solid rgba(200, 16, 46, 0.28); }
+
+.pm-tag-list { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.pm-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+}
+.pm-tag.t-carry { background: var(--teal-soft); color: var(--teal); border-color: rgba(11, 93, 99, 0.24); }
+.pm-tag.t-duration { background: var(--blue-soft); color: var(--blue); border-color: rgba(29, 78, 216, 0.24); }
+.pm-tag.t-defensive { background: var(--green-soft); color: var(--green); border-color: rgba(15, 118, 110, 0.24); }
+.pm-tag.t-watch { background: var(--red-soft); color: var(--red); border-color: rgba(200, 16, 46, 0.24); }
+
+.regime-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.regime-card.rg-goldilocks { border-top-color: #0f766e; }
+.regime-card.rg-reflation  { border-top-color: #d97706; }
+.regime-card.rg-disinfl    { border-top-color: #1d4ed8; }
+.regime-card.rg-stagfl     { border-top-color: #c8102e; }
+.regime-bias {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-2);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.pm-dossier-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.pm-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.pm-mini {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pm-mini-k { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.pm-mini-v { font-size: 1.04rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pm-mini-s { font-size: 0.72rem; color: var(--muted); line-height: 1.32; }
+
+.compact-table .g20-table th,
+.compact-table .g20-table td {
+  padding: 6px 7px;
+  font-size: 0.76rem;
+}
+.compact-table .g20-table th { font-size: 0.68rem; }
+
+.ic-print-header { display: none; }
+
+@media (max-width: 1120px) {
+  .pm-dossier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pm-dossier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==================== PRINT (VECTOR PDF & 1-PAGE IC TEAR-SHEET) ==================== */
 @media print {
-  .topbar, .country-ribbon, .card-tools, .meta-actions, .context-bar, .popover, .modal-backdrop, .toast { display: none !important; }
-  body { background: #fff !important; color: #111 !important; font-size: 11pt; }
-  .card, .lead-tile, .actual-hero-box { box-shadow: none !important; break-inside: avoid; border-color: #cbd5e1 !important; }
+  .topbar, .country-ribbon, .card-tools, .meta-actions, .context-bar, .jump-strip, .popover, .modal-backdrop, .toast { display: none !important; }
+  body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
+  .card, .lead-tile, .actual-hero-box, .diag-box, .pm-dossier-box { box-shadow: none !important; break-inside: avoid; border-color: #cbd5e1 !important; }
   .container { max-width: 100%; padding: 0; }
+
+  /* Clean 1-Page Executive Investment Committee (IC) Dossier Mode */
+  body.ic-print { font-size: 8.8pt; line-height: 1.35; }
+  body.ic-print .ic-print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #c8102e;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+  body.ic-print .bridge-card,
+  body.ic-print #secCofog,
+  body.ic-print #secCharts,
+  body.ic-print #secChartsGrid,
+  body.ic-print #secAnnual,
+  body.ic-print .site-footer { display: none !important; }
+  body.ic-print .hero-head { padding-bottom: 8px; margin-bottom: 10px; }
+  body.ic-print .editorial-h1 { font-size: 14.5pt; margin-bottom: 4px; }
+  body.ic-print .diag-box,
+  body.ic-print .pm-dossier-box,
+  body.ic-print .actual-hero-box { padding: 9px 11px; margin-bottom: 9px; }
+  body.ic-print .diag-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px; margin-bottom: 6px; }
+  body.ic-print .pm-dossier-grid,
+  body.ic-print .grid-6 { grid-template-columns: repeat(6, 1fr) !important; gap: 6px; margin-bottom: 9px; }
+  body.ic-print .actual-kpis { grid-template-columns: repeat(4, 1fr) !important; gap: 6px; margin-bottom: 6px; }
+  body.ic-print .lead-tile { padding: 7px 9px; }
+  body.ic-print .lead-tile-val { font-size: 10.5pt !important; }
 }

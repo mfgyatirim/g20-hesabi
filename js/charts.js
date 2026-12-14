@@ -916,6 +916,215 @@
     return svg;
   }
 
+  /* ---------- 8B. 3-LAYER STACKED HORIZONTAL TOTAL ECONOMY DEBT (PUBLIC + HOUSEHOLD + CORP) ---------- */
+  function renderStackedTotalDebt(container, countries, lang, onSelect) {
+    container.innerHTML = "";
+    const sorted = [...countries].sort((a, b) => b.pm.total_econ_debt_gdp - a.pm.total_econ_debt_gdp);
+    const rowH = 27;
+    const W = 740;
+    const H = sorted.length * rowH + 38;
+    const maxLblLen = Math.max(...sorted.map((c) => (`${c.code} · ${c.name[lang]}`).length), 12);
+    const leftPad = Math.min(182, Math.max(138, Math.round(maxLblLen * 6.8 + 16)));
+    const rightPad = 68;
+    const topPad = 14;
+    const cw = W - leftPad - rightPad;
+    const maxTot = Math.max(380, ...sorted.map((c) => c.pm.total_econ_debt_gdp));
+    const scaleX = (v) => (v / maxTot) * cw;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const gridCol = cssVar("--border", "#e2dfd6");
+
+    // Vertical reference gridlines (100%, 200%, 300%)
+    [100, 200, 300].forEach((tick) => {
+      if (tick > maxTot) return;
+      const gx = leftPad + scaleX(tick);
+      el("line", { x1: gx, y1: topPad - 4, x2: gx, y2: H - 20, stroke: gridCol, "stroke-dasharray": "3,3" }, svg);
+      const gt = el("text", { x: gx, y: H - 6, "text-anchor": "middle", fill: muted, "font-size": 9.8 }, svg);
+      gt.textContent = `%${tick}`;
+    });
+
+    const COL_PUB = "#c8102e";
+    const COL_HH = "#1d4ed8";
+    const COL_CORP = "#d97706";
+
+    sorted.forEach((c, idx) => {
+      const y = topPad + idx * rowH;
+      const isHi = c.code === "TUR";
+      const pub = c.latest.debt_gdp;
+      const hh = c.pm.hh_debt_gdp;
+      const corp = c.pm.corp_debt_gdp;
+      const tot = c.pm.total_econ_debt_gdp;
+
+      const g = el("g", { style: onSelect ? "cursor:pointer" : "" }, svg);
+      if (isHi) {
+        el("rect", { x: 4, y: y - 2, width: W - 8, height: rowH - 2, rx: 4, fill: cssVar("--red-soft", "rgba(200,16,46,0.08)") }, g);
+      }
+      el("line", { x1: leftPad, y1: y + rowH - 2, x2: W - 12, y2: y + rowH - 2, stroke: gridCol, opacity: 0.42 }, g);
+
+      const lbl = el("text", {
+        x: leftPad - 10, y: y + 15.5, "text-anchor": "end",
+        fill: isHi ? cssVar("--red", "#c8102e") : ink,
+        "font-size": 11, "font-weight": isHi ? 700 : 600
+      }, g);
+      lbl.textContent = `${c.code} · ${c.name[lang]}`;
+
+      let curX = leftPad;
+      const segs = [
+        { val: pub, col: COL_PUB },
+        { val: hh, col: COL_HH },
+        { val: corp, col: COL_CORP }
+      ];
+      segs.forEach((seg, si) => {
+        const w = Math.max(1.5, scaleX(seg.val));
+        el("rect", {
+          x: curX, y: y + 4.5, width: w, height: 14.5,
+          rx: si === 0 || si === 2 ? 2 : 0,
+          fill: seg.col, opacity: isHi ? 1 : 0.9
+        }, g);
+        curX += w;
+      });
+
+      const vt = el("text", {
+        x: Math.min(W - 6, curX + 6), y: y + 15.5, "text-anchor": "start",
+        fill: ink, "font-size": 10.4, "font-weight": 700, "font-variant-numeric": "tabular-nums"
+      }, g);
+      vt.textContent = `%${fmt(tot, 1, lang)}`;
+
+      g.addEventListener("pointermove", (e) => {
+        showTip(e,
+          `<strong>${c.name[lang]} (${c.code}) — ${lang === "tr" ? "Toplam" : "Total"}: %${fmt(tot, 1, lang)}</strong><br>` +
+          `<span style="color:#f87171">●</span> ${lang === "tr" ? "Kamu Borcu (IMF)" : "Public Debt (IMF)"}: <b>%${fmt(pub, 1, lang)}</b><br>` +
+          `<span style="color:#60a5fa">●</span> ${lang === "tr" ? "Hanehalkı (BIS)" : "Household (BIS)"}: <b>%${fmt(hh, 1, lang)}</b><br>` +
+          `<span style="color:#fbbf24">●</span> ${lang === "tr" ? "Reel Sektör / Şirket (BIS)" : "Non-Fin. Corp. (BIS)"}: <b>%${fmt(corp, 1, lang)}</b>`
+        );
+      });
+      g.addEventListener("pointerleave", hideTip);
+      if (onSelect) g.addEventListener("click", () => onSelect(c.code));
+    });
+
+    return svg;
+  }
+
+  /* ---------- 8C. GENERIC COLLISION-FREE 4-QUADRANT SCATTER (FX CARRY & MACRO REGIME) ---------- */
+  function renderScatter2D(container, items, cfg) {
+    // items: [{ code, name, xVal, yVal, r, color, tipHtml, highlight }]
+    const {
+      minX, maxX, minY, maxY, pivotX, pivotY,
+      xTicks, yTicks, xLabel, yLabel,
+      xFmt = (v) => fmt(v, 0, cfg.lang),
+      yFmt = (v) => signedFmt(v, 1, cfg.lang),
+      quads = [], // [{ pos:'tl'|'tr'|'bl'|'br', title, fillLight, fillDark, textCol }]
+      height = 420, lang = "tr", onSelect = null
+    } = cfg;
+    container.innerHTML = "";
+    const W = 820, H = height;
+    const pad = { top: 32, right: 28, bottom: 48, left: 60 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const clampX = (v) => Math.min(maxX, Math.max(minX, v));
+    const clampY = (v) => Math.min(maxY, Math.max(minY, v));
+    const xOf = (v) => pad.left + ((clampX(v) - minX) / (maxX - minX)) * cw;
+    const yOf = (v) => pad.top + ((maxY - clampY(v)) / (maxY - minY)) * ch;
+
+    const px = xOf(pivotX), py = yOf(pivotY);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const surface = cssVar("--surface", "#ffffff");
+    const borderStrong = cssVar("--border-strong", "#ccc8bc");
+
+    const qRects = {
+      tl: { x: pad.left, y: pad.top, w: px - pad.left, h: py - pad.top, tx: pad.left + 10, ty: pad.top + 17, anchor: "start" },
+      tr: { x: px, y: pad.top, w: W - pad.right - px, h: py - pad.top, tx: W - pad.right - 10, ty: pad.top + 17, anchor: "end" },
+      bl: { x: pad.left, y: py, w: px - pad.left, h: H - pad.bottom - py, tx: pad.left + 10, ty: H - pad.bottom - 9, anchor: "start" },
+      br: { x: px, y: py, w: W - pad.right - px, h: H - pad.bottom - py, tx: W - pad.right - 10, ty: H - pad.bottom - 9, anchor: "end" }
+    };
+    quads.forEach((q) => {
+      const qr = qRects[q.pos];
+      if (!qr) return;
+      el("rect", { x: qr.x, y: qr.y, width: Math.max(0, qr.w), height: Math.max(0, qr.h), fill: isDark ? q.fillDark : q.fillLight }, svg);
+      const t = el("text", { x: qr.tx, y: qr.ty, "text-anchor": qr.anchor, fill: isDark && q.textColDark ? q.textColDark : q.textCol, "font-size": 10.2, "font-weight": 700, opacity: isDark ? 0.96 : 0.92 }, svg);
+      t.textContent = q.title;
+    });
+
+    el("rect", { x: pad.left, y: pad.top, width: cw, height: ch, fill: "none", stroke: borderStrong }, svg);
+    el("line", { x1: px, y1: pad.top, x2: px, y2: H - pad.bottom, stroke: muted, "stroke-width": 1.25, "stroke-dasharray": "5,4" }, svg);
+    el("line", { x1: pad.left, y1: py, x2: W - pad.right, y2: py, stroke: muted, "stroke-width": 1.25, "stroke-dasharray": "5,4" }, svg);
+
+    xTicks.forEach((xv) => {
+      const t = el("text", { x: xOf(xv), y: H - pad.bottom + 16, "text-anchor": "middle", fill: muted, "font-size": 10 }, svg);
+      t.textContent = xFmt(xv);
+    });
+    yTicks.forEach((yv) => {
+      const t = el("text", { x: pad.left - 8, y: yOf(yv) + 3.5, "text-anchor": "end", fill: muted, "font-size": 10 }, svg);
+      t.textContent = yFmt(yv);
+    });
+    const xl = el("text", { x: pad.left + cw / 2, y: H - 7, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700 }, svg);
+    xl.textContent = xLabel;
+    const yl = el("text", { x: 16, y: pad.top + ch / 2, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700, transform: `rotate(-90 16 ${pad.top + ch / 2})` }, svg);
+    yl.textContent = yLabel;
+
+    const pts = items.map((it) => {
+      const clampedYTop = it.yVal > maxY;
+      const clampedYBot = it.yVal < minY;
+      const clampedX = it.xVal > maxX || it.xVal < minX;
+      const bx = xOf(it.xVal);
+      // Inset pinned top/bottom outliers strictly clear of the quadrant corner titles!
+      let by = yOf(it.yVal);
+      if (clampedYTop) by = pad.top + 32;
+      else if (clampedYBot) by = H - pad.bottom - 28;
+      return { ...it, bx, by, r: it.r || 8.5, clamped: clampedX || clampedYTop || clampedYBot, clampedYTop, clampedYBot };
+    }).sort((a, b) => b.r - a.r);
+
+    pts.forEach((p) => {
+      const circ = el("circle", {
+        cx: p.bx, cy: p.by, r: p.r,
+        fill: p.color, "fill-opacity": 0.74,
+        stroke: p.clamped ? "#f59e0b" : surface,
+        "stroke-width": p.clamped ? 2.1 : 1.5,
+        style: onSelect ? "cursor:pointer" : ""
+      }, svg);
+      circ.addEventListener("pointermove", (e) => showTip(e, p.tipHtml));
+      circ.addEventListener("pointerleave", hideTip);
+      if (onSelect) circ.addEventListener("click", () => onSelect(p.code));
+    });
+
+    // Collision-resolved ISO pill labels with gentle radial seed offsets
+    const nodes = pts.map((p, idx) => {
+      const angle = ((idx * 137.5) % 360) * (Math.PI / 180);
+      const dist = p.r + 13;
+      const sx = p.bx + Math.cos(angle) * dist * 0.7;
+      const sy = p.clampedYTop ? p.by + p.r + 13 : (p.clampedYBot ? p.by - p.r - 13 : p.by - dist);
+      return { ...p, x: sx, y: sy, ax: p.bx, ay: sy, w: p.clamped ? 42 : 36, h: 17 };
+    });
+    resolveLabelCollisions(nodes, { minX: pad.left + 8, maxX: W - pad.right - 8, minY: pad.top + 26, maxY: H - pad.bottom - 24 }, 65);
+
+    nodes.forEach((n) => {
+      if (Math.hypot(n.x - n.bx, n.y - n.by) > n.r + 6) {
+        el("line", { x1: n.bx, y1: n.by, x2: n.x, y2: n.y, stroke: n.color, "stroke-width": 0.85, opacity: 0.65 }, svg);
+      }
+      const g = el("g", { style: onSelect ? "cursor:pointer" : "" }, svg);
+      el("rect", {
+        x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 3.5,
+        fill: surface, "fill-opacity": 0.94,
+        stroke: n.highlight ? "#c8102e" : n.color,
+        "stroke-width": n.highlight ? 1.5 : 0.95
+      }, g);
+      const t = el("text", { x: n.x, y: n.y + 3.4, "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700 }, g);
+      const arrow = n.yVal > maxY ? "↑" : n.yVal < minY ? "↓" : n.xVal > maxX ? "→" : n.xVal < minX ? "←" : "";
+      t.textContent = n.clamped ? `${n.code}${arrow}` : n.code;
+      g.addEventListener("pointermove", (e) => showTip(e, n.tipHtml));
+      g.addEventListener("pointerleave", hideTip);
+      if (onSelect) g.addEventListener("click", () => onSelect(n.code));
+    });
+
+    return svg;
+  }
+
   /* ---------- 9. EDITORIAL PNG EXPORT (RESOLVES CSS VARS + TITLE/BRAND FRAME) ---------- */
   function exportSvgToPng(svgEl, filename, meta = {}) {
     if (!svgEl) return;
@@ -1014,6 +1223,8 @@
     renderHorizontalBars,
     renderCycleClock,
     renderDebtMatrix,
+    renderStackedTotalDebt,
+    renderScatter2D,
     exportSvgToPng,
     downloadCsv,
     fmt,
