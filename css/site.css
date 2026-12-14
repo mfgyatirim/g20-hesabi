@@ -1236,7 +1236,7 @@ button, input, select { font-family: inherit; }
 
 .popover {
   position: fixed;
-  z-index: 120;
+  z-index: 280;
   display: none;
   width: min(360px, calc(100vw - 24px));
   background: var(--surface);
@@ -1303,7 +1303,7 @@ button, input, select { font-family: inherit; }
 
 .chart-tooltip {
   position: fixed;
-  z-index: 150;
+  z-index: 300;
   pointer-events: none;
   display: none;
   max-width: 290px;
@@ -1322,7 +1322,7 @@ button, input, select { font-family: inherit; }
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 160;
+  z-index: 320;
   background: var(--ink);
   color: var(--bg);
   padding: 10px 16px;
@@ -1676,9 +1676,150 @@ button, input, select { font-family: inherit; }
   .pm-dossier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ==================== UNIVERSAL FULLSCREEN EXPAND & ZOOM MODAL (v9) ==================== */
+.pill-btn.expand-btn {
+  border-color: rgba(11, 93, 99, 0.36);
+  color: var(--teal);
+  font-weight: 700;
+}
+.pill-btn.expand-btn:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.expand-sub-wrap {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.expand-sub-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 5px;
+}
+.expand-corner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.14s, background 0.14s, color 0.14s, border-color 0.14s;
+}
+.expand-corner-btn:hover {
+  opacity: 1;
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.expand-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  background: rgba(10, 14, 21, 0.8);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1.8vw, 22px);
+}
+.expand-backdrop.open { display: flex; }
+.expand-dialog {
+  width: min(1720px, 96vw);
+  max-height: 94vh;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.expand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.expand-title {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  flex: 1;
+  min-width: 180px;
+}
+.expand-ctrls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.expand-pct {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 42px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.expand-close-btn {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+.expand-close-btn:hover { opacity: 0.9; }
+.expand-body {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 20px 24px;
+  min-height: 0;
+}
+.expand-stage {
+  width: 100%;
+  transition: width 0.16s ease;
+}
+.expand-stage .card {
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.expand-stage .card > .card-head .card-title { display: none; }
+.expand-stage .expand-btn,
+.expand-stage .expand-sub-bar,
+.expand-stage .expand-corner-btn { display: none !important; }
+.expand-stage .table-wrap { max-height: none !important; }
+.expand-stage .g20-table { font-size: 0.86rem !important; }
+.expand-stage .g20-table th, .expand-stage .g20-table td { padding: 8px 10px !important; }
+.expand-stage .svg-host { width: 100%; max-width: 1520px; margin: 0 auto; }
+.expand-stage .waffle-grid { max-width: 420px; margin: 0 auto; }
+.expand-ph { visibility: hidden; pointer-events: none; }
+@media (max-width: 640px) {
+  .expand-dialog { width: 98vw; max-height: 95vh; border-radius: 10px; }
+  .expand-head { padding: 10px 12px; }
+  .expand-title { font-size: 0.92rem; }
+  .expand-body { padding: 12px; }
+}
+
 /* ==================== PRINT (VECTOR PDF & 1-PAGE IC TEAR-SHEET) ==================== */
 @media print {
-  .topbar, .country-ribbon, .card-tools, .meta-actions, .context-bar, .jump-strip, .popover, .modal-backdrop, .toast { display: none !important; }
+  .topbar, .country-ribbon, .card-tools, .meta-actions, .context-bar, .jump-strip, .popover, .modal-backdrop, .expand-backdrop, .expand-btn, .expand-sub-bar, .expand-corner-btn, .toast { display: none !important; }
   body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
   .card, .lead-tile, .actual-hero-box, .diag-box, .pm-dossier-box { box-shadow: none !important; break-inside: avoid; border-color: #cbd5e1 !important; }
   .container { max-width: 100%; padding: 0; }

@@ -3182,6 +3182,155 @@
     box.querySelectorAll("[data-midx]").forEach((b) => b.addEventListener("click", () => { closeSearchModal(); items[Number(b.dataset.midx)].go(); }));
   }
 
+  /* ---------- Universal Fullscreen Expand & Zoom Modal (v9) ---------- */
+  let expandModalEl = null;
+  let expandActive = null;
+  let expandZoom = 100;
+
+  function ensureExpandModal() {
+    if (expandModalEl) return expandModalEl;
+    expandModalEl = document.createElement("div");
+    expandModalEl.id = "expandModal";
+    expandModalEl.className = "expand-backdrop";
+    expandModalEl.setAttribute("role", "dialog");
+    expandModalEl.setAttribute("aria-modal", "true");
+    expandModalEl.innerHTML = `
+      <div class="expand-dialog">
+        <div class="expand-head">
+          <h3 class="expand-title" id="expandTitle"></h3>
+          <div class="expand-ctrls">
+            <button type="button" class="pill-btn" id="expZoomOut" aria-label="Küçült">−</button>
+            <span class="expand-pct" id="expZoomPct">%100</span>
+            <button type="button" class="pill-btn" id="expZoomIn" aria-label="Yakınlaştır">+</button>
+            <button type="button" class="pill-btn" id="expZoomFit">${t("Sığdır", "Fit")}</button>
+            <button type="button" class="pill-btn expand-close-btn" id="expClose">✕ ${t("Kapat", "Close")}</button>
+          </div>
+        </div>
+        <div class="expand-body"><div class="expand-stage" id="expandStage"></div></div>
+      </div>
+    `;
+    document.body.appendChild(expandModalEl);
+    const applyZoom = () => {
+      const st = document.getElementById("expandStage");
+      if (!st) return;
+      document.getElementById("expZoomPct").textContent = `%${expandZoom}`;
+      st.style.width = expandZoom === 100 ? "100%" : `${expandZoom}%`;
+      st.style.fontSize = expandZoom > 100 ? `${expandZoom}%` : "";
+    };
+    document.getElementById("expZoomIn").addEventListener("click", () => { expandZoom = Math.min(175, expandZoom + 25); applyZoom(); });
+    document.getElementById("expZoomOut").addEventListener("click", () => { expandZoom = Math.max(75, expandZoom - 25); applyZoom(); });
+    document.getElementById("expZoomFit").addEventListener("click", () => { expandZoom = 100; applyZoom(); });
+    document.getElementById("expClose").addEventListener("click", closeExpandModal);
+    expandModalEl.addEventListener("click", (e) => { if (e.target === expandModalEl) closeExpandModal(); });
+    return expandModalEl;
+  }
+
+  function closeExpandModal() {
+    if (!expandActive) return;
+    const { el, ph } = expandActive;
+    expandActive = null;
+    if (ph && ph.parentNode) {
+      ph.parentNode.insertBefore(el, ph);
+      ph.remove();
+    }
+    if (expandModalEl) expandModalEl.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function openExpandModal(el, titleText) {
+    if (!el) return;
+    if (expandActive) closeExpandModal();
+    ensureExpandModal();
+    expandZoom = 100;
+    document.getElementById("expandTitle").textContent = titleText || t("Tam Ekran Görünüm", "Fullscreen View");
+    document.getElementById("expZoomPct").textContent = "%100";
+    document.getElementById("expZoomFit").textContent = t("Sığdır", "Fit");
+    document.getElementById("expClose").textContent = `✕ ${t("Kapat", "Close")}`;
+    const ph = document.createElement("div");
+    ph.className = "expand-ph";
+    ph.style.height = `${Math.max(40, el.offsetHeight)}px`;
+    el.parentNode.insertBefore(ph, el);
+    const stage = document.getElementById("expandStage");
+    stage.innerHTML = "";
+    stage.style.width = "100%";
+    stage.style.fontSize = "";
+    stage.appendChild(el);
+    expandActive = { el, ph };
+    expandModalEl.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function extractCleanTitle(el) {
+    if (!el) return "";
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(".info-btn, .calc-tag, button").forEach((x) => x.remove());
+    return clone.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  function attachExpandButtons(root) {
+    if (!root) return;
+    // 1. Add "⤢ Büyüt" button to every visual card's .card-tools
+    root.querySelectorAll("section.card").forEach((card) => {
+      if (card.dataset.expandCardBound) return;
+      const visuals = card.querySelectorAll(".svg-host, .table-wrap, .map-layout, .waffle-grid");
+      if (!visuals.length) return;
+      const head = card.querySelector(":scope > .card-head");
+      if (!head) return;
+      card.dataset.expandCardBound = "1";
+      let tools = head.querySelector(":scope > .card-tools");
+      if (!tools) {
+        tools = document.createElement("div");
+        tools.className = "card-tools";
+        head.appendChild(tools);
+      }
+      if (!tools.querySelector(".expand-btn")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn expand-btn";
+        btn.textContent = `⤢ ${t("Büyüt", "Expand")}`;
+        btn.title = t("Tam ekranda büyüt ve incele", "Expand to fullscreen");
+        btn.addEventListener("click", () => {
+          const ttl = extractCleanTitle(head.querySelector(".card-title")) || t("Tam Ekran Görünüm", "Fullscreen View");
+          openExpandModal(card, ttl);
+        });
+        tools.appendChild(btn);
+      }
+
+      // 2. For multi-visual cards (e.g. chart + table side-by-side or stacked), add a zero-overlap micro expand button above each visual
+      if (visuals.length >= 2) {
+        visuals.forEach((v) => {
+          if (v.dataset.expandSubBound || v.closest(".chart-table-box") || v.classList.contains("map-layout") || !v.parentNode) return;
+          v.dataset.expandSubBound = "1";
+          const wrap = document.createElement("div");
+          wrap.className = "expand-sub-wrap";
+          const bar = document.createElement("div");
+          bar.className = "expand-sub-bar";
+          const isTbl = v.classList.contains("table-wrap");
+          const cBtn = document.createElement("button");
+          cBtn.type = "button";
+          cBtn.className = "expand-corner-btn";
+          cBtn.textContent = isTbl ? `⤢ ${t("Tabloyu Büyüt", "Expand Table")}` : `⤢ ${t("Grafiği Büyüt", "Expand Chart")}`;
+          cBtn.setAttribute("aria-label", t("Bu görseli tam ekranda büyüt", "Expand this visual"));
+          cBtn.title = t("Bu görseli tek başına tam ekranda büyüt", "Expand this visual fullscreen");
+          const origParent = v.parentElement;
+          v.parentNode.insertBefore(wrap, v);
+          bar.appendChild(cBtn);
+          wrap.appendChild(bar);
+          wrap.appendChild(v);
+          cBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const subHead = origParent ? origParent.querySelector("h3, h4, .sub-title") : null;
+            const cardTit = extractCleanTitle(head.querySelector(".card-title"));
+            const subTit = subHead ? extractCleanTitle(subHead) : "";
+            const fallback = isTbl ? t("Tablo", "Table") : t("Grafik", "Chart");
+            const ttl = subTit && subTit.length > 4 && subTit.length < 110 ? `${cardTit} — ${subTit}` : `${cardTit} — ${fallback}`;
+            openExpandModal(v, ttl);
+          });
+        });
+      }
+    });
+  }
+
   /* ---------- Routing & Chrome ---------- */
   function parseHash() {
     const full = (window.location.hash || "#genel").replace(/^#\/?/, "");
@@ -3205,7 +3354,7 @@
       if (sp.get("u") && ["pct_gdp", "usd_b", "per_capita", "index_100"].includes(sp.get("u"))) state.unit = sp.get("u");
     }
   }
-  function navigate(hash) { window.location.hash = "#" + hash; }
+  function navigate(hash) { closeExpandModal(); window.location.hash = "#" + hash; }
 
   function renderChrome() {
     document.documentElement.setAttribute("data-theme", state.theme);
@@ -3224,6 +3373,7 @@
   }
 
   function renderApp() {
+    closeExpandModal();
     closePopover();
     renderChrome();
     const root = document.getElementById("appRoot");
@@ -3234,6 +3384,7 @@
     else if (state.view === "dongu") renderCycleView(root);
     else if (state.view === "kiyasla") renderCompareView(root);
     else if (state.view === "yontem") renderMethodView(root);
+    attachExpandButtons(root);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -3261,7 +3412,7 @@
     document.getElementById("modalSearchInput").addEventListener("input", (e) => renderModalResults(e.target.value));
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearchModal(); }
-      else if (e.key === "Escape") { closeSearchModal(); closePopover(); }
+      else if (e.key === "Escape") { closeExpandModal(); closeSearchModal(); closePopover(); }
     });
     window.addEventListener("hashchange", () => { parseHash(); renderApp(); });
     renderApp();
