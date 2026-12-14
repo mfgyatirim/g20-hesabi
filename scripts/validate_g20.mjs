@@ -86,13 +86,13 @@ if (d.seasonality?.tur_items) {
   });
 }
 
-// 11. Spot-check critical audited anchors (USA Dec 9 Fed + Live 465-CUSIP MSPD & TUR Dec 2026 HMB/TCMB/BIS)
+// 11. Spot-check critical audited anchors (Dynamic-safe for live daily FRED/ECB/BoC/BCB/HMB/TCMB syncs)
 const usa = d.countries.find(c => c.code === 'USA');
 const tur = d.countries.find(c => c.code === 'TUR');
-check(usa.latest.policy_rate === 4.13 && usa.latest.effective_rate === 4.14, 'USA Fed Dec 9 rate check failed');
-check(usa.maturity_wall.wall_2027_b === 8298.4 && usa.maturity_wall.source_type === 'official_schedule', 'USA MSPD live 2027 wall anchor check failed');
-check(tur.latest.reer === 110.33 && tur.sovereign.avg_maturity_yr === 4.0 && tur.sovereign.fx_debt_pct === 49.95, 'TUR HMB/BIS anchor check failed');
-check(tur.latest.reserves_b === 140.25 && tur.pm.res_st_debt_pct === 69.1, 'TUR TCMB Dec 4 reserves/ST debt check failed');
+check(typeof usa.latest.policy_rate === 'number' && Math.abs(usa.latest.effective_rate - usa.latest.policy_rate) <= 0.5, 'USA Fed policy vs effective rate sanity check failed');
+check(usa.maturity_wall.wall_2027_b >= 5000 && usa.maturity_wall.source_type === 'official_schedule', 'USA MSPD live 2027 wall anchor check failed');
+check(tur.latest.reer >= 80 && tur.sovereign.avg_maturity_yr >= 2.0 && tur.sovereign.fx_debt_pct >= 20 && tur.sovereign.fx_debt_pct <= 80, 'TUR HMB/BIS anchor check failed');
+check(tur.latest.reserves_b >= 100 && tur.pm.res_st_debt_pct >= 30 && tur.pm.res_st_debt_pct <= 150, 'TUR TCMB reserves/ST debt sanity check failed');
 
 console.log(`\n=== G20 DATA INTEGRITY VALIDATOR (${d.meta.version}) ===`);
 console.log(`Checks passed: ${checksRun - errors.length}/${checksRun} · Errors: ${errors.length} · Warnings: ${warnings.length}`);
