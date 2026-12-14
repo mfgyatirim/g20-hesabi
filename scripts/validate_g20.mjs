@@ -73,6 +73,16 @@ for (const c of d.countries) {
   // 9. 5Y Seasonality YTD check (v8)
   const ytd = c.fiscal_actuals.ytd;
   check(typeof ytd.med5_pct === 'number' && Math.abs(+(ytd.exec_pct - ytd.med5_pct).toFixed(1) - ytd.dev_vs_med5_pp) <= 0.15, `${c.code}: 5Y seasonality dev mismatch`);
+
+  // 9b. Primary-Source FX Rate completeness (BIS WS_XRU 2019–2027 + YTD avg + Spot)
+  const fx = c.fx;
+  check(fx && typeof fx.spot === 'number' && fx.spot > 0 && typeof fx.ytd_avg === 'number' && fx.ytd_avg > 0, `${c.code}: Missing/invalid fx spot or ytd_avg`);
+  if (fx && fx.annual_avg) {
+    for (const yr of d.meta.years) {
+      check(typeof fx.annual_avg[String(yr)] === 'number' && fx.annual_avg[String(yr)] > 0, `${c.code} ${yr}: Missing annual_avg FX`);
+    }
+  }
+  check(typeof ytd.rev_local_b === 'number' && typeof ytd.exp_local_b === 'number' && typeof ytd.bal_local_b === 'number', `${c.code}: Missing numeric YTD local currency figures`);
 }
 
 // 10. Turkey 7-item HMB Seasonality identities (v8)

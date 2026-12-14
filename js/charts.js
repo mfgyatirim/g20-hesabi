@@ -278,7 +278,7 @@
   }
 
   /* ---------- 2. 10x10 COFOG WAFFLE CHART ---------- */
-  function renderWaffle(gridEl, legendEl, waffleObj, categories, expGdp, gdpUsdB, lang) {
+  function renderWaffle(gridEl, legendEl, waffleObj, categories, expGdp, gdpUsdB, lang, fxOpts = null) {
     gridEl.innerHTML = "";
     legendEl.innerHTML = "";
     const cells = [];
@@ -286,6 +286,15 @@
       const count = waffleObj[cat.key] || 0;
       for (let i = 0; i < count; i++) cells.push(cat);
     });
+    const fxRate = fxOpts && fxOpts.rate ? fxOpts.rate : 1;
+    const fxCode = fxOpts && fxOpts.code ? fxOpts.code : "USD";
+    const fmtAmt = (valB) => {
+      const v = valB * fxRate;
+      const uTr = lang === "tr" ? "tr" : "T";
+      const uMr = lang === "tr" ? "mr" : "B";
+      if (v >= 1000) return `~${fmt(v / 1000, v >= 10000 ? 1 : 2, lang)} ${uTr} ${fxCode}`;
+      return `~${fmt(v, v < 10 ? 1 : 0, lang)} ${uMr} ${fxCode}`;
+    };
     const totalExpUsd = (gdpUsdB * expGdp) / 100;
     const cellNodes = [];
     cells.forEach((cat) => {
@@ -297,7 +306,7 @@
       const pct = waffleObj[cat.key] || 0;
       const usdB = (totalExpUsd * pct) / 100;
       d.addEventListener("pointermove", (e) => {
-        showTip(e, `<strong>${lbl}</strong><br>${lang === "tr" ? "Harcama payı" : "Spending share"}: <b>%${pct}</b><br>~${fmt(usdB, 0, lang)} ${lang === "tr" ? "mr USD" : "B USD"}`);
+        showTip(e, `<strong>${lbl}</strong><br>${lang === "tr" ? "Harcama payı" : "Spending share"}: <b>${lang === "tr" ? "%" + pct : pct + "%"}</b><br>${fmtAmt(usdB)}`);
       });
       d.addEventListener("pointerleave", hideTip);
       gridEl.appendChild(d);
@@ -317,7 +326,7 @@
           <span class="wl-dot" style="background:${cat.color}"></span>
           <div>
             <span class="wl-name">${lbl}</span>
-            <span class="wl-sub">~${fmt(usdB, 0, lang)} ${lang === "tr" ? "mr USD" : "B USD"} · ${lang === "tr" ? "GSYH %" : "% GDP "}${fmt((expGdp * pct) / 100, 1, lang)}</span>
+            <span class="wl-sub">${fmtAmt(usdB)} · ${lang === "tr" ? "GSYH %" : "% GDP "}${fmt((expGdp * pct) / 100, 1, lang)}</span>
           </div>
         </div>
         <div class="wl-right">
@@ -1514,13 +1523,25 @@
   }
 
   /* ---------- 8F. 10-YEAR SOVEREIGN DEBT MATURITY WALL (2027-2036 STACKED + GROSS BORROWING LINE) ---------- */
-  function renderMaturityWall10Y(container, country, lang = "tr") {
+  function renderMaturityWall10Y(container, country, lang = "tr", fxOpts = null) {
     container.innerHTML = "";
     const mw = country && country.maturity_wall;
     if (!mw || !mw.schedule || !mw.schedule.length) return null;
-    const rows = mw.schedule;
+    const fxRate = fxOpts && fxOpts.rate ? fxOpts.rate : 1;
+    const fxCode = fxOpts && fxOpts.code ? fxOpts.code : "USD";
+    const fxSym = fxOpts && fxOpts.symbol ? fxOpts.symbol : "$";
+    const isUsd = !fxOpts || fxCode === "USD";
+    const rows = mw.schedule.map((r) => ({
+      ...r,
+      principal_dom_b: r.principal_dom_b * fxRate,
+      principal_fx_b: r.principal_fx_b * fxRate,
+      principal_b: r.principal_b * fxRate,
+      interest_b: r.interest_b * fxRate,
+      net_supply_b: r.net_supply_b * fxRate,
+      gross_borrowing_b: r.gross_borrowing_b * fxRate
+    }));
     const W = 740, H = 315;
-    const pad = { top: 28, right: 20, bottom: 38, left: 60 };
+    const pad = { top: 28, right: 20, bottom: 38, left: 68 };
     const cw = W - pad.left - pad.right;
     const ch = H - pad.top - pad.bottom;
 
@@ -1532,18 +1553,34 @@
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
     const maxBar = Math.max(...rows.map(r => Math.max(r.principal_b + r.interest_b, r.gross_borrowing_b)), 10);
-    const step = maxBar > 5000 ? 2500 : maxBar > 2000 ? 1000 : maxBar > 1000 ? 500 : maxBar > 500 ? 200 : maxBar > 200 ? 100 : maxBar > 80 ? 40 : 20;
+    const mag = 10 ** Math.floor(Math.log10(maxBar / 4));
+    const norm = (maxBar / 4) / mag;
+    const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
     const maxY = Math.ceil((maxBar * 1.12) / step) * step;
     const yOf = (v) => pad.top + ((maxY - v) / maxY) * ch;
 
-    const fmtUsd = (v) => v >= 1000 ? `$${fmt(v / 1000, 1, lang)}T` : `$${fmt(v, 0, lang)}B`;
+    const uKt = lang === "tr" ? "ktr" : "Q";
+    const uTr = lang === "tr" ? "tr" : "T";
+    const uMr = lang === "tr" ? "mr" : "B";
+    const fmtWallAxis = (v) => {
+      if (v === 0) return isUsd ? "$0" : "0";
+      if (v >= 1e6) return `${isUsd ? "$" : ""}${fmt(v / 1e6, 1, lang)}${uKt}`;
+      if (v >= 1000) return `${isUsd ? "$" : ""}${fmt(v / 1000, v >= 10000 ? 0 : 1, lang)}${uTr}`;
+      return `${isUsd ? "$" : ""}${fmt(v, 0, lang)}${uMr}`;
+    };
+    const fmtWallTip = (v, signed = false) => {
+      const av = Math.abs(v);
+      const s = signed ? (v > 0 ? "+" : v < 0 ? "−" : "") : (v < 0 ? "−" : "");
+      if (av >= 1000) return isUsd ? `${s}$${fmt(av / 1000, 2, lang)} ${uTr}` : `${s}${fmt(av / 1000, av >= 10000 ? 1 : 2, lang)} ${uTr} ${fxCode}`;
+      return isUsd ? `${s}$${fmt(av, 1, lang)} ${uMr}` : `${s}${fmt(av, 1, lang)} ${uMr} ${fxCode}`;
+    };
 
     // Horizontal gridlines
     for (let v = 0; v <= maxY + 1e-6; v += step) {
       const y = yOf(v);
       el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": v === 0 ? "" : "3,3" }, svg);
       const t = el("text", { x: pad.left - 8, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.8 }, svg);
-      t.textContent = v === 0 ? "$0" : fmtUsd(v);
+      t.textContent = fmtWallAxis(v);
     }
 
     const slot = cw / rows.length;
@@ -1585,25 +1622,24 @@
         const topRef = Math.max(acc, r.gross_borrowing_b);
         const tl = el("text", {
           x: cx, y: Math.max(pad.top - 4, yOf(topRef) - 7),
-          "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700
+          "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 700
         }, g);
-        tl.textContent = fmtUsd(r.principal_b);
+        tl.textContent = fmtWallAxis(r.principal_b);
       }
 
-      // X-axis year label (skip odd years on tight widths? 10 years at 740px = 66px/slot, plenty for 4-digit year!)
       const xt = el("text", { x: cx, y: H - 14, "text-anchor": "middle", fill: i < 3 ? ink : muted, "font-size": 10.2, "font-weight": i < 3 ? 700 : 500 }, g);
       xt.textContent = String(r.year);
 
       g.addEventListener("pointermove", (e) => {
-        const totServ = +(r.principal_b + r.interest_b).toFixed(1);
+        const totServ = r.principal_b + r.interest_b;
         showTip(e,
-          `<strong>${country.name[lang]} (${country.code}) — ${r.year}</strong><br>` +
-          `<span style="color:#60a5fa">●</span> ${lang === "tr" ? "Yurtiçi Anapara İtfası" : "Local Principal"}: <b>$${fmt(r.principal_dom_b, 1, lang)} mr</b><br>` +
-          (r.principal_fx_b > 0 ? `<span style="color:#fbbf24">●</span> ${lang === "tr" ? "Döviz Anapara İtfası" : "FX Principal"}: <b>$${fmt(r.principal_fx_b, 1, lang)} mr</b><br>` : "") +
-          `<span style="color:#f87171">●</span> ${lang === "tr" ? "Faiz Ödemesi" : "Interest Bill"}: <b>$${fmt(r.interest_b, 1, lang)} mr</b><br>` +
-          `${lang === "tr" ? "Toplam Borç Servisi" : "Total Debt Service"}: <b>$${fmt(totServ, 1, lang)} mr</b><br>` +
-          `${lang === "tr" ? "Net Tahvil Arzı (Açık)" : "Net Bond Supply (Deficit)"}: <b>${signedFmt(r.net_supply_b, 1, lang)} mr $</b><br>` +
-          `<span style="color:#2dd4bf">◆</span> ${lang === "tr" ? "Brüt Yeni Borçlanma (GFN)" : "Gross Borrowing Need"}: <b>$${fmt(r.gross_borrowing_b, 1, lang)} mr</b>`
+          `<strong>${country.name[lang]} (${country.code}) — ${r.year}</strong>${!isUsd ? ` · <span style="opacity:.8">${fxCode}</span>` : ""}<br>` +
+          `<span style="color:#60a5fa">●</span> ${lang === "tr" ? "Yurtiçi Anapara İtfası" : "Local Principal"}: <b>${fmtWallTip(r.principal_dom_b)}</b><br>` +
+          (r.principal_fx_b > 0.05 ? `<span style="color:#fbbf24">●</span> ${lang === "tr" ? "Döviz Anapara İtfası" : "FX Principal"}: <b>${fmtWallTip(r.principal_fx_b)}</b><br>` : "") +
+          `<span style="color:#f87171">●</span> ${lang === "tr" ? "Faiz Ödemesi" : "Interest Bill"}: <b>${fmtWallTip(r.interest_b)}</b><br>` +
+          `${lang === "tr" ? "Toplam Borç Servisi" : "Total Debt Service"}: <b>${fmtWallTip(totServ)}</b><br>` +
+          `${lang === "tr" ? "Net Tahvil Arzı (Açık)" : "Net Bond Supply (Deficit)"}: <b>${fmtWallTip(r.net_supply_b, true)}</b><br>` +
+          `<span style="color:#2dd4bf">◆</span> ${lang === "tr" ? "Brüt Yeni Borçlanma (GFN)" : "Gross Borrowing Need"}: <b>${fmtWallTip(r.gross_borrowing_b)}</b>`
         );
       });
       g.addEventListener("pointerleave", hideTip);

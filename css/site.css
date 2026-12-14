@@ -1186,6 +1186,51 @@ button, input, select { font-family: inherit; }
   border-top: 1px solid var(--border);
 }
 
+/* ==================== DOSSIER CURRENCY & FX BASIS BAR (v11) ==================== */
+.fx-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 10px 15px;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--teal);
+  box-shadow: var(--shadow-sm);
+}
+.fx-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fx-bar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.fx-bar-meta strong { color: var(--ink); }
+.fx-pill-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
 /* ==================== DOSSIER IN-PAGE JUMP STRIP ==================== */
 .jump-strip {
   display: flex;

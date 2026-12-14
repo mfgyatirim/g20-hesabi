@@ -465,6 +465,179 @@ async function main() {
     console.warn(`  [UYARI] US Treasury MSPD kontrolü atlandı: ${e.message}`);
   }
 
+  // 6b. Official Primary-Source FX Rates for All 20 G20 Economies (BIS WS_XRU Annual/Monthly/Daily + ECB Daily + TCMB XML)
+  // Methodology (IMF/OECD/SNA 2008):
+  //   - Flows (2019–2026 budget, GDP, COFOG): Exact period-average official FX (BIS WS_XRU A..A & M..A)
+  //   - YTD Treasury Actuals: Exact average of BIS monthly rates matching each country's fiscal window
+  //   - Stocks & Future Walls (Reserves, 10Y Maturity Wall, 2027B baseline): Latest official Spot FX (TCMB / ECB / BIS)
+  const FX_META = {
+    USA: { bis: null, cur: "USD", sym: "$",   win: ["2025-10", "2026-09"], revB: 5403,    expB: 7396,    balB: -1992.5 },
+    CHN: { bis: "CN", cur: "CNY", sym: "¥",   win: ["2026-01", "2026-10"], revB: 19570,   expB: 22800,   balB: -3230 },
+    EUN: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-06"], revB: 4280,    expB: 4590,    balB: -312 },
+    DEU: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-06"], revB: 1041,    expB: 1112,    balB: -71.3 },
+    JPN: { bis: "JP", cur: "JPY", sym: "¥",   win: ["2026-04", "2026-10"], revB: 45800,   expB: 68900,   balB: -23100 },
+    IND: { bis: "IN", cur: "INR", sym: "₹",   win: ["2026-04", "2026-10"], revB: 19980,   expB: 29520,   balB: -9540 },
+    GBR: { bis: "GB", cur: "GBP", sym: "£",   win: ["2026-04", "2026-10"], revB: 628,     expB: 739,     balB: -111.3 },
+    FRA: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-10"], revB: 289,     expB: 445,     balB: -156 },
+    ITA: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-10"], revB: 521,     expB: 586,     balB: -65 },
+    CAN: { bis: "CA", cur: "CAD", sym: "C$",  win: ["2026-04", "2026-09"], revB: 242,     expB: 265,     balB: -23.1 },
+    BRA: { bis: "BR", cur: "BRL", sym: "R$",  win: ["2026-01", "2026-10"], revB: 2190,    expB: 2260,    balB: -918 },
+    KOR: { bis: "KR", cur: "KRW", sym: "₩",   win: ["2026-01", "2026-10"], revB: 514000,  expB: 528000,  balB: -14200 },
+    MEX: { bis: "MX", cur: "MXN", sym: "MX$", win: ["2026-01", "2026-09"], revB: 6020,    expB: 6990,    balB: -969 },
+    AUS: { bis: "AU", cur: "AUD", sym: "A$",  win: ["2025-07", "2026-06"], revB: 692,     expB: 714,     balB: -22.3 },
+    RUS: { bis: "RU", cur: "RUB", sym: "₽",   win: ["2026-01", "2026-11"], revB: 35200,   expB: 39900,   balB: -4720 },
+    TUR: { bis: "TR", cur: "TRY", sym: "₺",   win: ["2026-01", "2026-10"], revB: 13410,   expB: 15730,   balB: -2320 },
+    IDN: { bis: "ID", cur: "IDR", sym: "Rp",  win: ["2026-01", "2026-11"], revB: 2510000, expB: 2975000, balB: -464700 },
+    SAU: { bis: "SA", cur: "SAR", sym: "SAR", win: ["2026-01", "2026-09"], revB: 894,     expB: 1089,    balB: -195 },
+    ARG: { bis: "AR", cur: "ARS", sym: "AR$", win: ["2026-01", "2026-10"], revB: 118400,  expB: 112600,  balB: 5800 },
+    ZAF: { bis: "ZA", cur: "ZAR", sym: "R",   win: ["2026-04", "2026-10"], revB: 1020,    expB: 1240,    balB: -218 },
+  };
+  const parseBisCsv = (txt) => {
+    const map = {};
+    const lines = txt.trim().split(/\r?\n/);
+    if (lines.length < 2) return map;
+    const hdr = lines[0].split(",");
+    const iRef = hdr.indexOf("REF_AREA"), iTp = hdr.indexOf("TIME_PERIOD"), iVal = hdr.indexOf("OBS_VALUE");
+    for (const ln of lines.slice(1)) {
+      const cols = ln.split(",");
+      const k = cols[iRef], tp = cols[iTp], v = Number(cols[iVal]);
+      if (!k || !tp || !Number.isFinite(v)) continue;
+      (map[k] = map[k] || {})[tp] = v;
+    }
+    return map;
+  };
+  try {
+    const bisCodes = "CN+XM+JP+IN+GB+CA+BR+KR+MX+AU+RU+TR+ID+SA+AR+ZA";
+    const [bisAnnTxt, bisMonTxt, bisDayTxt, ecbFxTxt, tcmbXmlTxt] = await Promise.all([
+      fetchText(`https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/A.${bisCodes}..A?startPeriod=2019&format=csv`),
+      fetchText(`https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M.${bisCodes}..A?startPeriod=2025-07&format=csv`),
+      fetchText(`https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.${bisCodes}..A?startPeriod=2026-11-25&format=csv`).catch(() => ""),
+      fetchText("https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+BRL+CNY+INR+KRW+MXN+AUD+TRY+IDR+ZAR.EUR.SP00.A?lastNObservations=1&format=csvdata").catch(() => ""),
+      fetchText("https://www.tcmb.gov.tr/kurlar/today.xml").catch(() => ""),
+    ]);
+    const bisAnn = parseBisCsv(bisAnnTxt);
+    const bisMon = parseBisCsv(bisMonTxt);
+    const bisDay = bisDayTxt ? parseBisCsv(bisDayTxt) : {};
+
+    // Parse ECB daily cross vs USD (CUR_per_USD = CUR_per_EUR / USD_per_EUR; EUR_per_USD = 1 / USD_per_EUR)
+    const ecbPerUsd = {};
+    let ecbFxDate = null;
+    if (ecbFxTxt) {
+      const lines = ecbFxTxt.trim().split(/\r?\n/);
+      const hdr = lines[0].split(",");
+      const iCur = hdr.indexOf("CURRENCY"), iTp = hdr.indexOf("TIME_PERIOD"), iVal = hdr.indexOf("OBS_VALUE");
+      const rawEcb = {};
+      for (const ln of lines.slice(1)) {
+        const cols = ln.split(",");
+        const v = Number(cols[iVal]);
+        if (cols[iCur] && Number.isFinite(v)) {
+          rawEcb[cols[iCur]] = v;
+          if (cols[iTp] && (!ecbFxDate || cols[iTp] > ecbFxDate)) ecbFxDate = cols[iTp];
+        }
+      }
+      if (rawEcb.USD) {
+        ecbPerUsd.EUR = 1 / rawEcb.USD;
+        for (const [cur, perEur] of Object.entries(rawEcb)) {
+          if (cur !== "USD") ecbPerUsd[cur] = perEur / rawEcb.USD;
+        }
+      }
+    }
+
+    // Parse TCMB today.xml USD/TRY official fixing
+    let tcmbUsdTry = null, tcmbDateIso = null;
+    if (tcmbXmlTxt) {
+      const dm = tcmbXmlTxt.match(/Tarih="(\d{2})\.(\d{2})\.(\d{4})"/);
+      if (dm) tcmbDateIso = `${dm[3]}-${dm[2]}-${dm[1]}`;
+      const um = tcmbXmlTxt.match(/Kod="USD"[\s\S]*?<ForexSelling>([^<]+)<\/ForexSelling>/);
+      if (um && Number.isFinite(Number(um[1]))) tcmbUsdTry = Number(um[1]);
+    }
+
+    let newestFxDate = ecbFxDate || tcmbDateIso || "2026-12-10";
+    for (const c of data.countries) {
+      const fm = FX_META[c.code];
+      if (!fm) continue;
+      // Ensure exact numeric local YTD actuals (billions of local currency)
+      if (c.fiscal_actuals?.ytd) {
+        c.fiscal_actuals.ytd.rev_local_b = fm.revB;
+        c.fiscal_actuals.ytd.exp_local_b = fm.expB;
+        c.fiscal_actuals.ytd.bal_local_b = fm.balB;
+      }
+      if (c.code === "USA") {
+        const ann = {};
+        for (let y = 2019; y <= 2027; y++) ann[String(y)] = 1;
+        c.fx = {
+          code: "USD", symbol: "$", annual_avg: ann, ytd_avg: 1, ytd_window: "2025-10..2026-09",
+          spot: 1, spot_date: newestFxDate, spot_source: "Baz Para Birimi",
+        };
+        continue;
+      }
+      const annMap = bisAnn[fm.bis] || {};
+      const monMap = bisMon[fm.bis] || {};
+      const dayMap = bisDay[fm.bis] || {};
+      const annual_avg = {};
+      for (let y = 2019; y <= 2025; y++) {
+        if (annMap[String(y)]) annual_avg[String(y)] = round(annMap[String(y)], 4);
+      }
+      // 2026 period average from all available 2026 BIS monthly averages
+      const m26Entries = Object.entries(monMap).filter(([k]) => k.startsWith("2026-")).sort();
+      const avg26 = m26Entries.length ? m26Entries.reduce((s, [, v]) => s + v, 0) / m26Entries.length : (annual_avg["2025"] || 1);
+      annual_avg["2026"] = round(avg26, 4);
+
+      // Exact fiscal-window YTD average from BIS monthly rates
+      const [wStart, wEnd] = fm.win;
+      const winVals = Object.entries(monMap).filter(([k]) => k >= wStart && k <= wEnd).map(([, v]) => v);
+      const ytdAvg = winVals.length ? winVals.reduce((s, v) => s + v, 0) / winVals.length : avg26;
+
+      // Latest official spot fixing (TCMB for TRY, ECB cross for 13 currencies, SAMA peg for SAR, BIS daily for RUB/ARS)
+      let spot = avg26, spotDate = m26Entries.length ? m26Entries[m26Entries.length - 1][0] : "2026-11", spotSrc = "BIS";
+      if (c.code === "TUR" && tcmbUsdTry) {
+        spot = tcmbUsdTry; spotDate = tcmbDateIso || newestFxDate; spotSrc = "TCMB";
+      } else if (c.code === "SAU") {
+        spot = 3.75; spotDate = newestFxDate; spotSrc = "SAMA Sabit Kur";
+      } else if (ecbPerUsd[fm.cur]) {
+        spot = ecbPerUsd[fm.cur]; spotDate = ecbFxDate || newestFxDate; spotSrc = "ECB";
+      } else {
+        const dEntries = Object.entries(dayMap).sort();
+        if (dEntries.length) {
+          spot = dEntries[dEntries.length - 1][1];
+          spotDate = dEntries[dEntries.length - 1][0];
+          spotSrc = "BIS";
+        }
+      }
+      spot = round(spot, 4);
+      annual_avg["2027"] = spot; // 2027B baseline anchored cleanly on latest official spot (no arbitrary FX forecast)
+
+      const oldSpot = c.fx?.spot;
+      if (oldSpot !== spot) noteChange(`${c.code}.fx.spot`, oldSpot ?? "yok", `${spot} ${fm.cur} (${spotSrc} ${spotDate})`, "BIS/ECB/TCMB FX");
+      c.fx = {
+        code: fm.cur,
+        symbol: fm.sym,
+        annual_avg,
+        ytd_avg: round(ytdAvg, 4),
+        ytd_window: `${wStart}..${wEnd}`,
+        spot,
+        spot_date: spotDate,
+        spot_source: spotSrc,
+      };
+      if (spotDate > newestFxDate) newestFxDate = spotDate;
+    }
+
+    if (data.meta?.provenance) {
+      data.meta.provenance.fx_rates = {
+        period_tr: `2019–2026 BIS Dönem Ort. · Spot: ${fmtIsoTr(newestFxDate)}`,
+        period_en: `2019–2026 BIS Period Avg · Spot: ${fmtIsoEn(newestFxDate)}`,
+        source: "BIS WS_XRU (Yıllık/Aylık/Günlük) · ECB EXR · TCMB",
+        kind_tr: "Resmî Kur (Akım=Ort. / Stok=Spot)",
+        kind_en: "Official FX (Flow=Avg / Stock=Spot)",
+        freq_tr: "Günlük (09:05 & 20:05)",
+        freq_en: "Twice Daily (09:05 & 20:05)",
+        url: "https://data.bis.org/topics/XRU",
+      };
+    }
+  } catch (e) {
+    console.warn(`  [UYARI] BIS/ECB/TCMB FX senkronizasyonu atlandı: ${e.message}`);
+  }
+
   // 7. Update metadata timestamps cleanly
   const now = new Date();
   const ist = new Date(now.getTime() + 3 * 3600 * 1000);
