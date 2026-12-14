@@ -25,6 +25,7 @@
     devYear: "2026",
     spendMetric: "defense_gdp",
     pmFilter: "ALL",
+    realRateMode: "exante",
     compareCodes: ["TUR", "BRA", "ITA", "USA"],
     compareMetric: "fiscal_bal",
     // Persistent sort state per table ID
@@ -49,8 +50,11 @@
   const flag = (code, size = 18) => (window.flagSvg ? window.flagSvg(code, size) : code);
   const getCountry = (code) => DATA.countries.find((c) => c.code === code) || DATA.countries[0];
 
-  // Exact Fisher real policy rate: ((1 + i) / (1 + cpi) - 1) * 100
-  const realRate = (c) => +((((1 + c.latest.policy_rate / 100) / (1 + c.latest.cpi / 100)) - 1) * 100).toFixed(2);
+  // Exact Fisher real rates anchored on EFFECTIVE funding rate (e.g., TUR 39.00% AOFM vs 36.00% headline; CHN 1.50% 7D repo vs 3.00% LPR)
+  const effRate = (c) => (c.latest.effective_rate !== undefined ? c.latest.effective_rate : c.latest.policy_rate);
+  const realRate = (c) => +((((1 + effRate(c) / 100) / (1 + c.latest.cpi / 100)) - 1) * 100).toFixed(2);
+  const realRateExAnte = (c) => +((((1 + effRate(c) / 100) / (1 + (c.latest.cpi_exp_12m || c.latest.cpi) / 100)) - 1) * 100).toFixed(2);
+  const activeRealRate = (c) => (state.realRateMode === "exante" ? realRateExAnte(c) : realRate(c));
   const spreadBps = (c) => Math.round((c.latest.y10 - c.latest.y2) * 100);
   const gdpPerCapita = (c) => Math.round((c.latest.gdp_usd_b * 1000) / c.pop_m);
   const nominalGrowth = (c) => +((((1 + c.latest.gdp_growth / 100) * (1 + c.latest.cpi / 100) - 1) * 100)).toFixed(1);
@@ -439,7 +443,8 @@
       real_10y: { infoKey: "real_10y", isCalc: true, label: t("10Y Reel Tahvil Getirisi (%)", "10Y Real Bond Yield (%)"), get: (c) => c.pm.real_10y_yield, domain: [0, 8], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Düşük (<%1)", "Low (<1%)"), highLbl: t("Yüksek (>%4)", "High (>4%)") },
       twin_bal: { infoKey: "twin_deficit", isCalc: true, label: t("İkiz Denge: Bütçe + Cari (% GSYH)", "Twin Balance: Fiscal + CA (% GDP)"), get: (c) => c.pm.twin_bal_gdp, domain: [-11.5, 4.0], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Geniş İkiz Açık", "Wide Twin Deficit"), highLbl: t("İkiz Fazla", "Twin Surplus") },
       total_debt: { infoKey: "total_econ_debt", label: t("Toplam Ekonomi Borcu: Kamu+Özel (BIS)", "Total Economy Debt: Public+Private (BIS)"), get: (c) => c.pm.total_econ_debt_gdp, domain: [70, 345], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%110)", "Low (<110%)"), highLbl: t("Yüksek (>%280)", "High (>280%)") },
-      real_rate: { infoKey: "real_rate", isCalc: true, label: t("Reel Politika Faizi — Fisher (%)", "Real Policy Rate — Fisher (%)"), get: (c) => realRate(c), domain: [-3, 8.5], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 2)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, tipExtra: (c) => `${t("Politika", "Policy")}: %${fmt(c.latest.policy_rate, 2)} · ${t(c.latest.cpi_period_tr || "TÜFE", c.latest.cpi_period_en || "CPI")}: %${fmt(c.latest.cpi, 2)}`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%4,5)", "Tight") },
+      real_rate_exante: { infoKey: "real_rate_exante", isCalc: true, label: t("Ex-Ante Reel Faiz — 12A Beklenen (%)", "Ex-Ante Real Rate — 12M Expected (%)"), get: (c) => realRateExAnte(c), domain: [-1.5, 9.0], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 2)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, tipExtra: (c) => `${t("Efektif", "Eff.")}: <b>%${fmt(effRate(c), 2)}</b>${Math.abs(effRate(c) - c.latest.policy_rate) >= 0.15 ? ` (${t("Manşet", "Head.")} %${fmt(c.latest.policy_rate, 2)})` : ""}<br>${t("12A Bekl.", "12M Exp.")}: <b>%${fmt(c.latest.cpi_exp_12m, 2)}</b> (${t(c.latest.cpi_exp_src_tr, c.latest.cpi_exp_src_en)})<br>Ex-Post (${t("Gerç.", "Real.")} %${fmt(c.latest.cpi, 2)}): <b>${signedFmt(realRate(c), 2)}%</b>`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%5)", "Tight") },
+      real_rate: { infoKey: "real_rate", isCalc: true, label: t("Ex-Post Reel Faiz — Efektif (%)", "Ex-Post Real Rate — Effective (%)"), get: (c) => realRate(c), domain: [-3, 8.5], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 2)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, tipExtra: (c) => `${t("Efektif", "Eff.")}: <b>%${fmt(effRate(c), 2)}</b>${Math.abs(effRate(c) - c.latest.policy_rate) >= 0.15 ? ` (${t("Manşet", "Head.")} %${fmt(c.latest.policy_rate, 2)})` : ""}<br>${t(c.latest.cpi_period_tr || "TÜFE", c.latest.cpi_period_en || "CPI")}: <b>%${fmt(c.latest.cpi, 2)}</b> · Ex-Ante: <b>${signedFmt(realRateExAnte(c), 2)}%</b>`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%4,5)", "Tight") },
       cli: { infoKey: "cli", label: t("OECD Öncü Gösterge (CLI)", "OECD Leading Indicator (CLI)"), get: (c) => c.latest.cli, domain: [98.8, 101.4], stops: PAL_GOOD_HIGH, fmt: (v) => fmt(v, 1), shortFmt: (v) => fmt(v, 1), lowLbl: t("Trend Altı", "Below Trend"), highLbl: t("Genişleme", "Expanding") }
     };
 
@@ -509,7 +514,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title clickable-title" id="mapCardTitle" title="${t("Seçili göstergenin bilgi notunu açmak için tıklayın", "Click to view info note for the active indicator")}">${t("G20 Haritası:", "G20 Map:")} ${mCfg.label} ${infoBadge(mCfg.infoKey, !!mCfg.isCalc)}</h2>
-            <p class="card-sub">${t("15 göstergeden birini seçin — başlığa veya (i) simgesine tıkladığınızda seçili göstergenin bilgi notu açılır. Karne için herhangi bir ülkeye tıklayın.", "Switch across 15 indicators — clicking the title or (i) badge opens the active indicator's info note. Click any country for its dossier.")}</p>
+            <p class="card-sub">${t("16 göstergeden birini seçin — başlığa veya (i) simgesine tıkladığınızda seçili göstergenin bilgi notu açılır. Karne için herhangi bir ülkeye tıklayın.", "Switch across 16 indicators — clicking the title or (i) badge opens the active indicator's info note. Click any country for its dossier.")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png">↓ PNG</button></div>
         </div>
@@ -707,7 +712,7 @@
         { key: "gfn", label: "GFN %", num: true, sortVal: (c) => c.latest.gfn_gdp, cellClass: (c) => (c.latest.gfn_gdp >= 20 ? "cell-neg" : c.latest.gfn_gdp <= 10 ? "cell-pos" : ""), render: (c) => `${fmt(c.latest.gfn_gdp, 1)}%` },
         { key: "tax_gdp", label: t("Vergi %", "Tax %"), num: true, sortVal: (c) => c.latest.tax_gdp, render: (c) => `${fmt(c.latest.tax_gdp, 1)}%` },
         { key: "defense_gdp", label: t("Savunma", "Defense"), num: true, sortVal: (c) => c.latest.defense_gdp, render: (c) => `${fmt(c.latest.defense_gdp, 2)}%` },
-        { key: "policy_rate", label: t("Faiz %", "Policy"), num: true, sortVal: (c) => c.latest.policy_rate, render: (c) => `${fmt(c.latest.policy_rate, 2)}%` },
+        { key: "policy_rate", label: t("Faiz (Ef.)", "Rate (Eff)"), num: true, sortVal: (c) => effRate(c), render: (c) => Math.abs(effRate(c) - c.latest.policy_rate) >= 0.15 ? `<strong>${fmt(effRate(c), 2)}%</strong><br><span style="font-size:.66rem;color:var(--muted)">${t("Manşet", "Head")} %${fmt(c.latest.policy_rate, 1)}</span>` : `${fmt(c.latest.policy_rate, 2)}%` },
         { key: "gdp_growth", label: t("Büyüme", "Growth"), num: true, sortVal: (c) => c.latest.gdp_growth, cellClass: (c) => (c.latest.gdp_growth >= 3 ? "cell-pos" : c.latest.gdp_growth < 1 ? "cell-warn" : ""), render: (c) => `${fmt(c.latest.gdp_growth, 1)}%` }
       ]
     });
@@ -1303,11 +1308,11 @@
         </div>
         <div id="pmPricingCard" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <strong style="font-size:.86rem">${t("Piyasa Merkez Bankası Fiyatlaması: (2Y Tahvil − Politika Faizi, bp) — Negatif = İndirim, Pozitif = Artış / Sıkı Kalış", "Market Policy Pricing: (2Y Yield − Policy Rate, bps) — Negative = Cuts Priced, Positive = Hikes / Higher-for-Longer")}</strong>
+            <strong style="font-size:.86rem">${t("Piyasa Merkez Bankası Fiyatlaması: (2Y Tahvil − Fiilî Efektif Fonlama, bp) — Negatif = İndirim, Pozitif = Artış", "Market Policy Pricing: (2Y Yield − Effective Funding Rate, bps) — Negative = Cuts Priced, Positive = Hikes")}</strong>
             <button class="pill-btn" data-act="png" style="padding:3px 8px;font-size:.71rem">PNG</button>
           </div>
           <div class="svg-host" id="pmPricingHost"></div>
-          <div class="chart-footnote"><span>${t("Not: Çin 2Y getirisi PBoC 7G ters repo (%1,50) ile kıyaslanmıştır. Arjantin 10Y tahvili USD Eurobond olduğundan 10Y reel getirisi ABD TÜFE’si (%3,6) ile hesaplanmış, 2Y−Politika kapsam dışı bırakılmıştır.", "Note: China 2Y is compared vs PBoC 7D reverse repo (1.50%). Argentina's 10Y is a USD Eurobond (real yield vs US CPI 3.6%); 2Y−Policy omitted across currencies.")}</span></div>
+          <div class="chart-footnote"><span>${t("Not: Faiz koridoru aktif ülkelerde manşet yerine fiilî efektif fonlama baz alınır (Türkiye: %39,00 AOFM/O/N vs %36,00 manşet; Çin: %1,50 7G ters repo vs %3,00 1Y LPR; Suudi Arabistan: %4,25 ters repo). Arjantin 10Y USD Eurobond olduğundan 2Y−Fonlama hariçtir.", "Note: Anchored on effective funding rates where corridors are active (Türkiye: 39.00% AOFM vs 36.00% headline; China: 1.50% 7D repo vs 3.00% LPR; Saudi: 4.25% reverse repo). Argentina 2Y USD omitted vs ARS funding.")}</span></div>
         </div>
         <div class="table-wrap" id="pmRatesTableWrap" style="margin-top:14px"></div>
       </section>
@@ -1329,12 +1334,18 @@
             <div class="svg-host" id="pmTwinHost"></div>
           </div>
           <div id="pmFxCard">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <strong style="font-size:.86rem">${t("Kur Değerlemesi (BIS REER) × Ex-Post Reel Politika Faizi", "FX Valuation (BIS REER) × Ex-Post Real Policy Rate")}</strong>
-              <button class="pill-btn" data-act="png" style="padding:3px 8px;font-size:.71rem">PNG</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <strong style="font-size:.86rem">${t("Kur Değerlemesi (BIS REER) × Reel Fonlama Faizi", "FX Valuation (BIS REER) × Real Funding Rate")} ${infoBadge("real_rate_exante", true)}</strong>
+              <div style="display:flex;align-items:center;gap:6px">
+                <div class="segmented" id="pmFxRateSeg">
+                  <button type="button" class="seg-btn ${state.realRateMode === "exante" ? "active" : ""}" data-rrm="exante" style="padding:3px 7px;font-size:.7rem">${t("Ex-Ante (12A)", "Ex-Ante (12M)")}</button>
+                  <button type="button" class="seg-btn ${state.realRateMode === "expost" ? "active" : ""}" data-rrm="expost" style="padding:3px 7px;font-size:.7rem">${t("Ex-Post (Gerç.)", "Ex-Post (Real.)")}</button>
+                </div>
+                <button class="pill-btn" data-act="png" style="padding:3px 8px;font-size:.71rem">PNG</button>
+              </div>
             </div>
             <div class="svg-host" id="pmFxHost"></div>
-            <div class="chart-footnote"><span>${t("Sol-üst (REER < 100 & Yüksek Reel Faiz): Cazip FX Carry. Brezilya (REER 93,2 · Fisher +%8,5) ve Türkiye (REER 74,8 · Fisher +%4,6) en yüksek reel carry tamponuna sahip.", "Top-left (REER < 100 & High Real Rate): Attractive FX Carry. Brazil (REER 93.2, Fisher +8.5%) & Türkiye (REER 74.8, Fisher +4.6%) lead carry buffers.")}</span></div>
+            <div class="chart-footnote" id="pmFxFoot"><span>${t("Sol-üst (REER < 100 & Yüksek Reel Faiz): Cazip FX Carry. Efektif fonlama & 12A beklenen TÜFE (Ex-Ante) ile Türkiye (REER 74,8 · +%12,0) ve Brezilya (REER 93,2 · +%7,9) öne çıkar.", "Top-left (REER < 100 & High Real Rate): Attractive FX Carry. On effective funding & 12M expected CPI (Ex-Ante), Türkiye (REER 74.8, +12.0%) & Brazil (93.2, +7.9%) lead.")}</span></div>
           </div>
         </div>
         <div class="table-wrap" id="pmExternalTableWrap" style="margin-top:14px"></div>
@@ -1462,10 +1473,10 @@
 
     const prItems = DATA.countries.filter((c) => c.pm.curve_2y_policy_bp !== null).sort((a, b) => b.pm.curve_2y_policy_bp - a.pm.curve_2y_policy_bp).map((c) => ({
       code: c.code, label: `${c.code} · ${c.name[state.lang]}`, value: c.pm.curve_2y_policy_bp,
-      sub: `2Y: %${fmt(c.latest.y2, 2)} vs ${t("Politika", "Policy")}: %${fmt(c.code === "CHN" ? 1.50 : c.latest.policy_rate, 2)} · ${t(c.monetary.last_move_tr, c.monetary.last_move_en)}`
+      sub: `2Y: %${fmt(c.latest.y2, 2)} vs ${t("Efektif Fonlama", "Eff. Funding")}: %${fmt(effRate(c), 2)} (${t(c.latest.effective_rate_note_tr, c.latest.effective_rate_note_en)})`
     }));
     const prSvg = C.renderHorizontalBars(document.getElementById("pmPricingHost"), prItems, { unit: "bp", dec: 0, lang: state.lang, diverging: true, signed: true, posColor: "#c8102e", negColor: "#0b5d63", onSelect: (code) => navigate(`ulke/${code}`) });
-    document.querySelector("#pmPricingCard [data-act='png']").addEventListener("click", () => C.exportSvgToPng(prSvg, "g20-mb-fiyatlama-2y-pol", { title: t("Piyasa Merkez Bankası Fiyatlaması (2Y − Politika Faizi, bp)", "Market Central Bank Pricing (2Y − Policy Rate, bps)") }));
+    document.querySelector("#pmPricingCard [data-act='png']").addEventListener("click", () => C.exportSvgToPng(prSvg, "g20-mb-fiyatlama-2y-efektif", { title: t("Piyasa Merkez Bankası Fiyatlaması (2Y − Efektif Fonlama, bp)", "Market Central Bank Pricing (2Y − Effective Funding, bps)") }));
 
     renderSortableTable(document.getElementById("pmRatesTableWrap"), {
       tableId: "pm_rates",
@@ -1476,17 +1487,17 @@
         { key: "name", label: t("Ülke", "Country"), num: false, sortVal: (c) => c.name[state.lang], render: (c) => `<strong>${flag(c.code, 16)} ${c.name[state.lang]}</strong>` },
         { key: "sp", label: "S&P", num: false, sortVal: (c) => c.sovereign.rating_score, render: (c) => `<span class="rating-badge ${ratingClass(c.sovereign.rating_score)}">${c.sovereign.sp}</span>` },
         { key: "cds_5y", label: "5Y CDS", num: true, sortVal: (c) => c.pm.cds_5y_bp, cellClass: (c) => (c.pm.cds_5y_bp >= 140 ? "cell-neg" : c.pm.cds_5y_bp !== null && c.pm.cds_5y_bp <= 35 ? "cell-pos" : ""), render: (c) => (c.pm.cds_5y_bp !== null ? `<strong>${c.pm.cds_5y_bp} bp</strong>` : `<span style="color:var(--red)">NR</span>`) },
-        { key: "pol", label: t("Politika", "Policy"), num: true, sortVal: (c) => c.latest.policy_rate, render: (c) => `%${fmt(c.latest.policy_rate, 2)}` },
+        { key: "pol", label: t("Manşet", "Headline"), num: true, sortVal: (c) => c.latest.policy_rate, render: (c) => `%${fmt(c.latest.policy_rate, 2)}` },
+        { key: "eff", label: t("Efektif %", "Eff. Fund."), num: true, sortVal: (c) => effRate(c), cellClass: (c) => (Math.abs(effRate(c) - c.latest.policy_rate) >= 0.25 ? "cell-warn" : ""), render: (c) => Math.abs(effRate(c) - c.latest.policy_rate) >= 0.25 ? `<strong>%${fmt(effRate(c), 2)}</strong>` : `%${fmt(effRate(c), 2)}` },
         { key: "y2", label: "2Y", num: true, sortVal: (c) => c.latest.y2, render: (c) => `%${fmt(c.latest.y2, 2)}` },
         { key: "y10", label: "10Y", num: true, sortVal: (c) => c.latest.y10, render: (c) => `<strong>%${fmt(c.latest.y10, 2)}</strong>${c.code === "ARG" ? " <span style='font-size:.66rem;color:var(--muted)'>USD</span>" : ""}` },
-        { key: "pr2y", label: "2Y−Pol", num: true, sortVal: (c) => c.pm.curve_2y_policy_bp, cellClass: (c) => (c.pm.curve_2y_policy_bp < -15 ? "cell-pos" : c.pm.curve_2y_policy_bp > 80 ? "cell-neg" : ""), render: (c) => (c.pm.curve_2y_policy_bp !== null ? `${c.pm.curve_2y_policy_bp >= 0 ? "+" : ""}${c.pm.curve_2y_policy_bp} bp` : "—") },
-        { key: "curve", label: "10Y−2Y", num: true, sortVal: (c) => spreadBps(c), cellClass: (c) => (spreadBps(c) < 0 ? "cell-warn" : ""), render: (c) => `${spreadBps(c) >= 0 ? "+" : ""}${spreadBps(c)} bp` },
+        { key: "pr2y", label: t("2Y−Ef.", "2Y−Eff"), num: true, sortVal: (c) => c.pm.curve_2y_policy_bp, cellClass: (c) => (c.pm.curve_2y_policy_bp < -15 ? "cell-pos" : c.pm.curve_2y_policy_bp > 80 ? "cell-neg" : ""), render: (c) => (c.pm.curve_2y_policy_bp !== null ? `${c.pm.curve_2y_policy_bp >= 0 ? "+" : ""}${c.pm.curve_2y_policy_bp} bp` : "—") },
         { key: "sp10", label: t("10Y Spread", "10Y Spread"), num: true, sortVal: (c) => c.pm.spread_10y_bp, render: (c) => (c.pm.spread_ref === "Benchmark" ? `<span style="color:var(--muted)">Ref</span>` : c.pm.spread_10y_bp !== null ? `${c.pm.spread_10y_bp >= 0 ? "+" : ""}${c.pm.spread_10y_bp} <span style="font-size:.68rem;color:var(--muted)">(${c.pm.spread_ref})</span>` : "—") },
         { key: "r10", label: t("10Y Reel", "10Y Real"), num: true, sortVal: (c) => c.pm.real_10y_yield, cellClass: (c) => (c.pm.real_10y_yield >= 3 ? "cell-pos" : ""), render: (c) => `<strong>${signedFmt(c.pm.real_10y_yield, 1)}%</strong>` }
       ]
     });
 
-    // 3. External Balance, Twin Deficit & FX Carry Scatter + Table
+    // 3. External Balance, Twin Deficit & FX Carry Scatter (Ex-Ante / Ex-Post Toggle) + Table
     const twinItems = [...DATA.countries].map((c) => ({
       code: c.code, label: `${c.code} · ${c.name[state.lang]}`,
       value: Math.max(-13, Math.min(8, c.pm.twin_bal_gdp)),
@@ -1497,31 +1508,44 @@
     const twinSvg = C.renderHorizontalBars(document.getElementById("pmTwinHost"), twinItems, { unit: "%", dec: 1, lang: state.lang, diverging: true, signed: true, posColor: "#0f766e", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
     document.querySelector("#pmTwinCard [data-act='png']").addEventListener("click", () => C.exportSvgToPng(twinSvg, "g20-ikiz-denge", { title: t("G20 İkiz Denge: Bütçe + Cari İşlemler (% GSYH)", "G20 Twin Balance: Fiscal + Current Account (% GDP)") }));
 
-    const fxItems = DATA.countries.map((c) => {
-      const rr = realRate(c);
-      const col = c.latest.reer < 100 && rr >= 1.5 ? "#0f766e" : (c.latest.reer >= 100 && rr >= 1.5 ? "#1d4ed8" : (c.latest.reer >= 100 ? "#c8102e" : "#d97706"));
-      return {
-        code: c.code, name: c.name[state.lang], xVal: c.latest.reer, yVal: rr,
-        r: Math.max(6.5, Math.min(15, 5.5 + Math.sqrt(c.pm.import_cover_mo * 4.5))),
-        color: col, highlight: c.code === "TUR",
-        tipHtml: `<strong>${c.name[state.lang]} (${c.code})</strong><br>BIS REER: <b>${fmt(c.latest.reer, 1)}</b> · ${t("Reel Faiz", "Real Policy")}: <b>${signedFmt(rr, 1)}%</b><br>${t("İthalat Karşılama", "Import Cover")}: <b>${fmt(c.pm.import_cover_mo, 1)} ${t("ay", "mo")}</b> · ${t("İkiz Denge", "Twin Bal")}: ${signedFmt(c.pm.twin_bal_gdp, 1)}%`
-      };
-    });
-    const fxSvg = C.renderScatter2D(document.getElementById("pmFxHost"), fxItems, {
-      minX: 70, maxX: 122, minY: -4.5, maxY: 10.5, pivotX: 100, pivotY: 1.5,
-      xTicks: [75, 85, 95, 100, 105, 115, 120], yTicks: [-4, -2, 0, 2, 4, 6, 8, 10],
-      xFmt: (v) => String(v), yFmt: (v) => signedFmt(v, 0) + "%",
-      xLabel: t("BIS Reel Efektif Döviz Kuru (REER · <100 Ucuz Kur, >100 Değerli Kur)", "BIS Real Effective Exchange Rate (REER · <100 Cheap, >100 Rich)"),
-      yLabel: t("Ex-Post Reel Politika Faizi (%)", "Ex-Post Real Policy Rate (%)"),
-      height: 410, lang: state.lang, onSelect: (code) => navigate(`ulke/${code}`),
-      quads: [
-        { pos: "tl", title: t("CAZİP CARRY & UCUZ KUR", "ATTRACTIVE CARRY & CHEAP FX"), fillLight: "rgba(15,118,110,0.08)", fillDark: "rgba(52,211,153,0.10)", textCol: "#0f766e", textColDark: "#34d399" },
-        { pos: "tr", title: t("YÜKSEK REEL FAİZ · DEĞERLİ KUR", "HIGH REAL RATE · RICH FX"), fillLight: "rgba(29,78,216,0.06)", fillDark: "rgba(96,165,250,0.09)", textCol: "#1d4ed8", textColDark: "#60a5fa" },
-        { pos: "bl", title: t("UCUZ KUR · DÜŞÜK/NEGATİF REEL FAİZ", "CHEAP FX · LOW REAL RATE"), fillLight: "rgba(180,83,9,0.06)", fillDark: "rgba(251,191,36,0.08)", textCol: "#b45309", textColDark: "#fbbf24" },
-        { pos: "br", title: t("DEĞERLİ KUR · DÜŞÜK REEL FAİZ", "RICH FX · LOW REAL RATE"), fillLight: "rgba(200,16,46,0.07)", fillDark: "rgba(239,68,86,0.11)", textCol: "#c8102e", textColDark: "#f87171" }
-      ]
-    });
-    document.querySelector("#pmFxCard [data-act='png']").addEventListener("click", () => C.exportSvgToPng(fxSvg, "g20-reer-reel-faiz-matrisi", { title: t("G20 Kur Değerlemesi (BIS REER) × Reel Politika Faizi", "G20 FX Valuation (BIS REER) × Real Policy Rate") }));
+    let fxSvg = null;
+    const renderFxScatter = () => {
+      const isEA = state.realRateMode === "exante";
+      const fxItems = DATA.countries.map((c) => {
+        const rr = isEA ? realRateExAnte(c) : realRate(c);
+        const col = c.latest.reer < 100 && rr >= 1.5 ? "#0f766e" : (c.latest.reer >= 100 && rr >= 1.5 ? "#1d4ed8" : (c.latest.reer >= 100 ? "#c8102e" : "#d97706"));
+        return {
+          code: c.code, name: c.name[state.lang], xVal: c.latest.reer, yVal: rr,
+          r: Math.max(6.5, Math.min(15, 5.5 + Math.sqrt(c.pm.import_cover_mo * 4.5))),
+          color: col, highlight: c.code === "TUR",
+          tipHtml: `<strong>${c.name[state.lang]} (${c.code})</strong><br>BIS REER: <b>${fmt(c.latest.reer, 1)}</b> · ${t("Efektif Fonlama", "Eff. Funding")}: <b>%${fmt(effRate(c), 2)}</b><br>Ex-Ante (12A %${fmt(c.latest.cpi_exp_12m, 1)}): <b>${signedFmt(realRateExAnte(c), 2)}%</b><br>Ex-Post (${t("Gerç.", "Real.")} %${fmt(c.latest.cpi, 1)}): <b>${signedFmt(realRate(c), 2)}%</b>`
+        };
+      });
+      fxSvg = C.renderScatter2D(document.getElementById("pmFxHost"), fxItems, {
+        minX: 70, maxX: 122,
+        minY: isEA ? -2.5 : -3.8, maxY: isEA ? 13.0 : 9.8,
+        pivotX: 100, pivotY: 1.5,
+        xTicks: [75, 85, 95, 100, 105, 115, 120],
+        yTicks: isEA ? [-2, 0, 1.5, 4, 6, 8, 10, 12] : [-3, -1, 0, 1.5, 4, 6, 8],
+        xFmt: (v) => String(v), yFmt: (v) => signedFmt(v, 0) + "%",
+        xLabel: t("BIS Reel Efektif Döviz Kuru (REER · <100 Ucuz Kur, >100 Değerli Kur)", "BIS Real Effective Exchange Rate (REER · <100 Cheap, >100 Rich)"),
+        yLabel: isEA ? t("Ex-Ante Reel Faiz — Efektif Fonlama / 12A Beklenen TÜFE (%)", "Ex-Ante Real Rate — Effective Funding / 12M Expected CPI (%)") : t("Ex-Post Reel Faiz — Efektif Fonlama / Gerçekleşen TÜFE (%)", "Ex-Post Real Rate — Effective Funding / Realized CPI (%)"),
+        height: 410, lang: state.lang, onSelect: (code) => navigate(`ulke/${code}`),
+        quads: [
+          { pos: "tl", title: t("CAZİP CARRY & UCUZ KUR", "ATTRACTIVE CARRY & CHEAP FX"), fillLight: "rgba(15,118,110,0.08)", fillDark: "rgba(52,211,153,0.10)", textCol: "#0f766e", textColDark: "#34d399" },
+          { pos: "tr", title: t("YÜKSEK REEL FAİZ · DEĞERLİ KUR", "HIGH REAL RATE · RICH FX"), fillLight: "rgba(29,78,216,0.06)", fillDark: "rgba(96,165,250,0.09)", textCol: "#1d4ed8", textColDark: "#60a5fa" },
+          { pos: "bl", title: t("UCUZ KUR · DÜŞÜK/NEGATİF REEL FAİZ", "CHEAP FX · LOW REAL RATE"), fillLight: "rgba(180,83,9,0.06)", fillDark: "rgba(251,191,36,0.08)", textCol: "#b45309", textColDark: "#fbbf24" },
+          { pos: "br", title: t("DEĞERLİ KUR · DÜŞÜK REEL FAİZ", "RICH FX · LOW REAL RATE"), fillLight: "rgba(200,16,46,0.07)", fillDark: "rgba(239,68,86,0.11)", textCol: "#c8102e", textColDark: "#f87171" }
+        ]
+      });
+    };
+    renderFxScatter();
+    document.querySelectorAll("#pmFxRateSeg button").forEach((b) => b.addEventListener("click", () => {
+      state.realRateMode = b.dataset.rrm;
+      document.querySelectorAll("#pmFxRateSeg button").forEach((x) => x.classList.toggle("active", x === b));
+      renderFxScatter();
+    }));
+    document.querySelector("#pmFxCard [data-act='png']").addEventListener("click", () => C.exportSvgToPng(fxSvg, `g20-reer-reel-faiz-${state.realRateMode}`, { title: t(`G20 Kur Değerlemesi (BIS REER) × ${state.realRateMode === "exante" ? "Ex-Ante (12A)" : "Ex-Post"} Reel Fonlama Faizi`, `G20 FX Valuation (BIS REER) × ${state.realRateMode === "exante" ? "Ex-Ante (12M)" : "Ex-Post"} Real Funding Rate`) }));
 
     renderSortableTable(document.getElementById("pmExternalTableWrap"), {
       tableId: "pm_external",
@@ -1534,10 +1558,10 @@
         { key: "ca", label: t("Cari %", "CA %"), num: true, sortVal: (c) => c.latest.ca_gdp, cellClass: (c) => (c.latest.ca_gdp <= -3 ? "cell-neg" : c.latest.ca_gdp >= 3 ? "cell-pos" : ""), render: (c) => `${signedFmt(c.latest.ca_gdp, 1)}%` },
         { key: "twin_bal", label: t("İkiz Denge", "Twin Bal"), num: true, sortVal: (c) => c.pm.twin_bal_gdp, cellClass: (c) => (c.pm.twin_bal_gdp <= -6 ? "cell-neg" : c.pm.twin_bal_gdp >= 0 ? "cell-pos" : ""), render: (c) => `<strong>${signedFmt(c.pm.twin_bal_gdp, 1)}%</strong>` },
         { key: "reer", label: "BIS REER", num: true, sortVal: (c) => c.latest.reer, cellClass: (c) => (c.latest.reer < 92 ? "cell-pos" : c.latest.reer > 108 ? "cell-warn" : ""), render: (c) => fmt(c.latest.reer, 1) },
-        { key: "res", label: t("Rezerv ($mr)", "Reserves ($B)"), num: true, sortVal: (c) => c.latest.reserves_b, render: (c) => `$${fmt(c.latest.reserves_b, 0)}` },
-        { key: "impcov", label: t("İthalat (Ay)", "Import Cover"), num: true, sortVal: (c) => c.pm.import_cover_mo, cellClass: (c) => (!c.pm.reserve_ccy && c.pm.import_cover_mo < 4.5 ? "cell-warn" : c.pm.import_cover_mo >= 8 ? "cell-pos" : ""), render: (c) => `${fmt(c.pm.import_cover_mo, 1)} ${t("ay", "mo")}` },
-        { key: "resst", label: t("Rezerv / KV Borç", "Res / ST Debt"), num: true, sortVal: (c) => c.pm.reserve_ccy ? 9999 : c.pm.res_st_debt_pct, cellClass: (c) => (!c.pm.reserve_ccy && c.pm.res_st_debt_pct !== null && c.pm.res_st_debt_pct < 100 ? "cell-neg" : ""), render: (c) => (c.pm.reserve_ccy ? `<span class="status-pill st-exp">${t("Rezerv Para", "Reserve Ccy")}</span>` : (c.pm.res_st_debt_pct !== null ? `<strong>%${c.pm.res_st_debt_pct}</strong>${c.code === "RUS" ? " <span style='font-size:.66rem;color:var(--red)'>*</span>" : ""}` : "—")) },
-        { key: "rr", label: t("Reel Faiz", "Real Policy"), num: true, sortVal: (c) => realRate(c), cellClass: (c) => (realRate(c) >= 2.5 ? "cell-pos" : realRate(c) < 0 ? "cell-neg" : ""), render: (c) => `${signedFmt(realRate(c), 1)}%` }
+        { key: "impcov", label: t("İthalat", "Import Cov."), num: true, sortVal: (c) => c.pm.import_cover_mo, cellClass: (c) => (!c.pm.reserve_ccy && c.pm.import_cover_mo < 4.5 ? "cell-warn" : c.pm.import_cover_mo >= 8 ? "cell-pos" : ""), render: (c) => `${fmt(c.pm.import_cover_mo, 1)} ${t("ay", "mo")}` },
+        { key: "resst", label: t("Rez / KV", "Res / ST"), num: true, sortVal: (c) => c.pm.reserve_ccy ? 9999 : c.pm.res_st_debt_pct, cellClass: (c) => (!c.pm.reserve_ccy && c.pm.res_st_debt_pct !== null && c.pm.res_st_debt_pct < 100 ? "cell-neg" : ""), render: (c) => (c.pm.reserve_ccy ? `<span class="status-pill st-exp">${t("Rezerv Para", "Res. Ccy")}</span>` : (c.pm.res_st_debt_pct !== null ? `<strong>%${c.pm.res_st_debt_pct}</strong>${c.code === "RUS" ? " <span style='font-size:.66rem;color:var(--red)'>*</span>" : ""}` : "—")) },
+        { key: "rrea", label: t("Ex-Ante (12A)", "Ex-Ante (12M)"), num: true, sortVal: (c) => realRateExAnte(c), cellClass: (c) => (realRateExAnte(c) >= 2.5 ? "cell-pos" : realRateExAnte(c) < 0 ? "cell-neg" : ""), render: (c) => `<strong>${signedFmt(realRateExAnte(c), 1)}%</strong>` },
+        { key: "rr", label: t("Ex-Post", "Ex-Post"), num: true, sortVal: (c) => realRate(c), cellClass: (c) => (realRate(c) >= 2.5 ? "cell-pos" : realRate(c) < 0 ? "cell-neg" : ""), render: (c) => `${signedFmt(realRate(c), 1)}%` }
       ]
     });
 
@@ -1713,9 +1737,9 @@
             <span class="pm-mini-s">10Y: ${c.pm.spread_ref === "Benchmark" ? "Benchmark" : c.pm.spread_10y_bp !== null ? `${c.pm.spread_10y_bp >= 0 ? "+" : ""}${c.pm.spread_10y_bp}bp (${c.pm.spread_ref})` : "—"}</span>
           </div>
           <div class="pm-mini">
-            <span class="pm-mini-k">${t("10Y Reel & 2Y Fiyat.", "10Y Real & Pricing")}</span>
-            <span class="pm-mini-v" style="color:${c.pm.real_10y_yield >= 2.5 ? "var(--green)" : "var(--ink)"}">${signedFmt(c.pm.real_10y_yield, 1)}%</span>
-            <span class="pm-mini-s">2Y−Pol: ${c.pm.curve_2y_policy_bp !== null ? `${c.pm.curve_2y_policy_bp >= 0 ? "+" : ""}${c.pm.curve_2y_policy_bp} bp` : "—"}</span>
+            <span class="pm-mini-k">${t("Ex-Ante / Ex-Post Reel", "Ex-Ante / Ex-Post Real")}</span>
+            <span class="pm-mini-v" style="color:${realRateExAnte(c) >= 2 ? "var(--green)" : "var(--ink)"}">${signedFmt(realRateExAnte(c), 1)}% <span style="font-size:.76rem;color:var(--muted)">/ ${signedFmt(realRate(c), 1)}%</span></span>
+            <span class="pm-mini-s">${t("Ef.", "Eff.")} %${fmt(effRate(c), 2)} · 10Y ${t("Reel", "Real")} ${signedFmt(c.pm.real_10y_yield, 1)}% · 2Y−Ef ${c.pm.curve_2y_policy_bp !== null ? `${c.pm.curve_2y_policy_bp >= 0 ? "+" : ""}${c.pm.curve_2y_policy_bp}bp` : "—"}</span>
           </div>
           <div class="pm-mini">
             <span class="pm-mini-k">${t("İkiz Denge & Rezerv", "Twin Bal & Buffer")}</span>
@@ -1793,7 +1817,7 @@
           <div class="waffle-legend" id="waffleLegend"></div>
           <div class="kpi-stack">
             <div class="kpi-block"><div class="kpi-lbl">${t("Nominal GSYH & Kişi Başı", "Nominal GDP & Per Capita")}</div><div class="kpi-val">$${fmt(L.gdp_usd_b, 0)} ${t("mr", "B")}</div><div class="kpi-note">${t("Kişi başı:", "Per capita:")} <strong>$${fmt(pc, 0)}</strong> · ${t("Nüfus:", "Pop:")} ${fmt(c.pop_m, 1)} mn${L.ppp_world_share ? ` · PPP: %${fmt(L.ppp_world_share, 1)}` : ""}</div></div>
-            <div class="kpi-block"><div class="kpi-lbl">${t("Para Politikası (14 Ara 2026)", "Monetary Policy (Dec 14, 2026)")}</div><div class="kpi-val">%${fmt(L.policy_rate, 2)} <span style="font-size:.9rem;color:${rr >= 0 ? "var(--teal)" : "var(--red)"}">(${t("Reel", "Real")} ${signedFmt(rr, 1)}%)</span></div><div class="kpi-note">${t(c.monetary.last_move_tr, c.monetary.last_move_en)}</div></div>
+            <div class="kpi-block"><div class="kpi-lbl">${t("Para Politikası & Efektif Fonlama", "Monetary Policy & Effective Funding")} ${infoBadge("effective_funding")}</div><div class="kpi-val">%${fmt(effRate(c), 2)} <span style="font-size:.86rem;color:${realRateExAnte(c) >= 0 ? "var(--teal)" : "var(--red)"}">(${t("Ex-Ante", "Ex-Ante")} ${signedFmt(realRateExAnte(c), 1)}% · Ex-Post ${signedFmt(rr, 1)}%)</span></div><div class="kpi-note">${t(c.monetary.last_move_tr, c.monetary.last_move_en)} · ${t("12A Bekl.", "12M Exp.")}: %${fmt(L.cpi_exp_12m, 2)} (${t(L.cpi_exp_src_tr, L.cpi_exp_src_en)})</div></div>
             <div class="kpi-block"><div class="kpi-lbl">${t("Tahvil Eğrisi & Dış Tamponlar", "Yield Curve & FX Buffers")}</div><div class="kpi-val">10Y %${fmt(L.y10, 2)} <span style="font-size:.86rem;color:${sp < 0 ? "var(--red)" : "var(--teal)"}">(${sp >= 0 ? "+" : ""}${sp} bp)</span></div><div class="kpi-note">${t("Rezerv (WB/MB):", "Reserves:")} <strong>$${fmt(L.reserves_b, 1)} mr</strong> · ${t("Cari:", "CA:")} ${signedFmt(L.ca_gdp, 1)}%</div></div>
             <div class="kpi-block"><div class="kpi-lbl">${t("Öncü Döngü & Aktif Mali Kural", "Leading Cycle & Fiscal Rule")}</div><div class="kpi-val" style="font-size:1.05rem">CLI ${fmt(L.cli, 1)} · PMI ${fmt(L.pmi, 1)} <span style="font-size:.85rem;color:${lScore >= 0 ? "var(--teal)" : "var(--red)"}">(${lScore >= 0 ? "+" : ""}${lScore})</span></div><div class="kpi-note">${t(sov.fiscal_rule_tr, sov.fiscal_rule_en)}</div></div>
           </div>
@@ -1939,7 +1963,19 @@
         </section>
 
         <section class="card" id="realRateCard">
-          <div class="card-head"><div><h2 class="card-title">${t("Ex-Post Reel Politika Faizi — Fisher (14 Ara 2026)", "Ex-Post Real Policy Rate — Fisher (Dec 14, 2026)")} ${infoBadge("real_rate", true)}</h2><p class="card-sub">${t("((1 + Politika Faizi) / (1 + Son Yıllık TÜFE) − 1) · Güncel Kas/Eki 2026 TÜFE verileriyle", "((1 + Policy Rate) / (1 + Latest YoY CPI) − 1) · Using Nov/Oct 2026 headline CPI")}</p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">${state.realRateMode === "exante" ? t("Ex-Ante Reel Faiz — 12A Beklenen & Efektif Fonlama", "Ex-Ante Real Rate — 12M Expected & Effective Funding") : t("Ex-Post Reel Faiz — Efektif Fonlama & Gerçekleşen TÜFE", "Ex-Post Real Rate — Effective Funding & Realized CPI")} ${infoBadge(state.realRateMode === "exante" ? "real_rate_exante" : "real_rate", true)}</h2>
+              <p class="card-sub">${state.realRateMode === "exante" ? t("Tam Fisher: Fiilî efektif fonlama faizi (ör. Türkiye %39 AOFM, Çin %1,50 7G repo) / 12 ay sonrası beklenen TÜFE", "Exact Fisher: Effective funding rate (e.g., Türkiye 39% AOFM, China 1.50% 7D repo) / 12M expected CPI") : t("Tam Fisher: Fiilî efektif fonlama faizi / Son gerçekleşen yıllık TÜFE (Kasım/Ekim 2026)", "Exact Fisher: Effective funding rate / Latest realized YoY CPI (Nov/Oct 2026)")}</p>
+            </div>
+            <div class="card-tools">
+              <div class="segmented" id="cycleRealSeg">
+                <button type="button" class="seg-btn ${state.realRateMode === "exante" ? "active" : ""}" data-rrm="exante">${t("Ex-Ante (12A)", "Ex-Ante (12M)")}</button>
+                <button type="button" class="seg-btn ${state.realRateMode === "expost" ? "active" : ""}" data-rrm="expost">${t("Ex-Post", "Ex-Post")}</button>
+              </div>
+              <button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button>
+            </div>
+          </div>
           <div class="svg-host" id="realRateHost"></div><div class="chart-table-box" style="display:none"></div>
         </section>
       </div>
@@ -1952,9 +1988,15 @@
     const scoreSvg = C.renderHorizontalBars(document.getElementById("pulseScoreHost"), scoreItems, { unit: "", dec: 0, lang: state.lang, diverging: true, signed: true, posColor: "#0b5d63", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
     attachChartTools(document.getElementById("pulseScoreCard"), () => scoreSvg, () => ({ headers: [t("Ülke", "Country"), t("Öncü Skor", "Pulse Score")], rows: scoreItems.map((x) => [x.label, x.value]) }), "g20-oncu-skor", { title: t("G20 Bileşik Öncü Nabız Skoru", "G20 Composite Leading Pulse Score") });
 
-    const realItems = DATA.countries.map((c) => ({ code: c.code, label: `${c.code} · ${c.name[state.lang]}`, value: realRate(c), sub: `${t("Faiz", "Rate")}: %${fmt(c.latest.policy_rate, 2)} · ${t("TÜFE", "CPI")}: %${fmt(c.latest.cpi, 1)} (${t(c.monetary.last_move_tr, c.monetary.last_move_en)})` })).sort((a, b) => b.value - a.value);
+    const isCycleEA = state.realRateMode === "exante";
+    const realItems = DATA.countries.map((c) => ({
+      code: c.code, label: `${c.code} · ${c.name[state.lang]}`,
+      value: isCycleEA ? realRateExAnte(c) : realRate(c),
+      sub: `${t("Efektif", "Eff.")}: %${fmt(effRate(c), 2)} (${t("Manşet", "Head.")} %${fmt(c.latest.policy_rate, 2)}) · ${isCycleEA ? `${t("12A Bekl.", "12M Exp.")}: %${fmt(c.latest.cpi_exp_12m, 2)} (${t(c.latest.cpi_exp_src_tr, c.latest.cpi_exp_src_en)})` : `${t(c.latest.cpi_period_tr, c.latest.cpi_period_en)}: %${fmt(c.latest.cpi, 2)}`}`
+    })).sort((a, b) => b.value - a.value);
     const realSvg = C.renderHorizontalBars(document.getElementById("realRateHost"), realItems, { unit: "%", dec: 1, lang: state.lang, diverging: true, signed: true, posColor: "#0b5d63", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
-    attachChartTools(document.getElementById("realRateCard"), () => realSvg, () => ({ headers: [t("Ülke", "Country"), t("Reel Faiz (%)", "Real Rate (%)")], rows: realItems.map((x) => [x.label, x.value]) }), "g20-reel-faiz", { title: t("G20 Ex-Post Reel Politika Faizi (%)", "G20 Ex-Post Real Policy Rate (%)") });
+    attachChartTools(document.getElementById("realRateCard"), () => realSvg, () => ({ headers: [t("Ülke", "Country"), isCycleEA ? t("Ex-Ante Reel (%)", "Ex-Ante Real (%)") : t("Ex-Post Reel (%)", "Ex-Post Real (%)")], rows: realItems.map((x) => [x.label, x.value]) }), `g20-reel-faiz-${state.realRateMode}`, { title: isCycleEA ? t("G20 Ex-Ante Reel Faiz — Efektif Fonlama / 12A Beklenen (%)", "G20 Ex-Ante Real Rate — Effective / 12M Expected (%)") : t("G20 Ex-Post Reel Faiz — Efektif Fonlama (%)", "G20 Ex-Post Real Rate — Effective (%)") });
+    document.querySelectorAll("#cycleRealSeg button").forEach((b) => b.addEventListener("click", () => { state.realRateMode = b.dataset.rrm; renderCycleView(root); }));
 
     root.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => navigate(`ulke/${b.dataset.jump}`)));
   }
@@ -2042,7 +2084,7 @@
       [t("+100bp Faiz (3Y) / %20 Kur Şoku", "+100bp Rate (3Y) / 20% FX"), (c) => `+${fmt(c.stress.rate_shock_100bp_3y, 2)}% / +${fmt(c.stress.fx_shock_20pct, 1)}p`],
       [t("Vergi Yükü / Savunma (% GSYH)", "Tax / Defense (% GDP)"), (c) => `%${fmt(c.latest.tax_gdp, 1)} / %${fmt(c.latest.defense_gdp, 2)}`],
       [t("Kilitli Pay / Üretken Pay (%)", "Rigid / Productive Share (%)"), (c) => `%${c.latest.rigid_share_pct} / %${c.latest.productive_share_pct}`],
-      [t("Politika Faizi / Reel Faiz", "Policy / Real Rate"), (c) => `%${fmt(c.latest.policy_rate, 2)} (${signedFmt(realRate(c), 1)}%)`],
+      [t("Efektif Fonlama / Ex-Ante / Ex-Post", "Eff. Funding / Ex-Ante / Ex-Post"), (c) => `%${fmt(effRate(c), 2)} · ${signedFmt(realRateExAnte(c), 1)}% / ${signedFmt(realRate(c), 1)}%`],
       [t("PM Skoru (/100) & Makro Rejim", "PM Score (/100) & Regime"), (c) => `${c.pm.pm_score}/100 · ${t(c.pm.regime_tr, c.pm.regime_en)}`],
       [t("5Y CDS / 10Y Reel Tahvil", "5Y CDS / 10Y Real Bond"), (c) => `${c.pm.cds_5y_bp !== null ? c.pm.cds_5y_bp + " bp" : "NR"} / ${signedFmt(c.pm.real_10y_yield, 1)}%`],
       [t("İkiz Denge / İthalat Karşılama", "Twin Balance / Import Cover"), (c) => `${signedFmt(c.pm.twin_bal_gdp, 1)}% / ${fmt(c.pm.import_cover_mo, 1)} ${t("ay", "mo")}`],
@@ -2160,10 +2202,10 @@
     showToast(t("Tam maliye & stres CSV indirildi", "Full fiscal & stress CSV downloaded"));
   }
   function downloadPmCsv() {
-    const headers = ["ISO3", "Country", "PM_Score", "Fiscal_30", "External_25", "Monetary_25", "GrowthPriv_20", "SP", "CDS_5Y_bp", "PolicyRate", "Y2", "Y10", "Curve_2Y_Pol_bp", "Real_10Y_Pct", "TwinBal_PctGDP", "BIS_REER", "ImportCover_Mo", "Res_ST_Debt_Pct", "PublicDebt_PctGDP", "HouseholdDebt_BIS", "CorpDebt_BIS", "TotalEconDebt_PctGDP", "MacroRegime", "Credibility_100", "NextElection"];
+    const headers = ["ISO3", "Country", "PM_Score", "Fiscal_30", "External_25", "Monetary_25", "GrowthPriv_20", "SP", "CDS_5Y_bp", "HeadlinePolicy", "EffectiveFunding", "CPI_Latest", "CPI_Exp12M", "Real_ExAnte_Eff", "Real_ExPost_Eff", "Y2", "Y10", "Curve_2Y_Eff_bp", "Real_10Y_Pct", "TwinBal_PctGDP", "BIS_REER", "ImportCover_Mo", "Res_ST_Debt_Pct", "PublicDebt_PctGDP", "HouseholdDebt_BIS", "CorpDebt_BIS", "TotalEconDebt_PctGDP", "MacroRegime", "Credibility_100", "NextElection"];
     const rows = DATA.countries.map((c) => {
       const m = c.pm, L = c.latest;
-      return [c.code, c.name[state.lang], m.pm_score, m.fiscal_sub, m.external_sub, m.monetary_sub, m.growth_priv_sub, c.sovereign.sp, m.cds_5y_bp ?? "NR", L.policy_rate, L.y2, L.y10, m.curve_2y_policy_bp ?? "", m.real_10y_yield, m.twin_bal_gdp, L.reer, m.import_cover_mo, m.reserve_ccy ? "ReserveCcy" : (m.res_st_debt_pct ?? ""), L.debt_gdp, m.hh_debt_gdp, m.corp_debt_gdp, m.total_econ_debt_gdp, t(m.regime_tr, m.regime_en), m.credibility_score, t(m.next_election_tr, m.next_election_en)];
+      return [c.code, c.name[state.lang], m.pm_score, m.fiscal_sub, m.external_sub, m.monetary_sub, m.growth_priv_sub, c.sovereign.sp, m.cds_5y_bp ?? "NR", L.policy_rate, effRate(c), L.cpi, L.cpi_exp_12m, realRateExAnte(c), realRate(c), L.y2, L.y10, m.curve_2y_policy_bp ?? "", m.real_10y_yield, m.twin_bal_gdp, L.reer, m.import_cover_mo, m.reserve_ccy ? "ReserveCcy" : (m.res_st_debt_pct ?? ""), L.debt_gdp, m.hh_debt_gdp, m.corp_debt_gdp, m.total_econ_debt_gdp, t(m.regime_tr, m.regime_en), m.credibility_score, t(m.next_election_tr, m.next_election_en)];
     });
     C.downloadCsv(headers, rows, `g20-portfoy-masasi-${DATA.meta.updated_at}`);
     showToast(t("Portföy Masası CSV indirildi", "Portfolio Desk CSV downloaded"));

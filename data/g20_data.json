@@ -196,9 +196,10 @@
       "body_tr": "Formül: (10 Yıllık Devlet Tahvili Faizi − 2 Yıllık Tahvil Faizi) × 100 baz puan. Negatif (ters) eğri tarihsel olarak 6–18 ay içinde büyüme yavaşlaması veya resesyon riskine işaret eden öncü göstergedir."
     },
     "real_rate": {
-      "title_tr": "Ex-Post Reel Politika Faizi — Fisher Formülü (Hesap)",
-      "title_en": "Ex-Post Real Policy Rate — Exact Fisher Formula (Derived)",
-      "body_tr": "Tam Fisher Formülü: ((1 + Politika Faizi) / (1 + Son Yıllık TÜFE) − 1) × 100. Basit çıkarma (i − π) yüksek enflasyonlu ülkelerde reel faizi olduğundan yüksek gösterdiği için uluslararası kurumsal standart olan bileşik Fisher denklemi kullanılır. Enflasyon olarak IMF yıllık ortalaması değil, ulusal istatistik kurumlarının son açıkladığı yıllık TÜFE (ör. Türkiye TÜİK Kas 2026 %30,08; ABD BLS Kas 2026 %3,70; Euro Bölgesi Eurostat Kas 2026 %3,70) baz alınır. (Not: Türkiye'de %36 basit haftalık repo vs %30,08 TÜFE → Fisher +%4,55; bileşik efektif faizle bakıldığında daha yüksektir.)"
+      "title_tr": "Ex-Post Reel Faiz — Efektif Fonlama & Gerçekleşen TÜFE (Hesap)",
+      "title_en": "Ex-Post Real Rate — Effective Funding & Realized CPI (Derived)",
+      "body_tr": "Tam Fisher Formülü: ((1 + Fiilî Efektif Fonlama Faizi) / (1 + Son Gerçekleşen Yıllık TÜFE) − 1) × 100. Manşet politika faizi yerine piyasadaki fiilî merkez bankası fonlama faizi (ör. Türkiye'de %36 manşet yerine %39 AOFM/gecelik üst bant; Çin'de %3 LPR yerine %1,50 7G ters repo) ve son açıklanan Kasım/Ekim 2026 TÜFE esas alınır.",
+      "body_en": "Exact Fisher Formula: ((1 + Effective Funding Rate) / (1 + Latest Realized YoY CPI) − 1) × 100, using actual money-market funding (e.g. Türkiye 39.00% AOFM, China 1.50% 7D repo) and latest Nov/Oct 2026 YoY CPI."
     },
     "debt_gdp": {
       "title_tr": "Genel Devlet Brüt Borç Stoku / GSYH",
@@ -306,9 +307,10 @@
       "body_tr": "Tam Fisher Formülü: ((1 + 10Y Tahvil Faizi) / (1 + Son Yıllık TÜFE) − 1) × 100. Arjantin'de 10Y gösterge tahvil USD Eurobond olduğundan ABD Kasım 2026 TÜFE'si (%3,70) ile reel USD getiri olarak hesaplanır."
     },
     "curve_pricing": {
-      "title_tr": "Piyasa Merkez Bankası Fiyatlaması: (2Y − Politika Faizi, bp)",
-      "title_en": "Market Central Bank Pricing: (2Y − Policy Rate, bps)",
-      "body_tr": "Formül: (2Y Devlet Tahvili − Politika Faizi) × 100 baz puan. Negatif değer piyasanın önümüzdeki 12–24 ayda faiz indirimi fiyatladığını, pozitif değer ise faiz artışı veya uzun süre yüksek faiz beklediğini gösterir."
+      "title_tr": "Piyasa Merkez Bankası Fiyatlaması: (2Y − Efektif Fonlama, bp)",
+      "title_en": "Market Central Bank Pricing: (2Y − Effective Funding, bps)",
+      "body_tr": "Formül: (2Y Devlet Tahvili − Fiilî Efektif Fonlama Faizi) × 100 baz puan. Manşet yerine fiilî fonlama kullanıldığı için Türkiye (2Y %38,80 vs %39,00 AOFM = −20 bp) ve Çin (2Y %1,12 vs %1,50 7G repo = −38 bp) gibi faiz koridoru aktif ülkelerde piyasanın faiz indirim/artış fiyatlaması bozulmadan ölçülür.",
+      "body_en": "Formula: (2Y Yield − Effective Funding Rate) × 100 bps. Anchoring on actual funding prevents corridor distortions in Türkiye (38.80% vs 39.00% AOFM = −20 bps) and China (1.12% vs 1.50% 7D repo = −38 bps)."
     },
     "twin_deficit": {
       "title_tr": "İkiz Denge / İkiz Açık (Bütçe + Cari Denge, % GSYH)",
@@ -392,6 +394,18 @@
       "title_en": "Current Account Balance (% GDP)",
       "body_tr": "Ülkenin dış ticaret (mal+hizmet) ve gelir/transfer dengesinin GSYH'ye oranıdır (IMF WEO Ekim 2026). Negatif değer cari açığı (dış finansman ihtiyacını), pozitif değer cari fazlayı gösterir.",
       "body_en": "External current account balance (goods, services, income & transfers) as % of GDP (IMF WEO Oct 2026)."
+    },
+    "real_rate_exante": {
+      "title_tr": "Ex-Ante Reel Faiz — 12 Aylık Beklenen Enflasyon & Efektif Fonlama (Hesap)",
+      "title_en": "Ex-Ante Real Rate — 12M Expected CPI & Effective Funding (Derived)",
+      "body_tr": "Tam Fisher Formülü: ((1 + Fiilî Efektif Fonlama Faizi) / (1 + 12 Ay Sonrası Beklenen TÜFE) − 1) × 100. Portföy yöneticileri bugünden yarına sermaye bağlarken geçmiş (ex-post) enflasyona değil, önümüzdeki 12 aylık enflasyon beklentisine ve merkez bankasının piyasayı fiilen fonladığı faize bakar. Örnek: Türkiye'de manşet 1H repo %36,00 iken fiilî fonlama (AOFM/üst bant) %39,00 ve TCMB Ara 2026 PKA 12A beklentisi %24,11 olduğundan Ex-Ante reel faiz +%12,00'dir. Çin'de manşet 1Y LPR %3,00 iken fiilî PBoC 7G ters repo %1,50 alınır.",
+      "body_en": "Exact Fisher Formula: ((1 + Effective Funding Rate) / (1 + 12M Expected CPI) − 1) × 100. Portfolio managers allocate capital on forward-looking inflation expectations (CBRT Survey, BCB Focus, ECB SPF, BCRA REM, IMF 2027) and actual money-market funding rates (e.g., Türkiye 39.00% AOFM vs 36.00% headline; China 1.50% 7D repo vs 3.00% LPR)."
+    },
+    "effective_funding": {
+      "title_tr": "Manşet Politika Faizi vs Fiilî Efektif Fonlama (AOFM / O/N)",
+      "title_en": "Headline Policy Rate vs Effective Funding Rate",
+      "body_tr": "Bazı merkez bankaları likiditeyi manşet politika faizinden farklı bir banttan fonlar. Türkiye'de 1 haftalık repo %36,00 iken TCMB fiilî fonlamayı %39,00 (üst bant / AOFM) üzerinden yürütmektedir. Çin'de 1Y LPR %3,00 iken PBoC para piyasası çıpası %1,50 (7G ters repo), Suudi Arabistan'da repo %4,75 iken ters repo tabanı %4,25'tir. Gerçek sıkılık ve 2Y tahvil fiyatlaması efektif fonlama üzerinden ölçülür.",
+      "body_en": "Central banks often fund money markets away from their headline policy rate (e.g. Türkiye 39.00% AOFM vs 36.00% 1W repo; China 1.50% 7D repo vs 3.00% LPR; Saudi 4.25% reverse repo vs 4.75% repo). Effective funding measures true monetary tightness."
     }
   },
   "waffleCategories": [
@@ -497,7 +511,14 @@
         "rigid_share_pct": 39,
         "productive_share_pct": 43,
         "cpi_period_tr": "BLS Kas 2026",
-        "cpi_period_en": "BLS Nov 2026"
+        "cpi_period_en": "BLS Nov 2026",
+        "effective_rate": 4.33,
+        "effective_rate_note_tr": "EFFR / SOFR efektif",
+        "effective_rate_note_en": "EFFR / SOFR effective",
+        "funding_spread_bp": -5,
+        "cpi_exp_12m": 2.8,
+        "cpi_exp_src_tr": "Fed / IMF 2027",
+        "cpi_exp_src_en": "Fed / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Eki – 30 Eyl (FY26)",
@@ -716,8 +737,8 @@
         "spread_10y_bp": 0,
         "spread_ref": "Benchmark",
         "real_10y_yield": 1.27,
-        "real_policy_rate": 0.66,
-        "curve_2y_policy_bp": -3,
+        "real_policy_rate": 0.61,
+        "curve_2y_policy_bp": 2,
         "twin_bal_gdp": -12.4,
         "reserve_ccy": true,
         "import_cover_mo": 2.8,
@@ -743,12 +764,17 @@
         "credibility_score": 42,
         "fiscal_sub": 20,
         "external_sub": 52,
-        "monetary_sub": 72,
+        "monetary_sub": 75,
         "growth_priv_sub": 48,
         "pm_score": 47,
         "tags": [
           "watch"
-        ]
+        ],
+        "real_expost_eff": 0.61,
+        "real_exante_eff": 1.49,
+        "real_expost_headline": 0.66,
+        "real_exante_headline": 1.54,
+        "real_10y_exante": 2.16
       }
     },
     {
@@ -809,7 +835,14 @@
         "rigid_share_pct": 25,
         "productive_share_pct": 50,
         "cpi_period_tr": "NBS Kas 2026",
-        "cpi_period_en": "NBS Nov 2026"
+        "cpi_period_en": "NBS Nov 2026",
+        "effective_rate": 1.5,
+        "effective_rate_note_tr": "PBoC 7G Ters Repo (1Y LPR %3,00)",
+        "effective_rate_note_en": "PBoC 7D Reverse Repo (1Y LPR 3.00%)",
+        "funding_spread_bp": -150,
+        "cpi_exp_12m": 1.4,
+        "cpi_exp_src_tr": "IMF WEO 2027",
+        "cpi_exp_src_en": "IMF WEO 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -1028,7 +1061,7 @@
         "spread_10y_bp": -347,
         "spread_ref": "UST",
         "real_10y_yield": 0.94,
-        "real_policy_rate": 2.39,
+        "real_policy_rate": 0.89,
         "curve_2y_policy_bp": -38,
         "twin_bal_gdp": -4,
         "reserve_ccy": false,
@@ -1055,12 +1088,17 @@
         "credibility_score": 66,
         "fiscal_sub": 37,
         "external_sub": 66,
-        "monetary_sub": 74,
+        "monetary_sub": 66,
         "growth_priv_sub": 45,
-        "pm_score": 55,
+        "pm_score": 53,
         "tags": [
           "defensive"
-        ]
+        ],
+        "real_expost_eff": 0.89,
+        "real_exante_eff": 0.1,
+        "real_expost_headline": 2.39,
+        "real_exante_headline": 1.58,
+        "real_10y_exante": 0.15
       }
     },
     {
@@ -1121,7 +1159,14 @@
         "rigid_share_pct": 43,
         "productive_share_pct": 36,
         "cpi_period_tr": "Eurostat Kas 2026",
-        "cpi_period_en": "Eurostat Nov 2026"
+        "cpi_period_en": "Eurostat Nov 2026",
+        "effective_rate": 2.5,
+        "effective_rate_note_tr": "ECB Mevduat DFR (MRO %2,65)",
+        "effective_rate_note_en": "ECB Deposit DFR (MRO 2.65%)",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.6,
+        "cpi_exp_src_tr": "ECB Ara 2026 SPF",
+        "cpi_exp_src_en": "ECB Dec 2026 SPF"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Eurostat EDP)",
@@ -1367,12 +1412,17 @@
         "credibility_score": 82,
         "fiscal_sub": 62,
         "external_sub": 75,
-        "monetary_sub": 63,
+        "monetary_sub": 67,
         "growth_priv_sub": 36,
-        "pm_score": 60,
+        "pm_score": 61,
         "tags": [
           "defensive"
-        ]
+        ],
+        "real_expost_eff": -1.16,
+        "real_exante_eff": -0.1,
+        "real_expost_headline": -1.16,
+        "real_exante_headline": -0.1,
+        "real_10y_exante": 0.83
       }
     },
     {
@@ -1433,7 +1483,14 @@
         "rigid_share_pct": 43,
         "productive_share_pct": 36,
         "cpi_period_tr": "Destatis Kas 2026",
-        "cpi_period_en": "Destatis Nov 2026"
+        "cpi_period_en": "Destatis Nov 2026",
+        "effective_rate": 2.5,
+        "effective_rate_note_tr": "ECB Mevduat (DFR)",
+        "effective_rate_note_en": "ECB Deposit (DFR)",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.8,
+        "cpi_exp_src_tr": "Bundesbank / IMF",
+        "cpi_exp_src_en": "Bundesbank / IMF"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -1679,12 +1736,17 @@
         "credibility_score": 67,
         "fiscal_sub": 64,
         "external_sub": 86,
-        "monetary_sub": 70,
+        "monetary_sub": 69,
         "growth_priv_sub": 43,
         "pm_score": 67,
         "tags": [
           "defensive"
-        ]
+        ],
+        "real_expost_eff": -0.19,
+        "real_exante_eff": -0.29,
+        "real_expost_headline": -0.19,
+        "real_exante_headline": -0.29,
+        "real_10y_exante": 0.31
       }
     },
     {
@@ -1745,7 +1807,14 @@
         "rigid_share_pct": 45,
         "productive_share_pct": 38,
         "cpi_period_tr": "MIC Eki 2026",
-        "cpi_period_en": "MIC Oct 2026"
+        "cpi_period_en": "MIC Oct 2026",
+        "effective_rate": 1.23,
+        "effective_rate_note_tr": "TONA gecelik efektif",
+        "effective_rate_note_en": "TONA overnight effective",
+        "funding_spread_bp": -2,
+        "cpi_exp_12m": 2.4,
+        "cpi_exp_src_tr": "BoJ / IMF 2027",
+        "cpi_exp_src_en": "BoJ / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26)",
@@ -1964,8 +2033,8 @@
         "spread_10y_bp": -238,
         "spread_ref": "UST",
         "real_10y_yield": 0.33,
-        "real_policy_rate": -1.03,
-        "curve_2y_policy_bp": 23,
+        "real_policy_rate": -1.05,
+        "curve_2y_policy_bp": 25,
         "twin_bal_gdp": 3.2,
         "reserve_ccy": true,
         "import_cover_mo": 14,
@@ -1991,12 +2060,17 @@
         "credibility_score": 97,
         "fiscal_sub": 46,
         "external_sub": 90,
-        "monetary_sub": 69,
+        "monetary_sub": 67,
         "growth_priv_sub": 32,
-        "pm_score": 60,
+        "pm_score": 59,
         "tags": [
           "defensive"
-        ]
+        ],
+        "real_expost_eff": -1.05,
+        "real_exante_eff": -1.14,
+        "real_expost_headline": -1.03,
+        "real_exante_headline": -1.12,
+        "real_10y_exante": 0.23
       }
     },
     {
@@ -2057,7 +2131,14 @@
         "rigid_share_pct": 33,
         "productive_share_pct": 44,
         "cpi_period_tr": "MoSPI Kas 2026",
-        "cpi_period_en": "MoSPI Nov 2026"
+        "cpi_period_en": "MoSPI Nov 2026",
+        "effective_rate": 5.95,
+        "effective_rate_note_tr": "RBI WACR efektif",
+        "effective_rate_note_en": "RBI WACR effective",
+        "funding_spread_bp": -5,
+        "cpi_exp_12m": 4.4,
+        "cpi_exp_src_tr": "RBI / IMF 2027",
+        "cpi_exp_src_en": "RBI / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -2276,8 +2357,8 @@
         "spread_10y_bp": 228,
         "spread_ref": "UST",
         "real_10y_yield": 1.06,
-        "real_policy_rate": -0.16,
-        "curve_2y_policy_bp": 70,
+        "real_policy_rate": -0.21,
+        "curve_2y_policy_bp": 75,
         "twin_bal_gdp": -9,
         "reserve_ccy": false,
         "import_cover_mo": 7.9,
@@ -2303,12 +2384,17 @@
         "credibility_score": 73,
         "fiscal_sub": 52,
         "external_sub": 47,
-        "monetary_sub": 68,
+        "monetary_sub": 75,
         "growth_priv_sub": 89,
-        "pm_score": 62,
+        "pm_score": 64,
         "tags": [
           "watch"
-        ]
+        ],
+        "real_expost_eff": -0.21,
+        "real_exante_eff": 1.48,
+        "real_expost_headline": -0.16,
+        "real_exante_headline": 1.53,
+        "real_10y_exante": 2.78
       }
     },
     {
@@ -2369,7 +2455,14 @@
         "rigid_share_pct": 42,
         "productive_share_pct": 40,
         "cpi_period_tr": "ONS Eki 2026",
-        "cpi_period_en": "ONS Oct 2026"
+        "cpi_period_en": "ONS Oct 2026",
+        "effective_rate": 3.98,
+        "effective_rate_note_tr": "SONIA efektif",
+        "effective_rate_note_en": "SONIA effective",
+        "funding_spread_bp": -2,
+        "cpi_exp_12m": 2.8,
+        "cpi_exp_src_tr": "BoE / IMF 2027",
+        "cpi_exp_src_en": "BoE / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -2588,8 +2681,8 @@
         "spread_10y_bp": 206,
         "spread_ref": "Bund",
         "real_10y_yield": 1.53,
-        "real_policy_rate": 0.39,
-        "curve_2y_policy_bp": 45,
+        "real_policy_rate": 0.37,
+        "curve_2y_policy_bp": 47,
         "twin_bal_gdp": -7.1,
         "reserve_ccy": true,
         "import_cover_mo": 1.4,
@@ -2615,12 +2708,17 @@
         "credibility_score": 71,
         "fiscal_sub": 59,
         "external_sub": 65,
-        "monetary_sub": 73,
+        "monetary_sub": 75,
         "growth_priv_sub": 38,
         "pm_score": 60,
         "tags": [
           "watch"
-        ]
+        ],
+        "real_expost_eff": 0.37,
+        "real_exante_eff": 1.15,
+        "real_expost_headline": 0.39,
+        "real_exante_headline": 1.17,
+        "real_10y_exante": 2.32
       }
     },
     {
@@ -2681,7 +2779,14 @@
         "rigid_share_pct": 46,
         "productive_share_pct": 36,
         "cpi_period_tr": "INSEE/Eurostat Kas 2026",
-        "cpi_period_en": "INSEE/Eurostat Nov 2026"
+        "cpi_period_en": "INSEE/Eurostat Nov 2026",
+        "effective_rate": 2.5,
+        "effective_rate_note_tr": "ECB Mevduat (DFR)",
+        "effective_rate_note_en": "ECB Deposit (DFR)",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.2,
+        "cpi_exp_src_tr": "IMF WEO 2027",
+        "cpi_exp_src_en": "IMF WEO 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -2927,13 +3032,18 @@
         "credibility_score": 80,
         "fiscal_sub": 46,
         "external_sub": 59,
-        "monetary_sub": 70,
+        "monetary_sub": 73,
         "growth_priv_sub": 13,
         "pm_score": 49,
         "tags": [
           "duration",
           "watch"
-        ]
+        ],
+        "real_expost_eff": -0.68,
+        "real_exante_eff": 0.29,
+        "real_expost_headline": -0.68,
+        "real_exante_headline": 0.29,
+        "real_10y_exante": 2.17
       }
     },
     {
@@ -2994,7 +3104,14 @@
         "rigid_share_pct": 51,
         "productive_share_pct": 32,
         "cpi_period_tr": "ISTAT/Eurostat Kas 2026",
-        "cpi_period_en": "ISTAT/Eurostat Nov 2026"
+        "cpi_period_en": "ISTAT/Eurostat Nov 2026",
+        "effective_rate": 2.5,
+        "effective_rate_note_tr": "ECB Mevduat (DFR)",
+        "effective_rate_note_en": "ECB Deposit (DFR)",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.8,
+        "cpi_exp_src_tr": "IMF WEO 2027",
+        "cpi_exp_src_en": "IMF WEO 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3240,10 +3357,15 @@
         "credibility_score": 84,
         "fiscal_sub": 46,
         "external_sub": 70,
-        "monetary_sub": 48,
+        "monetary_sub": 61,
         "growth_priv_sub": 42,
-        "pm_score": 52,
-        "tags": []
+        "pm_score": 55,
+        "tags": [],
+        "real_expost_eff": -2.94,
+        "real_exante_eff": -0.29,
+        "real_expost_headline": -2.94,
+        "real_exante_headline": -0.29,
+        "real_10y_exante": 1.31
       }
     },
     {
@@ -3304,7 +3426,14 @@
         "rigid_share_pct": 31,
         "productive_share_pct": 45,
         "cpi_period_tr": "StatCan Kas 2026",
-        "cpi_period_en": "StatCan Nov 2026"
+        "cpi_period_en": "StatCan Nov 2026",
+        "effective_rate": 2.75,
+        "effective_rate_note_tr": "CORRA efektif",
+        "effective_rate_note_en": "CORRA effective",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.4,
+        "cpi_exp_src_tr": "BoC / IMF 2027",
+        "cpi_exp_src_en": "BoC / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -3550,13 +3679,18 @@
         "credibility_score": 84,
         "fiscal_sub": 54,
         "external_sub": 70,
-        "monetary_sub": 75,
+        "monetary_sub": 74,
         "growth_priv_sub": 18,
         "pm_score": 56,
         "tags": [
           "duration",
           "defensive"
-        ]
+        ],
+        "real_expost_eff": 0.34,
+        "real_exante_eff": 0.34,
+        "real_expost_headline": 0.34,
+        "real_exante_headline": 0.34,
+        "real_10y_exante": 1.19
       }
     },
     {
@@ -3617,7 +3751,14 @@
         "rigid_share_pct": 53,
         "productive_share_pct": 32,
         "cpi_period_tr": "IBGE Kas 2026 (IPCA)",
-        "cpi_period_en": "IBGE Nov 2026 (IPCA)"
+        "cpi_period_en": "IBGE Nov 2026 (IPCA)",
+        "effective_rate": 13.65,
+        "effective_rate_note_tr": "Selic Over (CDI) efektif",
+        "effective_rate_note_en": "Selic Over (CDI) effective",
+        "funding_spread_bp": -10,
+        "cpi_exp_12m": 5.32,
+        "cpi_exp_src_tr": "BCB Ara 2026 Focus",
+        "cpi_exp_src_en": "BCB Dec 2026 Focus"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3836,8 +3977,8 @@
         "spread_10y_bp": 948,
         "spread_ref": "UST",
         "real_10y_yield": 9.23,
-        "real_policy_rate": 8.52,
-        "curve_2y_policy_bp": 5,
+        "real_policy_rate": 8.42,
+        "curve_2y_policy_bp": 15,
         "twin_bal_gdp": -10.5,
         "reserve_ccy": false,
         "import_cover_mo": 8.4,
@@ -3863,13 +4004,18 @@
         "credibility_score": 52,
         "fiscal_sub": 29,
         "external_sub": 40,
-        "monetary_sub": 91,
+        "monetary_sub": 95,
         "growth_priv_sub": 48,
-        "pm_score": 51,
+        "pm_score": 52,
         "tags": [
           "carry",
           "watch"
-        ]
+        ],
+        "real_expost_eff": 8.42,
+        "real_exante_eff": 7.91,
+        "real_expost_headline": 8.52,
+        "real_exante_headline": 8,
+        "real_10y_exante": 8.72
       }
     },
     {
@@ -3930,7 +4076,14 @@
         "rigid_share_pct": 32,
         "productive_share_pct": 47,
         "cpi_period_tr": "KOSTAT Kas 2026",
-        "cpi_period_en": "KOSTAT Nov 2026"
+        "cpi_period_en": "KOSTAT Nov 2026",
+        "effective_rate": 3.25,
+        "effective_rate_note_tr": "BoK Baz / KOFR",
+        "effective_rate_note_en": "BoK Base / KOFR",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.3,
+        "cpi_exp_src_tr": "BoK / IMF 2027",
+        "cpi_exp_src_en": "BoK / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4176,12 +4329,17 @@
         "credibility_score": 97,
         "fiscal_sub": 88,
         "external_sub": 78,
-        "monetary_sub": 74,
+        "monetary_sub": 75,
         "growth_priv_sub": 46,
         "pm_score": 74,
         "tags": [
           "defensive"
-        ]
+        ],
+        "real_expost_eff": 0.54,
+        "real_exante_eff": 0.93,
+        "real_expost_headline": 0.54,
+        "real_exante_headline": 0.93,
+        "real_10y_exante": 1.35
       }
     },
     {
@@ -4242,7 +4400,14 @@
         "rigid_share_pct": 40,
         "productive_share_pct": 42,
         "cpi_period_tr": "INEGI Kas 2026",
-        "cpi_period_en": "INEGI Nov 2026"
+        "cpi_period_en": "INEGI Nov 2026",
+        "effective_rate": 6.25,
+        "effective_rate_note_tr": "TIIE Fondeo efektif",
+        "effective_rate_note_en": "TIIE Fondeo effective",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 3.6,
+        "cpi_exp_src_tr": "Banxico / IMF 2027",
+        "cpi_exp_src_en": "Banxico / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4495,7 +4660,12 @@
           "carry",
           "duration",
           "watch"
-        ]
+        ],
+        "real_expost_eff": 2.28,
+        "real_exante_eff": 2.56,
+        "real_expost_headline": 2.28,
+        "real_exante_headline": 2.56,
+        "real_10y_exante": 5.42
       }
     },
     {
@@ -4556,7 +4726,14 @@
         "rigid_share_pct": 32,
         "productive_share_pct": 48,
         "cpi_period_tr": "ABS Eki 2026 (Aylık)",
-        "cpi_period_en": "ABS Oct 2026 (Monthly)"
+        "cpi_period_en": "ABS Oct 2026 (Monthly)",
+        "effective_rate": 4.82,
+        "effective_rate_note_tr": "RBA Cash Rate efektif",
+        "effective_rate_note_en": "RBA Cash Rate effective",
+        "funding_spread_bp": -3,
+        "cpi_exp_12m": 3.1,
+        "cpi_exp_src_tr": "RBA / IMF 2027",
+        "cpi_exp_src_en": "RBA / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Tem – 30 Haz (FY25-26 / FY26-27)",
@@ -4775,8 +4952,8 @@
         "spread_10y_bp": -32,
         "spread_ref": "UST",
         "real_10y_yield": -0.19,
-        "real_policy_rate": -0.05,
-        "curve_2y_policy_bp": -37,
+        "real_policy_rate": -0.08,
+        "curve_2y_policy_bp": -34,
         "twin_bal_gdp": -6.3,
         "reserve_ccy": true,
         "import_cover_mo": 1.6,
@@ -4802,13 +4979,18 @@
         "credibility_score": 79,
         "fiscal_sub": 74,
         "external_sub": 70,
-        "monetary_sub": 64,
+        "monetary_sub": 71,
         "growth_priv_sub": 35,
-        "pm_score": 63,
+        "pm_score": 64,
         "tags": [
           "defensive",
           "watch"
-        ]
+        ],
+        "real_expost_eff": -0.08,
+        "real_exante_eff": 1.67,
+        "real_expost_headline": -0.05,
+        "real_exante_headline": 1.7,
+        "real_10y_exante": 1.55
       }
     },
     {
@@ -4869,7 +5051,14 @@
         "rigid_share_pct": 35,
         "productive_share_pct": 32,
         "cpi_period_tr": "Rosstat Eki 2026",
-        "cpi_period_en": "Rosstat Oct 2026"
+        "cpi_period_en": "Rosstat Oct 2026",
+        "effective_rate": 14,
+        "effective_rate_note_tr": "CBR Key / RUONIA",
+        "effective_rate_note_en": "CBR Key / RUONIA",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 4.8,
+        "cpi_exp_src_tr": "CBR / IMF 2027",
+        "cpi_exp_src_en": "CBR / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -5115,12 +5304,17 @@
         "credibility_score": 34,
         "fiscal_sub": 76,
         "external_sub": 36,
-        "monetary_sub": 91,
+        "monetary_sub": 90,
         "growth_priv_sub": 32,
         "pm_score": 31,
         "tags": [
           "watch"
-        ]
+        ],
+        "real_expost_eff": 6.64,
+        "real_exante_eff": 8.78,
+        "real_expost_headline": 6.64,
+        "real_exante_headline": 8.78,
+        "real_10y_exante": 11.9
       }
     },
     {
@@ -5181,7 +5375,14 @@
         "rigid_share_pct": 40,
         "productive_share_pct": 39,
         "cpi_period_tr": "TÜİK Kas 2026",
-        "cpi_period_en": "TurkStat Nov 2026"
+        "cpi_period_en": "TurkStat Nov 2026",
+        "effective_rate": 39,
+        "effective_rate_note_tr": "TCMB AOFM / Gecelik Üst Bant (1H Repo %36,00)",
+        "effective_rate_note_en": "CBRT AOFM / O/N Lending Ceiling (1W Repo 36.00%)",
+        "funding_spread_bp": 300,
+        "cpi_exp_12m": 24.11,
+        "cpi_exp_src_tr": "TCMB Ara 2026 PKA (12A)",
+        "cpi_exp_src_en": "CBRT Dec 2026 Survey (12M)"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Merkezi Yönetim / OVP)",
@@ -5236,8 +5437,8 @@
       },
       "monetary": {
         "cpi_target": 5,
-        "last_move_tr": "10 Ara 2026: 1H repo %36,00 sabit (O/N %34,5–%39,0)",
-        "last_move_en": "Dec 10, 2026: 1W repo held at 36.00%"
+        "last_move_tr": "10 Ara 2026: 1H repo %36,00 sabit · Fiilî efektif fonlama (AOFM/O/N) %39,00",
+        "last_move_en": "Dec 10, 2026: 1W repo 36.00% · Effective funding (AOFM/O/N) at 39.00%"
       },
       "waffle": {
         "social": 26,
@@ -5400,8 +5601,8 @@
         "spread_10y_bp": 2959,
         "spread_ref": "UST",
         "real_10y_yield": 3.48,
-        "real_policy_rate": 4.55,
-        "curve_2y_policy_bp": 280,
+        "real_policy_rate": 6.86,
+        "curve_2y_policy_bp": -20,
         "twin_bal_gdp": -5.4,
         "reserve_ccy": false,
         "import_cover_mo": 5.1,
@@ -5427,13 +5628,18 @@
         "credibility_score": 88,
         "fiscal_sub": 87,
         "external_sub": 26,
-        "monetary_sub": 51,
+        "monetary_sub": 56,
         "growth_priv_sub": 53,
-        "pm_score": 56,
+        "pm_score": 57,
         "tags": [
           "carry",
           "watch"
-        ]
+        ],
+        "real_expost_eff": 6.86,
+        "real_exante_eff": 12,
+        "real_expost_headline": 4.55,
+        "real_exante_headline": 9.58,
+        "real_10y_exante": 8.46
       }
     },
     {
@@ -5494,7 +5700,14 @@
         "rigid_share_pct": 30,
         "productive_share_pct": 48,
         "cpi_period_tr": "BPS Kas 2026",
-        "cpi_period_en": "BPS Nov 2026"
+        "cpi_period_en": "BPS Nov 2026",
+        "effective_rate": 6,
+        "effective_rate_note_tr": "BI-Rate / IndONIA",
+        "effective_rate_note_en": "BI-Rate / IndONIA",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 2.8,
+        "cpi_exp_src_tr": "BI / IMF 2027",
+        "cpi_exp_src_en": "BI / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (APBN Takvim)",
@@ -5740,13 +5953,18 @@
         "credibility_score": 76,
         "fiscal_sub": 79,
         "external_sub": 43,
-        "monetary_sub": 93,
+        "monetary_sub": 92,
         "growth_priv_sub": 83,
         "pm_score": 74,
         "tags": [
           "carry",
           "duration"
-        ]
+        ],
+        "real_expost_eff": 2.9,
+        "real_exante_eff": 3.11,
+        "real_expost_headline": 2.9,
+        "real_exante_headline": 3.11,
+        "real_10y_exante": 5.04
       }
     },
     {
@@ -5807,7 +6025,14 @@
         "rigid_share_pct": 18,
         "productive_share_pct": 51,
         "cpi_period_tr": "GASTAT Kas 2026",
-        "cpi_period_en": "GASTAT Nov 2026"
+        "cpi_period_en": "GASTAT Nov 2026",
+        "effective_rate": 4.25,
+        "effective_rate_note_tr": "SAMA Ters Repo Tabanı (Repo %4,75)",
+        "effective_rate_note_en": "SAMA Reverse Repo Floor (Repo 4.75%)",
+        "funding_spread_bp": -50,
+        "cpi_exp_12m": 2.2,
+        "cpi_exp_src_tr": "IMF WEO 2027",
+        "cpi_exp_src_en": "IMF WEO 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -6026,8 +6251,8 @@
         "spread_10y_bp": 33,
         "spread_ref": "UST",
         "real_10y_yield": 3.59,
-        "real_policy_rate": 3,
-        "curve_2y_policy_bp": -10,
+        "real_policy_rate": 2.51,
+        "curve_2y_policy_bp": 40,
         "twin_bal_gdp": -10,
         "reserve_ccy": false,
         "import_cover_mo": 15.6,
@@ -6053,14 +6278,18 @@
         "credibility_score": 18,
         "fiscal_sub": 58,
         "external_sub": 56,
-        "monetary_sub": 90,
+        "monetary_sub": 85,
         "growth_priv_sub": 37,
-        "pm_score": 61,
+        "pm_score": 60,
         "tags": [
-          "carry",
           "duration",
           "watch"
-        ]
+        ],
+        "real_expost_eff": 2.51,
+        "real_exante_eff": 2.01,
+        "real_expost_headline": 3,
+        "real_exante_headline": 2.5,
+        "real_10y_exante": 3.08
       }
     },
     {
@@ -6121,7 +6350,14 @@
         "rigid_share_pct": 48,
         "productive_share_pct": 37,
         "cpi_period_tr": "INDEC Eki 2026",
-        "cpi_period_en": "INDEC Oct 2026"
+        "cpi_period_en": "INDEC Oct 2026",
+        "effective_rate": 31.5,
+        "effective_rate_note_tr": "LECAP / Piyasa Gecelik (BCRA %29,00)",
+        "effective_rate_note_en": "LECAP / Market O/N (BCRA 29.00%)",
+        "funding_spread_bp": 250,
+        "cpi_exp_12m": 21.2,
+        "cpi_exp_src_tr": "BCRA Ara 2026 REM (12A)",
+        "cpi_exp_src_en": "BCRA Dec 2026 REM (12M)"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
@@ -6340,7 +6576,7 @@
         "spread_10y_bp": 618,
         "spread_ref": "UST",
         "real_10y_yield": 7.23,
-        "real_policy_rate": -3.08,
+        "real_policy_rate": -1.2,
         "curve_2y_policy_bp": null,
         "twin_bal_gdp": 1,
         "reserve_ccy": false,
@@ -6367,12 +6603,18 @@
         "credibility_score": 83,
         "fiscal_sub": 80,
         "external_sub": 31,
-        "monetary_sub": 39,
+        "monetary_sub": 61,
         "growth_priv_sub": 62,
-        "pm_score": 54,
+        "pm_score": 59,
         "tags": [
+          "carry",
           "watch"
-        ]
+        ],
+        "real_expost_eff": -1.2,
+        "real_exante_eff": 8.5,
+        "real_expost_headline": -3.08,
+        "real_exante_headline": 6.44,
+        "real_10y_exante": 8.17
       }
     },
     {
@@ -6433,7 +6675,14 @@
         "rigid_share_pct": 38,
         "productive_share_pct": 45,
         "cpi_period_tr": "StatsSA Eki 2026",
-        "cpi_period_en": "StatsSA Oct 2026"
+        "cpi_period_en": "StatsSA Oct 2026",
+        "effective_rate": 7.25,
+        "effective_rate_note_tr": "SARB Repo / ZARONIA",
+        "effective_rate_note_en": "SARB Repo / ZARONIA",
+        "funding_spread_bp": 0,
+        "cpi_exp_12m": 3.9,
+        "cpi_exp_src_tr": "SARB / IMF 2027",
+        "cpi_exp_src_en": "SARB / IMF 2027"
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -6679,14 +6928,19 @@
         "credibility_score": 65,
         "fiscal_sub": 61,
         "external_sub": 36,
-        "monetary_sub": 85,
+        "monetary_sub": 90,
         "growth_priv_sub": 43,
-        "pm_score": 57,
+        "pm_score": 58,
         "tags": [
           "carry",
           "duration",
           "watch"
-        ]
+        ],
+        "real_expost_eff": 1.95,
+        "real_exante_eff": 3.22,
+        "real_expost_headline": 1.95,
+        "real_exante_headline": 3.22,
+        "real_10y_exante": 4.72
       }
     }
   ]
