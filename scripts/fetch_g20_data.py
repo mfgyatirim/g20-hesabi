@@ -1,1 +1,197 @@
-# init
+#!/usr/bin/env python3
+"""
+G20 Makro & Kamu Hesabı — Resmî Açık API Veri Güncelleme Boru Hattı
+===================================================================
+Sıfır üçüncü parti bağımlılık (yalnızca Python standart kütüphanesi: urllib, json).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import pathlib
+import sys
+import urllib.error
+import urllib.request
+from typing import Any
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+JSON_PATH = DATA_DIR / "g20_data.json"
+JS_PATH = DATA_DIR / "g20_data.js"
+
+IMF_CODE_MAP = {
+    "USA": "USA", "CHN": "CHN", "EUN": "EURO", "DEU": "DEU", "JPN": "JPN",
+    "IND": "IND", "GBR": "GBR", "FRA": "FRA", "ITA": "ITA", "CAN": "CAN",
+    "BRA": "BRA", "KOR": "KOR", "MEX": "MEX", "AUS": "AUS", "RUS": "RUS",
+    "TUR": "TUR", "IDN": "IDN", "SAU": "SAU", "ARG": "ARG", "ZAF": "ZAF",
+}
+
+WB_CODE_MAP = {**IMF_CODE_MAP, "EUN": "EUU"}
+
+IMF_INDICATORS = {
+    "NGDPD": "gdp_usd_b",
+    "NGDP_RPCH": "gdp_growth",
+    "PCPIPCH": "cpi",
+    "LUR": "unemp",
+    "GGXCNL_NGDP": "fiscal_bal",
+    "GGXONLB_NGDP": "primary_bal",
+    "GGXWDG_NGDP": "debt_gdp",
+    "BCA_NGDPD": "ca_gdp",
+}
+
+TIMEOUT_SEC = 20
+
+
+def fetch_json(url: str) -> dict[str, Any] | list[Any] | None:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "G20-Makro-Kamu-Hesabi/1.0 (+https://github.com)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        print(f"  [UYARI] {url} okunamadı: {exc}", file=sys.stderr)
+        return None
+
+
+def load_existing_dataset() -> dict[str, Any]:
+    if JSON_PATH.exists():
+        return json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    if JS_PATH.exists():
+        raw = JS_PATH.read_text(encoding="utf-8")
+        marker = "window.G20_DATA ="
+        idx = raw.find(marker)
+        if idx != -1:
+            payload = raw[idx + len(marker):].strip().rstrip(";").strip()
+            return json.loads(payload)
+    raise FileNotFoundError("Mevcut g20_data.json veya g20_data.js bulunamadı.")
+
+
+def update_from_imf(data: dict[str, Any]) -> int:
+    years = data["meta"]["years"]
+    imf_codes = "/".join(sorted(set(IMF_CODE_MAP.values())))
+    updated_points = 0
+
+    for imf_id, local_key in IMF_INDICATORS.items():
+        url = f"https://www.imf.org/external/datamapper/api/v1/{imf_id}/{imf_codes}"
+        print(f"[IMF] Çekiliyor: {imf_id} -> {local_key}")
+        payload = fetch_json(url)
+        if not isinstance(payload, dict):
+            continue
+        values_by_country = payload.get("values", {}).get(imf_id, {})
+        for c in data["countries"]:
+            imf_code = IMF_CODE_MAP[c["code"]]
+            series_map = values_by_country.get(imf_code, {})
+            if not series_map:
+                continue
+            if local_key in c["series"]:
+                new_arr = []
+                for idx, yr in enumerate(years):
+                    v = series_map.get(str(yr))
+                    if isinstance(v, (int, float)):
+                        new_arr.append(round(float(v), 2))
+                        updated_points += 1
+                    else:
+                        new_arr.append(c["series"][local_key][idx])
+                c["series"][local_key] = new_arr
+            latest_val = series_map.get("2026") or series_map.get("2025")
+            if isinstance(latest_val, (int, float)):
+                c["latest"][local_key] = round(float(latest_val), 2)
+    return updated_points
+
+
+def update_from_world_bank(data: dict[str, Any]) -> int:
+    wb_codes = ";".join(sorted(set(WB_CODE_MAP.values())))
+    updated = 0
+    for wb_ind, target_field, divisor in [
+        ("SP.POP.TOTL", "pop_m", 1e6),
+        ("FI.RES.TOTL.CD", "reserves_b", 1e9),
+    ]:
+        url = f"https://api.worldbank.org/v2/country/{wb_codes}/indicator/{wb_ind}?format=json&mrv=2&per_page=100"
+        print(f"[WB] Çekiliyor: {wb_ind} -> {target_field}")
+        payload = fetch_json(url)
+        if not isinstance(payload, list) or len(payload) < 2 or not isinstance(payload[1], list):
+            continue
+        latest_by_iso: dict[str, float] = {}
+        for row in payload[1]:
+            iso = row.get("countryiso3code")
+            val = row.get("value")
+            if iso and isinstance(val, (int, float)) and iso not in latest_by_iso:
+                latest_by_iso[iso] = round(float(val) / divisor, 1)
+        for c in data["countries"]:
+            wb_iso = WB_CODE_MAP[c["code"]]
+            if wb_iso in latest_by_iso:
+                if target_field == "pop_m":
+                    c["pop_m"] = latest_by_iso[wb_iso]
+                else:
+                    c["latest"][target_field] = latest_by_iso[wb_iso]
+                updated += 1
+    return updated
+
+
+def update_from_dbnomics_bis(data: dict[str, Any]) -> int:
+    bis_map = {
+        "USA": "US", "CHN": "CN", "EUN": "XM", "DEU": "XM", "JPN": "JP",
+        "IND": "IN", "GBR": "GB", "FRA": "XM", "ITA": "XM", "CAN": "CA",
+        "BRA": "BR", "KOR": "KR", "MEX": "MX", "AUS": "AU", "RUS": "RU",
+        "TUR": "TR", "IDN": "ID", "SAU": "SA", "ARG": "AR", "ZAF": "ZA",
+    }
+    updated = 0
+    cache: dict[str, float] = {}
+    for code, bis_cc in bis_map.items():
+        if bis_cc not in cache:
+            url = f"https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/M.{bis_cc}?observations=1&limit=1"
+            payload = fetch_json(url)
+            if isinstance(payload, dict):
+                docs = payload.get("series", {}).get("docs", [])
+                if docs:
+                    vals = [v for v in docs[0].get("value", []) if isinstance(v, (int, float))]
+                    if vals:
+                        cache[bis_cc] = round(float(vals[-1]), 2)
+        if bis_cc in cache:
+            for c in data["countries"]:
+                if c["code"] == code:
+                    c["latest"]["policy_rate"] = cache[bis_cc]
+                    updated += 1
+    return updated
+
+
+def write_outputs(data: dict[str, Any]) -> None:
+    today = dt.date.today()
+    months_tr = [
+        "", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+    ]
+    data["meta"]["updated_at"] = today.isoformat()
+    data["meta"]["version"] = today.strftime("%Y.%m.%d")
+    data["meta"]["updated_label_tr"] = f"{today.day} {months_tr[today.month]} {today.year}"
+    data["meta"]["updated_label_en"] = today.strftime("%B %d, %Y")
+
+    json_text = json.dumps(data, ensure_ascii=False, indent=2)
+    JSON_PATH.write_text(json_text + "\n", encoding="utf-8")
+
+    js_header = (
+        "/* Otomatik üretilmiştir: scripts/fetch_g20_data.py */\n"
+        "window.G20_DATA = "
+    )
+    JS_PATH.write_text(js_header + json_text + ";\n", encoding="utf-8")
+    print(f"[TAMAM] Yazıldı: {JSON_PATH.name} ve {JS_PATH.name}")
+
+
+def main() -> int:
+    data = load_existing_dataset()
+    imf_n = update_from_imf(data)
+    wb_n = update_from_world_bank(data)
+    bis_n = update_from_dbnomics_bis(data)
+    print(f"Özet -> IMF: {imf_n} nokta | Dünya Bankası: {wb_n} alan | BIS: {bis_n} faiz")
+    if imf_n + wb_n + bis_n > 0:
+        write_outputs(data)
+    else:
+        print("[BİLGİ] Harici API erişimi yok; mevcut veri korundu.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
