@@ -312,7 +312,7 @@
         </div>
         <div class="chart-legend-bar" style="margin:0">
           <span class="lg-item"><span class="lg-dot" style="background:#0b5d63"></span> ${t("2019–2025 Kesin (IMF FM)", "2019–2025 Actual (IMF FM)")}</span>
-          <span class="lg-item"><span class="lg-hatch"></span> ${t("2026T (YTD/Tahmin) & 2027B", "2026E (YTD/Est.) & 2027B")}</span>
+          <span class="lg-item"><span class="lg-hatch"></span> ${t("2026T (IMF Eki 26 / YTD Patika) & 2027B", "2026E (IMF Oct 26 / YTD Track) & 2027B")} ${infoBadge("y2026t")}</span>
         </div>
       </div>
     `;
@@ -425,21 +425,21 @@
     const PAL_GOOD_HIGH = ["#b80f2a", "#dc4c3e", "#d97706", "#2d8c7f", "#0f766e"];
 
     const mapMetrics = {
-      debt_gdp: { label: t("Brüt Kamu Borcu (% GSYH)", "Gross Public Debt (% GDP)"), get: (c) => c.latest.debt_gdp, domain: [20, 150], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%45)", "Low (<45%)"), highLbl: t("Yüksek (>%110)", "High (>110%)") },
-      net_debt_gdp: { label: t("Net Kamu Borcu (% GSYH)", "Net Public Debt (% GDP)"), get: (c) => c.latest.net_debt_gdp, domain: [10, 125], stops: PAL_BAD_HIGH, fmt: (v) => v === null ? "—" : `%${fmt(v, 1)}`, shortFmt: (v) => v === null ? "—" : `%${Math.round(v)}`, lowLbl: t("Düşük Net (<%30)", "Low Net (<30%)"), highLbl: t("Yüksek (>%100)", "High (>100%)") },
-      fiscal_bal: { label: t("Bütçe Dengesi 2026T (% GSYH)", "Fiscal Balance 2026E (% GDP)"), get: (c) => c.latest.fiscal_bal, domain: [-8.5, 0.5], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Geniş Açık", "Wide Deficit"), highLbl: t("Dengeli / Fazla", "Balanced / Surplus") },
-      capb_gdp: { label: t("Yapısal Denge — CAPB (% Pot. GSYH)", "Structural Balance — CAPB"), get: (c) => c.latest.capb_gdp, domain: [-5.5, 2.0], stops: PAL_GOOD_HIGH, fmt: (v) => v === null ? "—" : `${signedFmt(v, 1)}%`, shortFmt: (v) => v === null ? "—" : `${signedFmt(v, 1)}`, lowLbl: t("Yapısal Açık", "Structural Deficit"), highLbl: t("Yapısal Fazla", "Structural Surplus") },
-      budget_dev: { label: t("2026 Bütçe Sapması (puan)", "2026 Budget Deviation (pp)"), get: (c) => c.fiscal_actuals.y2026_dev_pp, domain: [-2.0, 0.9], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 2)} p`, shortFmt: (v) => `${signedFmt(v, 1)}p`, lowLbl: t("Hedef Aşımı", "Slippage"), highLbl: t("Hedeften İyi", "Beat Plan") },
-      gfn_gdp: { label: t("Brüt Finansman İhtiyacı — GFN (% GSYH)", "Gross Financing Needs — GFN"), get: (c) => c.latest.gfn_gdp, domain: [6, 30], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%10)", "Low (<10%)"), highLbl: t("Yüksek (>%22)", "High (>22%)") },
-      tax_gdp: { label: t("Vergi Yükü / GSYH (OECD 2026)", "Tax-to-GDP Ratio (OECD 2026)"), get: (c) => c.latest.tax_gdp, domain: [12, 44], stops: ["#0f766e", "#2d8c7f", "#3b82f6", "#d97706", "#b80f2a"], fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%20)", "Low (<20%)"), highLbl: t("Yüksek (>%38)", "High (>38%)") },
-      defense_gdp: { label: t("Savunma Harcaması (% GSYH — NATO/SIPRI)", "Defense Spending (% GDP — NATO/SIPRI)"), get: (c) => c.latest.defense_gdp, domain: [0.8, 5.5], stops: ["#0f766e", "#2d8c7f", "#d97706", "#dc4c3e", "#b80f2a"], fmt: (v) => `%${fmt(v, 2)}`, shortFmt: (v) => `%${fmt(v, 1)}`, lowLbl: t("Düşük (<%1,5)", "Low (<1.5%)"), highLbl: t("Yüksek (>%3)", "High (>3%)") },
-      pm_score: { label: t("PM Bileşik Skoru (/100)", "PM Composite Score (/100)"), get: (c) => c.pm.pm_score, domain: [35, 76], stops: PAL_GOOD_HIGH, fmt: (v) => `${Math.round(v)} / 100`, shortFmt: (v) => `${Math.round(v)}`, lowLbl: t("Zayıf (<50)", "Weak (<50)"), highLbl: t("Güçlü (>65)", "Strong (>65)") },
-      cds_5y: { label: t("5Y Ülke CDS Primi (bp)", "5Y Sovereign CDS (bps)"), get: (c) => c.pm.cds_5y_bp, domain: [12, 290], stops: PAL_BAD_HIGH, fmt: (v) => v === null ? "NR" : `${Math.round(v)} bp`, shortFmt: (v) => v === null ? "NR" : `${Math.round(v)}`, lowLbl: t("Düşük (<35 bp)", "Tight (<35 bp)"), highLbl: t("Yüksek (>140 bp)", "Wide (>140 bp)") },
-      real_10y: { label: t("10Y Reel Tahvil Getirisi (%)", "10Y Real Bond Yield (%)"), get: (c) => c.pm.real_10y_yield, domain: [0, 8], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Düşük (<%1)", "Low (<1%)"), highLbl: t("Yüksek (>%4)", "High (>4%)") },
-      twin_bal: { label: t("İkiz Denge: Bütçe + Cari (% GSYH)", "Twin Balance: Fiscal + CA (% GDP)"), get: (c) => c.pm.twin_bal_gdp, domain: [-11.5, 4.0], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Geniş İkiz Açık", "Wide Twin Deficit"), highLbl: t("İkiz Fazla", "Twin Surplus") },
-      total_debt: { label: t("Toplam Ekonomi Borcu: Kamu+Özel (BIS)", "Total Economy Debt: Public+Private (BIS)"), get: (c) => c.pm.total_econ_debt_gdp, domain: [70, 345], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%110)", "Low (<110%)"), highLbl: t("Yüksek (>%280)", "High (>280%)") },
-      real_rate: { label: t("Reel Politika Faizi (%)", "Real Policy Rate (%)"), get: (c) => realRate(c), domain: [-3, 9], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%5)", "Tight") },
-      cli: { label: t("OECD Öncü Gösterge (CLI)", "OECD Leading Indicator (CLI)"), get: (c) => c.latest.cli, domain: [98.8, 101.4], stops: PAL_GOOD_HIGH, fmt: (v) => fmt(v, 1), shortFmt: (v) => fmt(v, 1), lowLbl: t("Trend Altı", "Below Trend"), highLbl: t("Genişleme", "Expanding") }
+      debt_gdp: { infoKey: "debt_gdp", label: t("Brüt Kamu Borcu (% GSYH)", "Gross Public Debt (% GDP)"), get: (c) => c.latest.debt_gdp, domain: [20, 150], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%45)", "Low (<45%)"), highLbl: t("Yüksek (>%110)", "High (>110%)") },
+      net_debt_gdp: { infoKey: "net_debt", label: t("Net Kamu Borcu (% GSYH)", "Net Public Debt (% GDP)"), get: (c) => c.latest.net_debt_gdp, domain: [10, 125], stops: PAL_BAD_HIGH, fmt: (v) => v === null ? "—" : `%${fmt(v, 1)}`, shortFmt: (v) => v === null ? "—" : `%${Math.round(v)}`, lowLbl: t("Düşük Net (<%30)", "Low Net (<30%)"), highLbl: t("Yüksek (>%100)", "High (>100%)") },
+      fiscal_bal: { infoKey: "y2026t", label: t("Bütçe Dengesi 2026T (% GSYH)", "Fiscal Balance 2026E (% GDP)"), get: (c) => c.latest.fiscal_bal, domain: [-8.5, 0.5], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Geniş Açık", "Wide Deficit"), highLbl: t("Dengeli / Fazla", "Balanced / Surplus") },
+      capb_gdp: { infoKey: "capb", label: t("Yapısal Denge — CAPB (% Pot. GSYH)", "Structural Balance — CAPB"), get: (c) => c.latest.capb_gdp, domain: [-5.5, 2.0], stops: PAL_GOOD_HIGH, fmt: (v) => v === null ? "—" : `${signedFmt(v, 1)}%`, shortFmt: (v) => v === null ? "—" : `${signedFmt(v, 1)}`, lowLbl: t("Yapısal Açık", "Structural Deficit"), highLbl: t("Yapısal Fazla", "Structural Surplus") },
+      budget_dev: { infoKey: "budget_dev", isCalc: true, label: t("2026 Bütçe Sapması (puan)", "2026 Budget Deviation (pp)"), get: (c) => c.fiscal_actuals.y2026_dev_pp, domain: [-2.0, 0.9], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 2)} p`, shortFmt: (v) => `${signedFmt(v, 1)}p`, lowLbl: t("Hedef Aşımı", "Slippage"), highLbl: t("Hedeften İyi", "Beat Plan") },
+      gfn_gdp: { infoKey: "gfn", isCalc: true, label: t("Brüt Finansman İhtiyacı — GFN (% GSYH)", "Gross Financing Needs — GFN"), get: (c) => c.latest.gfn_gdp, domain: [6, 30], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%10)", "Low (<10%)"), highLbl: t("Yüksek (>%22)", "High (>22%)") },
+      tax_gdp: { infoKey: "tax_gdp", label: t("Vergi Yükü / GSYH (OECD 2026)", "Tax-to-GDP Ratio (OECD 2026)"), get: (c) => c.latest.tax_gdp, domain: [12, 44], stops: ["#0f766e", "#2d8c7f", "#3b82f6", "#d97706", "#b80f2a"], fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%20)", "Low (<20%)"), highLbl: t("Yüksek (>%38)", "High (>38%)") },
+      defense_gdp: { infoKey: "defense_nato", label: t("Savunma Harcaması (% GSYH — NATO/SIPRI)", "Defense Spending (% GDP — NATO/SIPRI)"), get: (c) => c.latest.defense_gdp, domain: [0.8, 5.5], stops: ["#0f766e", "#2d8c7f", "#d97706", "#dc4c3e", "#b80f2a"], fmt: (v) => `%${fmt(v, 2)}`, shortFmt: (v) => `%${fmt(v, 1)}`, lowLbl: t("Düşük (<%1,5)", "Low (<1.5%)"), highLbl: t("Yüksek (>%3)", "High (>3%)") },
+      pm_score: { infoKey: "pm_score", isCalc: true, label: t("PM Bileşik Skoru (/100)", "PM Composite Score (/100)"), get: (c) => c.pm.pm_score, domain: [35, 76], stops: PAL_GOOD_HIGH, fmt: (v) => `${Math.round(v)} / 100`, shortFmt: (v) => `${Math.round(v)}`, lowLbl: t("Zayıf (<50)", "Weak (<50)"), highLbl: t("Güçlü (>65)", "Strong (>65)") },
+      cds_5y: { infoKey: "cds_5y", label: t("5Y Ülke CDS Primi (bp)", "5Y Sovereign CDS (bps)"), get: (c) => c.pm.cds_5y_bp, domain: [12, 290], stops: PAL_BAD_HIGH, fmt: (v) => v === null ? "NR" : `${Math.round(v)} bp`, shortFmt: (v) => v === null ? "NR" : `${Math.round(v)}`, lowLbl: t("Düşük (<35 bp)", "Tight (<35 bp)"), highLbl: t("Yüksek (>140 bp)", "Wide (>140 bp)") },
+      real_10y: { infoKey: "real_10y", isCalc: true, label: t("10Y Reel Tahvil Getirisi (%)", "10Y Real Bond Yield (%)"), get: (c) => c.pm.real_10y_yield, domain: [0, 8], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Düşük (<%1)", "Low (<1%)"), highLbl: t("Yüksek (>%4)", "High (>4%)") },
+      twin_bal: { infoKey: "twin_deficit", isCalc: true, label: t("İkiz Denge: Bütçe + Cari (% GSYH)", "Twin Balance: Fiscal + CA (% GDP)"), get: (c) => c.pm.twin_bal_gdp, domain: [-11.5, 4.0], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Geniş İkiz Açık", "Wide Twin Deficit"), highLbl: t("İkiz Fazla", "Twin Surplus") },
+      total_debt: { infoKey: "total_econ_debt", label: t("Toplam Ekonomi Borcu: Kamu+Özel (BIS)", "Total Economy Debt: Public+Private (BIS)"), get: (c) => c.pm.total_econ_debt_gdp, domain: [70, 345], stops: PAL_BAD_HIGH, fmt: (v) => `%${fmt(v, 1)}`, shortFmt: (v) => `%${Math.round(v)}`, lowLbl: t("Düşük (<%110)", "Low (<110%)"), highLbl: t("Yüksek (>%280)", "High (>280%)") },
+      real_rate: { infoKey: "real_rate", isCalc: true, label: t("Reel Politika Faizi (%)", "Real Policy Rate (%)"), get: (c) => realRate(c), domain: [-3, 9], stops: PAL_GOOD_HIGH, fmt: (v) => `${signedFmt(v, 1)}%`, shortFmt: (v) => `${signedFmt(v, 1)}`, lowLbl: t("Gevşek (<%0)", "Loose"), highLbl: t("Sıkı (>%5)", "Tight") },
+      cli: { infoKey: "cli", label: t("OECD Öncü Gösterge (CLI)", "OECD Leading Indicator (CLI)"), get: (c) => c.latest.cli, domain: [98.8, 101.4], stops: PAL_GOOD_HIGH, fmt: (v) => fmt(v, 1), shortFmt: (v) => fmt(v, 1), lowLbl: t("Trend Altı", "Below Trend"), highLbl: t("Genişleme", "Expanding") }
     };
 
     const mCfg = mapMetrics[state.mapMetric] || mapMetrics.debt_gdp;
@@ -507,8 +507,8 @@
       <section class="card" id="mapCard">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("G20 Vektör Dünya Haritası & Avrupa Yakınlaştırması", "G20 Vector World Map & Europe Zoom Inset")} ${infoBadge("debt_gdp")}</h2>
-            <p class="card-sub">${t("15 kamu maliyesi, portföy riski (CDS, İkiz Açık, Toplam Borç, PM Skoru) ve makro göstergeden birini seçin.", "Switch across 15 public-finance, portfolio risk (CDS, Twin Deficit, Total Debt, PM Score) & macro metrics.")}</p>
+            <h2 class="card-title clickable-title" id="mapCardTitle" title="${t("Seçili göstergenin bilgi notunu açmak için tıklayın", "Click to view info note for the active indicator")}">${t("G20 Haritası:", "G20 Map:")} ${mCfg.label} ${infoBadge(mCfg.infoKey, !!mCfg.isCalc)}</h2>
+            <p class="card-sub">${t("15 göstergeden birini seçin — başlığa veya (i) simgesine tıkladığınızda seçili göstergenin bilgi notu açılır. Karne için herhangi bir ülkeye tıklayın.", "Switch across 15 indicators — clicking the title or (i) badge opens the active indicator's info note. Click any country for its dossier.")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png">↓ PNG</button></div>
         </div>
@@ -753,7 +753,7 @@
 
       <div class="grid-4">
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("2025 Kesinleşen (IMF FM)", "2025 Final Actual")} ${infoBadge("budget_dev")}</span></div><div class="lead-tile-val" style="color:var(--red)">${signedFmt(avg25Act, 2)}%</div><div class="lead-tile-foot">${t("İlk hedef:", "Initial plan:")} <strong>${signedFmt(avg25Bud, 2)}%</strong> (${signedFmt(avg25Act - avg25Bud, 2)} p)</div></div>
-        <div class="lead-tile"><div class="lead-tile-top"><span>${t("2026 Hedef vs YTD Patika", "2026 Plan vs Track")}</span></div><div class="lead-tile-val" style="color:${avgDev26 < 0 ? "var(--red)" : "var(--green)"}">${signedFmt(avgDev26, 2)} <span style="font-size:.92rem">${t("puan", "pp")}</span></div><div class="lead-tile-foot">${signedFmt(avg26Bud, 1)}% → <strong>${signedFmt(avg26Est, 1)}%</strong></div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("2026 Hedef vs 2026T Patika", "2026 Plan vs 2026E Track")} ${infoBadge("y2026t")}</span></div><div class="lead-tile-val" style="color:${avgDev26 < 0 ? "var(--red)" : "var(--green)"}">${signedFmt(avgDev26, 2)} <span style="font-size:.92rem">${t("puan", "pp")}</span></div><div class="lead-tile-foot">${signedFmt(avg26Bud, 1)}% → <strong>${signedFmt(avg26Est, 1)}%</strong></div></div>
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("Yüksek GFN Duvarı (≥%20)", "High GFN Wall (≥20%)")} ${infoBadge("gfn", true)}</span></div><div class="lead-tile-val" style="color:var(--red)">${highGfnCount} <span style="font-size:.95rem;color:var(--muted)">/ 20</span></div><div class="lead-tile-foot">${t("BRA (%31,8), USA (%29,6), CHN (%23,4), JPN (%23,1), ITA (%22,6)", "BRA (31.8%), USA (29.6%), CHN (23.4%), JPN (23.1%), ITA (22.6%)")}</div></div>
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("Mali Uyum Gerekenler", "Tightening Needed")} ${infoBadge("fiscal_gap", true)}</span></div><div class="lead-tile-val" style="color:var(--amber)">${tighteningNeeded} <span style="font-size:.95rem;color:var(--muted)">/ 20</span></div><div class="lead-tile-foot">${t("Borcu sabitlemek için pb* altında kalan ekonomiler", "Economies running below debt-stabilizing pb*")}</div></div>
       </div>
@@ -855,8 +855,8 @@
       <section class="card" id="secSpending">
         <div class="card-head">
           <div>
-            <h2 class="card-title">${t("Bütçe Kalitesi & Harcama Öncelikleri: Savunma, Yatırım ve Kilitli Harcamalar", "Budget Quality & Spending Priorities: Defense, Investment & Rigid Outlays")} ${infoBadge("spending_quality")}</h2>
-            <p class="card-sub">${t("NATO 2026 & SIPRI savunma harcamaları ile COFOG harcama kalitesi — hangi devlet geleceğe yatırım yapıyor, hangisi emeklilik ve faize kilitlendi?", "NATO 2026 & SIPRI defense outlays alongside COFOG spending quality — comparing future-oriented capex/education vs locked-in pensions & interest.")}</p>
+            <h2 class="card-title clickable-title" id="spendCardTitle">${t("Bütçe Kalitesi & Harcama Öncelikleri: Savunma (% GSYH)", "Budget Quality & Spending Priorities: Defense (% GDP)")} ${infoBadge("defense_nato")}</h2>
+            <p class="card-sub">${t("NATO 2026 & SIPRI savunma harcamaları ile COFOG harcama kalitesi — seçtiğiniz sekmeye göre başlık ve (i) bilgi notu otomatik güncellenir.", "NATO 2026 & SIPRI defense outlays alongside COFOG spending quality — heading & (i) note update dynamically with the active tab.")}</p>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="png">↓ PNG</button></div>
         </div>
@@ -1072,8 +1072,18 @@
 
     // Spending Quality & Defense Chart + Sortable Table
     let latestSpendSvg = null;
+    const spendMetaMap = {
+      defense_gdp: { info: "defense_nato", tr: "Bütçe Kalitesi: Savunma Harcaması (% GSYH · NATO/SIPRI)", en: "Spending Quality: Defense (% GDP · NATO/SIPRI)" },
+      rigid_share_pct: { info: "rigid_share", tr: "Bütçe Kalitesi: Kilitli Bütçe Payı (Faiz + Sosyal %)", en: "Spending Quality: Rigid Share (Interest + Social %)" },
+      productive_share_pct: { info: "productive_share", tr: "Bütçe Kalitesi: Üretken Harcama Payı (Altyapı + Eğt + Sağlık %)", en: "Spending Quality: Productive Share (Infra + Edu + Health %)" },
+      infra_gdp: { info: "infra_gdp", tr: "Bütçe Kalitesi: Kamu Yatırımı & Altyapı (% GSYH)", en: "Spending Quality: Public Capex & Infra (% GDP)" },
+      social_gdp: { info: "social_gdp", tr: "Bütçe Kalitesi: Sosyal Koruma & Emeklilik (% GSYH)", en: "Spending Quality: Social Protection (% GDP)" }
+    };
     const renderSpendingChart = () => {
       const sm = state.spendMetric;
+      const meta = spendMetaMap[sm] || spendMetaMap.defense_gdp;
+      const stEl = document.getElementById("spendCardTitle");
+      if (stEl) stEl.innerHTML = `${t(meta.tr, meta.en)} ${infoBadge(meta.info)}`;
       const colMap = { defense_gdp: "#475569", rigid_share_pct: "#c8102e", productive_share_pct: "#0b5d63", infra_gdp: "#7c3aed", social_gdp: "#1d4ed8" };
       const decMap = { defense_gdp: 2, rigid_share_pct: 0, productive_share_pct: 0, infra_gdp: 1, social_gdp: 1 };
       const items = [...DATA.countries].sort((a, b) => b.latest[sm] - a.latest[sm]).map((c) => ({
@@ -1794,7 +1804,7 @@
       <div id="secCharts">${renderUnitBarHtml()}</div>
 
       <div class="grid-2" id="secChartsGrid">
-        <section class="card" id="ccFiscalCard"><div class="card-head"><div><h2 class="card-title">${t("Bütçe Dengesi: Gerçekleşme vs Hedef (2019–2027B)", "Fiscal Balance: Actual vs Plan (2019–2027B)")}</h2><p class="card-sub" id="ccFiscalSub"></p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div><div class="svg-host" id="ccFiscalHost"></div><div class="chart-table-box" style="display:none"></div><div class="chart-footnote"><span>${t("Sarı eşkenarlar 2025 & 2026 başlangıç bütçe hedeflerini; çubuklar IMF Fiscal Monitor kesin gerçekleşme ve 2026T/2027B patikasını gösterir.", "Amber diamonds mark 2025 & 2026 initial budget plans; bars show IMF Fiscal Monitor actuals & 2026E/2027B track.")}</span></div></section>
+        <section class="card" id="ccFiscalCard"><div class="card-head"><div><h2 class="card-title">${t("Bütçe Dengesi: Gerçekleşme vs Hedef (2019–2027B)", "Fiscal Balance: Actual vs Plan (2019–2027B)")} ${infoBadge("y2026t")}</h2><p class="card-sub" id="ccFiscalSub"></p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div><div class="svg-host" id="ccFiscalHost"></div><div class="chart-table-box" style="display:none"></div><div class="chart-footnote"><span>${t("Sarı eşkenarlar 2025 & 2026 başlangıç bütçe hedeflerini; çubuklar 2019–2025 IMF Fiscal Monitor kesinleşenleri ile 2026T (yıl sonu tahmini) ve 2027B bütçesini gösterir.", "Amber diamonds mark 2025 & 2026 initial budget plans; bars show 2019–2025 IMF FM actuals, 2026E full-year estimate & 2027B budget.")}</span></div></section>
         <section class="card" id="ccRevExpCard"><div class="card-head"><div><h2 class="card-title">${t("Kamu Geliri vs Kamu Harcaması (2019–2027B)", "Government Revenue vs Expenditure (2019–2027B)")}</h2><p class="card-sub" id="ccRevExpSub"></p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div><div class="chart-legend-bar"><span class="lg-item"><span class="lg-dot" style="background:#0b5d63"></span> ${t("Gelir", "Revenue")}</span><span class="lg-item"><span class="lg-dot" style="background:#c8102e"></span> ${t("Harcama", "Expenditure")}</span></div><div class="svg-host" id="ccRevExpHost"></div><div class="chart-table-box" style="display:none"></div></section>
         <section class="card" id="ccDebtCard"><div class="card-head"><div><h2 class="card-title">${t("Brüt Kamu Borç Stoku (2019–2027B)", "Gross Public Debt Trajectory (2019–2027B)")} ${infoBadge("debt_gdp")}</h2><p class="card-sub" id="ccDebtSub"></p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div><div class="svg-host" id="ccDebtHost"></div><div class="chart-table-box" style="display:none"></div></section>
         <section class="card" id="ccPrimCard"><div class="card-head"><div><h2 class="card-title">${t("Faiz Dışı Denge & Net Faiz Yükü (2019–2027B)", "Primary Balance & Interest Burden (2019–2027B)")} ${infoBadge("primary_bal")}</h2><p class="card-sub">${t("GSYH'ye oran (%) — Faiz dışı disiplin vs borç faizi faturası", "% of GDP — Primary discipline vs sovereign interest bill")}</p></div><div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div></div><div class="svg-host" id="ccPrimHost"></div><div class="chart-table-box" style="display:none"></div></section>
@@ -1954,19 +1964,20 @@
   function renderCompareView(root) {
     const palette = ["#c8102e", "#0b5d63", "#1d4ed8", "#d97706"];
     const metrics = [
-      { key: "fiscal_bal", label: t("Bütçe Dengesi", "Fiscal Balance") },
-      { key: "debt_gdp", label: t("Brüt Kamu Borcu", "Gross Public Debt") },
-      { key: "primary_bal", label: t("Faiz Dışı Denge", "Primary Balance") },
-      { key: "rev_gdp", label: t("Kamu Geliri", "Government Revenue") },
-      { key: "exp_gdp", label: t("Kamu Harcaması", "Government Expenditure") },
-      { key: "interest_gdp", label: t("Faiz Gideri (% GSYH)", "Interest Cost (% GDP)") },
-      { key: "gdp_growth", label: t("Reel GSYH Büyümesi", "Real GDP Growth") },
-      { key: "cpi", label: t("TÜFE Enflasyon", "CPI Inflation") },
-      { key: "policy_rate", label: t("Politika Faizi", "Policy Rate") },
-      { key: "gdp_usd_b", label: t("Nominal GSYH", "Nominal GDP") },
-      { key: "ca_gdp", label: t("Cari Denge", "Current Account") },
-      { key: "cli", label: t("Öncü Gösterge (CLI)", "Leading Indicator (CLI)") }
+      { key: "fiscal_bal", info: "y2026t", label: t("Bütçe Dengesi", "Fiscal Balance") },
+      { key: "debt_gdp", info: "debt_gdp", label: t("Brüt Kamu Borcu", "Gross Public Debt") },
+      { key: "primary_bal", info: "primary_bal", label: t("Faiz Dışı Denge", "Primary Balance") },
+      { key: "rev_gdp", info: "tax_gdp", label: t("Kamu Geliri", "Government Revenue") },
+      { key: "exp_gdp", info: "spending_quality", label: t("Kamu Harcaması", "Government Expenditure") },
+      { key: "interest_gdp", info: "interest_rev", label: t("Faiz Gideri (% GSYH)", "Interest Cost (% GDP)") },
+      { key: "gdp_growth", info: "gdp_growth", label: t("Reel GSYH Büyümesi", "Real GDP Growth") },
+      { key: "cpi", info: "cpi", label: t("TÜFE Enflasyon", "CPI Inflation") },
+      { key: "policy_rate", info: "real_rate", label: t("Politika Faizi", "Policy Rate") },
+      { key: "gdp_usd_b", info: "gdp_growth", label: t("Nominal GSYH", "Nominal GDP") },
+      { key: "ca_gdp", info: "ca_gdp", label: t("Cari Denge", "Current Account") },
+      { key: "cli", info: "cli", label: t("Öncü Gösterge (CLI)", "Leading Indicator (CLI)") }
     ];
+    const activeMetricObj = metrics.find((m) => m.key === state.compareMetric) || metrics[0];
     const presets = [
       { label: t("Yüksek Borçlu G7", "High-Debt G7"), codes: ["USA", "JPN", "ITA", "FRA"], m: "debt_gdp" },
       { label: t("Yüksek Faizli EM", "High-Rate EM"), codes: ["TUR", "BRA", "ARG", "RUS"], m: "fiscal_bal" },
@@ -1990,9 +2001,12 @@
 
       <section class="card" id="cmpCard">
         <div class="card-head">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <select id="cmpMetricSel" class="ui-select">${metrics.map((m) => `<option value="${m.key}" ${m.key === state.compareMetric ? "selected" : ""}>${m.label}</option>`).join("")}</select>
-            ${[0, 1, 2, 3].map((idx) => `<select class="ui-select cmp-country-sel" data-slot="${idx}" style="border-left:4px solid ${palette[idx]}">${idx >= 2 ? `<option value="">— ${t("Yok", "None")} —</option>` : ""}${DATA.countries.map((x) => `<option value="${x.code}" ${state.compareCodes[idx] === x.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>`).join("")}
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h2 class="card-title clickable-title">${t("Karşılaştırma:", "Comparison:")} ${activeMetricObj.label} ${infoBadge(activeMetricObj.info)}</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="cmpMetricSel" class="ui-select">${metrics.map((m) => `<option value="${m.key}" ${m.key === state.compareMetric ? "selected" : ""}>${m.label}</option>`).join("")}</select>
+              ${[0, 1, 2, 3].map((idx) => `<select class="ui-select cmp-country-sel" data-slot="${idx}" style="border-left:4px solid ${palette[idx]}">${idx >= 2 ? `<option value="">— ${t("Yok", "None")} —</option>` : ""}${DATA.countries.map((x) => `<option value="${x.code}" ${state.compareCodes[idx] === x.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>`).join("")}
+            </div>
           </div>
           <div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div>
         </div>
@@ -2263,6 +2277,11 @@
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-info]");
       if (btn) { e.stopPropagation(); openPopover(btn); return; }
+      const titleEl = e.target.closest(".card-title, .diag-title");
+      if (titleEl) {
+        const innerInfo = titleEl.querySelector("[data-info]");
+        if (innerInfo) { e.stopPropagation(); openPopover(innerInfo); return; }
+      }
       if (!e.target.closest("#popover")) closePopover();
     });
     document.getElementById("popoverClose").addEventListener("click", closePopover);

@@ -485,6 +485,24 @@ button, input, select { font-family: inherit; }
   margin: 0;
   color: var(--ink);
 }
+.card-title:has(.info-btn),
+.diag-title:has(.info-btn),
+.clickable-title {
+  cursor: pointer;
+  transition: color 0.14s;
+}
+.card-title:has(.info-btn):hover,
+.diag-title:has(.info-btn):hover,
+.clickable-title:hover {
+  color: var(--teal);
+}
+.card-title:has(.info-btn):hover .info-btn,
+.diag-title:has(.info-btn):hover .info-btn,
+.clickable-title:hover .info-btn {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
 .card-sub {
   font-size: 0.8rem;
   color: var(--muted);

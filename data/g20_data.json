@@ -344,6 +344,54 @@
       "title_tr": "Mali Kredibilite & Seçim Riski Skoru (0–100)",
       "title_en": "Fiscal Credibility & Event Risk Score (0–100)",
       "body_tr": "2025 kesinleşen ve 2026 yıl içi (YTD) bütçe sapmalarının büyüklüğü, kurumsal mali kural uyumu ve 2026–2028 ulusal seçim takvimi birlikte değerlendirilerek hesaplanır. Yüksek skor bütçe hedeflerine tutarlı uyumu gösterir."
+    },
+    "y2026t": {
+      "title_tr": "2026T (Tahmin / Patika) vs 2026 Fiilî YTD Gerçekleşmesi Nedir?",
+      "title_en": "What Does 2026E (Estimate / Track) Mean vs Actual YTD?",
+      "body_tr": "14 Aralık 2026 itibarıyla 2026 takvim yılı henüz kapanmadığından çoğu ülke için tam yıl kesin hesap çıkmamıştır. Bu nedenle 2026T, IMF Fiscal Monitor & WEO (Ekim 2026) tam yıl projeksiyonu ile ulusal hazinelerin yıl içi gerçekleşme patikasının (ör. Türkiye'de OVP −%3,1) birleşik yıl sonu tahminini gösterir. İstisna: Mali yılı Eylül'de biten ABD (FY26) ve Haziran'da biten Avustralya (FY25-26) fiilen KESİNLEŞMİŞTİR. Diğer 18 ülkenin şu ana kadar kesinleşen yıl içi tahsilat ve harcamaları (ör. Türkiye Oca–Eki 10 ay −2,32 tr TL) 'Bütçe & Gerçekleşme → YTD' kartlarında ayrıca gösterilir. 2027B ise 2027 bütçe teklifi / IMF 2027 hedefidir.",
+      "body_en": "As of Dec 14, 2026, calendar-year 2026 has not yet closed for most countries. '2026E' reflects IMF Fiscal Monitor / WEO (Oct 2026) full-year projections cross-checked against national YTD Treasury tracks (exception: USA FY26 ended Sep 30 and Australia FY25-26 ended Jun 30 are already final actuals). Actual YTD local-currency collections & outlays are shown separately in the YTD Treasury cards. '2027B' denotes official 2027 budget proposals / IMF projections."
+    },
+    "rigid_share": {
+      "title_tr": "Kilitli Bütçe Payı: Borç Faizi + Sosyal Koruma (%)",
+      "title_en": "Rigid Spending Share: Debt Interest + Social Protection (%)",
+      "body_tr": "Toplam kamu harcamaları içinde kısa vadede kesilmesi neredeyse imkânsız olan yasal emeklilik/sosyal transferler ile borç faizinin toplam payıdır (COFOG / IMF GFS). %50 üzeri bütçe manevra alanının daraldığına işaret eder.",
+      "body_en": "Combined share of debt interest and social protection/pensions in total public spending (COFOG / IMF GFS). Above 50% signals narrow discretionary fiscal space."
+    },
+    "productive_share": {
+      "title_tr": "Üretken Harcama Payı: Altyapı + Eğitim + Sağlık (%)",
+      "title_en": "Productive Spending Share: Infrastructure + Education + Health (%)",
+      "body_tr": "Toplam kamu harcamaları içinde ekonominin uzun vadeli büyüme potansiyelini ve beşerî sermayesini artıran altyapı/ekonomik işler, eğitim ve sağlık kalemlerinin toplam payıdır (COFOG / IMF GFS).",
+      "body_en": "Combined share of infrastructure/economic affairs, education, and health in total public spending (COFOG / IMF GFS) — expenditures that expand long-run productive capacity."
+    },
+    "infra_gdp": {
+      "title_tr": "Kamu Yatırımı & Ekonomik Altyapı (% GSYH)",
+      "title_en": "Public Investment & Economic Affairs (% GDP)",
+      "body_tr": "Ulaştırma, enerji, haberleşme ve ekonomik altyapıya ayrılan kamu harcamalarının GSYH'ye oranıdır (COFOG Ekonomik İşler sınıfı). Hindistan ve Çin'de yüksek kamu yatırımı büyümeyi destekler.",
+      "body_en": "General government outlays on transport, energy, and economic infrastructure as % of GDP (COFOG Economic Affairs)."
+    },
+    "social_gdp": {
+      "title_tr": "Sosyal Koruma & Emeklilik Harcaması (% GSYH)",
+      "title_en": "Social Protection & Pensions Spending (% GDP)",
+      "body_tr": "Yaşlılık aylıkları, emeklilik transferleri, işsizlik ve sosyal yardım harcamalarının GSYH'ye oranıdır (COFOG Sosyal Koruma). Yaşlanan Avrupa ekonomilerinde (Fransa, İtalya, Almanya) bütçenin en büyük kalemidir.",
+      "body_en": "General government outlays on pensions, social insurance, and welfare transfers as % of GDP (COFOG Social Protection)."
+    },
+    "gdp_growth": {
+      "title_tr": "Reel GSYH Büyümesi (%)",
+      "title_en": "Real GDP Growth (%)",
+      "body_tr": "Enflasyondan arındırılmış yıllık ekonomik büyüme oranıdır (IMF WEO Ekim 2026). 2019–2025 kesinleşen, 2026T yıl sonu tahmini, 2027B projeksiyondur.",
+      "body_en": "Inflation-adjusted annual real GDP growth rate (IMF WEO Oct 2026). 2019–2025 actuals, 2026E estimate, 2027B projection."
+    },
+    "cpi": {
+      "title_tr": "Yıllık Manşet TÜFE Enflasyonu (%)",
+      "title_en": "Headline Annual CPI Inflation (%)",
+      "body_tr": "Tüketici fiyat endeksindeki yıllık ortalama artış oranıdır (IMF WEO Ekim 2026). Reel faiz ve reel tahvil getirisi hesaplamalarında baz alınır.",
+      "body_en": "Annual headline consumer price inflation (IMF WEO Oct 2026), used as the benchmark for ex-post real policy and bond yields."
+    },
+    "ca_gdp": {
+      "title_tr": "Cari İşlemler Dengesi (% GSYH)",
+      "title_en": "Current Account Balance (% GDP)",
+      "body_tr": "Ülkenin dış ticaret (mal+hizmet) ve gelir/transfer dengesinin GSYH'ye oranıdır (IMF WEO Ekim 2026). Negatif değer cari açığı (dış finansman ihtiyacını), pozitif değer cari fazlayı gösterir.",
+      "body_en": "External current account balance (goods, services, income & transfers) as % of GDP (IMF WEO Oct 2026)."
     }
   },
   "waffleCategories": [
