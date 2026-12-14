@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#c8102e"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <ellipse cx="32" cy="32" rx="11" ry="22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>
+  <line x1="10" y1="32" x2="54" y2="32" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>
+  <text x="32" y="38.5" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-weight="700" font-size="21" letter-spacing="-0.5">G20</text>
+</svg>

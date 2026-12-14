@@ -1,59 +1,5033 @@
+/* G20 Makro & Kamu Hesabı Veri Paketi — Otomatik üretilir */
 window.G20_DATA = {
   "meta": {
-    "version": "2026.12.14",
+    "version": "2026.12.14-v2",
     "updated_at": "2026-12-14",
     "updated_label_tr": "14 Aralık 2026",
     "updated_label_en": "December 14, 2026",
-    "years": [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027],
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027
+    ],
+    "actual_through": 2025,
     "forecast_from": 2026,
+    "kamu_hesabi_url": "https://mfgyatirim.github.io/kamu-hesabi/",
     "sources": [
-      { "id": "IMF", "name": "IMF World Economic Outlook & Fiscal Monitor (Oct 2026)", "url": "https://www.imf.org/external/datamapper/" },
-      { "id": "OECD", "name": "OECD Composite Leading Indicators (CLI) & COFOG", "url": "https://data-explorer.oecd.org/" },
-      { "id": "BIS", "name": "Bank for International Settlements (Policy Rates, REER, Credit)", "url": "https://data.bis.org/" },
-      { "id": "WB", "name": "World Bank Open Data (Demographics, Reserves, Spending)", "url": "https://data.worldbank.org/" },
-      { "id": "CB", "name": "G20 Central Banks & Sovereign Bond Benchmarks (Dec 2026)", "url": "https://db.nomics.world/" }
+      {
+        "id": "IMF",
+        "name": "IMF World Economic Outlook & Fiscal Monitor (Oct 2026)",
+        "url": "https://www.imf.org/external/datamapper/"
+      },
+      {
+        "id": "TREASURY",
+        "name": "Ulusal Hazineler & Maliye Bakanlıkları (US MTS, Eurostat EDP, ONS, HMB, MoF, CGA, BCB, SHCP, APBN)",
+        "url": "https://mfgyatirim.github.io/kamu-hesabi/"
+      },
+      {
+        "id": "OECD",
+        "name": "OECD Composite Leading Indicators (CLI) & COFOG",
+        "url": "https://data-explorer.oecd.org/"
+      },
+      {
+        "id": "BIS",
+        "name": "Bank for International Settlements (Policy Rates, REER, Credit)",
+        "url": "https://data.bis.org/"
+      },
+      {
+        "id": "WB",
+        "name": "World Bank Open Data (Demographics, Reserves, Spending)",
+        "url": "https://data.worldbank.org/"
+      },
+      {
+        "id": "RATINGS",
+        "name": "S&P Global, Moody's Ratings & Fitch Sovereign Credit Benchmarks (Dec 2026)",
+        "url": "https://www.spglobal.com/ratings/"
+      }
     ]
   },
   "glossary": {
-    "cli": { "title_tr": "OECD Bileşik Öncü Gösterge (CLI)", "title_en": "OECD Composite Leading Indicator (CLI)", "body_tr": "Ekonomik aktivitenin uzun vadeli trendine göre dönüm noktalarını 6–9 ay önceden yakalamak için tasarlanmış endekstir. 100 seviyesi uzun dönem trendi gösterir; >100 ve yükselen değerler genişlemeye, <100 ve düşen değerler daralmaya işaret eder. Kaynak: OECD Data Explorer." },
-    "pmi": { "title_tr": "İmalat PMI (Satın Alma Yöneticileri Endeksi)", "title_en": "Manufacturing PMI", "body_tr": "50,0 eşiği nötrdür; 50 üzeri imalat sanayisinde aylık genişlemeyi, 50 altı daralmayı gösterir. S&P Global ham serileri lisanslı olduğundan platformda açık erişimli ulusal anketler (ABD ISM, Çin NBS, Japonya/Euro Bölgesi vekilleri ve Suudi Arabistan petrol-dışı PMI) referans alınır." },
-    "spread": { "title_tr": "10Y – 2Y Getiri Eğrisi Spread'i (Hesap)", "title_en": "10Y – 2Y Yield Curve Spread (Derived)", "body_tr": "Formül: (10 Yıllık Devlet Tahvili Faizi − 2 Yıllık Tahvil Faizi) × 100 baz puan. Negatif (ters) eğri tarihsel olarak 6–18 ay içinde büyüme yavaşlaması veya resesyon riskine işaret eden öncü göstergedir." },
-    "real_rate": { "title_tr": "Ex-Post Reel Politika Faizi (Hesap)", "title_en": "Ex-Post Real Policy Rate (Derived)", "body_tr": "Formül: Merkez Bankası Politika Faizi − Yıllık Manşet TÜFE (puan farkı). Pozitif reel faiz sıkılaştırıcı, negatif reel faiz gevşek para politikası duruşunu gösterir." },
-    "debt_gdp": { "title_tr": "Genel Devlet Brüt Borç Stoku / GSYH", "title_en": "General Government Gross Debt (% of GDP)", "body_tr": "Merkezi yönetim, yerel yönetimler ve sosyal güvenlik kurumlarının konsolide brüt borcunun nominal GSYH'ye oranıdır (IMF WEO / Maastricht tanımı). Stok verisidir; yıllık akım olan bütçe açığından farklı olarak birikimli yükü ölçer." },
-    "primary_bal": { "title_tr": "Faiz Dışı Denge (Primary Balance)", "title_en": "General Government Primary Balance", "body_tr": "Formül: Genel Devlet Bütçe Dengesi + Net Faiz Giderleri (% GSYH). Geçmiş borçların faiz yükü hariç tutulduğunda mevcut maliye politikasının borç stokunu azaltıp azaltmadığını gösterir." },
-    "r_minus_g": { "title_tr": "Borç Dinamiği Denklemi (r − g)", "title_en": "Debt Dynamics Equation (r − g)", "body_tr": "Formül: b_t = ((1 + r) / (1 + g_nom)) · b_{t-1} − pb_t. Burada r efektif nominal borçlanma faizi, g_nom nominal GSYH büyümesi (reel büyüme + enflasyon), pb ise faiz dışı dengedir. r > g_nom ise borç/GSYH oranını sabit tutmak için faiz dışı fazla gerekir." },
-    "lead_score": { "title_tr": "Bileşik Öncü Nabız Skoru (Hesap)", "title_en": "Composite Leading Pulse Score (Derived)", "body_tr": "Formül: CLI sapması (%45 ağırlık), İmalat PMI 50 eşiği sapması (%35 ağırlık) ve Getiri Eğrisi / Sanayi Üretimi sinyali (%20 ağırlık) normalize edilerek −100 ile +100 arasında hesaplanır. Ülkelerin döngüsel ivmesini tek bakışta kıyaslamak için türetilmiştir." },
-    "cofog": { "title_tr": "Fonksiyonel Kamu Harcaması (COFOG / IMF GFS)", "title_en": "Functional Public Spending (COFOG / IMF GFS)", "body_tr": "Genel devlet harcamalarının 100 birimlik dağılımı: Sosyal Koruma, Sağlık, Eğitim, Savunma, Borç Faizi, Ekonomik İşler/Altyapı ve Genel Kamu Hizmetleri. Her kare toplam kamu harcamasının %1'ini temsil eder." }
+    "cli": {
+      "title_tr": "OECD Bileşik Öncü Gösterge (CLI)",
+      "title_en": "OECD Composite Leading Indicator (CLI)",
+      "body_tr": "Ekonomik aktivitenin uzun vadeli trendine göre dönüm noktalarını 6–9 ay önceden yakalamak için tasarlanmış endekstir. 100 seviyesi uzun dönem trendi gösterir; >100 ve yükselen değerler genişlemeye, <100 ve düşen değerler daralmaya işaret eder. Kaynak: OECD Data Explorer."
+    },
+    "pmi": {
+      "title_tr": "İmalat PMI (Satın Alma Yöneticileri Endeksi)",
+      "title_en": "Manufacturing PMI",
+      "body_tr": "50,0 eşiği nötrdür; 50 üzeri imalat sanayisinde aylık genişlemeyi, 50 altı daralmayı gösterir. S&P Global ham serileri lisanslı olduğundan platformda açık erişimli ulusal anketler (ABD ISM, Çin NBS, Japonya/Euro Bölgesi vekilleri ve Suudi Arabistan petrol-dışı PMI) referans alınır."
+    },
+    "spread": {
+      "title_tr": "10Y – 2Y Getiri Eğrisi Spread'i (Hesap)",
+      "title_en": "10Y – 2Y Yield Curve Spread (Derived)",
+      "body_tr": "Formül: (10 Yıllık Devlet Tahvili Faizi − 2 Yıllık Tahvil Faizi) × 100 baz puan. Negatif (ters) eğri tarihsel olarak 6–18 ay içinde büyüme yavaşlaması veya resesyon riskine işaret eden öncü göstergedir."
+    },
+    "real_rate": {
+      "title_tr": "Ex-Post Reel Politika Faizi (Hesap)",
+      "title_en": "Ex-Post Real Policy Rate (Derived)",
+      "body_tr": "Formül: Merkez Bankası Politika Faizi − Yıllık Manşet TÜFE (puan farkı). Pozitif reel faiz sıkılaştırıcı, negatif reel faiz gevşek para politikası duruşunu gösterir."
+    },
+    "debt_gdp": {
+      "title_tr": "Genel Devlet Brüt Borç Stoku / GSYH",
+      "title_en": "General Government Gross Debt (% of GDP)",
+      "body_tr": "Merkezi yönetim, yerel yönetimler ve sosyal güvenlik kurumlarının konsolide brüt borcunun nominal GSYH'ye oranıdır (IMF WEO / Maastricht tanımı). Stok verisidir; yıllık akım olan bütçe açığından farklı olarak birikimli yükü ölçer."
+    },
+    "primary_bal": {
+      "title_tr": "Faiz Dışı Denge (Primary Balance)",
+      "title_en": "General Government Primary Balance",
+      "body_tr": "Formül: Genel Devlet Bütçe Dengesi + Net Faiz Giderleri (% GSYH). Geçmiş borçların faiz yükü hariç tutulduğunda mevcut maliye politikasının borç stokunu azaltıp azaltmadığını gösterir."
+    },
+    "r_minus_g": {
+      "title_tr": "Borç Dinamiği Denklemi (r − g)",
+      "title_en": "Debt Dynamics Equation (r − g)",
+      "body_tr": "Formül: b_t = ((1 + r) / (1 + g_nom)) · b_{t-1} − pb_t. Burada r efektif nominal borçlanma faizi, g_nom nominal GSYH büyümesi (reel büyüme + enflasyon), pb ise faiz dışı dengedir. r > g_nom ise borç/GSYH oranını sabit tutmak için faiz dışı fazla gerekir."
+    },
+    "lead_score": {
+      "title_tr": "Bileşik Öncü Nabız Skoru (Hesap)",
+      "title_en": "Composite Leading Pulse Score (Derived)",
+      "body_tr": "Formül: CLI sapması (%45 ağırlık), İmalat PMI 50 eşiği sapması (%35 ağırlık) ve Getiri Eğrisi / Sanayi Üretimi sinyali (%20 ağırlık) normalize edilerek −100 ile +100 arasında hesaplanır. Ülkelerin döngüsel ivmesini tek bakışta kıyaslamak için türetilmiştir."
+    },
+    "cofog": {
+      "title_tr": "Fonksiyonel Kamu Harcaması (COFOG / IMF GFS)",
+      "title_en": "Functional Public Spending (COFOG / IMF GFS)",
+      "body_tr": "Genel devlet harcamalarının 100 birimlik dağılımı: Sosyal Koruma, Sağlık, Eğitim, Savunma, Borç Faizi, Ekonomik İşler/Altyapı ve Genel Kamu Hizmetleri. Her kare toplam kamu harcamasının %1'ini temsil eder."
+    },
+    "budget_dev": {
+      "title_tr": "Bütçe Hedefi vs Gerçekleşme Sapması (puan)",
+      "title_en": "Budget Target vs Actual Realization Deviation (pp)",
+      "body_tr": "Formül: Gerçekleşen Bütçe Dengesi (% GSYH) − Başlangıç Bütçe Hedefi (% GSYH). Pozitif (+) değer bütçenin hedeften daha iyi kapandığını (daha az açık veya daha yüksek fazla), negatif (−) değer ise harcama aşımı veya gelir kaybı nedeniyle bütçe açığının planlanandan fazla büyüdüğünü (mali sapma) gösterir."
+    },
+    "ytd_exec": {
+      "title_tr": "Yıl İçi (YTD) Fiilî Gerçekleşme Hızı (%)",
+      "title_en": "Year-to-Date (YTD) Fiscal Execution Pace (%)",
+      "body_tr": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 10/12 ay = %83,3) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir."
+    },
+    "sovereign_rating": {
+      "title_tr": "Ülke Kredi Notu & Borç Kırılganlığı",
+      "title_en": "Sovereign Credit Rating & Debt Vulnerability",
+      "body_tr": "S&P, Moody's ve Fitch uzun vadeli yabancı para ülke kredi notları; ortalama borç vadesi (kısa vade = yüksek yenileme riski), yabancı yatırımcı payı ve döviz cinsi borç oranı (kur şoku hassasiyeti) ile birlikte değerlendirilir. BBB− / Baa3 ve üzeri 'Yatırım Yapılabilir' seviyedir."
+    },
+    "interest_rev": {
+      "title_tr": "Faiz Gideri / Kamu Geliri Oranı (%)",
+      "title_en": "Debt Interest / Government Revenue (%)",
+      "body_tr": "Devletin topladığı her 100 birim kamu (veya vergi) gelirinin kaç biriminin yalnızca borç faizi ödemesine gittiğini gösterir. %15 üzeri bütçe esnekliğinin daraldığına, %20 üzeri yüksek faiz baskısına işaret eder."
+    },
+    "r_minus_g_matrix": {
+      "title_tr": "Faiz − Nominal Büyüme Farkı (r − g_nom)",
+      "title_en": "Interest-Growth Differential (r − g_nom)",
+      "body_tr": "Borç sürdürülebilirliğinin temel göstergesi: Efektif tahvil faizi (10Y) ile nominal GSYH büyümesi (reel büyüme + TÜFE) arasındaki farktır. Negatif (r < g) olduğunda büyüme borç yükünü kendiliğinden eritir; pozitif (r > g) olduğunda borcun artmaması için faiz dışı fazla vermek şarttır."
+    }
   },
   "waffleCategories": [
-    { "key": "social", "label_tr": "Sosyal Koruma & Emeklilik", "label_en": "Social Protection", "color": "#2563eb" },
-    { "key": "health", "label_tr": "Sağlık", "label_en": "Health", "color": "#0b5d63" },
-    { "key": "education", "label_tr": "Eğitim", "label_en": "Education", "color": "#d97706" },
-    { "key": "defense", "label_tr": "Savunma & Güvenlik", "label_en": "Defense & Security", "color": "#475569" },
-    { "key": "interest", "label_tr": "Borç Faizi", "label_en": "Debt Interest", "color": "#c8102e" },
-    { "key": "infra", "label_tr": "Altyapı & Ekonomik İşler", "label_en": "Economic & Infra", "color": "#7c3aed" },
-    { "key": "other", "label_tr": "Genel Kamu & Diğer", "label_en": "General Public/Other", "color": "#94a3b8" }
+    {
+      "key": "social",
+      "label_tr": "Sosyal Koruma & Emeklilik",
+      "label_en": "Social Protection",
+      "color": "#2563eb"
+    },
+    {
+      "key": "health",
+      "label_tr": "Sağlık",
+      "label_en": "Health",
+      "color": "#0b5d63"
+    },
+    {
+      "key": "education",
+      "label_tr": "Eğitim",
+      "label_en": "Education",
+      "color": "#d97706"
+    },
+    {
+      "key": "defense",
+      "label_tr": "Savunma & Güvenlik",
+      "label_en": "Defense & Security",
+      "color": "#475569"
+    },
+    {
+      "key": "interest",
+      "label_tr": "Borç Faizi",
+      "label_en": "Debt Interest",
+      "color": "#c8102e"
+    },
+    {
+      "key": "infra",
+      "label_tr": "Altyapı & Ekonomik İşler",
+      "label_en": "Economic & Infra",
+      "color": "#7c3aed"
+    },
+    {
+      "key": "other",
+      "label_tr": "Genel Kamu & Diğer",
+      "label_en": "General Public/Other",
+      "color": "#94a3b8"
+    }
   ],
   "countries": [
-    { "code": "USA", "flag": "🇺🇸", "group": "G7", "region": "Americas", "currency": "USD", "name": { "tr": "ABD", "en": "United States" }, "centralBank": { "tr": "Federal Reserve (Fed)", "en": "Federal Reserve (Fed)" }, "coords": [215, 168], "pop_m": 342.8, "latest": { "gdp_usd_b": 32640, "gdp_growth": 1.8, "cpi": 2.8, "core_cpi": 2.9, "unemp": 4.1, "policy_rate": 4.13, "y10": 5.02, "y2": 4.35, "fiscal_bal": -8.5, "primary_bal": -4.6, "rev_gdp": 30.2, "exp_gdp": 38.7, "debt_gdp": 126.8, "interest_rev": 12.9, "ca_gdp": -3.9, "reserves_b": 248, "reer": 112.4, "cli": 100.8, "cli_mom": 0.2, "pmi": 52.4, "ind_prod": 1.9, "bci": 100.6, "cci": 99.4, "credit_gap": -1.8 }, "waffle": { "social": 29, "health": 22, "education": 13, "defense": 10, "interest": 10, "infra": 8, "other": 8 }, "series": { "gdp_usd_b": [21354, 23681, 26007, 27721, 29185, 30920, 32640, 34210], "gdp_growth": [-2.2, 6.1, 2.5, 2.9, 2.8, 2.1, 1.8, 1.9], "cpi": [1.2, 4.7, 8.0, 4.1, 2.9, 2.7, 2.8, 2.4], "debt_gdp": [131.8, 124.7, 118.7, 119.0, 120.8, 123.7, 126.8, 129.4], "fiscal_bal": [-13.9, -11.0, -3.7, -7.2, -7.3, -7.8, -8.5, -8.1], "policy_rate": [0.13, 0.13, 4.38, 5.38, 4.38, 3.88, 4.13, 3.75], "ca_gdp": [-2.8, -3.7, -3.9, -3.3, -3.7, -3.8, -3.9, -3.6], "cli": [98.6, 101.2, 99.5, 99.2, 100.1, 100.5, 100.8, 100.9] }, "notes": { "tr": "Yapay zekâ ve veri merkezi yatırımları büyümeyi ve ISM imalatını 50 üzerinde tutarken, %8,5'lik genel devlet açığı ve %5'i aşan 10Y tahvil faizleri faiz yükünü hızla yukarı çekiyor.", "en": "AI and data-center capex keep growth and ISM manufacturing in expansion, while an 8.5% fiscal deficit and 5%+ 10Y yields push net interest costs steadily higher." } },
-    { "code": "CHN", "flag": "🇨🇳", "group": "EM", "region": "Asia-Pacific", "currency": "CNY", "name": { "tr": "Çin", "en": "China" }, "centralBank": { "tr": "Çin Halk Bankası (PBoC)", "en": "People's Bank of China (PBoC)" }, "coords": [735, 192], "pop_m": 1406.0, "latest": { "gdp_usd_b": 21550, "gdp_growth": 4.3, "cpi": 1.4, "core_cpi": 1.1, "unemp": 5.1, "policy_rate": 3.00, "y10": 1.55, "y2": 1.22, "fiscal_bal": -8.0, "primary_bal": -6.6, "rev_gdp": 26.5, "exp_gdp": 34.5, "debt_gdp": 104.4, "interest_rev": 5.3, "ca_gdp": 4.0, "reserves_b": 3290, "reer": 91.8, "cli": 100.1, "cli_mom": 0.1, "pmi": 50.4, "ind_prod": 5.2, "bci": 99.8, "cci": 96.2, "credit_gap": 4.2 }, "waffle": { "social": 21, "health": 10, "education": 15, "defense": 7, "interest": 4, "infra": 25, "other": 18 }, "series": { "gdp_usd_b": [14996, 17820, 17882, 17795, 18744, 20110, 21550, 22920], "gdp_growth": [2.2, 8.4, 3.0, 5.2, 5.0, 4.6, 4.3, 4.1], "cpi": [2.5, 0.9, 2.0, 0.2, 0.4, 0.9, 1.4, 1.6], "debt_gdp": [70.2, 71.9, 77.4, 84.4, 90.1, 97.6, 104.4, 110.2], "fiscal_bal": [-9.7, -6.0, -7.5, -7.1, -7.4, -7.8, -8.0, -7.7], "policy_rate": [3.85, 3.80, 3.65, 3.45, 3.10, 3.00, 3.00, 2.85], "ca_gdp": [1.7, 2.0, 2.5, 1.4, 2.2, 3.4, 4.0, 3.5], "cli": [99.4, 100.5, 98.8, 99.3, 99.6, 99.9, 100.1, 100.2] }, "notes": { "tr": "IMF genel devlet borç tanımı yerel yönetim finansman araçlarını (LGFV) kapsadığından borç/GSYH %104'e ulaşıyor. Güçlü teknoloji/yeşil enerji ihracatı dış fazla verirken iç tüketim güveni temkinli.", "en": "IMF broad fiscal perimeter includes local government financing vehicles (LGFVs), lifting gross debt above 104% of GDP. Export strength offsets cautious domestic consumer confidence." } },
-    { "code": "EUN", "flag": "🇪🇺", "group": "EU", "region": "Europe", "currency": "EUR", "name": { "tr": "Avrupa Birliği", "en": "European Union" }, "centralBank": { "tr": "Avrupa Merkez Bankası (ECB)", "en": "European Central Bank (ECB)" }, "coords": [492, 134], "pop_m": 449.5, "latest": { "gdp_usd_b": 22810, "gdp_growth": 1.4, "cpi": 2.4, "core_cpi": 2.5, "unemp": 6.1, "policy_rate": 2.75, "y10": 3.45, "y2": 2.72, "fiscal_bal": -3.6, "primary_bal": -1.5, "rev_gdp": 45.8, "exp_gdp": 49.4, "debt_gdp": 88.0, "interest_rev": 4.6, "ca_gdp": 2.0, "reserves_b": 1210, "reer": 103.5, "cli": 100.5, "cli_mom": 0.4, "pmi": 52.6, "ind_prod": 2.1, "bci": 100.4, "cci": 99.2, "credit_gap": -3.1 }, "waffle": { "social": 39, "health": 15, "education": 10, "defense": 4, "interest": 4, "infra": 11, "other": 17 }, "series": { "gdp_usd_b": [15380, 17315, 16760, 18590, 19420, 21150, 22810, 23950], "gdp_growth": [-5.6, 6.0, 3.5, 0.5, 1.0, 1.2, 1.4, 1.5], "cpi": [0.7, 2.9, 9.2, 6.4, 2.6, 2.3, 2.4, 2.1], "debt_gdp": [91.8, 89.2, 84.8, 82.9, 84.1, 86.2, 88.0, 89.1], "fiscal_bal": [-6.7, -4.7, -3.2, -3.5, -3.2, -3.4, -3.6, -3.3], "policy_rate": [-0.50, -0.50, 2.00, 4.00, 3.00, 2.50, 2.75, 2.50], "ca_gdp": [2.1, 2.4, 0.2, 1.9, 2.3, 2.1, 2.0, 1.9], "cli": [97.9, 101.4, 99.1, 98.9, 99.4, 99.9, 100.5, 100.8] }, "notes": { "tr": "Nominal GSYH ve ticaret AB-27 toplamını; politika faizi, bütçe/borç ve öncü göstergeler ise IMF/OECD standartlarına uygun olarak Euro Bölgesi çekirdek bileşiğini referans alır. Savunma harcamaları mali kuralları zorluyor.", "en": "Nominal GDP reflects the EU-27 bloc, while policy rate, debt, and CLI follow the Euro Area benchmark per IMF/OECD convention. Rising defense spending stretches EU fiscal rules." } },
-    { "code": "DEU", "flag": "🇩🇪", "group": "G7", "region": "Europe", "currency": "EUR", "name": { "tr": "Almanya", "en": "Germany" }, "centralBank": { "tr": "ECB / Deutsche Bundesbank", "en": "ECB / Deutsche Bundesbank" }, "coords": [506, 128], "pop_m": 84.5, "latest": { "gdp_usd_b": 5470, "gdp_growth": 1.1, "cpi": 2.2, "core_cpi": 2.4, "unemp": 3.7, "policy_rate": 2.75, "y10": 3.12, "y2": 2.65, "fiscal_bal": -4.3, "primary_bal": -3.2, "rev_gdp": 46.7, "exp_gdp": 51.0, "debt_gdp": 64.6, "interest_rev": 2.4, "ca_gdp": 4.5, "reserves_b": 345, "reer": 102.8, "cli": 100.7, "cli_mom": 0.6, "pmi": 53.6, "ind_prod": 2.8, "bci": 100.8, "cci": 99.0, "credit_gap": -4.0 }, "waffle": { "social": 41, "health": 16, "education": 9, "defense": 4, "interest": 2, "infra": 11, "other": 17 }, "series": { "gdp_usd_b": [3888, 4278, 4082, 4526, 4660, 5040, 5470, 5740], "gdp_growth": [-4.1, 3.7, 1.4, -0.3, -0.2, 0.6, 1.1, 1.4], "cpi": [0.4, 3.2, 8.7, 6.0, 2.5, 2.2, 2.2, 2.0], "debt_gdp": [68.0, 68.1, 65.0, 62.9, 62.5, 63.4, 64.6, 66.2], "fiscal_bal": [-4.4, -3.2, -2.1, -2.5, -2.6, -3.5, -4.3, -3.9], "policy_rate": [-0.50, -0.50, 2.00, 4.00, 3.00, 2.50, 2.75, 2.50], "ca_gdp": [6.4, 7.1, 4.2, 5.9, 5.8, 5.0, 4.5, 4.3], "cli": [98.1, 101.6, 98.7, 98.2, 98.8, 99.7, 100.7, 101.1] }, "notes": { "tr": "İki yıllık durgunluğun ardından imalat PMI 53,6 ve CLI 100,7 ile güçlü bir döngüsel toparlanmaya geçti; ancak savunma ve altyapı harcamaları bütçe açığını %4,3'e genişletti.", "en": "Rebounding strongly from stagnation (PMI 53.6, CLI 100.7) on industrial orders and fiscal stimulus, though higher defense and infrastructure outlays pushed the deficit to 4.3% of GDP." } },
-    { "code": "JPN", "flag": "🇯🇵", "group": "G7", "region": "Asia-Pacific", "currency": "JPY", "name": { "tr": "Japonya", "en": "Japan" }, "centralBank": { "tr": "Japonya Merkez Bankası (BoJ)", "en": "Bank of Japan (BoJ)" }, "coords": [824, 178], "pop_m": 123.1, "latest": { "gdp_usd_b": 4450, "gdp_growth": 1.0, "cpi": 2.3, "core_cpi": 2.2, "unemp": 2.6, "policy_rate": 1.25, "y10": 2.64, "y2": 1.48, "fiscal_bal": -1.4, "primary_bal": -0.2, "rev_gdp": 37.8, "exp_gdp": 39.2, "debt_gdp": 199.4, "interest_rev": 3.2, "ca_gdp": 4.6, "reserves_b": 1265, "reer": 76.5, "cli": 100.9, "cli_mom": 0.5, "pmi": 53.4, "ind_prod": 3.1, "bci": 101.1, "cci": 100.2, "credit_gap": 1.5 }, "waffle": { "social": 42, "health": 19, "education": 8, "defense": 3, "interest": 3, "infra": 11, "other": 14 }, "series": { "gdp_usd_b": [5055, 5035, 4256, 4213, 4026, 4240, 4450, 4630], "gdp_growth": [-4.2, 2.7, 1.2, 1.7, 0.1, 0.9, 1.0, 0.8], "cpi": [0.0, -0.2, 2.5, 3.3, 2.7, 2.5, 2.3, 2.0], "debt_gdp": [258.4, 253.7, 248.3, 240.0, 228.5, 212.0, 199.4, 195.8], "fiscal_bal": [-9.1, -6.1, -4.4, -4.2, -3.0, -2.1, -1.4, -1.5], "policy_rate": [-0.10, -0.10, -0.10, -0.10, 0.25, 0.75, 1.25, 1.50], "ca_gdp": [2.9, 3.9, 2.1, 3.6, 4.4, 4.5, 4.6, 4.4], "cli": [98.4, 100.4, 99.8, 99.7, 100.0, 100.3, 100.9, 101.0] }, "notes": { "tr": "Nominal GSYH enflasyonu borç/GSYH oranını %200'ün altına indirdi. BoJ'un normalleşmesiyle 10Y JGB faizinin %2,64'e yükselmesi uzun vadeli borç servis hassasiyetini artırıyor; yarı iletken ekipman döngüsü PMI'ı destekliyor.", "en": "Nominal GDP growth helped lower debt below 200% of GDP. BoJ normalization pushed 10Y JGB yields to 2.64%, raising sensitivity to refinancing costs, while semiconductor capex boosts PMI." } },
-    { "code": "IND", "flag": "🇮🇳", "group": "EM", "region": "Asia-Pacific", "currency": "INR", "name": { "tr": "Hindistan", "en": "India" }, "centralBank": { "tr": "Hindistan Merkez Bankası (RBI)", "en": "Reserve Bank of India (RBI)" }, "coords": [684, 232], "pop_m": 1455.0, "latest": { "gdp_usd_b": 4020, "gdp_growth": 6.7, "cpi": 3.6, "core_cpi": 3.8, "unemp": 7.2, "policy_rate": 5.50, "y10": 7.30, "y2": 6.70, "fiscal_bal": -7.5, "primary_bal": -2.1, "rev_gdp": 20.6, "exp_gdp": 28.1, "debt_gdp": 83.1, "interest_rev": 26.2, "ca_gdp": -1.5, "reserves_b": 692, "reer": 104.2, "cli": 101.6, "cli_mom": 0.4, "pmi": 56.2, "ind_prod": 6.1, "bci": 102.0, "cci": 101.4, "credit_gap": 2.1 }, "waffle": { "social": 14, "health": 9, "education": 14, "defense": 9, "interest": 19, "infra": 21, "other": 14 }, "series": { "gdp_usd_b": [2675, 3167, 3353, 3568, 3780, 3890, 4020, 4390], "gdp_growth": [-5.8, 9.7, 7.0, 8.2, 6.5, 6.6, 6.7, 6.5], "cpi": [6.2, 5.5, 6.7, 5.4, 4.9, 4.2, 3.6, 4.0], "debt_gdp": [88.5, 83.5, 81.8, 82.5, 82.6, 82.9, 83.1, 82.4], "fiscal_bal": [-12.9, -9.6, -9.2, -8.3, -7.8, -7.6, -7.5, -7.1], "policy_rate": [4.00, 4.00, 6.25, 6.50, 6.50, 5.75, 5.50, 5.25], "ca_gdp": [0.9, -1.2, -2.0, -0.7, -1.1, -1.3, -1.5, -1.4], "cli": [98.9, 100.8, 100.4, 100.9, 101.0, 101.2, 101.6, 101.5] }, "notes": { "tr": "G20'nin en hızlı büyüyen büyük ekonomisi (PMI 56,2; CLI 101,6). Ancak merkezi + eyalet konsolide açığı (-%7,5) ve kamu gelirlerinin %26'sını aşan faiz ödemeleri mali alanı kısıtlıyor.", "en": "Fastest-growing major G20 economy (PMI 56.2, CLI 101.6), yet combined central+state deficits (-7.5%) and interest absorbing over 26% of public revenue constrain fiscal headroom." } },
-    { "code": "GBR", "flag": "🇬🇧", "group": "G7", "region": "Europe", "currency": "GBP", "name": { "tr": "Birleşik Krallık", "en": "United Kingdom" }, "centralBank": { "tr": "İngiltere Merkez Bankası (BoE)", "en": "Bank of England (BoE)" }, "coords": [466, 122], "pop_m": 69.2, "latest": { "gdp_usd_b": 4050, "gdp_growth": 1.2, "cpi": 2.8, "core_cpi": 3.1, "unemp": 4.4, "policy_rate": 4.00, "y10": 5.18, "y2": 4.45, "fiscal_bal": -3.8, "primary_bal": -1.1, "rev_gdp": 39.8, "exp_gdp": 43.6, "debt_gdp": 102.0, "interest_rev": 6.8, "ca_gdp": -3.3, "reserves_b": 184, "reer": 107.1, "cli": 100.3, "cli_mom": 0.2, "pmi": 51.1, "ind_prod": 1.3, "bci": 100.1, "cci": 99.6, "credit_gap": -5.2 }, "waffle": { "social": 35, "health": 20, "education": 11, "defense": 6, "interest": 7, "infra": 9, "other": 12 }, "series": { "gdp_usd_b": [2698, 3143, 3114, 3381, 3588, 3820, 4050, 4240], "gdp_growth": [-10.3, 8.6, 4.8, 0.4, 1.1, 1.2, 1.2, 1.4], "cpi": [0.9, 2.6, 9.1, 7.3, 2.5, 2.9, 2.8, 2.3], "debt_gdp": [105.8, 105.1, 99.6, 100.0, 101.2, 101.8, 102.0, 101.9], "fiscal_bal": [-13.1, -7.7, -4.4, -5.9, -4.8, -4.3, -3.8, -3.3], "policy_rate": [0.10, 0.25, 3.50, 5.25, 4.75, 4.00, 4.00, 3.75], "ca_gdp": [-2.9, -0.5, -2.1, -3.5, -3.1, -3.2, -3.3, -3.1], "cli": [97.5, 101.3, 99.4, 99.1, 99.8, 100.1, 100.3, 100.5] }, "notes": { "tr": "Hizmet enflasyonundaki katılık BoE'yi %4,00 politika faizinde tutarken 10Y Gilt faizi %5,18 ile bütçe faiz yükünü artırıyor; borç/GSYH %102 bandında dengeleniyor.", "en": "Sticky services inflation keeps BoE at 4.00% and 10Y Gilt yields around 5.18%, elevating debt-service costs as gross debt hovers near 102% of GDP." } },
-    { "code": "FRA", "flag": "🇫🇷", "group": "G7", "region": "Europe", "currency": "EUR", "name": { "tr": "Fransa", "en": "France" }, "centralBank": { "tr": "ECB / Banque de France", "en": "ECB / Banque de France" }, "coords": [480, 145], "pop_m": 68.5, "latest": { "gdp_usd_b": 3350, "gdp_growth": 0.7, "cpi": 2.2, "core_cpi": 2.3, "unemp": 7.4, "policy_rate": 2.75, "y10": 4.42, "y2": 2.90, "fiscal_bal": -5.4, "primary_bal": -3.0, "rev_gdp": 51.6, "exp_gdp": 57.0, "debt_gdp": 118.5, "interest_rev": 4.7, "ca_gdp": -0.7, "reserves_b": 268, "reer": 100.6, "cli": 99.6, "cli_mom": -0.1, "pmi": 50.2, "ind_prod": 0.5, "bci": 99.2, "cci": 98.1, "credit_gap": -1.4 }, "waffle": { "social": 42, "health": 16, "education": 10, "defense": 4, "interest": 4, "infra": 10, "other": 14 }, "series": { "gdp_usd_b": [2647, 2966, 2796, 3052, 3162, 3260, 3350, 3470], "gdp_growth": [-7.4, 6.9, 2.6, 1.1, 1.1, 0.8, 0.7, 1.0], "cpi": [0.5, 2.1, 5.9, 5.7, 2.3, 2.0, 2.2, 1.9], "debt_gdp": [114.8, 112.7, 111.3, 109.9, 112.9, 115.8, 118.5, 120.4], "fiscal_bal": [-8.9, -6.6, -4.7, -5.5, -6.0, -5.7, -5.4, -4.9], "policy_rate": [-0.50, -0.50, 2.00, 4.00, 3.00, 2.50, 2.75, 2.50], "ca_gdp": [-1.8, 0.4, -1.2, -1.0, -0.4, -0.6, -0.7, -0.6], "cli": [98.0, 101.2, 99.6, 99.4, 99.7, 99.7, 99.6, 99.8] }, "notes": { "tr": "GSYH'nin %57'sine ulaşan kamu harcama oranı G20'nin en yükseği. %5,4'lük açık ve siyasi bütçe belirsizliği OAT–Bund 10Y makasını 130 baz puana açmış durumda.", "en": "Public spending at 57% of GDP is the highest in the G20. Persistent 5.4% deficits and fiscal fragmentation widened the 10Y OAT–Bund spread to 130 bps." } },
-    { "code": "ITA", "flag": "🇮🇹", "group": "G7", "region": "Europe", "currency": "EUR", "name": { "tr": "İtalya", "en": "Italy" }, "centralBank": { "tr": "ECB / Banca d'Italia", "en": "ECB / Banca d'Italia" }, "coords": [511, 158], "pop_m": 58.8, "latest": { "gdp_usd_b": 2580, "gdp_growth": 0.7, "cpi": 2.1, "core_cpi": 2.2, "unemp": 6.7, "policy_rate": 2.75, "y10": 4.15, "y2": 2.85, "fiscal_bal": -2.9, "primary_bal": 1.1, "rev_gdp": 47.4, "exp_gdp": 50.3, "debt_gdp": 137.9, "interest_rev": 8.4, "ca_gdp": 0.7, "reserves_b": 255, "reer": 101.2, "cli": 100.2, "cli_mom": 0.2, "pmi": 51.4, "ind_prod": 1.2, "bci": 100.1, "cci": 99.7, "credit_gap": -6.1 }, "waffle": { "social": 43, "health": 14, "education": 8, "defense": 3, "interest": 8, "infra": 10, "other": 14 }, "series": { "gdp_usd_b": [1897, 2155, 2067, 2301, 2373, 2480, 2580, 2670], "gdp_growth": [-8.9, 8.9, 4.7, 0.7, 0.7, 0.6, 0.7, 0.8], "cpi": [-0.1, 1.9, 8.7, 5.9, 1.1, 1.9, 2.1, 1.9], "debt_gdp": [154.3, 145.7, 138.3, 134.8, 136.1, 137.2, 137.9, 138.1], "fiscal_bal": [-9.4, -8.9, -8.1, -7.2, -3.8, -3.3, -2.9, -2.7], "policy_rate": [-0.50, -0.50, 2.00, 4.00, 3.00, 2.50, 2.75, 2.50], "ca_gdp": [3.9, 2.4, -1.7, 0.1, 1.1, 0.9, 0.7, 0.8], "cli": [97.8, 101.5, 99.6, 99.3, 99.8, 100.0, 100.2, 100.4] }, "notes": { "tr": "Bütçe açığının %3'ün altına çekilmesi ve +%1,1 faiz dışı fazla verilmesiyle BTP faizleri Fransa'nın altına geriledi; ancak %137,9'luk borç stoku r − g hassasiyetini yüksek tutuyor.", "en": "Bringing the deficit below 3% with a +1.1% primary surplus pushed 10Y BTP yields below France, though 137.9% debt/GDP maintains high sensitivity to r − g dynamics." } },
-    { "code": "CAN", "flag": "🇨🇦", "group": "G7", "region": "Americas", "currency": "CAD", "name": { "tr": "Kanada", "en": "Canada" }, "centralBank": { "tr": "Kanada Merkez Bankası (BoC)", "en": "Bank of Canada (BoC)" }, "coords": [208, 114], "pop_m": 41.6, "latest": { "gdp_usd_b": 2410, "gdp_growth": 1.3, "cpi": 2.2, "core_cpi": 2.4, "unemp": 6.7, "policy_rate": 2.75, "y10": 3.62, "y2": 3.05, "fiscal_bal": -2.5, "primary_bal": -0.9, "rev_gdp": 41.5, "exp_gdp": 44.0, "debt_gdp": 115.6, "interest_rev": 3.9, "ca_gdp": -0.1, "reserves_b": 124, "reer": 96.4, "cli": 99.9, "cli_mom": 0.0, "pmi": 50.1, "ind_prod": 0.8, "bci": 99.6, "cci": 98.9, "credit_gap": -2.6 }, "waffle": { "social": 26, "health": 21, "education": 13, "defense": 4, "interest": 5, "infra": 11, "other": 20 }, "series": { "gdp_usd_b": [1656, 2007, 2161, 2142, 2214, 2310, 2410, 2520], "gdp_growth": [-5.0, 6.0, 4.2, 1.5, 1.3, 1.4, 1.3, 1.6], "cpi": [0.7, 3.4, 6.8, 3.9, 2.4, 2.1, 2.2, 2.0], "debt_gdp": [118.2, 112.5, 106.6, 107.5, 110.2, 113.1, 115.6, 114.9], "fiscal_bal": [-10.9, -4.1, 0.1, -0.6, -2.0, -2.3, -2.5, -2.1], "policy_rate": [0.25, 0.25, 4.25, 5.00, 3.25, 2.75, 2.75, 2.50], "ca_gdp": [-2.0, 0.0, -0.3, -0.6, -0.5, -0.3, -0.1, 0.0], "cli": [98.2, 101.0, 99.5, 99.2, 99.6, 99.9, 99.9, 100.2] }, "notes": { "tr": "IMF brüt borç verisi eyaletleri ve sosyal güvenlik karşılıklarını içerir (net borç çok daha düşüktür). ABD ticaret gerilimleri imalat PMI'ını 50 sınırında tutuyor.", "en": "IMF gross debt includes provincial liabilities and pension accounts (net debt is substantially lower). Cross-border trade frictions keep manufacturing PMI right near 50." } },
-    { "code": "BRA", "flag": "🇧🇷", "group": "EM", "region": "Americas", "currency": "BRL", "name": { "tr": "Brezilya", "en": "Brazil" }, "centralBank": { "tr": "Brezilya Merkez Bankası (BCB)", "en": "Central Bank of Brazil (BCB)" }, "coords": [322, 314], "pop_m": 213.4, "latest": { "gdp_usd_b": 2280, "gdp_growth": 2.0, "cpi": 4.3, "core_cpi": 4.5, "unemp": 7.0, "policy_rate": 14.00, "y10": 13.80, "y2": 13.45, "fiscal_bal": -8.1, "primary_bal": -0.4, "rev_gdp": 39.2, "exp_gdp": 47.3, "debt_gdp": 97.0, "interest_rev": 19.6, "ca_gdp": -2.4, "reserves_b": 362, "reer": 93.2, "cli": 99.7, "cli_mom": -0.2, "pmi": 50.8, "ind_prod": 1.6, "bci": 99.4, "cci": 99.1, "credit_gap": 1.9 }, "waffle": { "social": 37, "health": 12, "education": 12, "defense": 3, "interest": 16, "infra": 8, "other": 12 }, "series": { "gdp_usd_b": [1476, 1670, 1952, 2174, 2188, 2220, 2280, 2390], "gdp_growth": [-3.3, 4.8, 3.0, 2.9, 3.2, 2.3, 2.0, 2.1], "cpi": [3.2, 8.3, 9.3, 4.6, 4.4, 4.7, 4.3, 3.9], "debt_gdp": [96.0, 88.9, 83.9, 84.7, 87.6, 92.4, 97.0, 99.8], "fiscal_bal": [-13.3, -4.3, -4.1, -7.9, -7.2, -7.8, -8.1, -7.5], "policy_rate": [2.00, 9.25, 13.75, 11.75, 12.25, 14.25, 14.00, 12.50], "ca_gdp": [-1.9, -2.8, -2.2, -1.1, -2.1, -2.3, -2.4, -2.2], "cli": [98.6, 100.7, 99.5, 99.8, 100.2, 99.9, 99.7, 99.9] }, "notes": { "tr": "%9,7'lik reel politika faizi G20'nin en sıkı duruşlarından biri. Faiz dışı denge sıfıra yakın olsa da yüksek faiz faturası (GSYH'nin %7,7'si) toplam açığı -%8,1'de ve borcu %97'de tutuyor.", "en": "A 9.7% ex-post real Selic rate is among the tightest in the G20. Near-balanced primary accounts are overwhelmed by a massive interest bill (~7.7% of GDP), keeping debt rising toward 97%." } },
-    { "code": "KOR", "flag": "🇰🇷", "group": "ADV", "region": "Asia-Pacific", "currency": "KRW", "name": { "tr": "Güney Kore", "en": "South Korea" }, "centralBank": { "tr": "Kore Merkez Bankası (BoK)", "en": "Bank of Korea (BoK)" }, "coords": [792, 182], "pop_m": 51.6, "latest": { "gdp_usd_b": 2250, "gdp_growth": 3.3, "cpi": 2.2, "core_cpi": 2.1, "unemp": 2.8, "policy_rate": 3.25, "y10": 3.68, "y2": 3.30, "fiscal_bal": -1.3, "primary_bal": -0.4, "rev_gdp": 25.4, "exp_gdp": 26.7, "debt_gdp": 47.3, "interest_rev": 3.5, "ca_gdp": 5.8, "reserves_b": 422, "reer": 94.1, "cli": 101.2, "cli_mom": 0.5, "pmi": 52.9, "ind_prod": 5.8, "bci": 101.3, "cci": 100.5, "credit_gap": 0.8 }, "waffle": { "social": 28, "health": 17, "education": 15, "defense": 9, "interest": 4, "infra": 15, "other": 12 }, "series": { "gdp_usd_b": [1745, 1942, 1799, 1839, 1875, 2060, 2250, 2380], "gdp_growth": [-0.7, 4.6, 2.7, 1.4, 2.2, 2.6, 3.3, 2.7], "cpi": [0.5, 2.5, 5.1, 3.6, 2.3, 2.1, 2.2, 2.0], "debt_gdp": [45.8, 48.0, 49.4, 46.9, 46.5, 47.0, 47.3, 47.9], "fiscal_bal": [-2.2, -0.2, -0.9, -1.5, -1.6, -1.4, -1.3, -1.2], "policy_rate": [0.50, 1.00, 3.25, 3.50, 3.00, 3.00, 3.25, 3.00], "ca_gdp": [4.3, 4.4, 1.4, 1.8, 4.6, 5.2, 5.8, 5.1], "cli": [99.2, 100.9, 98.9, 99.1, 100.1, 100.7, 101.2, 101.3] }, "notes": { "tr": "Yapay zekâ bellek (HBM) ve yarı iletken ihracat döngüsü sanayi üretimini (+%5,8) ve cari fazlayı güçlü taşıyor. Düşük kamu borcu (%47,3) ve dar bütçe açığı mali tamponu koruyor.", "en": "AI memory (HBM) and semiconductor exports drive strong industrial output (+5.8%) and a wide current account surplus, backed by disciplined public debt (47.3% of GDP)." } },
-    { "code": "MEX", "flag": "🇲🇽", "group": "EM", "region": "Americas", "currency": "MXN", "name": { "tr": "Meksika", "en": "Mexico" }, "centralBank": { "tr": "Meksika Merkez Bankası (Banxico)", "en": "Bank of Mexico (Banxico)" }, "coords": [204, 218], "pop_m": 131.5, "latest": { "gdp_usd_b": 2180, "gdp_growth": 1.5, "cpi": 3.8, "core_cpi": 3.9, "unemp": 2.8, "policy_rate": 6.25, "y10": 9.22, "y2": 8.40, "fiscal_bal": -4.2, "primary_bal": -0.6, "rev_gdp": 24.1, "exp_gdp": 28.3, "debt_gdp": 62.1, "interest_rev": 14.9, "ca_gdp": -0.3, "reserves_b": 229, "reer": 114.6, "cli": 99.2, "cli_mom": -0.4, "pmi": 49.4, "ind_prod": -0.4, "bci": 98.9, "cci": 99.8, "credit_gap": -0.8 }, "waffle": { "social": 26, "health": 12, "education": 15, "defense": 4, "interest": 14, "infra": 15, "other": 14 }, "series": { "gdp_usd_b": [1121, 1317, 1466, 1789, 1848, 2020, 2180, 2290], "gdp_growth": [-8.4, 6.0, 3.7, 3.3, 1.5, 1.3, 1.5, 1.9], "cpi": [3.4, 5.7, 7.9, 5.5, 4.7, 4.0, 3.8, 3.5], "debt_gdp": [58.5, 56.7, 54.1, 53.0, 57.7, 60.2, 62.1, 63.0], "fiscal_bal": [-4.3, -3.7, -4.3, -4.3, -5.9, -4.8, -4.2, -3.7], "policy_rate": [4.25, 5.50, 10.50, 11.25, 10.00, 7.50, 6.25, 5.75], "ca_gdp": [2.1, -0.3, -1.2, -0.3, -0.6, -0.5, -0.3, -0.5], "cli": [98.4, 100.6, 100.1, 100.5, 100.0, 99.6, 99.2, 99.5] }, "notes": { "tr": "ABD ile ticaret/tarife belirsizlikleri imalat PMI'ını 50'nin hafif altına (49,4) ve CLI ivmesini negatife çekti. Mali konsolidasyon süreciyle açık -%5,9'dan -%4,2'ye indiriliyor.", "en": "US trade and tariff frictions weighed on manufacturing PMI (49.4) and CLI momentum. Ongoing fiscal consolidation is narrowing the deficit from 2024 highs toward 4.2%." } },
-    { "code": "AUS", "flag": "🇦🇺", "group": "ADV", "region": "Asia-Pacific", "currency": "AUD", "name": { "tr": "Avustralya", "en": "Australia" }, "centralBank": { "tr": "Avustralya Merkez Bankası (RBA)", "en": "Reserve Bank of Australia (RBA)" }, "coords": [812, 344], "pop_m": 27.6, "latest": { "gdp_usd_b": 2110, "gdp_growth": 1.9, "cpi": 3.1, "core_cpi": 3.2, "unemp": 4.4, "policy_rate": 4.85, "y10": 4.70, "y2": 4.48, "fiscal_bal": -3.2, "primary_bal": -2.0, "rev_gdp": 36.2, "exp_gdp": 39.4, "debt_gdp": 52.6, "interest_rev": 3.3, "ca_gdp": -3.1, "reserves_b": 64, "reer": 101.8, "cli": 100.2, "cli_mom": 0.1, "pmi": 51.5, "ind_prod": 1.7, "bci": 100.1, "cci": 98.7, "credit_gap": -1.1 }, "waffle": { "social": 28, "health": 20, "education": 15, "defense": 6, "interest": 4, "infra": 13, "other": 14 }, "series": { "gdp_usd_b": [1363, 1656, 1725, 1742, 1796, 1950, 2110, 2230], "gdp_growth": [-2.1, 5.5, 4.2, 2.1, 1.2, 1.7, 1.9, 2.2], "cpi": [0.9, 2.8, 6.6, 5.6, 3.2, 3.0, 3.1, 2.7], "debt_gdp": [57.2, 55.4, 50.1, 48.9, 49.6, 51.1, 52.6, 53.8], "fiscal_bal": [-8.8, -6.5, -2.5, -0.9, -1.6, -2.5, -3.2, -2.8], "policy_rate": [0.10, 0.10, 3.10, 4.35, 4.35, 4.35, 4.85, 4.35], "ca_gdp": [2.6, 2.9, 1.0, 0.3, -1.9, -2.6, -3.1, -2.5], "cli": [99.1, 100.9, 100.1, 99.6, 99.8, 100.1, 100.2, 100.4] }, "notes": { "tr": "RBA'nın %4,85'e yükselttiği politika faiziyle getiri eğrisi oldukça yatay (+22 bp). Kamu borcu %52,6 ile G7/gelişmiş akranlarının oldukça altında, ancak emtia/enerji dalgalanması cari açığı genişletti.", "en": "RBA's hawkish 4.85% cash rate keeps the yield curve relatively flat (+22 bps). Public debt at 52.6% remains well below advanced-economy peers despite a wider current account deficit." } },
-    { "code": "RUS", "flag": "🇷🇺", "group": "EM", "region": "EMEA", "currency": "RUB", "name": { "tr": "Rusya", "en": "Russia" }, "centralBank": { "tr": "Rusya Merkez Bankası (CBR)", "en": "Bank of Russia (CBR)" }, "coords": [638, 104], "pop_m": 143.6, "latest": { "gdp_usd_b": 2150, "gdp_growth": 1.0, "cpi": 6.1, "core_cpi": 6.4, "unemp": 2.9, "policy_rate": 17.00, "y10": 17.27, "y2": 16.80, "fiscal_bal": -2.8, "primary_bal": -1.3, "rev_gdp": 34.4, "exp_gdp": 37.2, "debt_gdp": 21.5, "interest_rev": 4.4, "ca_gdp": 2.6, "reserves_b": 605, "reer": 95.0, "cli": 98.8, "cli_mom": -0.5, "pmi": 49.1, "ind_prod": 0.4, "bci": 98.4, "cci": 98.8, "credit_gap": 3.4 }, "waffle": { "social": 31, "health": 10, "education": 9, "defense": 21, "interest": 4, "infra": 13, "other": 12 }, "series": { "gdp_usd_b": [1489, 1837, 2266, 2021, 2160, 2130, 2150, 2210], "gdp_growth": [-2.7, 5.9, -1.4, 3.6, 3.6, 1.4, 1.0, 1.1], "cpi": [3.4, 6.7, 13.8, 5.9, 8.4, 7.6, 6.1, 5.2], "debt_gdp": [19.2, 16.4, 18.5, 19.7, 20.3, 20.9, 21.5, 22.1], "fiscal_bal": [-4.0, 0.8, -1.4, -2.3, -2.1, -2.4, -2.8, -2.5], "policy_rate": [4.25, 8.50, 7.50, 16.00, 21.00, 18.00, 17.00, 14.50], "ca_gdp": [2.4, 6.7, 10.5, 2.5, 2.9, 2.8, 2.6, 2.4], "cli": [98.7, 100.8, 98.2, 100.1, 100.4, 99.3, 98.8, 99.0] }, "notes": { "tr": "Raporlama kısıtı notu: IMF Fiscal Monitor ve OECD CLI serilerinde uluslararası raporlama kesintisi bulunduğundan maliye/öncü veriler ulusal Maliye Bakanlığı, CBR ve vekil sanayi serilerinden derlenmiştir. Yüksek savunma payı ve %17 politika faizi sivil büyümeyi frenliyor.", "en": "Reporting caveat: Due to international statistical gaps in IMF Fiscal Monitor and OECD CLI, figures incorporate national Ministry of Finance, CBR, and proxy industrial data. High defense outlays and 17% rates cool civilian activity." } },
-    { "code": "TUR", "flag": "🇹🇷", "group": "EM", "region": "EMEA", "currency": "TRY", "name": { "tr": "Türkiye", "en": "Türkiye" }, "centralBank": { "tr": "Türkiye Cumhuriyet Merkez Bankası (TCMB)", "en": "Central Bank of Türkiye (CBRT)" }, "coords": [560, 170], "pop_m": 86.1, "latest": { "gdp_usd_b": 1820, "gdp_growth": 2.7, "cpi": 30.1, "core_cpi": 28.9, "unemp": 8.2, "policy_rate": 36.00, "y10": 34.61, "y2": 39.10, "fiscal_bal": -3.1, "primary_bal": 0.4, "rev_gdp": 30.8, "exp_gdp": 33.9, "debt_gdp": 22.5, "interest_rev": 11.4, "ca_gdp": -2.9, "reserves_b": 162, "reer": 74.8, "cli": 98.9, "cli_mom": -0.3, "pmi": 48.2, "ind_prod": -1.1, "bci": 98.6, "cci": 97.4, "credit_gap": -3.5 }, "waffle": { "social": 26, "health": 14, "education": 14, "defense": 8, "interest": 14, "infra": 11, "other": 13 }, "series": { "gdp_usd_b": [720, 819, 907, 1118, 1344, 1580, 1820, 1980], "gdp_growth": [1.9, 11.4, 5.5, 5.1, 3.2, 2.9, 2.7, 3.3], "cpi": [12.3, 19.6, 72.3, 53.9, 58.5, 36.4, 30.1, 21.5], "debt_gdp": [39.5, 40.4, 30.8, 29.3, 24.7, 23.1, 22.5, 22.1], "fiscal_bal": [-4.9, -3.5, -2.5, -5.2, -4.9, -3.6, -3.1, -2.9], "policy_rate": [17.00, 14.00, 9.00, 42.50, 47.50, 40.00, 36.00, 26.00], "ca_gdp": [-4.4, -0.9, -5.1, -3.6, -1.4, -2.2, -2.9, -2.4], "cli": [99.6, 101.2, 100.5, 100.2, 99.6, 99.2, 98.9, 99.5] }, "notes": { "tr": "AB tanımlı kamu borcu (%22,5) G20'nin en düşükleri arasında, ancak yüksek nominal faiz nedeniyle bütçe harcamalarının %14'ü faize gidiyor. Sıkı para politikası (%36 politika faizi, ters 10Y-2Y eğrisi) dezenflasyonu desteklerken imalat PMI'ını (48,2) soğutuyor.", "en": "EU-defined public debt (22.5%) is among the lowest in the G20, yet elevated nominal rates direct ~14% of spending to interest. Tight monetary policy (36% repo, inverted curve) cools manufacturing PMI (48.2) to anchor disinflation." } },
-    { "code": "IDN", "flag": "🇮🇩", "group": "EM", "region": "Asia-Pacific", "currency": "IDR", "name": { "tr": "Endonezya", "en": "Indonesia" }, "centralBank": { "tr": "Endonezya Merkez Bankası (BI)", "en": "Bank Indonesia (BI)" }, "coords": [764, 290], "pop_m": 284.5, "latest": { "gdp_usd_b": 1480, "gdp_growth": 5.1, "cpi": 3.3, "core_cpi": 2.7, "unemp": 4.7, "policy_rate": 6.00, "y10": 7.98, "y2": 6.85, "fiscal_bal": -2.9, "primary_bal": -0.6, "rev_gdp": 14.8, "exp_gdp": 17.7, "debt_gdp": 41.7, "interest_rev": 15.5, "ca_gdp": -1.6, "reserves_b": 151, "reer": 96.8, "cli": 100.6, "cli_mom": 0.2, "pmi": 51.8, "ind_prod": 4.3, "bci": 100.7, "cci": 101.1, "credit_gap": -0.4 }, "waffle": { "social": 16, "health": 10, "education": 18, "defense": 6, "interest": 14, "infra": 20, "other": 16 }, "series": { "gdp_usd_b": [1059, 1187, 1319, 1371, 1396, 1430, 1480, 1590], "gdp_growth": [-2.1, 3.7, 5.3, 5.0, 5.0, 5.1, 5.1, 5.1], "cpi": [2.0, 1.6, 4.2, 3.7, 2.3, 2.8, 3.3, 2.9], "debt_gdp": [39.7, 41.1, 40.1, 39.6, 40.3, 41.0, 41.7, 42.1], "fiscal_bal": [-6.1, -4.6, -2.4, -1.6, -2.3, -2.7, -2.9, -2.8], "policy_rate": [3.75, 3.50, 5.50, 6.00, 6.00, 5.75, 6.00, 5.50], "ca_gdp": [-0.4, 0.3, 1.0, -0.1, -0.7, -1.2, -1.6, -1.4], "cli": [98.8, 100.1, 100.3, 100.2, 100.3, 100.4, 100.6, 100.7] }, "notes": { "tr": "Yasal %3 bütçe açığı tavanına yakın mali disiplin ve %5,1 istikrarlı büyüme öne çıkıyor. Ancak %14,8'lik düşük kamu geliri/GSYH oranı nedeniyle faiz giderleri gelirlerin %15,5'ini oluşturuyor.", "en": "Steady 5.1% growth anchored by the statutory 3% fiscal deficit ceiling. Still, a narrow revenue base (14.8% of GDP) means interest payments consume ~15.5% of government revenues." } },
-    { "code": "SAU", "flag": "🇸🇦", "group": "EM", "region": "EMEA", "currency": "SAR", "name": { "tr": "Suudi Arabistan", "en": "Saudi Arabia" }, "centralBank": { "tr": "Suudi Merkez Bankası (SAMA)", "en": "Saudi Central Bank (SAMA)" }, "coords": [590, 224], "pop_m": 34.4, "latest": { "gdp_usd_b": 1340, "gdp_growth": 1.8, "cpi": 1.9, "core_cpi": 2.1, "unemp": 3.2, "policy_rate": 4.25, "y10": 5.35, "y2": 4.65, "fiscal_bal": -6.5, "primary_bal": -5.4, "rev_gdp": 26.8, "exp_gdp": 33.3, "debt_gdp": 35.4, "interest_rev": 4.1, "ca_gdp": -3.5, "reserves_b": 446, "reer": 105.6, "cli": 99.4, "cli_mom": -0.2, "pmi": 53.2, "ind_prod": -1.8, "bci": 100.5, "cci": 100.2, "credit_gap": 3.8 }, "waffle": { "social": 14, "health": 16, "education": 18, "defense": 21, "interest": 4, "infra": 17, "other": 10 }, "series": { "gdp_usd_b": [734, 874, 1109, 1068, 1110, 1230, 1340, 1410], "gdp_growth": [-3.6, 5.1, 7.5, -0.8, 1.4, 3.2, 1.8, 3.5], "cpi": [3.4, 3.1, 2.5, 2.3, 1.7, 1.8, 1.9, 2.0], "debt_gdp": [31.0, 28.6, 23.8, 26.2, 29.3, 32.1, 35.4, 38.2], "fiscal_bal": [-10.7, -2.2, 2.5, -2.0, -2.8, -4.6, -6.5, -5.2], "policy_rate": [1.00, 1.00, 5.00, 6.00, 5.00, 4.50, 4.25, 4.00], "ca_gdp": [-3.1, 5.1, 13.6, 3.2, 0.4, -1.8, -3.5, -2.4], "cli": [98.6, 100.4, 101.4, 100.0, 99.8, 99.6, 99.4, 99.9] }, "notes": { "tr": "USD kur çıpası nedeniyle SAMA faizi Fed ile paralel hareket ediyor. Vizyon 2030 yatırımları petrol-dışı PMI'ı güçlü (53,2) tutarken petrol üretim/fiyat oynaklığı mali açığı (-%6,5) genişletti.", "en": "USD currency peg ties SAMA rates closely to the Fed. Vision 2030 capex keeps non-oil PMI buoyant (53.2), while oil output dynamics widened the fiscal deficit to -6.5% of GDP." } },
-    { "code": "ARG", "flag": "🇦🇷", "group": "EM", "region": "Americas", "currency": "ARS", "name": { "tr": "Arjantin", "en": "Argentina" }, "centralBank": { "tr": "Arjantin Merkez Bankası (BCRA)", "en": "Central Bank of Argentina (BCRA)" }, "coords": [298, 382], "pop_m": 47.4, "latest": { "gdp_usd_b": 768, "gdp_growth": 2.1, "cpi": 28.5, "core_cpi": 26.8, "unemp": 7.6, "policy_rate": 24.00, "y10": 11.20, "y2": 10.40, "fiscal_bal": 0.4, "primary_bal": 2.1, "rev_gdp": 32.8, "exp_gdp": 32.4, "debt_gdp": 69.3, "interest_rev": 5.2, "ca_gdp": 0.6, "reserves_b": 34, "reer": 118.2, "cli": 100.4, "cli_mom": 0.6, "pmi": 50.6, "ind_prod": 3.4, "bci": 100.3, "cci": 99.5, "credit_gap": -4.8 }, "waffle": { "social": 42, "health": 14, "education": 13, "defense": 3, "interest": 6, "infra": 10, "other": 12 }, "series": { "gdp_usd_b": [386, 487, 631, 646, 604, 685, 768, 825], "gdp_growth": [-9.9, 10.4, 5.3, -1.6, -2.8, 4.5, 2.1, 3.2], "cpi": [42.0, 48.4, 72.4, 133.5, 219.9, 54.0, 28.5, 18.0], "debt_gdp": [103.8, 80.9, 84.5, 155.4, 85.3, 74.8, 69.3, 64.5], "fiscal_bal": [-8.6, -4.3, -4.1, -6.0, 0.3, 0.5, 0.4, 0.6], "policy_rate": [38.00, 38.00, 75.00, 100.00, 32.00, 29.00, 24.00, 18.00], "ca_gdp": [0.7, 1.4, -0.6, -3.2, 0.9, 0.8, 0.6, 0.5], "cli": [97.2, 100.6, 100.1, 98.2, 98.1, 99.8, 100.4, 100.9] }, "notes": { "tr": "G20 içinde 2026'da genel devlet bütçe fazlası (+%0,4) veren tek ekonomi. Sert dezenflasyon (%220'den %28,5'e) ve +%2,1 faiz dışı fazla borç/GSYH oranını hızla düşürüyor. (10Y getiri: yeniden yapılandırılmış USD tahvil referansı.)", "en": "The only G20 economy running an overall fiscal surplus (+0.4% of GDP) in 2026. Rapid disinflation and a +2.1% primary surplus drive steep deleveraging. (10Y yield reflects restructured USD sovereign benchmark.)" } },
-    { "code": "ZAF", "flag": "🇿🇦", "group": "EM", "region": "EMEA", "currency": "ZAR", "name": { "tr": "Güney Afrika", "en": "South Africa" }, "centralBank": { "tr": "Güney Afrika Merkez Bankası (SARB)", "en": "South African Reserve Bank (SARB)" }, "coords": [534, 358], "pop_m": 63.8, "latest": { "gdp_usd_b": 489, "gdp_growth": 1.0, "cpi": 4.4, "core_cpi": 4.3, "unemp": 33.2, "policy_rate": 8.00, "y10": 8.80, "y2": 7.90, "fiscal_bal": -4.4, "primary_bal": 0.9, "rev_gdp": 27.6, "exp_gdp": 32.0, "debt_gdp": 78.0, "interest_rev": 19.2, "ca_gdp": -0.7, "reserves_b": 65, "reer": 94.5, "cli": 99.5, "cli_mom": 0.1, "pmi": 49.7, "ind_prod": 0.6, "bci": 99.2, "cci": 98.4, "credit_gap": -2.2 }, "waffle": { "social": 21, "health": 14, "education": 20, "defense": 4, "interest": 17, "infra": 11, "other": 13 }, "series": { "gdp_usd_b": [338, 420, 405, 381, 403, 448, 489, 514], "gdp_growth": [-6.2, 5.0, 1.9, 0.7, 1.0, 1.2, 1.0, 1.5], "cpi": [3.3, 4.6, 6.9, 5.9, 4.5, 4.3, 4.4, 4.2], "debt_gdp": [69.0, 68.8, 70.9, 73.4, 75.5, 76.9, 78.0, 78.4], "fiscal_bal": [-9.7, -5.5, -4.3, -4.9, -4.8, -4.6, -4.4, -4.1], "policy_rate": [3.50, 3.75, 7.00, 8.25, 7.75, 7.75, 8.00, 7.50], "ca_gdp": [2.0, 3.7, -0.5, -1.6, -1.1, -0.9, -0.7, -0.9], "cli": [98.4, 100.7, 99.8, 99.1, 99.2, 99.4, 99.5, 99.8] }, "notes": { "tr": "Faiz dışı fazla (+%0,9) verilmesine rağmen vergi gelirlerinin %19,2'si borç faizine gidiyor. %33,2'lik yapısal işsizlik ve düşük potansiyel büyüme (%1,0) mali esnekliği sınırlıyor.", "en": "Despite returning to a +0.9% primary surplus, debt service absorbs 19.2% of revenue. Structural unemployment (33.2%) and muted 1.0% growth weigh on medium-term fiscal flexibility." } }
+    {
+      "code": "USA",
+      "group": "G7",
+      "region": "Americas",
+      "currency": "USD",
+      "name": {
+        "tr": "ABD",
+        "en": "United States"
+      },
+      "centralBank": {
+        "tr": "Federal Reserve (Fed)",
+        "en": "Federal Reserve (Fed)"
+      },
+      "pop_m": 342.8,
+      "latest": {
+        "gdp_usd_b": 32640,
+        "gdp_growth": 1.8,
+        "cpi": 2.8,
+        "core_cpi": 2.9,
+        "unemp": 4.1,
+        "policy_rate": 4.13,
+        "y10": 5.02,
+        "y2": 4.35,
+        "fiscal_bal": -7.6,
+        "primary_bal": -3.7,
+        "rev_gdp": 30.4,
+        "exp_gdp": 38,
+        "debt_gdp": 126.8,
+        "interest_rev": 18.8,
+        "ca_gdp": -3.9,
+        "reserves_b": 248,
+        "reer": 112.4,
+        "cli": 100.8,
+        "cli_mom": 0.2,
+        "pmi": 52.4,
+        "ind_prod": 1.9,
+        "bci": 100.6,
+        "cci": 99.4,
+        "credit_gap": -1.8
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Eki – 30 Eyl (FY26)",
+        "fiscal_year_en": "Oct 1 – Sep 30 (FY26)",
+        "y2024_act": {
+          "bal": -7.3,
+          "rev": 30.1,
+          "exp": 37.4,
+          "debt": 120.8
+        },
+        "y2025_budget": -6.4,
+        "y2025_act": {
+          "bal": -7.1,
+          "rev": 30.3,
+          "exp": 37.4,
+          "debt": 123.9,
+          "local_tr": "Federal FY25: $5.235 mr gelir, $7.010 mr gider, -$1.775 mr açık",
+          "local_en": "Federal FY25: $5,235B receipts, $7,010B outlays, -$1,775B deficit"
+        },
+        "y2026_budget": -6.5,
+        "y2026_est": -7.6,
+        "y2027_budget": -7.3,
+        "ytd": {
+          "status": "final",
+          "period_tr": "FY2026 Kesin (Eki 25–Eyl 26)",
+          "period_en": "FY2026 Final (Oct 25–Sep 26)",
+          "rev_local": "$5.403 mr",
+          "exp_local": "$7.396 mr",
+          "bal_local": "-$1.992,5 mr",
+          "exec_pct": 108.4,
+          "pace_ref_pct": 100,
+          "source_tr": "ABD Hazine Bakanlığı (MTS) & CBO",
+          "source_en": "U.S. Treasury (MTS) & CBO",
+          "note_tr": "FY2026 federal açığı %12,2 artarak $1.992,5 milyara ulaştı. Net faiz gideri ilk kez ~$1,08 trilyonu (federal gelirin ~%19'u) aşarak savunma harcamasını geride bıraktı.",
+          "note_en": "FY2026 federal deficit rose 12.2% YoY to $1,992.5B. Net interest surpassed ~$1.08T (~19% of federal receipts) for the first time, overtaking defense outlays."
+        },
+        "y2025_dev_pp": -0.7,
+        "y2026_dev_pp": -1.1
+      },
+      "sovereign": {
+        "sp": "AA+",
+        "moodys": "Aa1",
+        "fitch": "AA+",
+        "outlook": "Stable",
+        "rating_score": 20,
+        "avg_maturity_yr": 6,
+        "foreign_held_pct": 29.8,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "Borç Tavanı (Statutory Limit)",
+        "fiscal_rule_en": "Statutory Debt Ceiling"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "Aralık 2026: %4,00–4,25 bandı",
+        "last_move_en": "Dec 2026: 4.00–4.25% range"
+      },
+      "waffle": {
+        "social": 29,
+        "health": 22,
+        "education": 13,
+        "defense": 10,
+        "interest": 10,
+        "infra": 8,
+        "other": 8
+      },
+      "series": {
+        "gdp_usd_b": [
+          21540,
+          21354,
+          23681,
+          26007,
+          27721,
+          29185,
+          30920,
+          32640,
+          34210
+        ],
+        "gdp_growth": [
+          2.5,
+          -2.2,
+          6.1,
+          2.5,
+          2.9,
+          2.8,
+          2.1,
+          1.8,
+          1.9
+        ],
+        "cpi": [
+          1.8,
+          1.2,
+          4.7,
+          8,
+          4.1,
+          2.9,
+          2.7,
+          2.8,
+          2.4
+        ],
+        "debt_gdp": [
+          108.8,
+          131.8,
+          124.7,
+          118.7,
+          119,
+          120.8,
+          123.9,
+          126.8,
+          129.4
+        ],
+        "fiscal_bal": [
+          -5.8,
+          -13.9,
+          -11,
+          -3.7,
+          -7.2,
+          -7.3,
+          -7.1,
+          -7.6,
+          -7.3
+        ],
+        "policy_rate": [
+          1.63,
+          0.13,
+          0.13,
+          4.38,
+          5.38,
+          4.38,
+          3.88,
+          4.13,
+          3.75
+        ],
+        "ca_gdp": [
+          -2.1,
+          -2.8,
+          -3.7,
+          -3.9,
+          -3.3,
+          -3.7,
+          -3.8,
+          -3.9,
+          -3.6
+        ],
+        "cli": [
+          99.6,
+          98.6,
+          101.2,
+          99.5,
+          99.2,
+          100.1,
+          100.5,
+          100.8,
+          100.9
+        ],
+        "rev_gdp": [
+          30.1,
+          30.2,
+          31.8,
+          33.1,
+          29.8,
+          30.1,
+          30.3,
+          30.2,
+          30.5
+        ],
+        "exp_gdp": [
+          35.9,
+          44.1,
+          42.8,
+          36.8,
+          37,
+          37.4,
+          37.6,
+          38.7,
+          38.6
+        ],
+        "primary_bal": [
+          -3.8,
+          -12,
+          -9.1,
+          -1.5,
+          -4.4,
+          -4,
+          -4.1,
+          -4.6,
+          -4
+        ],
+        "interest_gdp": [
+          2,
+          1.9,
+          1.9,
+          2.2,
+          2.8,
+          3.3,
+          3,
+          3,
+          3.3
+        ]
+      },
+      "notes": {
+        "tr": "Yapay zekâ ve veri merkezi yatırımları büyümeyi ve ISM imalatını 50 üzerinde tutarken, %8,5'lik genel devlet açığı ve %5'i aşan 10Y tahvil faizleri faiz yükünü hızla yukarı çekiyor.",
+        "en": "AI and data-center capex keep growth and ISM manufacturing in expansion, while an 8.5% fiscal deficit and 5%+ 10Y yields push net interest costs steadily higher."
+      }
+    },
+    {
+      "code": "CHN",
+      "group": "EM",
+      "region": "Asia-Pacific",
+      "currency": "CNY",
+      "name": {
+        "tr": "Çin",
+        "en": "China"
+      },
+      "centralBank": {
+        "tr": "Çin Halk Bankası (PBoC)",
+        "en": "People's Bank of China (PBoC)"
+      },
+      "pop_m": 1406,
+      "latest": {
+        "gdp_usd_b": 21550,
+        "gdp_growth": 4.3,
+        "cpi": 1.4,
+        "core_cpi": 1.1,
+        "unemp": 5.1,
+        "policy_rate": 3,
+        "y10": 1.55,
+        "y2": 1.22,
+        "fiscal_bal": -8,
+        "primary_bal": -6.6,
+        "rev_gdp": 26.5,
+        "exp_gdp": 34.5,
+        "debt_gdp": 104.4,
+        "interest_rev": 5.3,
+        "ca_gdp": 4,
+        "reserves_b": 3290,
+        "reer": 91.8,
+        "cli": 100.1,
+        "cli_mom": 0.1,
+        "pmi": 50.4,
+        "ind_prod": 5.2,
+        "bci": 99.8,
+        "cci": 96.2,
+        "credit_gap": 4.2
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -7.4,
+          "rev": 26.2,
+          "exp": 33.6,
+          "debt": 90.1
+        },
+        "y2025_budget": -7.2,
+        "y2025_act": {
+          "bal": -7.9,
+          "rev": 26.4,
+          "exp": 34.3,
+          "debt": 97.6,
+          "local_tr": "Resmî merkez+yerel hedef ~%4,0; IMF geniş kapsam (LGFV dahil) -%7,9",
+          "local_en": "Official headline budget ~4.0%; IMF augmented perimeter (incl. LGFV) -7.9%"
+        },
+        "y2026_budget": -7.6,
+        "y2026_est": -8,
+        "y2027_budget": -7.7,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 (10 Ay)",
+          "period_en": "Jan–Oct 2026 (10M Actual)",
+          "rev_local": "19,57 tr CNY",
+          "exp_local": "22,80 tr CNY",
+          "bal_local": "-3,23 tr CNY",
+          "exec_pct": 79.4,
+          "pace_ref_pct": 83.3,
+          "source_tr": "Çin Maliye Bakanlığı (MoF) & IMF",
+          "source_en": "China Ministry of Finance (MoF) & IMF",
+          "note_tr": "Genel kamu bütçe geliri ilk 10 ayda %4,9 artışla 19,57 tr CNY (vergi +%6,0), gider %1,0 artışla 22,80 tr CNY oldu. Yerel özel tahviller ve LGFV dahil IMF geniş açığı -%8,0 bandında.",
+          "note_en": "10M general public revenue rose 4.9% YoY to CNY 19.57T (tax +6.0%), outlays +1.0% to CNY 22.80T. Including special bonds and LGFVs, IMF augmented deficit tracks near -8.0% of GDP."
+        },
+        "y2025_dev_pp": -0.7,
+        "y2026_dev_pp": -0.4
+      },
+      "sovereign": {
+        "sp": "A+",
+        "moodys": "A1",
+        "fitch": "A",
+        "outlook": "Negative",
+        "rating_score": 17,
+        "avg_maturity_yr": 6.8,
+        "foreign_held_pct": 6.4,
+        "fx_debt_pct": 1.2,
+        "fiscal_rule_tr": "Proaktif Mali Politika (~%4 Resmî Hedef)",
+        "fiscal_rule_en": "Proactive Fiscal Stance (~4% Official Target)"
+      },
+      "monetary": {
+        "cpi_target": 3,
+        "last_move_tr": "PBoC 1Y LPR: %3,00",
+        "last_move_en": "PBoC 1Y LPR: 3.00%"
+      },
+      "waffle": {
+        "social": 21,
+        "health": 10,
+        "education": 15,
+        "defense": 7,
+        "interest": 4,
+        "infra": 25,
+        "other": 18
+      },
+      "series": {
+        "gdp_usd_b": [
+          14343,
+          14996,
+          17820,
+          17882,
+          17795,
+          18744,
+          20110,
+          21550,
+          22920
+        ],
+        "gdp_growth": [
+          6,
+          2.2,
+          8.4,
+          3,
+          5.2,
+          5,
+          4.6,
+          4.3,
+          4.1
+        ],
+        "cpi": [
+          2.9,
+          2.5,
+          0.9,
+          2,
+          0.2,
+          0.4,
+          0.9,
+          1.4,
+          1.6
+        ],
+        "debt_gdp": [
+          60.4,
+          70.2,
+          71.9,
+          77.4,
+          84.4,
+          90.1,
+          97.6,
+          104.4,
+          110.2
+        ],
+        "fiscal_bal": [
+          -6.1,
+          -9.7,
+          -6,
+          -7.5,
+          -7.1,
+          -7.4,
+          -7.9,
+          -8,
+          -7.7
+        ],
+        "policy_rate": [
+          4.15,
+          3.85,
+          3.8,
+          3.65,
+          3.45,
+          3.1,
+          3,
+          3,
+          2.85
+        ],
+        "ca_gdp": [
+          0.7,
+          1.7,
+          2,
+          2.5,
+          1.4,
+          2.2,
+          3.4,
+          4,
+          3.5
+        ],
+        "cli": [
+          99.8,
+          99.4,
+          100.5,
+          98.8,
+          99.3,
+          99.6,
+          99.9,
+          100.1,
+          100.2
+        ],
+        "rev_gdp": [
+          27.7,
+          25.6,
+          26.8,
+          25.9,
+          26.4,
+          26.2,
+          26.4,
+          26.5,
+          26.7
+        ],
+        "exp_gdp": [
+          33.8,
+          35.3,
+          32.8,
+          33.4,
+          33.5,
+          33.6,
+          34.3,
+          34.5,
+          34.4
+        ],
+        "primary_bal": [
+          -5.1,
+          -8.7,
+          -5,
+          -6.4,
+          -5.9,
+          -6.1,
+          -6.5,
+          -6.6,
+          -6.2
+        ],
+        "interest_gdp": [
+          1,
+          1,
+          1,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.4,
+          1.5
+        ]
+      },
+      "notes": {
+        "tr": "IMF genel devlet borç tanımı yerel yönetim finansman araçlarını (LGFV) kapsadığından borç/GSYH %104'e ulaşıyor. Güçlü teknoloji/yeşil enerji ihracatı dış fazla verirken iç tüketim güveni temkinli.",
+        "en": "IMF broad fiscal perimeter includes local government financing vehicles (LGFVs), lifting gross debt above 104% of GDP. Export strength offsets cautious domestic consumer confidence."
+      }
+    },
+    {
+      "code": "EUN",
+      "group": "EU",
+      "region": "Europe",
+      "currency": "EUR",
+      "name": {
+        "tr": "Avrupa Birliği",
+        "en": "European Union"
+      },
+      "centralBank": {
+        "tr": "Avrupa Merkez Bankası (ECB)",
+        "en": "European Central Bank (ECB)"
+      },
+      "pop_m": 449.5,
+      "latest": {
+        "gdp_usd_b": 22810,
+        "gdp_growth": 1.4,
+        "cpi": 2.4,
+        "core_cpi": 2.5,
+        "unemp": 6.1,
+        "policy_rate": 2.75,
+        "y10": 3.45,
+        "y2": 2.72,
+        "fiscal_bal": -3.4,
+        "primary_bal": -1.3,
+        "rev_gdp": 45.8,
+        "exp_gdp": 49.4,
+        "debt_gdp": 88,
+        "interest_rev": 4.6,
+        "ca_gdp": 2,
+        "reserves_b": 1210,
+        "reer": 103.5,
+        "cli": 100.5,
+        "cli_mom": 0.4,
+        "pmi": 52.6,
+        "ind_prod": 2.1,
+        "bci": 100.4,
+        "cci": 99.2,
+        "credit_gap": -3.1
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Eurostat EDP)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Eurostat EDP)",
+        "y2024_act": {
+          "bal": -3.2,
+          "rev": 45.9,
+          "exp": 49.1,
+          "debt": 87.1
+        },
+        "y2025_budget": -3,
+        "y2025_act": {
+          "bal": -3.1,
+          "rev": 45.8,
+          "exp": 48.9,
+          "debt": 87.7,
+          "local_tr": "Eurostat 2025 kesin: AB-27 açık -%3,1 (borç %81,5); Euro Bölgesi açık -%3,0 (borç %87,7)",
+          "local_en": "Eurostat 2025 actual: EU-27 deficit -3.1% (debt 81.5%); Euro Area -3.0% (debt 87.7%)"
+        },
+        "y2026_budget": -3.1,
+        "y2026_est": -3.4,
+        "y2027_budget": -3.2,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "2026 İlk Yarı (Eurostat Q1–Q2)",
+          "period_en": "H1 2026 (Eurostat Q1–Q2)",
+          "rev_local": "€4,28 tr",
+          "exp_local": "€4,59 tr",
+          "bal_local": "-€312 mr",
+          "exec_pct": 52.4,
+          "pace_ref_pct": 50,
+          "source_tr": "Eurostat (EDP Bildirimi) & Avrupa Komisyonu",
+          "source_en": "Eurostat (EDP Notification) & European Commission",
+          "note_tr": "12 AB üyesi %60 borç eşiğini aşıyor; Fransa, İtalya ve Belçika dahil 8 ülke Aşırı Açık Prosedürü (EDP) altında. 2026'da savunma muafiyeti açığı %3,4'e taşıyor.",
+          "note_en": "12 EU members exceed the 60% debt threshold; 8 states including France and Italy remain under Excessive Deficit Procedures (EDP). Defense flexibility widens 2026 balance to -3.4%."
+        },
+        "y2025_dev_pp": -0.1,
+        "y2026_dev_pp": -0.3
+      },
+      "sovereign": {
+        "sp": "AA+",
+        "moodys": "Aaa",
+        "fitch": "AAA",
+        "outlook": "Stable",
+        "rating_score": 21,
+        "avg_maturity_yr": 8.2,
+        "foreign_held_pct": 38,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "AB Mali Kuralları (%3 Açık / %60 Borç)",
+        "fiscal_rule_en": "EU Fiscal Framework (3% Deficit / 60% Debt)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "ECB Mevduat Faizi: %2,75",
+        "last_move_en": "ECB Deposit Facility: 2.75%"
+      },
+      "waffle": {
+        "social": 39,
+        "health": 15,
+        "education": 10,
+        "defense": 4,
+        "interest": 4,
+        "infra": 11,
+        "other": 17
+      },
+      "series": {
+        "gdp_usd_b": [
+          15690,
+          15380,
+          17315,
+          16760,
+          18590,
+          19420,
+          21150,
+          22810,
+          23950
+        ],
+        "gdp_growth": [
+          1.8,
+          -5.6,
+          6,
+          3.5,
+          0.5,
+          1,
+          1.2,
+          1.4,
+          1.5
+        ],
+        "cpi": [
+          1.4,
+          0.7,
+          2.9,
+          9.2,
+          6.4,
+          2.6,
+          2.3,
+          2.4,
+          2.1
+        ],
+        "debt_gdp": [
+          79.4,
+          91.8,
+          89.2,
+          84.8,
+          82.9,
+          84.1,
+          87.7,
+          88,
+          89.1
+        ],
+        "fiscal_bal": [
+          -0.6,
+          -6.7,
+          -4.7,
+          -3.2,
+          -3.5,
+          -3.2,
+          -3.1,
+          -3.4,
+          -3.2
+        ],
+        "policy_rate": [
+          -0.5,
+          -0.5,
+          -0.5,
+          2,
+          4,
+          3,
+          2.5,
+          2.75,
+          2.5
+        ],
+        "ca_gdp": [
+          2.4,
+          2.1,
+          2.4,
+          0.2,
+          1.9,
+          2.3,
+          2.1,
+          2,
+          1.9
+        ],
+        "cli": [
+          99.8,
+          97.9,
+          101.4,
+          99.1,
+          98.9,
+          99.4,
+          99.9,
+          100.5,
+          100.8
+        ],
+        "rev_gdp": [
+          46.1,
+          46.4,
+          46.6,
+          46.2,
+          45.7,
+          45.9,
+          45.8,
+          45.8,
+          45.9
+        ],
+        "exp_gdp": [
+          46.7,
+          53.1,
+          51.3,
+          49.4,
+          49.2,
+          49.1,
+          49,
+          49.4,
+          49.2
+        ],
+        "primary_bal": [
+          1,
+          -5.2,
+          -3.2,
+          -1.6,
+          -1.7,
+          -1.4,
+          -1.3,
+          -1.5,
+          -1.1
+        ],
+        "interest_gdp": [
+          1.6,
+          1.5,
+          1.5,
+          1.6,
+          1.8,
+          1.8,
+          1.8,
+          1.9,
+          2.1
+        ]
+      },
+      "notes": {
+        "tr": "Nominal GSYH ve ticaret AB-27 toplamını; politika faizi, bütçe/borç ve öncü göstergeler ise IMF/OECD standartlarına uygun olarak Euro Bölgesi çekirdek bileşiğini referans alır. Savunma harcamaları mali kuralları zorluyor.",
+        "en": "Nominal GDP reflects the EU-27 bloc, while policy rate, debt, and CLI follow the Euro Area benchmark per IMF/OECD convention. Rising defense spending stretches EU fiscal rules."
+      }
+    },
+    {
+      "code": "DEU",
+      "group": "G7",
+      "region": "Europe",
+      "currency": "EUR",
+      "name": {
+        "tr": "Almanya",
+        "en": "Germany"
+      },
+      "centralBank": {
+        "tr": "ECB / Deutsche Bundesbank",
+        "en": "ECB / Deutsche Bundesbank"
+      },
+      "pop_m": 84.5,
+      "latest": {
+        "gdp_usd_b": 5470,
+        "gdp_growth": 1.1,
+        "cpi": 2.2,
+        "core_cpi": 2.4,
+        "unemp": 3.7,
+        "policy_rate": 2.75,
+        "y10": 3.12,
+        "y2": 2.65,
+        "fiscal_bal": -3.8,
+        "primary_bal": -2.7,
+        "rev_gdp": 46.7,
+        "exp_gdp": 50.5,
+        "debt_gdp": 64.6,
+        "interest_rev": 2.4,
+        "ca_gdp": 4.5,
+        "reserves_b": 345,
+        "reer": 102.8,
+        "cli": 100.7,
+        "cli_mom": 0.6,
+        "pmi": 53.6,
+        "ind_prod": 2.8,
+        "bci": 100.8,
+        "cci": 99,
+        "credit_gap": -4
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -2.7,
+          "rev": 46.5,
+          "exp": 49.2,
+          "debt": 62.5
+        },
+        "y2025_budget": -2.3,
+        "y2025_act": {
+          "bal": -2.7,
+          "rev": 46.6,
+          "exp": 49.3,
+          "debt": 63.5,
+          "local_tr": "Destatis 2025 kesin: Genel devlet açığı -€119,1 mr (-%2,7 GSYH); Federal Bund -€79,6 mr",
+          "local_en": "Destatis 2025 actual: General govt deficit -€119.1B (-2.7% GDP); Bund -€79.6B"
+        },
+        "y2026_budget": -3.2,
+        "y2026_est": -3.8,
+        "y2027_budget": -3.6,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "2026 İlk Yarı Kesin (H1 Destatis)",
+          "period_en": "H1 2026 Actual (Destatis)",
+          "rev_local": "€1.041 mr",
+          "exp_local": "€1.112 mr",
+          "bal_local": "-€71,3 mr",
+          "exec_pct": 54.8,
+          "pace_ref_pct": 50,
+          "source_tr": "Destatis & Federal Maliye Bakanlığı (BMF)",
+          "source_en": "Destatis & Federal Ministry of Finance (BMF)",
+          "note_tr": "H1 2026 genel devlet açığı €71,3 mr (-%3,1 GSYH) ile Maastricht eşiğini aştı. Artan savunma, altyapı ve sosyal güvenlik giderleri yıl sonu açığını -%3,8'e çekiyor.",
+          "note_en": "H1 2026 general government deficit reached €71.3B (-3.1% GDP), breaching Maastricht mid-year as defense, infrastructure, and social security outlays lift the 2026 track to -3.8%."
+        },
+        "y2025_dev_pp": -0.4,
+        "y2026_dev_pp": -0.6
+      },
+      "sovereign": {
+        "sp": "AAA",
+        "moodys": "Aaa",
+        "fitch": "AAA",
+        "outlook": "Stable",
+        "rating_score": 21,
+        "avg_maturity_yr": 7.5,
+        "foreign_held_pct": 44.2,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "Borç Freni (Schuldenbremse — Savunma Muaf)",
+        "fiscal_rule_en": "Debt Brake (Schuldenbremse — Defense Carve-out)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "ECB Mevduat Faizi: %2,75",
+        "last_move_en": "ECB Deposit Facility: 2.75%"
+      },
+      "waffle": {
+        "social": 41,
+        "health": 16,
+        "education": 9,
+        "defense": 4,
+        "interest": 2,
+        "infra": 11,
+        "other": 17
+      },
+      "series": {
+        "gdp_usd_b": [
+          3889,
+          3888,
+          4278,
+          4082,
+          4526,
+          4660,
+          5040,
+          5470,
+          5740
+        ],
+        "gdp_growth": [
+          1,
+          -4.1,
+          3.7,
+          1.4,
+          -0.3,
+          -0.2,
+          0.6,
+          1.1,
+          1.4
+        ],
+        "cpi": [
+          1.4,
+          0.4,
+          3.2,
+          8.7,
+          6,
+          2.5,
+          2.2,
+          2.2,
+          2
+        ],
+        "debt_gdp": [
+          59.6,
+          68,
+          68.1,
+          65,
+          62.9,
+          62.5,
+          63.5,
+          64.6,
+          66.2
+        ],
+        "fiscal_bal": [
+          1.5,
+          -4.4,
+          -3.2,
+          -2.1,
+          -2.5,
+          -2.6,
+          -2.7,
+          -3.8,
+          -3.6
+        ],
+        "policy_rate": [
+          -0.5,
+          -0.5,
+          -0.5,
+          2,
+          4,
+          3,
+          2.5,
+          2.75,
+          2.5
+        ],
+        "ca_gdp": [
+          7.6,
+          6.4,
+          7.1,
+          4.2,
+          5.9,
+          5.8,
+          5,
+          4.5,
+          4.3
+        ],
+        "cli": [
+          99.3,
+          98.1,
+          101.6,
+          98.7,
+          98.2,
+          98.8,
+          99.7,
+          100.7,
+          101.1
+        ],
+        "rev_gdp": [
+          46.5,
+          46.1,
+          47.4,
+          46.9,
+          46.1,
+          46.5,
+          46.6,
+          46.7,
+          46.8
+        ],
+        "exp_gdp": [
+          45,
+          50.5,
+          50.6,
+          49,
+          48.6,
+          49.2,
+          49.3,
+          50.5,
+          50.4
+        ],
+        "primary_bal": [
+          2.3,
+          -3.7,
+          -2.6,
+          -1.4,
+          -1.6,
+          -1.8,
+          -1.7,
+          -2.7,
+          -2.4
+        ],
+        "interest_gdp": [
+          0.8,
+          0.7,
+          0.6,
+          0.7,
+          0.9,
+          0.8,
+          1,
+          1.1,
+          1.2
+        ]
+      },
+      "notes": {
+        "tr": "İki yıllık durgunluğun ardından imalat PMI 53,6 ve CLI 100,7 ile güçlü bir döngüsel toparlanmaya geçti; ancak savunma ve altyapı harcamaları bütçe açığını %4,3'e genişletti.",
+        "en": "Rebounding strongly from stagnation (PMI 53.6, CLI 100.7) on industrial orders and fiscal stimulus, though higher defense and infrastructure outlays pushed the deficit to 4.3% of GDP."
+      }
+    },
+    {
+      "code": "JPN",
+      "group": "G7",
+      "region": "Asia-Pacific",
+      "currency": "JPY",
+      "name": {
+        "tr": "Japonya",
+        "en": "Japan"
+      },
+      "centralBank": {
+        "tr": "Japonya Merkez Bankası (BoJ)",
+        "en": "Bank of Japan (BoJ)"
+      },
+      "pop_m": 123.1,
+      "latest": {
+        "gdp_usd_b": 4450,
+        "gdp_growth": 1,
+        "cpi": 2.3,
+        "core_cpi": 2.2,
+        "unemp": 2.6,
+        "policy_rate": 1.25,
+        "y10": 2.64,
+        "y2": 1.48,
+        "fiscal_bal": -1.4,
+        "primary_bal": -0.2,
+        "rev_gdp": 37.8,
+        "exp_gdp": 39.2,
+        "debt_gdp": 199.4,
+        "interest_rev": 3.2,
+        "ca_gdp": 4.6,
+        "reserves_b": 1265,
+        "reer": 76.5,
+        "cli": 100.9,
+        "cli_mom": 0.5,
+        "pmi": 53.4,
+        "ind_prod": 3.1,
+        "bci": 101.1,
+        "cci": 100.2,
+        "credit_gap": 1.5
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Nis – 31 Mar (FY26)",
+        "fiscal_year_en": "Apr 1 – Mar 31 (FY26)",
+        "y2024_act": {
+          "bal": -3,
+          "rev": 37.5,
+          "exp": 40.5,
+          "debt": 228.5
+        },
+        "y2025_budget": -2.9,
+        "y2025_act": {
+          "bal": -1.5,
+          "rev": 38,
+          "exp": 39.5,
+          "debt": 212,
+          "local_tr": "MoF FY25 kesin: Vergi geliri +%12,0 ile rekor ¥84,22 tr; yeni tahvil ihracı kısıldı",
+          "local_en": "MoF FY25 actual: Tax receipts jumped +12.0% to record ¥84.22T, cutting new JGB issuance"
+        },
+        "y2026_budget": -1.9,
+        "y2026_est": -1.4,
+        "y2027_budget": -1.5,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "FY2026 (Nis–Eki 2026, 7 Ay)",
+          "period_en": "FY2026 (Apr–Oct 2026, 7M)",
+          "rev_local": "¥45,8 tr",
+          "exp_local": "¥68,9 tr",
+          "bal_local": "-¥23,1 tr",
+          "exec_pct": 56.3,
+          "pace_ref_pct": 58.3,
+          "source_tr": "Japonya Maliye Bakanlığı (MoF)",
+          "source_en": "Ministry of Finance Japan (MoF)",
+          "note_tr": "FY25 vergi geliri ¥84,22 trilyonla üst üste 6. yıl rekor kırdı. FY26 başlangıç bütçesi ¥122,3 trilyon gider, ¥83,7 trilyon vergi ve ¥29,6 trilyon yeni tahvil ihracı öngörüyor.",
+          "note_en": "FY25 tax revenue hit a 6th consecutive record (¥84.22T). FY26 initial budget plans ¥122.3T spending, ¥83.7T tax receipts, and ¥29.6T in new JGB issuance (below ¥30T)."
+        },
+        "y2025_dev_pp": 1.4,
+        "y2026_dev_pp": 0.5
+      },
+      "sovereign": {
+        "sp": "A+",
+        "moodys": "A1",
+        "fitch": "A",
+        "outlook": "Stable",
+        "rating_score": 17,
+        "avg_maturity_yr": 9.2,
+        "foreign_held_pct": 12.1,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "Faiz Dışı Denge Hedefi (FY26 Başabaş)",
+        "fiscal_rule_en": "Primary Balance Target (Near-Balanced FY26)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "BoJ Politika Faizi: %1,25 (Normalleşme)",
+        "last_move_en": "BoJ Policy Rate: 1.25% (Normalizing)"
+      },
+      "waffle": {
+        "social": 42,
+        "health": 19,
+        "education": 8,
+        "defense": 3,
+        "interest": 3,
+        "infra": 11,
+        "other": 14
+      },
+      "series": {
+        "gdp_usd_b": [
+          5118,
+          5055,
+          5035,
+          4256,
+          4213,
+          4026,
+          4240,
+          4450,
+          4630
+        ],
+        "gdp_growth": [
+          -0.4,
+          -4.2,
+          2.7,
+          1.2,
+          1.7,
+          0.1,
+          0.9,
+          1,
+          0.8
+        ],
+        "cpi": [
+          0.5,
+          0,
+          -0.2,
+          2.5,
+          3.3,
+          2.7,
+          2.5,
+          2.3,
+          2
+        ],
+        "debt_gdp": [
+          236.4,
+          258.4,
+          253.7,
+          248.3,
+          240,
+          228.5,
+          212,
+          199.4,
+          195.8
+        ],
+        "fiscal_bal": [
+          -3.1,
+          -9.1,
+          -6.1,
+          -4.4,
+          -4.2,
+          -3,
+          -1.5,
+          -1.4,
+          -1.5
+        ],
+        "policy_rate": [
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          0.25,
+          0.75,
+          1.25,
+          1.5
+        ],
+        "ca_gdp": [
+          3.4,
+          2.9,
+          3.9,
+          2.1,
+          3.6,
+          4.4,
+          4.5,
+          4.6,
+          4.4
+        ],
+        "cli": [
+          99.5,
+          98.4,
+          100.4,
+          99.8,
+          99.7,
+          100,
+          100.3,
+          100.9,
+          101
+        ],
+        "rev_gdp": [
+          34.2,
+          35.6,
+          36.8,
+          37.9,
+          37.2,
+          37.5,
+          38,
+          37.8,
+          37.6
+        ],
+        "exp_gdp": [
+          37.3,
+          44.7,
+          42.9,
+          42.3,
+          41.4,
+          40.5,
+          39.5,
+          39.2,
+          39.1
+        ],
+        "primary_bal": [
+          -2.7,
+          -8.7,
+          -5.8,
+          -4.1,
+          -3.9,
+          -2.5,
+          -1,
+          -0.2,
+          -0.1
+        ],
+        "interest_gdp": [
+          0.4,
+          0.4,
+          0.3,
+          0.3,
+          0.3,
+          0.5,
+          0.5,
+          1.2,
+          1.4
+        ]
+      },
+      "notes": {
+        "tr": "Nominal GSYH enflasyonu borç/GSYH oranını %200'ün altına indirdi. BoJ'un normalleşmesiyle 10Y JGB faizinin %2,64'e yükselmesi uzun vadeli borç servis hassasiyetini artırıyor; yarı iletken ekipman döngüsü PMI'ı destekliyor.",
+        "en": "Nominal GDP growth helped lower debt below 200% of GDP. BoJ normalization pushed 10Y JGB yields to 2.64%, raising sensitivity to refinancing costs, while semiconductor capex boosts PMI."
+      }
+    },
+    {
+      "code": "IND",
+      "group": "EM",
+      "region": "Asia-Pacific",
+      "currency": "INR",
+      "name": {
+        "tr": "Hindistan",
+        "en": "India"
+      },
+      "centralBank": {
+        "tr": "Hindistan Merkez Bankası (RBI)",
+        "en": "Reserve Bank of India (RBI)"
+      },
+      "pop_m": 1455,
+      "latest": {
+        "gdp_usd_b": 4020,
+        "gdp_growth": 6.7,
+        "cpi": 3.6,
+        "core_cpi": 3.8,
+        "unemp": 7.2,
+        "policy_rate": 5.5,
+        "y10": 7.3,
+        "y2": 6.7,
+        "fiscal_bal": -7.5,
+        "primary_bal": -2.1,
+        "rev_gdp": 20.6,
+        "exp_gdp": 28.1,
+        "debt_gdp": 83.1,
+        "interest_rev": 26.2,
+        "ca_gdp": -1.5,
+        "reserves_b": 692,
+        "reer": 104.2,
+        "cli": 101.6,
+        "cli_mom": 0.4,
+        "pmi": 56.2,
+        "ind_prod": 6.1,
+        "bci": 102,
+        "cci": 101.4,
+        "credit_gap": 2.1
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
+        "fiscal_year_en": "Apr 1 – Mar 31 (FY26-27)",
+        "y2024_act": {
+          "bal": -7.8,
+          "rev": 20.5,
+          "exp": 28.3,
+          "debt": 82.6
+        },
+        "y2025_budget": -7.7,
+        "y2025_act": {
+          "bal": -7.5,
+          "rev": 20.6,
+          "exp": 28.1,
+          "debt": 82.9,
+          "local_tr": "Merkezi Bütçe FY25-26: -%4,4 GSYH (₹15,59 lakh cr); eyaletler dahil konsolide -%7,5",
+          "local_en": "Union FY25-26 RE: -4.4% GDP (₹15.59 lakh cr); general govt incl. states -7.5%"
+        },
+        "y2026_budget": -7.3,
+        "y2026_est": -7.5,
+        "y2027_budget": -7.1,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Nis–Eki 2026 (CGA 7 Ay, FY26-27)",
+          "period_en": "Apr–Oct 2026 (CGA 7M, FY26-27)",
+          "rev_local": "₹19,98 lk cr",
+          "exp_local": "₹29,52 lk cr",
+          "bal_local": "-₹9,54 lk cr",
+          "exec_pct": 56.3,
+          "pace_ref_pct": 58.3,
+          "source_tr": "Hindistan Hesaplar Genel Kontrolörü (CGA) & Union Budget",
+          "source_en": "Controller General of Accounts (CGA) & Union Budget",
+          "note_tr": "FY26-27 merkezi bütçe açığı hedefi %4,3 (₹16,96 lakh cr). İlk 7 ayda açık ₹9,54 lakh cr ile yıllık hedefin %56,3'ünde (geçen yıl %52,6). Eyaletler dahil IMF konsolide açığı -%7,5.",
+          "note_en": "FY26-27 Union deficit target is 4.3% (₹16.96 lakh cr). Apr–Oct deficit reached ₹9.54 lakh cr (56.3% of full-year target vs 52.6% a year ago). Combined central+state deficit sits near -7.5%."
+        },
+        "y2025_dev_pp": 0.2,
+        "y2026_dev_pp": -0.2
+      },
+      "sovereign": {
+        "sp": "BBB",
+        "moodys": "Baa3",
+        "fitch": "BBB-",
+        "outlook": "Stable",
+        "rating_score": 13,
+        "avg_maturity_yr": 12.1,
+        "foreign_held_pct": 3.1,
+        "fx_debt_pct": 4.5,
+        "fiscal_rule_tr": "FRBM Patikası (Merkezi <%4,5 → %4,3)",
+        "fiscal_rule_en": "FRBM Glide Path (Union <4.5% → 4.3%)"
+      },
+      "monetary": {
+        "cpi_target": 4,
+        "last_move_tr": "RBI Repo Faizi: %5,50",
+        "last_move_en": "RBI Repo Rate: 5.50%"
+      },
+      "waffle": {
+        "social": 14,
+        "health": 9,
+        "education": 14,
+        "defense": 9,
+        "interest": 19,
+        "infra": 21,
+        "other": 14
+      },
+      "series": {
+        "gdp_usd_b": [
+          2836,
+          2675,
+          3167,
+          3353,
+          3568,
+          3780,
+          3890,
+          4020,
+          4390
+        ],
+        "gdp_growth": [
+          3.9,
+          -5.8,
+          9.7,
+          7,
+          8.2,
+          6.5,
+          6.6,
+          6.7,
+          6.5
+        ],
+        "cpi": [
+          4.8,
+          6.2,
+          5.5,
+          6.7,
+          5.4,
+          4.9,
+          4.2,
+          3.6,
+          4
+        ],
+        "debt_gdp": [
+          75,
+          88.5,
+          83.5,
+          81.8,
+          82.5,
+          82.6,
+          82.9,
+          83.1,
+          82.4
+        ],
+        "fiscal_bal": [
+          -7.7,
+          -12.9,
+          -9.6,
+          -9.2,
+          -8.3,
+          -7.8,
+          -7.5,
+          -7.5,
+          -7.1
+        ],
+        "policy_rate": [
+          5.15,
+          4,
+          4,
+          6.25,
+          6.5,
+          6.5,
+          5.75,
+          5.5,
+          5.25
+        ],
+        "ca_gdp": [
+          -0.9,
+          0.9,
+          -1.2,
+          -2,
+          -0.7,
+          -1.1,
+          -1.3,
+          -1.5,
+          -1.4
+        ],
+        "cli": [
+          99.8,
+          98.9,
+          100.8,
+          100.4,
+          100.9,
+          101,
+          101.2,
+          101.6,
+          101.5
+        ],
+        "rev_gdp": [
+          19.4,
+          18.2,
+          19.8,
+          20.1,
+          20.4,
+          20.5,
+          20.6,
+          20.6,
+          20.9
+        ],
+        "exp_gdp": [
+          27.1,
+          31.1,
+          29.4,
+          29.3,
+          28.7,
+          28.3,
+          28.2,
+          28.1,
+          28
+        ],
+        "primary_bal": [
+          -2.8,
+          -7.5,
+          -4.3,
+          -3.9,
+          -3,
+          -2.5,
+          -2.2,
+          -2.1,
+          -1.7
+        ],
+        "interest_gdp": [
+          4.9,
+          5.4,
+          5.3,
+          5.3,
+          5.3,
+          5.3,
+          5.3,
+          5.4,
+          5.4
+        ]
+      },
+      "notes": {
+        "tr": "G20'nin en hızlı büyüyen büyük ekonomisi (PMI 56,2; CLI 101,6). Ancak merkezi + eyalet konsolide açığı (-%7,5) ve kamu gelirlerinin %26'sını aşan faiz ödemeleri mali alanı kısıtlıyor.",
+        "en": "Fastest-growing major G20 economy (PMI 56.2, CLI 101.6), yet combined central+state deficits (-7.5%) and interest absorbing over 26% of public revenue constrain fiscal headroom."
+      }
+    },
+    {
+      "code": "GBR",
+      "group": "G7",
+      "region": "Europe",
+      "currency": "GBP",
+      "name": {
+        "tr": "Birleşik Krallık",
+        "en": "United Kingdom"
+      },
+      "centralBank": {
+        "tr": "İngiltere Merkez Bankası (BoE)",
+        "en": "Bank of England (BoE)"
+      },
+      "pop_m": 69.2,
+      "latest": {
+        "gdp_usd_b": 4050,
+        "gdp_growth": 1.2,
+        "cpi": 2.8,
+        "core_cpi": 3.1,
+        "unemp": 4.4,
+        "policy_rate": 4,
+        "y10": 5.18,
+        "y2": 4.45,
+        "fiscal_bal": -3.8,
+        "primary_bal": -1.1,
+        "rev_gdp": 39.8,
+        "exp_gdp": 43.6,
+        "debt_gdp": 102,
+        "interest_rev": 8.6,
+        "ca_gdp": -3.3,
+        "reserves_b": 184,
+        "reer": 107.1,
+        "cli": 100.3,
+        "cli_mom": 0.2,
+        "pmi": 51.1,
+        "ind_prod": 1.3,
+        "bci": 100.1,
+        "cci": 99.6,
+        "credit_gap": -5.2
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
+        "fiscal_year_en": "Apr 1 – Mar 31 (FY26-27)",
+        "y2024_act": {
+          "bal": -4.8,
+          "rev": 39.4,
+          "exp": 44.2,
+          "debt": 101.2
+        },
+        "y2025_budget": -3.9,
+        "y2025_act": {
+          "bal": -4.3,
+          "rev": 39.7,
+          "exp": 44,
+          "debt": 101.8,
+          "local_tr": "ONS FY25-26: Net kamu borcu £3 trilyon eşiğini aştı; faiz yükü GSYH'nin ~%3,5'i",
+          "local_en": "ONS FY25-26: Public sector net debt crossed £3T; debt interest near ~3.5% of GDP"
+        },
+        "y2026_budget": -3.5,
+        "y2026_est": -3.8,
+        "y2027_budget": -3.3,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Nis–Eki 2026 (ONS 7 Ay)",
+          "period_en": "Apr–Oct 2026 (ONS 7M)",
+          "rev_local": "£628 mr",
+          "exp_local": "£739 mr",
+          "bal_local": "-£111,3 mr",
+          "exec_pct": 61.2,
+          "pace_ref_pct": 58.3,
+          "source_tr": "Birleşik Krallık ONS & OBR",
+          "source_en": "UK ONS & Office for Budget Responsibility",
+          "note_tr": "Nisan–Ekim 2026 net kamu borçlanması £111,3 mr (yalnız Ekim £17,0 mr). Enflasyona endeksli Gilt'lerin £4,2 mr'lık Ekim kupon artışı ve %5,2'lik 10Y faiz baskı yaratıyor.",
+          "note_en": "Apr–Oct 2026 public sector net borrowing reached £111.3B (Oct alone £17.0B), pressured by a £4.2B index-linked gilt inflation uplift and 5.18% 10Y Gilt yields."
+        },
+        "y2025_dev_pp": -0.4,
+        "y2026_dev_pp": -0.3
+      },
+      "sovereign": {
+        "sp": "AA",
+        "moodys": "Aa3",
+        "fitch": "AA-",
+        "outlook": "Stable",
+        "rating_score": 19,
+        "avg_maturity_yr": 14.1,
+        "foreign_held_pct": 31.4,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "OBR Cari Bütçe Dengesi & Net Finansal Borç",
+        "fiscal_rule_en": "OBR Stability Rule (Current Balance)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "BoE Banka Faizi: %4,00",
+        "last_move_en": "BoE Bank Rate: 4.00%"
+      },
+      "waffle": {
+        "social": 35,
+        "health": 20,
+        "education": 11,
+        "defense": 6,
+        "interest": 7,
+        "infra": 9,
+        "other": 12
+      },
+      "series": {
+        "gdp_usd_b": [
+          2851,
+          2698,
+          3143,
+          3114,
+          3381,
+          3588,
+          3820,
+          4050,
+          4240
+        ],
+        "gdp_growth": [
+          1.6,
+          -10.3,
+          8.6,
+          4.8,
+          0.4,
+          1.1,
+          1.2,
+          1.2,
+          1.4
+        ],
+        "cpi": [
+          1.8,
+          0.9,
+          2.6,
+          9.1,
+          7.3,
+          2.5,
+          2.9,
+          2.8,
+          2.3
+        ],
+        "debt_gdp": [
+          85.7,
+          105.8,
+          105.1,
+          99.6,
+          100,
+          101.2,
+          101.8,
+          102,
+          101.9
+        ],
+        "fiscal_bal": [
+          -2.5,
+          -13.1,
+          -7.7,
+          -4.4,
+          -5.9,
+          -4.8,
+          -4.3,
+          -3.8,
+          -3.3
+        ],
+        "policy_rate": [
+          0.75,
+          0.1,
+          0.25,
+          3.5,
+          5.25,
+          4.75,
+          4,
+          4,
+          3.75
+        ],
+        "ca_gdp": [
+          -2.7,
+          -2.9,
+          -0.5,
+          -2.1,
+          -3.5,
+          -3.1,
+          -3.2,
+          -3.3,
+          -3.1
+        ],
+        "cli": [
+          99.6,
+          97.5,
+          101.3,
+          99.4,
+          99.1,
+          99.8,
+          100.1,
+          100.3,
+          100.5
+        ],
+        "rev_gdp": [
+          36.6,
+          36.2,
+          37.9,
+          39.2,
+          39,
+          39.4,
+          39.7,
+          39.8,
+          40.2
+        ],
+        "exp_gdp": [
+          39.1,
+          49.3,
+          45.6,
+          43.6,
+          44.9,
+          44.2,
+          44,
+          43.6,
+          43.5
+        ],
+        "primary_bal": [
+          -1,
+          -11.7,
+          -5.5,
+          -1,
+          -2.5,
+          -2,
+          -1.5,
+          -1.1,
+          -0.6
+        ],
+        "interest_gdp": [
+          1.5,
+          1.4,
+          2.2,
+          3.4,
+          3.4,
+          2.8,
+          2.8,
+          2.7,
+          2.7
+        ]
+      },
+      "notes": {
+        "tr": "Hizmet enflasyonundaki katılık BoE'yi %4,00 politika faizinde tutarken 10Y Gilt faizi %5,18 ile bütçe faiz yükünü artırıyor; borç/GSYH %102 bandında dengeleniyor.",
+        "en": "Sticky services inflation keeps BoE at 4.00% and 10Y Gilt yields around 5.18%, elevating debt-service costs as gross debt hovers near 102% of GDP."
+      }
+    },
+    {
+      "code": "FRA",
+      "group": "G7",
+      "region": "Europe",
+      "currency": "EUR",
+      "name": {
+        "tr": "Fransa",
+        "en": "France"
+      },
+      "centralBank": {
+        "tr": "ECB / Banque de France",
+        "en": "ECB / Banque de France"
+      },
+      "pop_m": 68.5,
+      "latest": {
+        "gdp_usd_b": 3350,
+        "gdp_growth": 0.7,
+        "cpi": 2.2,
+        "core_cpi": 2.3,
+        "unemp": 7.4,
+        "policy_rate": 2.75,
+        "y10": 4.42,
+        "y2": 2.9,
+        "fiscal_bal": -5.5,
+        "primary_bal": -3.1,
+        "rev_gdp": 51.6,
+        "exp_gdp": 57,
+        "debt_gdp": 118.5,
+        "interest_rev": 4.9,
+        "ca_gdp": -0.7,
+        "reserves_b": 268,
+        "reer": 100.6,
+        "cli": 99.6,
+        "cli_mom": -0.1,
+        "pmi": 50.2,
+        "ind_prod": 0.5,
+        "bci": 99.2,
+        "cci": 98.1,
+        "credit_gap": -1.4
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -5.8,
+          "rev": 51.4,
+          "exp": 57.2,
+          "debt": 112.9
+        },
+        "y2025_budget": -5,
+        "y2025_act": {
+          "bal": -5.3,
+          "rev": 51.6,
+          "exp": 56.9,
+          "debt": 115.7,
+          "local_tr": "Eurostat/INSEE 2025: Açık -%5,1–5,4 bandında, borç %115,7 (2024'te -%5,8)",
+          "local_en": "Eurostat/INSEE 2025: Deficit ~-5.1–5.4% GDP, debt 115.7% (vs -5.8% in 2024)"
+        },
+        "y2026_budget": -4.7,
+        "y2026_est": -5.5,
+        "y2027_budget": -4.9,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 (Merkezi Devlet 10 Ay)",
+          "period_en": "Jan–Oct 2026 (Central State 10M)",
+          "rev_local": "€289 mr",
+          "exp_local": "€445 mr",
+          "bal_local": "-€156 mr",
+          "exec_pct": 91.2,
+          "pace_ref_pct": 83.3,
+          "source_tr": "Fransa Maliye Bakanlığı (DGFiP) & Avrupa Komisyonu",
+          "source_en": "French Treasury (DGFiP) & European Commission",
+          "note_tr": "Parlamento parçalanması ilk -%4,7 hedefinin -%5,4–5,5'e revize edilmesine yol açtı. GSYH'nin %57'lik harcaması G20 rekoru; 3 kredi kuruluşu da görünümü Negatif tutuyor.",
+          "note_en": "Parliamentary deadlock forced revision from an initial -4.7% goal to -5.4–5.5%. Spending at 57% of GDP leads the G20; all three rating agencies hold Negative outlooks."
+        },
+        "y2025_dev_pp": -0.3,
+        "y2026_dev_pp": -0.8
+      },
+      "sovereign": {
+        "sp": "A+",
+        "moodys": "Aa3",
+        "fitch": "A+",
+        "outlook": "Negative",
+        "rating_score": 17,
+        "avg_maturity_yr": 8.5,
+        "foreign_held_pct": 52.8,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "AB EDP Sürecinde (Hedef 2029'da <%3)",
+        "fiscal_rule_en": "EU EDP Procedure (Target <3% by 2029)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "ECB Mevduat Faizi: %2,75",
+        "last_move_en": "ECB Deposit Facility: 2.75%"
+      },
+      "waffle": {
+        "social": 42,
+        "health": 16,
+        "education": 10,
+        "defense": 4,
+        "interest": 4,
+        "infra": 10,
+        "other": 14
+      },
+      "series": {
+        "gdp_usd_b": [
+          2729,
+          2647,
+          2966,
+          2796,
+          3052,
+          3162,
+          3260,
+          3350,
+          3470
+        ],
+        "gdp_growth": [
+          1.9,
+          -7.4,
+          6.9,
+          2.6,
+          1.1,
+          1.1,
+          0.8,
+          0.7,
+          1
+        ],
+        "cpi": [
+          1.3,
+          0.5,
+          2.1,
+          5.9,
+          5.7,
+          2.3,
+          2,
+          2.2,
+          1.9
+        ],
+        "debt_gdp": [
+          97.4,
+          114.8,
+          112.7,
+          111.3,
+          109.9,
+          112.9,
+          115.7,
+          118.5,
+          120.4
+        ],
+        "fiscal_bal": [
+          -3.1,
+          -8.9,
+          -6.6,
+          -4.7,
+          -5.5,
+          -6,
+          -5.3,
+          -5.5,
+          -4.9
+        ],
+        "policy_rate": [
+          -0.5,
+          -0.5,
+          -0.5,
+          2,
+          4,
+          3,
+          2.5,
+          2.75,
+          2.5
+        ],
+        "ca_gdp": [
+          0.5,
+          -1.8,
+          0.4,
+          -1.2,
+          -1,
+          -0.4,
+          -0.6,
+          -0.7,
+          -0.6
+        ],
+        "cli": [
+          99.9,
+          98,
+          101.2,
+          99.6,
+          99.4,
+          99.7,
+          99.7,
+          99.6,
+          99.8
+        ],
+        "rev_gdp": [
+          52.3,
+          52.5,
+          52.6,
+          53.5,
+          51.8,
+          51.4,
+          51.6,
+          51.6,
+          51.9
+        ],
+        "exp_gdp": [
+          55.4,
+          61.4,
+          59.2,
+          58.2,
+          57.3,
+          57.2,
+          56.9,
+          57.1,
+          56.8
+        ],
+        "primary_bal": [
+          -1.7,
+          -7.6,
+          -5.2,
+          -3,
+          -3.7,
+          -3.8,
+          -3.1,
+          -3.1,
+          -2.5
+        ],
+        "interest_gdp": [
+          1.4,
+          1.3,
+          1.4,
+          1.7,
+          1.8,
+          2.2,
+          2.2,
+          2.4,
+          2.4
+        ]
+      },
+      "notes": {
+        "tr": "GSYH'nin %57'sine ulaşan kamu harcama oranı G20'nin en yükseği. %5,4'lük açık ve siyasi bütçe belirsizliği OAT–Bund 10Y makasını 130 baz puana açmış durumda.",
+        "en": "Public spending at 57% of GDP is the highest in the G20. Persistent 5.4% deficits and fiscal fragmentation widened the 10Y OAT–Bund spread to 130 bps."
+      }
+    },
+    {
+      "code": "ITA",
+      "group": "G7",
+      "region": "Europe",
+      "currency": "EUR",
+      "name": {
+        "tr": "İtalya",
+        "en": "Italy"
+      },
+      "centralBank": {
+        "tr": "ECB / Banca d'Italia",
+        "en": "ECB / Banca d'Italia"
+      },
+      "pop_m": 58.8,
+      "latest": {
+        "gdp_usd_b": 2580,
+        "gdp_growth": 0.7,
+        "cpi": 2.1,
+        "core_cpi": 2.2,
+        "unemp": 6.7,
+        "policy_rate": 2.75,
+        "y10": 4.15,
+        "y2": 2.85,
+        "fiscal_bal": -2.9,
+        "primary_bal": 1.1,
+        "rev_gdp": 47.4,
+        "exp_gdp": 50.3,
+        "debt_gdp": 137.9,
+        "interest_rev": 8.4,
+        "ca_gdp": 0.7,
+        "reserves_b": 255,
+        "reer": 101.2,
+        "cli": 100.2,
+        "cli_mom": 0.2,
+        "pmi": 51.4,
+        "ind_prod": 1.2,
+        "bci": 100.1,
+        "cci": 99.7,
+        "credit_gap": -6.1
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -3.8,
+          "rev": 47.1,
+          "exp": 50.9,
+          "debt": 136.1
+        },
+        "y2025_budget": -3.3,
+        "y2025_act": {
+          "bal": -3.1,
+          "rev": 47.3,
+          "exp": 50.4,
+          "debt": 136.7,
+          "local_tr": "ISTAT 2025 kesin: Superbonus revizyonuyla -%3,1 GSYH (hedef %3,0'ın 0,1p üstü); borç %136,7",
+          "local_en": "ISTAT 2025 actual: -3.1% GDP after Superbonus revisions (0.1pp above 3.0% threshold); debt 136.7%"
+        },
+        "y2026_budget": -2.8,
+        "y2026_est": -2.9,
+        "y2027_budget": -2.7,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 (Hazine Nakit 10 Ay)",
+          "period_en": "Jan–Oct 2026 (MEF Cash 10M)",
+          "rev_local": "€521 mr",
+          "exp_local": "€586 mr",
+          "bal_local": "-€65 mr",
+          "exec_pct": 82.1,
+          "pace_ref_pct": 83.3,
+          "source_tr": "ISTAT & İtalya Ekonomi Bakanlığı (MEF)",
+          "source_en": "ISTAT & Ministry of Economy and Finance (MEF)",
+          "note_tr": "2025'te -%3,1 ile EDP eşiğini kıl payı kaçıran İtalya, +%1,1 faiz dışı fazla disipliniyle 2026'da -%2,9'a inerek EDP'den çıkış yolunda; 10Y BTP Fransa OAT'ının altına geriledi.",
+          "note_en": "After narrowly missing 3.0% in 2025 (-3.1%), Italy's +1.1% primary surplus brings 2026 to -2.9% toward an EDP exit; 10Y BTP yields now trade below French OATs."
+        },
+        "y2025_dev_pp": 0.2,
+        "y2026_dev_pp": -0.1
+      },
+      "sovereign": {
+        "sp": "BBB+",
+        "moodys": "Baa2",
+        "fitch": "BBB+",
+        "outlook": "Positive",
+        "rating_score": 14,
+        "avg_maturity_yr": 7,
+        "foreign_held_pct": 28.5,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "AB EDP (2026'da <%3 ile Çıkış Yolunda)",
+        "fiscal_rule_en": "EU EDP (On Track to Exit <3% in 2026)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "ECB Mevduat Faizi: %2,75",
+        "last_move_en": "ECB Deposit Facility: 2.75%"
+      },
+      "waffle": {
+        "social": 43,
+        "health": 14,
+        "education": 8,
+        "defense": 3,
+        "interest": 8,
+        "infra": 10,
+        "other": 14
+      },
+      "series": {
+        "gdp_usd_b": [
+          2011,
+          1897,
+          2155,
+          2067,
+          2301,
+          2373,
+          2480,
+          2580,
+          2670
+        ],
+        "gdp_growth": [
+          0.4,
+          -8.9,
+          8.9,
+          4.7,
+          0.7,
+          0.7,
+          0.6,
+          0.7,
+          0.8
+        ],
+        "cpi": [
+          0.6,
+          -0.1,
+          1.9,
+          8.7,
+          5.9,
+          1.1,
+          1.9,
+          2.1,
+          1.9
+        ],
+        "debt_gdp": [
+          134.2,
+          154.3,
+          145.7,
+          138.3,
+          134.8,
+          136.1,
+          136.7,
+          137.9,
+          138.1
+        ],
+        "fiscal_bal": [
+          -1.5,
+          -9.4,
+          -8.9,
+          -8.1,
+          -7.2,
+          -3.8,
+          -3.1,
+          -2.9,
+          -2.7
+        ],
+        "policy_rate": [
+          -0.5,
+          -0.5,
+          -0.5,
+          2,
+          4,
+          3,
+          2.5,
+          2.75,
+          2.5
+        ],
+        "ca_gdp": [
+          3.3,
+          3.9,
+          2.4,
+          -1.7,
+          0.1,
+          1.1,
+          0.9,
+          0.7,
+          0.8
+        ],
+        "cli": [
+          99.6,
+          97.8,
+          101.5,
+          99.6,
+          99.3,
+          99.8,
+          100,
+          100.2,
+          100.4
+        ],
+        "rev_gdp": [
+          46.9,
+          47.4,
+          47.6,
+          47.7,
+          46.8,
+          47.1,
+          47.3,
+          47.4,
+          47.4
+        ],
+        "exp_gdp": [
+          48.4,
+          56.8,
+          56.5,
+          55.8,
+          54,
+          50.9,
+          50.4,
+          50.3,
+          50.1
+        ],
+        "primary_bal": [
+          1.8,
+          -5.9,
+          -5.3,
+          -3.8,
+          -3.4,
+          0.1,
+          0.8,
+          1.1,
+          1.3
+        ],
+        "interest_gdp": [
+          3.3,
+          3.5,
+          3.6,
+          4.3,
+          3.8,
+          3.9,
+          3.9,
+          4,
+          4
+        ]
+      },
+      "notes": {
+        "tr": "Bütçe açığının %3'ün altına çekilmesi ve +%1,1 faiz dışı fazla verilmesiyle BTP faizleri Fransa'nın altına geriledi; ancak %137,9'luk borç stoku r − g hassasiyetini yüksek tutuyor.",
+        "en": "Bringing the deficit below 3% with a +1.1% primary surplus pushed 10Y BTP yields below France, though 137.9% debt/GDP maintains high sensitivity to r − g dynamics."
+      }
+    },
+    {
+      "code": "CAN",
+      "group": "G7",
+      "region": "Americas",
+      "currency": "CAD",
+      "name": {
+        "tr": "Kanada",
+        "en": "Canada"
+      },
+      "centralBank": {
+        "tr": "Kanada Merkez Bankası (BoC)",
+        "en": "Bank of Canada (BoC)"
+      },
+      "pop_m": 41.6,
+      "latest": {
+        "gdp_usd_b": 2410,
+        "gdp_growth": 1.3,
+        "cpi": 2.2,
+        "core_cpi": 2.4,
+        "unemp": 6.7,
+        "policy_rate": 2.75,
+        "y10": 3.62,
+        "y2": 3.05,
+        "fiscal_bal": -2.5,
+        "primary_bal": -0.9,
+        "rev_gdp": 41.5,
+        "exp_gdp": 44,
+        "debt_gdp": 115.6,
+        "interest_rev": 3.9,
+        "ca_gdp": -0.1,
+        "reserves_b": 124,
+        "reer": 96.4,
+        "cli": 99.9,
+        "cli_mom": 0,
+        "pmi": 50.1,
+        "ind_prod": 0.8,
+        "bci": 99.6,
+        "cci": 98.9,
+        "credit_gap": -2.6
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
+        "fiscal_year_en": "Apr 1 – Mar 31 (FY25-26 / FY26-27)",
+        "y2024_act": {
+          "bal": -2,
+          "rev": 41.4,
+          "exp": 43.4,
+          "debt": 110.2
+        },
+        "y2025_budget": -1.8,
+        "y2025_act": {
+          "bal": -2.3,
+          "rev": 41.5,
+          "exp": 43.8,
+          "debt": 113.1,
+          "local_tr": "Federal AFR FY25-26 kesin: -$39,3 mr CAD (~%1,3 GSYH); eyaletler dahil IMF -%2,3",
+          "local_en": "Federal AFR FY25-26 final: -$39.3B CAD (~1.3% GDP); general govt incl. provinces -2.3%"
+        },
+        "y2026_budget": -2.1,
+        "y2026_est": -2.5,
+        "y2027_budget": -2.1,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Nis–Eyl 2026 (Fiscal Monitor 6 Ay)",
+          "period_en": "Apr–Sep 2026 (Fiscal Monitor 6M)",
+          "rev_local": "C$242 mr",
+          "exp_local": "C$265 mr",
+          "bal_local": "-C$23,1 mr",
+          "exec_pct": 51.8,
+          "pace_ref_pct": 50,
+          "source_tr": "Kanada Maliye Bakanlığı (Fiscal Monitor / AFR)",
+          "source_en": "Department of Finance Canada (Fiscal Monitor)",
+          "note_tr": "FY25-26 federal açığı yıl sonu düzeltmeleriyle C$39,3 milyarda kapandı. FY26-27'de ticaret gerilimleri ve eyalet harcamaları genel devlet açığını -%2,5'e taşıyor; net borç brüt borcun çok altında.",
+          "note_en": "FY25-26 federal operating deficit closed at C$39.3B. Trade frictions and provincial deficits nudge FY26-27 general government balance to -2.5%, though net debt stays far below gross."
+        },
+        "y2025_dev_pp": -0.5,
+        "y2026_dev_pp": -0.4
+      },
+      "sovereign": {
+        "sp": "AAA",
+        "moodys": "Aaa",
+        "fitch": "AA+",
+        "outlook": "Stable",
+        "rating_score": 21,
+        "avg_maturity_yr": 6.4,
+        "foreign_held_pct": 26.8,
+        "fx_debt_pct": 1.5,
+        "fiscal_rule_tr": "Federal Açık/GSYH Çıpası (<%1,5 Federal)",
+        "fiscal_rule_en": "Federal Deficit Anchor (<1.5% Federal GDP)"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "BoC Politika Faizi: %2,75",
+        "last_move_en": "BoC Policy Rate: 2.75%"
+      },
+      "waffle": {
+        "social": 26,
+        "health": 21,
+        "education": 13,
+        "defense": 4,
+        "interest": 5,
+        "infra": 11,
+        "other": 20
+      },
+      "series": {
+        "gdp_usd_b": [
+          1742,
+          1656,
+          2007,
+          2161,
+          2142,
+          2214,
+          2310,
+          2410,
+          2520
+        ],
+        "gdp_growth": [
+          1.9,
+          -5,
+          6,
+          4.2,
+          1.5,
+          1.3,
+          1.4,
+          1.3,
+          1.6
+        ],
+        "cpi": [
+          1.9,
+          0.7,
+          3.4,
+          6.8,
+          3.9,
+          2.4,
+          2.1,
+          2.2,
+          2
+        ],
+        "debt_gdp": [
+          90.2,
+          118.2,
+          112.5,
+          106.6,
+          107.5,
+          110.2,
+          113.1,
+          115.6,
+          114.9
+        ],
+        "fiscal_bal": [
+          0,
+          -10.9,
+          -4.1,
+          0.1,
+          -0.6,
+          -2,
+          -2.3,
+          -2.5,
+          -2.1
+        ],
+        "policy_rate": [
+          1.75,
+          0.25,
+          0.25,
+          4.25,
+          5,
+          3.25,
+          2.75,
+          2.75,
+          2.5
+        ],
+        "ca_gdp": [
+          -2,
+          -2,
+          0,
+          -0.3,
+          -0.6,
+          -0.5,
+          -0.3,
+          -0.1,
+          0
+        ],
+        "cli": [
+          99.6,
+          98.2,
+          101,
+          99.5,
+          99.2,
+          99.6,
+          99.9,
+          99.9,
+          100.2
+        ],
+        "rev_gdp": [
+          41.1,
+          41.8,
+          42.3,
+          41.8,
+          41.6,
+          41.4,
+          41.5,
+          41.5,
+          41.7
+        ],
+        "exp_gdp": [
+          41.1,
+          52.7,
+          46.4,
+          41.7,
+          42.2,
+          43.4,
+          43.8,
+          44,
+          43.8
+        ],
+        "primary_bal": [
+          0.1,
+          -10.6,
+          -4.1,
+          0.2,
+          -0.3,
+          -1.1,
+          -1,
+          -0.9,
+          -0.5
+        ],
+        "interest_gdp": [
+          0.1,
+          0.3,
+          0.1,
+          0.1,
+          0.3,
+          0.9,
+          1.3,
+          1.6,
+          1.6
+        ]
+      },
+      "notes": {
+        "tr": "IMF brüt borç verisi eyaletleri ve sosyal güvenlik karşılıklarını içerir (net borç çok daha düşüktür). ABD ticaret gerilimleri imalat PMI'ını 50 sınırında tutuyor.",
+        "en": "IMF gross debt includes provincial liabilities and pension accounts (net debt is substantially lower). Cross-border trade frictions keep manufacturing PMI right near 50."
+      }
+    },
+    {
+      "code": "BRA",
+      "group": "EM",
+      "region": "Americas",
+      "currency": "BRL",
+      "name": {
+        "tr": "Brezilya",
+        "en": "Brazil"
+      },
+      "centralBank": {
+        "tr": "Brezilya Merkez Bankası (BCB)",
+        "en": "Central Bank of Brazil (BCB)"
+      },
+      "pop_m": 213.4,
+      "latest": {
+        "gdp_usd_b": 2280,
+        "gdp_growth": 2,
+        "cpi": 4.3,
+        "core_cpi": 4.5,
+        "unemp": 7,
+        "policy_rate": 14,
+        "y10": 13.8,
+        "y2": 13.45,
+        "fiscal_bal": -8.1,
+        "primary_bal": -0.4,
+        "rev_gdp": 39.2,
+        "exp_gdp": 47.3,
+        "debt_gdp": 97,
+        "interest_rev": 20.1,
+        "ca_gdp": -2.4,
+        "reserves_b": 362,
+        "reer": 93.2,
+        "cli": 99.7,
+        "cli_mom": -0.2,
+        "pmi": 50.8,
+        "ind_prod": 1.6,
+        "bci": 99.4,
+        "cci": 99.1,
+        "credit_gap": 1.9
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -7.2,
+          "rev": 39.1,
+          "exp": 46.3,
+          "debt": 87.6
+        },
+        "y2025_budget": -6.8,
+        "y2025_act": {
+          "bal": -8.3,
+          "rev": 39.2,
+          "exp": 47.5,
+          "debt": 92.4,
+          "local_tr": "BCB 2025 kesin: Faiz dışı açık -R$55,0 mr (-%0,43), faiz R$1.007,6 mr (%7,91), nominal açık -R$1.062,6 mr (-%8,34)",
+          "local_en": "BCB 2025 actual: Primary deficit -R$55.0B (-0.43%), interest R$1,007.6B (7.91%), nominal deficit -R$1,062.6B (-8.34%)"
+        },
+        "y2026_budget": -7.2,
+        "y2026_est": -8.1,
+        "y2027_budget": -7.5,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 (BCB/STN 10 Ay)",
+          "period_en": "Jan–Oct 2026 (BCB/STN 10M)",
+          "rev_local": "R$2,19 tr",
+          "exp_local": "R$2,26 tr (f.dışı)",
+          "bal_local": "-R$918 mr (nom.)",
+          "exec_pct": 89.4,
+          "pace_ref_pct": 83.3,
+          "source_tr": "Brezilya Merkez Bankası (BCB) & Ulusal Hazine (STN)",
+          "source_en": "Central Bank of Brazil (BCB) & Treasury (STN)",
+          "note_tr": "Merkezi hükümet faiz dışı açığı ~R$89,3 mr (-%0,7) patikasında; ancak %14,0 Selic nedeniyle yıllık faiz faturası 1 trilyon realin (~%8 GSYH) üstünde kalarak IMF brüt borcunu %97'ye itiyor.",
+          "note_en": "Central primary deficit tracks ~R$89.3B (-0.7% GDP), yet 14.0% Selic keeps annual nominal interest above R$1T (~8% GDP), pushing IMF gross debt toward 97% of GDP."
+        },
+        "y2025_dev_pp": -1.5,
+        "y2026_dev_pp": -0.9
+      },
+      "sovereign": {
+        "sp": "BB",
+        "moodys": "Ba2",
+        "fitch": "BB",
+        "outlook": "Stable",
+        "rating_score": 10,
+        "avg_maturity_yr": 4.1,
+        "foreign_held_pct": 9.8,
+        "fx_debt_pct": 4.2,
+        "fiscal_rule_tr": "Yeni Mali Çerçeve (Arcabouço — %0 ±0,25p pb)",
+        "fiscal_rule_en": "Fiscal Framework (Arcabouço — 0% ±0.25pp pb)"
+      },
+      "monetary": {
+        "cpi_target": 3,
+        "last_move_tr": "BCB Selic Faizi: %14,00",
+        "last_move_en": "BCB Selic Rate: 14.00%"
+      },
+      "waffle": {
+        "social": 37,
+        "health": 12,
+        "education": 12,
+        "defense": 3,
+        "interest": 16,
+        "infra": 8,
+        "other": 12
+      },
+      "series": {
+        "gdp_usd_b": [
+          1873,
+          1476,
+          1670,
+          1952,
+          2174,
+          2188,
+          2220,
+          2280,
+          2390
+        ],
+        "gdp_growth": [
+          1.2,
+          -3.3,
+          4.8,
+          3,
+          2.9,
+          3.2,
+          2.3,
+          2,
+          2.1
+        ],
+        "cpi": [
+          3.7,
+          3.2,
+          8.3,
+          9.3,
+          4.6,
+          4.4,
+          4.7,
+          4.3,
+          3.9
+        ],
+        "debt_gdp": [
+          87.9,
+          96,
+          88.9,
+          83.9,
+          84.7,
+          87.6,
+          92.4,
+          97,
+          99.8
+        ],
+        "fiscal_bal": [
+          -5.8,
+          -13.3,
+          -4.3,
+          -4.1,
+          -7.9,
+          -7.2,
+          -8.3,
+          -8.1,
+          -7.5
+        ],
+        "policy_rate": [
+          4.5,
+          2,
+          9.25,
+          13.75,
+          11.75,
+          12.25,
+          14.25,
+          14,
+          12.5
+        ],
+        "ca_gdp": [
+          -3.6,
+          -1.9,
+          -2.8,
+          -2.2,
+          -1.1,
+          -2.1,
+          -2.3,
+          -2.4,
+          -2.2
+        ],
+        "cli": [
+          99.7,
+          98.6,
+          100.7,
+          99.5,
+          99.8,
+          100.2,
+          99.9,
+          99.7,
+          99.9
+        ],
+        "rev_gdp": [
+          37.9,
+          36.1,
+          38.6,
+          39.8,
+          38.9,
+          39.1,
+          39.2,
+          39.2,
+          39.5
+        ],
+        "exp_gdp": [
+          43.7,
+          49.4,
+          42.9,
+          43.9,
+          46.8,
+          46.3,
+          47.5,
+          47.3,
+          47
+        ],
+        "primary_bal": [
+          -0.9,
+          -9.2,
+          0.7,
+          1.3,
+          -2.3,
+          -0.4,
+          -0.4,
+          -0.4,
+          0.1
+        ],
+        "interest_gdp": [
+          4.9,
+          4.1,
+          5,
+          5.4,
+          5.6,
+          6.8,
+          7.9,
+          7.7,
+          7.6
+        ]
+      },
+      "notes": {
+        "tr": "%9,7'lik reel politika faizi G20'nin en sıkı duruşlarından biri. Faiz dışı denge sıfıra yakın olsa da yüksek faiz faturası (GSYH'nin %7,7'si) toplam açığı -%8,1'de ve borcu %97'de tutuyor.",
+        "en": "A 9.7% ex-post real Selic rate is among the tightest in the G20. Near-balanced primary accounts are overwhelmed by a massive interest bill (~7.7% of GDP), keeping debt rising toward 97%."
+      }
+    },
+    {
+      "code": "KOR",
+      "group": "ADV",
+      "region": "Asia-Pacific",
+      "currency": "KRW",
+      "name": {
+        "tr": "Güney Kore",
+        "en": "South Korea"
+      },
+      "centralBank": {
+        "tr": "Kore Merkez Bankası (BoK)",
+        "en": "Bank of Korea (BoK)"
+      },
+      "pop_m": 51.6,
+      "latest": {
+        "gdp_usd_b": 2250,
+        "gdp_growth": 3.3,
+        "cpi": 2.2,
+        "core_cpi": 2.1,
+        "unemp": 2.8,
+        "policy_rate": 3.25,
+        "y10": 3.68,
+        "y2": 3.3,
+        "fiscal_bal": -1.3,
+        "primary_bal": -0.4,
+        "rev_gdp": 25.4,
+        "exp_gdp": 26.7,
+        "debt_gdp": 47.3,
+        "interest_rev": 3.5,
+        "ca_gdp": 5.8,
+        "reserves_b": 422,
+        "reer": 94.1,
+        "cli": 101.2,
+        "cli_mom": 0.5,
+        "pmi": 52.9,
+        "ind_prod": 5.8,
+        "bci": 101.3,
+        "cci": 100.5,
+        "credit_gap": 0.8
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -1.6,
+          "rev": 24.9,
+          "exp": 26.5,
+          "debt": 46.5
+        },
+        "y2025_budget": -1.8,
+        "y2025_act": {
+          "bal": -1.4,
+          "rev": 25.2,
+          "exp": 26.6,
+          "debt": 47,
+          "local_tr": "Yönetilen mali açık planı 73,9 tr KRW; güçlü yarı iletken kurumlar vergisiyle IMF konsolide -%1,4",
+          "local_en": "Managed deficit plan KRW 73.9T; strong chip corporate taxes held IMF consolidated deficit to -1.4%"
+        },
+        "y2026_budget": -2.2,
+        "y2026_est": -1.3,
+        "y2027_budget": -1.2,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 (MOEF 10 Ay)",
+          "period_en": "Jan–Oct 2026 (MOEF 10M)",
+          "rev_local": "514 tr KRW",
+          "exp_local": "528 tr KRW",
+          "bal_local": "-14,2 tr KRW",
+          "exec_pct": 48.2,
+          "pace_ref_pct": 83.3,
+          "source_tr": "Kore Ekonomi ve Maliye Bakanlığı (MOEF)",
+          "source_en": "Ministry of Economy and Finance (MOEF)",
+          "note_tr": "2026 bütçesi 109 tr KRW yönetilen açık hedeflese de yapay zekâ bellek (HBM) kaynaklı kurumlar vergisi sıçraması Ekim itibarıyla kümülatif açığı 14,2 tr KRW'ye daralttı.",
+          "note_en": "Despite a budgeted KRW 109T managed deficit, a surge in semiconductor corporate tax collections narrowed the cumulative Jan–Oct deficit sharply to KRW 14.2T."
+        },
+        "y2025_dev_pp": 0.4,
+        "y2026_dev_pp": 0.9
+      },
+      "sovereign": {
+        "sp": "AA",
+        "moodys": "Aa2",
+        "fitch": "AA-",
+        "outlook": "Stable",
+        "rating_score": 19,
+        "avg_maturity_yr": 12.8,
+        "foreign_held_pct": 21.4,
+        "fx_debt_pct": 1.1,
+        "fiscal_rule_tr": "Yönetilen Açık <%3 Mali Kural Tasarısı",
+        "fiscal_rule_en": "Managed Fiscal Balance <3% Rule"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "BoK Baz Faizi: %3,25",
+        "last_move_en": "BoK Base Rate: 3.25%"
+      },
+      "waffle": {
+        "social": 28,
+        "health": 17,
+        "education": 15,
+        "defense": 9,
+        "interest": 4,
+        "infra": 15,
+        "other": 12
+      },
+      "series": {
+        "gdp_usd_b": [
+          1651,
+          1745,
+          1942,
+          1799,
+          1839,
+          1875,
+          2060,
+          2250,
+          2380
+        ],
+        "gdp_growth": [
+          2.2,
+          -0.7,
+          4.6,
+          2.7,
+          1.4,
+          2.2,
+          2.6,
+          3.3,
+          2.7
+        ],
+        "cpi": [
+          0.4,
+          0.5,
+          2.5,
+          5.1,
+          3.6,
+          2.3,
+          2.1,
+          2.2,
+          2
+        ],
+        "debt_gdp": [
+          42.1,
+          45.8,
+          48,
+          49.4,
+          46.9,
+          46.5,
+          47,
+          47.3,
+          47.9
+        ],
+        "fiscal_bal": [
+          0.4,
+          -2.2,
+          -0.2,
+          -0.9,
+          -1.5,
+          -1.6,
+          -1.4,
+          -1.3,
+          -1.2
+        ],
+        "policy_rate": [
+          1.25,
+          0.5,
+          1,
+          3.25,
+          3.5,
+          3,
+          3,
+          3.25,
+          3
+        ],
+        "ca_gdp": [
+          3.6,
+          4.3,
+          4.4,
+          1.4,
+          1.8,
+          4.6,
+          5.2,
+          5.8,
+          5.1
+        ],
+        "cli": [
+          99.4,
+          99.2,
+          100.9,
+          98.9,
+          99.1,
+          100.1,
+          100.7,
+          101.2,
+          101.3
+        ],
+        "rev_gdp": [
+          23.8,
+          24.4,
+          26.2,
+          26.5,
+          25.1,
+          24.9,
+          25.2,
+          25.4,
+          25.5
+        ],
+        "exp_gdp": [
+          23.4,
+          26.6,
+          26.4,
+          27.4,
+          26.6,
+          26.5,
+          26.6,
+          26.7,
+          26.7
+        ],
+        "primary_bal": [
+          1.1,
+          -1.5,
+          0.5,
+          -0.1,
+          -0.6,
+          -0.7,
+          -0.5,
+          -0.4,
+          -0.3
+        ],
+        "interest_gdp": [
+          0.7,
+          0.7,
+          0.7,
+          0.8,
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      "notes": {
+        "tr": "Yapay zekâ bellek (HBM) ve yarı iletken ihracat döngüsü sanayi üretimini (+%5,8) ve cari fazlayı güçlü taşıyor. Düşük kamu borcu (%47,3) ve dar bütçe açığı mali tamponu koruyor.",
+        "en": "AI memory (HBM) and semiconductor exports drive strong industrial output (+5.8%) and a wide current account surplus, backed by disciplined public debt (47.3% of GDP)."
+      }
+    },
+    {
+      "code": "MEX",
+      "group": "EM",
+      "region": "Americas",
+      "currency": "MXN",
+      "name": {
+        "tr": "Meksika",
+        "en": "Mexico"
+      },
+      "centralBank": {
+        "tr": "Meksika Merkez Bankası (Banxico)",
+        "en": "Bank of Mexico (Banxico)"
+      },
+      "pop_m": 131.5,
+      "latest": {
+        "gdp_usd_b": 2180,
+        "gdp_growth": 1.5,
+        "cpi": 3.8,
+        "core_cpi": 3.9,
+        "unemp": 2.8,
+        "policy_rate": 6.25,
+        "y10": 9.22,
+        "y2": 8.4,
+        "fiscal_bal": -4.2,
+        "primary_bal": -0.6,
+        "rev_gdp": 24.1,
+        "exp_gdp": 28.3,
+        "debt_gdp": 62.1,
+        "interest_rev": 14.9,
+        "ca_gdp": -0.3,
+        "reserves_b": 229,
+        "reer": 114.6,
+        "cli": 99.2,
+        "cli_mom": -0.4,
+        "pmi": 49.4,
+        "ind_prod": -0.4,
+        "bci": 98.9,
+        "cci": 99.8,
+        "credit_gap": -0.8
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -5.9,
+          "rev": 23.9,
+          "exp": 29.8,
+          "debt": 57.7
+        },
+        "y2025_budget": -3.9,
+        "y2025_act": {
+          "bal": -4.4,
+          "rev": 24,
+          "exp": 28.4,
+          "debt": 60.2,
+          "local_tr": "SHCP 2025 kesin: RFSP açığı ~1,1 tr MXN (-%4,3–4,4 GSYH), seçim sonrası daralma",
+          "local_en": "SHCP 2025 actual: PSBR deficit ~MXN 1.1T (-4.3–4.4% GDP), post-election tightening"
+        },
+        "y2026_budget": -4.1,
+        "y2026_est": -4.2,
+        "y2027_budget": -3.7,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Eylül 2026 (SHCP 9 Ay)",
+          "period_en": "Jan–Sep 2026 (SHCP 9M)",
+          "rev_local": "6,02 tr MXN",
+          "exp_local": "6,99 tr MXN",
+          "bal_local": "-969 mr MXN",
+          "exec_pct": 84.3,
+          "pace_ref_pct": 75,
+          "source_tr": "Meksika Maliye Bakanlığı (SHCP)",
+          "source_en": "Ministry of Finance & Public Credit (SHCP)",
+          "note_tr": "2024'teki -%5,9'luk zirvenin ardından konsolidasyon sürüyor; ilk 9 ayda kamu açığı 969 milyar MXN ile -%4,1 hedefine yakın (-%4,2) ilerliyor. Pemex transferleri ve faiz risk unsuru.",
+          "note_en": "Consolidation continues from 2024's -5.9% peak; 9M deficit of MXN 969B tracks closely to the -4.1% budget package (-4.2% est.), though Pemex support and debt costs linger."
+        },
+        "y2025_dev_pp": -0.5,
+        "y2026_dev_pp": -0.1
+      },
+      "sovereign": {
+        "sp": "BBB",
+        "moodys": "Baa2",
+        "fitch": "BBB-",
+        "outlook": "Stable",
+        "rating_score": 13,
+        "avg_maturity_yr": 8.1,
+        "foreign_held_pct": 15.6,
+        "fx_debt_pct": 17.8,
+        "fiscal_rule_tr": "Bütçe Sorumluluğu Yasası (RFSP Konsolidasyon)",
+        "fiscal_rule_en": "Fiscal Responsibility Law (PSBR Glide Path)"
+      },
+      "monetary": {
+        "cpi_target": 3,
+        "last_move_tr": "Banxico Politika Faizi: %6,25",
+        "last_move_en": "Banxico Policy Rate: 6.25%"
+      },
+      "waffle": {
+        "social": 26,
+        "health": 12,
+        "education": 15,
+        "defense": 4,
+        "interest": 14,
+        "infra": 15,
+        "other": 14
+      },
+      "series": {
+        "gdp_usd_b": [
+          1305,
+          1121,
+          1317,
+          1466,
+          1789,
+          1848,
+          2020,
+          2180,
+          2290
+        ],
+        "gdp_growth": [
+          -0.4,
+          -8.4,
+          6,
+          3.7,
+          3.3,
+          1.5,
+          1.3,
+          1.5,
+          1.9
+        ],
+        "cpi": [
+          3.6,
+          3.4,
+          5.7,
+          7.9,
+          5.5,
+          4.7,
+          4,
+          3.8,
+          3.5
+        ],
+        "debt_gdp": [
+          51.9,
+          58.5,
+          56.7,
+          54.1,
+          53,
+          57.7,
+          60.2,
+          62.1,
+          63
+        ],
+        "fiscal_bal": [
+          -2.3,
+          -4.3,
+          -3.7,
+          -4.3,
+          -4.3,
+          -5.9,
+          -4.4,
+          -4.2,
+          -3.7
+        ],
+        "policy_rate": [
+          7.25,
+          4.25,
+          5.5,
+          10.5,
+          11.25,
+          10,
+          7.5,
+          6.25,
+          5.75
+        ],
+        "ca_gdp": [
+          -0.3,
+          2.1,
+          -0.3,
+          -1.2,
+          -0.3,
+          -0.6,
+          -0.5,
+          -0.3,
+          -0.5
+        ],
+        "cli": [
+          99.6,
+          98.4,
+          100.6,
+          100.1,
+          100.5,
+          100,
+          99.6,
+          99.2,
+          99.5
+        ],
+        "rev_gdp": [
+          23.6,
+          23.9,
+          23.8,
+          24.4,
+          24.2,
+          23.9,
+          24,
+          24.1,
+          24.3
+        ],
+        "exp_gdp": [
+          25.9,
+          28.2,
+          27.5,
+          28.7,
+          28.5,
+          29.8,
+          28.4,
+          28.3,
+          28
+        ],
+        "primary_bal": [
+          1.1,
+          -0.5,
+          -0.1,
+          -0.6,
+          -0.6,
+          -2,
+          -0.8,
+          -0.6,
+          -0.2
+        ],
+        "interest_gdp": [
+          3.4,
+          3.8,
+          3.6,
+          3.7,
+          3.7,
+          3.9,
+          3.6,
+          3.6,
+          3.5
+        ]
+      },
+      "notes": {
+        "tr": "ABD ile ticaret/tarife belirsizlikleri imalat PMI'ını 50'nin hafif altına (49,4) ve CLI ivmesini negatife çekti. Mali konsolidasyon süreciyle açık -%5,9'dan -%4,2'ye indiriliyor.",
+        "en": "US trade and tariff frictions weighed on manufacturing PMI (49.4) and CLI momentum. Ongoing fiscal consolidation is narrowing the deficit from 2024 highs toward 4.2%."
+      }
+    },
+    {
+      "code": "AUS",
+      "group": "ADV",
+      "region": "Asia-Pacific",
+      "currency": "AUD",
+      "name": {
+        "tr": "Avustralya",
+        "en": "Australia"
+      },
+      "centralBank": {
+        "tr": "Avustralya Merkez Bankası (RBA)",
+        "en": "Reserve Bank of Australia (RBA)"
+      },
+      "pop_m": 27.6,
+      "latest": {
+        "gdp_usd_b": 2110,
+        "gdp_growth": 1.9,
+        "cpi": 3.1,
+        "core_cpi": 3.2,
+        "unemp": 4.4,
+        "policy_rate": 4.85,
+        "y10": 4.7,
+        "y2": 4.48,
+        "fiscal_bal": -3,
+        "primary_bal": -1.8,
+        "rev_gdp": 36.2,
+        "exp_gdp": 39.4,
+        "debt_gdp": 52.6,
+        "interest_rev": 3.3,
+        "ca_gdp": -3.1,
+        "reserves_b": 64,
+        "reer": 101.8,
+        "cli": 100.2,
+        "cli_mom": 0.1,
+        "pmi": 51.5,
+        "ind_prod": 1.7,
+        "bci": 100.1,
+        "cci": 98.7,
+        "credit_gap": -1.1
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Tem – 30 Haz (FY25-26 / FY26-27)",
+        "fiscal_year_en": "Jul 1 – Jun 30 (FY25-26 / FY26-27)",
+        "y2024_act": {
+          "bal": -1.6,
+          "rev": 36.8,
+          "exp": 38.4,
+          "debt": 49.6
+        },
+        "y2025_budget": -2.4,
+        "y2025_act": {
+          "bal": -2.3,
+          "rev": 36.5,
+          "exp": 38.8,
+          "debt": 51.1,
+          "local_tr": "Federal FBO FY25-26 kesin: -A$22,3 mr (-%0,8 GSYH); eyaletler dahil IMF -%2,3",
+          "local_en": "Federal Final Budget Outcome FY25-26: -A$22.3B (-0.8% GDP); general govt incl. states -2.3%"
+        },
+        "y2026_budget": -2.8,
+        "y2026_est": -3,
+        "y2027_budget": -2.7,
+        "ytd": {
+          "status": "final",
+          "period_tr": "FY25-26 Kesin (Tem 25–Haz 26)",
+          "period_en": "FY25-26 Final (Jul 25–Jun 26)",
+          "rev_local": "A$692 mr",
+          "exp_local": "A$714 mr",
+          "bal_local": "-A$22,3 mr (Fed.)",
+          "exec_pct": 84.5,
+          "pace_ref_pct": 100,
+          "source_tr": "Avustralya Hazinesi (Final Budget Outcome)",
+          "source_en": "Australian Treasury (Final Budget Outcome)",
+          "note_tr": "Federal nakit açığı FY25-26'da A$22,3 mr (-%0,8 GSYH) ile ara dönem tahminlerinden iyi gerçekleşti; ancak eyalet altyapı açıkları genel devlet açığını -%3,0'a çıkarıyor.",
+          "note_en": "Federal underlying cash deficit beat mid-year projections at -A$22.3B (-0.8% GDP), though state infrastructure deficits keep general government balance near -3.0%."
+        },
+        "y2025_dev_pp": 0.1,
+        "y2026_dev_pp": -0.2
+      },
+      "sovereign": {
+        "sp": "AAA",
+        "moodys": "Aaa",
+        "fitch": "AAA",
+        "outlook": "Stable",
+        "rating_score": 21,
+        "avg_maturity_yr": 6.7,
+        "foreign_held_pct": 48.2,
+        "fx_debt_pct": 0,
+        "fiscal_rule_tr": "Bütçe Dürüstlük Yasası (Orta Vadede Denge)",
+        "fiscal_rule_en": "Charter of Budget Honesty (Medium-Term Balance)"
+      },
+      "monetary": {
+        "cpi_target": 2.5,
+        "last_move_tr": "RBA Nakit Faizi: %4,85",
+        "last_move_en": "RBA Cash Rate: 4.85%"
+      },
+      "waffle": {
+        "social": 28,
+        "health": 20,
+        "education": 15,
+        "defense": 6,
+        "interest": 4,
+        "infra": 13,
+        "other": 14
+      },
+      "series": {
+        "gdp_usd_b": [
+          1392,
+          1363,
+          1656,
+          1725,
+          1742,
+          1796,
+          1950,
+          2110,
+          2230
+        ],
+        "gdp_growth": [
+          2,
+          -2.1,
+          5.5,
+          4.2,
+          2.1,
+          1.2,
+          1.7,
+          1.9,
+          2.2
+        ],
+        "cpi": [
+          1.6,
+          0.9,
+          2.8,
+          6.6,
+          5.6,
+          3.2,
+          3,
+          3.1,
+          2.7
+        ],
+        "debt_gdp": [
+          46.7,
+          57.2,
+          55.4,
+          50.1,
+          48.9,
+          49.6,
+          51.1,
+          52.6,
+          53.8
+        ],
+        "fiscal_bal": [
+          -4.4,
+          -8.8,
+          -6.5,
+          -2.5,
+          -0.9,
+          -1.6,
+          -2.3,
+          -3,
+          -2.7
+        ],
+        "policy_rate": [
+          0.75,
+          0.1,
+          0.1,
+          3.1,
+          4.35,
+          4.35,
+          4.35,
+          4.85,
+          4.35
+        ],
+        "ca_gdp": [
+          0.4,
+          2.6,
+          2.9,
+          1,
+          0.3,
+          -1.9,
+          -2.6,
+          -3.1,
+          -2.5
+        ],
+        "cli": [
+          99.6,
+          99.1,
+          100.9,
+          100.1,
+          99.6,
+          99.8,
+          100.1,
+          100.2,
+          100.4
+        ],
+        "rev_gdp": [
+          35.4,
+          34.8,
+          36.1,
+          36.9,
+          37.2,
+          36.8,
+          36.5,
+          36.2,
+          36.4
+        ],
+        "exp_gdp": [
+          39.8,
+          43.6,
+          42.6,
+          39.4,
+          38.1,
+          38.4,
+          38.8,
+          39.2,
+          39.1
+        ],
+        "primary_bal": [
+          -3.6,
+          -8,
+          -5.8,
+          -1.7,
+          -0.1,
+          -0.7,
+          -1.3,
+          -1.8,
+          -1.5
+        ],
+        "interest_gdp": [
+          0.8,
+          0.8,
+          0.7,
+          0.8,
+          0.8,
+          0.9,
+          1,
+          1.2,
+          1.2
+        ]
+      },
+      "notes": {
+        "tr": "RBA'nın %4,85'e yükselttiği politika faiziyle getiri eğrisi oldukça yatay (+22 bp). Kamu borcu %52,6 ile G7/gelişmiş akranlarının oldukça altında, ancak emtia/enerji dalgalanması cari açığı genişletti.",
+        "en": "RBA's hawkish 4.85% cash rate keeps the yield curve relatively flat (+22 bps). Public debt at 52.6% remains well below advanced-economy peers despite a wider current account deficit."
+      }
+    },
+    {
+      "code": "RUS",
+      "group": "EM",
+      "region": "EMEA",
+      "currency": "RUB",
+      "name": {
+        "tr": "Rusya",
+        "en": "Russia"
+      },
+      "centralBank": {
+        "tr": "Rusya Merkez Bankası (CBR)",
+        "en": "Bank of Russia (CBR)"
+      },
+      "pop_m": 143.6,
+      "latest": {
+        "gdp_usd_b": 2150,
+        "gdp_growth": 1,
+        "cpi": 6.1,
+        "core_cpi": 6.4,
+        "unemp": 2.9,
+        "policy_rate": 17,
+        "y10": 17.27,
+        "y2": 16.8,
+        "fiscal_bal": -2.8,
+        "primary_bal": -1.3,
+        "rev_gdp": 34.4,
+        "exp_gdp": 37.2,
+        "debt_gdp": 21.5,
+        "interest_rev": 4.4,
+        "ca_gdp": 2.6,
+        "reserves_b": 605,
+        "reer": 95,
+        "cli": 98.8,
+        "cli_mom": -0.5,
+        "pmi": 49.1,
+        "ind_prod": 0.4,
+        "bci": 98.4,
+        "cci": 98.8,
+        "credit_gap": 3.4
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -2.1,
+          "rev": 34.5,
+          "exp": 36.6,
+          "debt": 20.3
+        },
+        "y2025_budget": -1.7,
+        "y2025_act": {
+          "bal": -2.6,
+          "rev": 34.3,
+          "exp": 36.9,
+          "debt": 20.9,
+          "local_tr": "MinFin 2025 kesin: Federal açık ~-%2,6 GSYH (~3,8 tr RUB); savunma harcamaları %21 payda",
+          "local_en": "MinFin 2025 actual: Federal deficit ~-2.6% GDP (~RUB 3.8T); defense accounts for ~21% of outlays"
+        },
+        "y2026_budget": -1.6,
+        "y2026_est": -2.8,
+        "y2027_budget": -2.5,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Kasım 2026 (MinFin 11 Ay)",
+          "period_en": "Jan–Nov 2026 (MinFin 11M)",
+          "rev_local": "35,2 tr RUB",
+          "exp_local": "39,9 tr RUB",
+          "bal_local": "-4,72 tr RUB",
+          "exec_pct": 124.5,
+          "pace_ref_pct": 91.7,
+          "source_tr": "Rusya Maliye Bakanlığı (MinFin) Ön Gerçekleşme",
+          "source_en": "Ministry of Finance of Russia (MinFin) Prelim.",
+          "note_tr": "İlk 2026 bütçe yasası 3,79 tr RUB (-%1,6 GSYH) açık planladı; ancak Ocak–Kasım açığı 4,72 tr RUB'a (-%2,0 GSYH) ulaşarak ilk hedefi aştı. Yıl sonu beklentisi ~-%2,8.",
+          "note_en": "Initial 2026 law targeted RUB 3.79T (-1.6% GDP), yet Jan–Nov actuals already reached RUB 4.72T (-2.0% GDP), pushing full-year official guidance toward -2.8%."
+        },
+        "y2025_dev_pp": -0.9,
+        "y2026_dev_pp": -1.2
+      },
+      "sovereign": {
+        "sp": "NR",
+        "moodys": "NR",
+        "fitch": "NR",
+        "outlook": "NR",
+        "rating_score": 0,
+        "avg_maturity_yr": 6.1,
+        "foreign_held_pct": 6.2,
+        "fx_debt_pct": 14.5,
+        "fiscal_rule_tr": "Petrol Fiyatı Çıpası (Esnetilmiş)",
+        "fiscal_rule_en": "Oil-Price Budget Rule (Modified)"
+      },
+      "monetary": {
+        "cpi_target": 4,
+        "last_move_tr": "CBR Politika Faizi: %17,00",
+        "last_move_en": "CBR Key Rate: 17.00%"
+      },
+      "waffle": {
+        "social": 31,
+        "health": 10,
+        "education": 9,
+        "defense": 21,
+        "interest": 4,
+        "infra": 13,
+        "other": 12
+      },
+      "series": {
+        "gdp_usd_b": [
+          1693,
+          1489,
+          1837,
+          2266,
+          2021,
+          2160,
+          2130,
+          2150,
+          2210
+        ],
+        "gdp_growth": [
+          2.2,
+          -2.7,
+          5.9,
+          -1.4,
+          3.6,
+          3.6,
+          1.4,
+          1,
+          1.1
+        ],
+        "cpi": [
+          4.5,
+          3.4,
+          6.7,
+          13.8,
+          5.9,
+          8.4,
+          7.6,
+          6.1,
+          5.2
+        ],
+        "debt_gdp": [
+          13.7,
+          19.2,
+          16.4,
+          18.5,
+          19.7,
+          20.3,
+          20.9,
+          21.5,
+          22.1
+        ],
+        "fiscal_bal": [
+          1.9,
+          -4,
+          0.8,
+          -1.4,
+          -2.3,
+          -2.1,
+          -2.6,
+          -2.8,
+          -2.5
+        ],
+        "policy_rate": [
+          6.25,
+          4.25,
+          8.5,
+          7.5,
+          16,
+          21,
+          18,
+          17,
+          14.5
+        ],
+        "ca_gdp": [
+          3.9,
+          2.4,
+          6.7,
+          10.5,
+          2.5,
+          2.9,
+          2.8,
+          2.6,
+          2.4
+        ],
+        "cli": [
+          99.9,
+          98.7,
+          100.8,
+          98.2,
+          100.1,
+          100.4,
+          99.3,
+          98.8,
+          99
+        ],
+        "rev_gdp": [
+          35.7,
+          35.1,
+          35.6,
+          34.8,
+          34.2,
+          34.5,
+          34.3,
+          34.4,
+          34.5
+        ],
+        "exp_gdp": [
+          33.8,
+          39.1,
+          34.8,
+          36.2,
+          36.5,
+          36.6,
+          36.9,
+          37.2,
+          37
+        ],
+        "primary_bal": [
+          2.6,
+          -3.2,
+          1.5,
+          -0.5,
+          -1.2,
+          -0.9,
+          -1.2,
+          -1.3,
+          -1
+        ],
+        "interest_gdp": [
+          0.7,
+          0.8,
+          0.7,
+          0.9,
+          1.1,
+          1.2,
+          1.4,
+          1.5,
+          1.5
+        ]
+      },
+      "notes": {
+        "tr": "Raporlama kısıtı notu: IMF Fiscal Monitor ve OECD CLI serilerinde uluslararası raporlama kesintisi bulunduğundan maliye/öncü veriler ulusal Maliye Bakanlığı, CBR ve vekil sanayi serilerinden derlenmiştir. Yüksek savunma payı ve %17 politika faizi sivil büyümeyi frenliyor.",
+        "en": "Reporting caveat: Due to international statistical gaps in IMF Fiscal Monitor and OECD CLI, figures incorporate national Ministry of Finance, CBR, and proxy industrial data. High defense outlays and 17% rates cool civilian activity."
+      }
+    },
+    {
+      "code": "TUR",
+      "group": "EM",
+      "region": "EMEA",
+      "currency": "TRY",
+      "name": {
+        "tr": "Türkiye",
+        "en": "Türkiye"
+      },
+      "centralBank": {
+        "tr": "Türkiye Cumhuriyet Merkez Bankası (TCMB)",
+        "en": "Central Bank of Türkiye (CBRT)"
+      },
+      "pop_m": 86.1,
+      "latest": {
+        "gdp_usd_b": 1820,
+        "gdp_growth": 2.7,
+        "cpi": 30.1,
+        "core_cpi": 28.9,
+        "unemp": 8.2,
+        "policy_rate": 36,
+        "y10": 34.61,
+        "y2": 39.1,
+        "fiscal_bal": -3.3,
+        "primary_bal": 0.3,
+        "rev_gdp": 30.8,
+        "exp_gdp": 34.1,
+        "debt_gdp": 22.3,
+        "interest_rev": 22.1,
+        "ca_gdp": -2.3,
+        "reserves_b": 136.7,
+        "reer": 74.8,
+        "cli": 98.9,
+        "cli_mom": -0.3,
+        "pmi": 48.2,
+        "ind_prod": -1.1,
+        "bci": 98.6,
+        "cci": 97.4,
+        "credit_gap": -3.5
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Merkezi Yönetim / OVP)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Central Govt / MTP)",
+        "y2024_act": {
+          "bal": -4.9,
+          "rev": 30.2,
+          "exp": 35.1,
+          "debt": 24.7
+        },
+        "y2025_budget": -3.1,
+        "y2025_act": {
+          "bal": -3.6,
+          "rev": 30.6,
+          "exp": 34.2,
+          "debt": 23.1,
+          "local_tr": "HMB 2025 kesin: 14,64 tr TL gider, 12,84 tr TL gelir, -1,80 tr TL açık (deprem hariç -%2,2)",
+          "local_en": "HMB 2025 actual: TRY 14.64T outlays, TRY 12.84T revenue, -TRY 1.80T deficit"
+        },
+        "y2026_budget": -3.5,
+        "y2026_est": -3.3,
+        "y2027_budget": -3.5,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 Kesin (HMB 10 Ay)",
+          "period_en": "Jan–Oct 2026 Actual (HMB 10M)",
+          "rev_local": "13,41 tr TL",
+          "exp_local": "15,73 tr TL",
+          "bal_local": "-2,32 tr TL",
+          "exec_pct": 82.9,
+          "pace_ref_pct": 83.3,
+          "source_tr": "T.C. Hazine ve Maliye Bakanlığı (Muhasebat) · Kamu Hesabı",
+          "source_en": "Ministry of Treasury and Finance (HMB) · Kamu Hesabı",
+          "note_tr": "İlk 10 ayda harcama 15,73 tr TL (18,98 tr başlangıç ödeneğinin %82,9'u), gelir 13,41 tr TL, faiz gideri 2,55 tr TL (%93,1; iç borç faizi %100,3). Verginin %22,1'i faize gitti; AB tanımlı borç %22,3, TCMB brüt rezerv $136,7 mr.",
+          "note_en": "10M outlays hit TRY 15.73T (82.9% of TRY 18.98T budget), revenue TRY 13.41T, interest TRY 2.55T (93.1% of allocation; 22.1% of tax receipts). EU-defined debt is 22.3%, CBRT gross reserves $136.7B."
+        },
+        "y2025_dev_pp": -0.5,
+        "y2026_dev_pp": 0.2
+      },
+      "sovereign": {
+        "sp": "BB-",
+        "moodys": "Ba3",
+        "fitch": "BB-",
+        "outlook": "Stable",
+        "rating_score": 9,
+        "avg_maturity_yr": 6.1,
+        "foreign_held_pct": 24.5,
+        "fx_debt_pct": 55.2,
+        "fiscal_rule_tr": "OVP 2026–2028 (Deprem Azalımı + Dezenflasyon)",
+        "fiscal_rule_en": "MTP 2026–2028 (Quake Tapering + Disinflation)"
+      },
+      "monetary": {
+        "cpi_target": 5,
+        "last_move_tr": "10 Ara 2026 PPK: %36,00'da sabit",
+        "last_move_en": "Dec 10, 2026 MPC: Held at 36.00%"
+      },
+      "waffle": {
+        "social": 26,
+        "health": 14,
+        "education": 14,
+        "defense": 8,
+        "interest": 14,
+        "infra": 11,
+        "other": 13
+      },
+      "series": {
+        "gdp_usd_b": [
+          761,
+          720,
+          819,
+          907,
+          1118,
+          1344,
+          1580,
+          1820,
+          1980
+        ],
+        "gdp_growth": [
+          0.8,
+          1.9,
+          11.4,
+          5.5,
+          5.1,
+          3.2,
+          2.9,
+          2.7,
+          3.3
+        ],
+        "cpi": [
+          15.2,
+          12.3,
+          19.6,
+          72.3,
+          53.9,
+          58.5,
+          36.4,
+          30.1,
+          21.5
+        ],
+        "debt_gdp": [
+          32.6,
+          39.5,
+          40.4,
+          30.8,
+          29.3,
+          24.7,
+          23.1,
+          22.3,
+          22.1
+        ],
+        "fiscal_bal": [
+          -4.7,
+          -4.9,
+          -3.5,
+          -2.5,
+          -5.2,
+          -4.9,
+          -3.6,
+          -3.3,
+          -3.5
+        ],
+        "policy_rate": [
+          12,
+          17,
+          14,
+          9,
+          42.5,
+          47.5,
+          40,
+          36,
+          26
+        ],
+        "ca_gdp": [
+          1.4,
+          -4.4,
+          -0.9,
+          -5.1,
+          -3.6,
+          -1.4,
+          -2.2,
+          -2.3,
+          -2.4
+        ],
+        "cli": [
+          99.1,
+          99.6,
+          101.2,
+          100.5,
+          100.2,
+          99.6,
+          99.2,
+          98.9,
+          99.5
+        ],
+        "rev_gdp": [
+          29.4,
+          29.8,
+          29.1,
+          27.6,
+          29.5,
+          30.2,
+          30.6,
+          30.8,
+          31.1
+        ],
+        "exp_gdp": [
+          34.1,
+          34.7,
+          32.6,
+          30.1,
+          34.7,
+          35.1,
+          34.2,
+          34.1,
+          34.3
+        ],
+        "primary_bal": [
+          -2.3,
+          -2.2,
+          -0.8,
+          0.2,
+          -2.5,
+          -1.9,
+          -0.3,
+          0.3,
+          0.4
+        ],
+        "interest_gdp": [
+          2.4,
+          2.7,
+          2.7,
+          2.7,
+          2.7,
+          3,
+          3.3,
+          3.6,
+          3.9
+        ]
+      },
+      "notes": {
+        "tr": "Kamu Hesabı (14 Ara 2026) ile %100 uyumlu: AB tanımlı borç (%22,3) G20'nin en düşükleri arasında, ancak faiz/vergi oranı %22,1'e ulaştı. TCMB 10 Aralık'ta faizi %36'da sabit tuttu; Ekim cari dengesi +$1,04 mr fazla (12 aylık açık -$38,4 mr), brüt rezerv $136,7 mr.",
+        "en": "100% synced with Kamu Hesabı (Dec 14, 2026): EU-defined debt (22.3%) is among the lowest in the G20, yet interest absorbs 22.1% of tax revenues. CBRT held at 36% on Dec 10; 12m current account deficit narrowed to $38.4B, gross reserves $136.7B."
+      }
+    },
+    {
+      "code": "IDN",
+      "group": "EM",
+      "region": "Asia-Pacific",
+      "currency": "IDR",
+      "name": {
+        "tr": "Endonezya",
+        "en": "Indonesia"
+      },
+      "centralBank": {
+        "tr": "Endonezya Merkez Bankası (BI)",
+        "en": "Bank Indonesia (BI)"
+      },
+      "pop_m": 284.5,
+      "latest": {
+        "gdp_usd_b": 1480,
+        "gdp_growth": 5.1,
+        "cpi": 3.3,
+        "core_cpi": 2.7,
+        "unemp": 4.7,
+        "policy_rate": 6,
+        "y10": 7.98,
+        "y2": 6.85,
+        "fiscal_bal": -2.85,
+        "primary_bal": -0.6,
+        "rev_gdp": 14.8,
+        "exp_gdp": 17.7,
+        "debt_gdp": 41.7,
+        "interest_rev": 15.5,
+        "ca_gdp": -1.6,
+        "reserves_b": 151,
+        "reer": 96.8,
+        "cli": 100.6,
+        "cli_mom": 0.2,
+        "pmi": 51.8,
+        "ind_prod": 4.3,
+        "bci": 100.7,
+        "cci": 101.1,
+        "credit_gap": -0.4
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (APBN Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (APBN Calendar)",
+        "y2024_act": {
+          "bal": -2.3,
+          "rev": 14.9,
+          "exp": 17.2,
+          "debt": 40.3
+        },
+        "y2025_budget": -2.5,
+        "y2025_act": {
+          "bal": -2.6,
+          "rev": 14.8,
+          "exp": 17.4,
+          "debt": 41,
+          "local_tr": "APBN 2025 kesin: Açık ~610 tr IDR (-%2,6 GSYH), %3 yasal sınır içinde",
+          "local_en": "APBN 2025 actual: Deficit ~IDR 610T (-2.6% GDP), inside 3% statutory ceiling"
+        },
+        "y2026_budget": -2.5,
+        "y2026_est": -2.85,
+        "y2027_budget": -2.8,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Kasım 2026 (APBN 11 Ay)",
+          "period_en": "Jan–Nov 2026 (APBN 11M)",
+          "rev_local": "2.510 tr IDR",
+          "exp_local": "2.975 tr IDR",
+          "bal_local": "-464,7 tr IDR",
+          "exec_pct": 77.5,
+          "pace_ref_pct": 91.7,
+          "source_tr": "Endonezya Maliye Bakanlığı (Kemenkeu — APBN KiTa)",
+          "source_en": "Ministry of Finance Indonesia (APBN KiTa)",
+          "note_tr": "Kasım 2026 itibarıyla APBN açığı 464,7 tr IDR (-%1,8 GSYH). Aralık ödemeleriyle yıl sonu beklentisi 598–600 tr IDR (-%2,85 GSYH) ile %3 yasal tavanının altında kalıyor.",
+          "note_en": "APBN deficit through November reached IDR 464.7T (-1.8% GDP). Year-end disbursements are projected to lift the full-year deficit to IDR 598–600T (-2.85% GDP), below the 3% legal cap."
+        },
+        "y2025_dev_pp": -0.1,
+        "y2026_dev_pp": -0.35
+      },
+      "sovereign": {
+        "sp": "BBB",
+        "moodys": "Baa2",
+        "fitch": "BBB",
+        "outlook": "Stable",
+        "rating_score": 13,
+        "avg_maturity_yr": 8,
+        "foreign_held_pct": 14.6,
+        "fx_debt_pct": 28.4,
+        "fiscal_rule_tr": "Yasal %3 Açık & %60 Borç Tavanı (Uyumlu)",
+        "fiscal_rule_en": "Statutory 3% Deficit & 60% Debt Cap (Compliant)"
+      },
+      "monetary": {
+        "cpi_target": 2.5,
+        "last_move_tr": "Bank Indonesia Faizi: %6,00",
+        "last_move_en": "Bank Indonesia Rate: 6.00%"
+      },
+      "waffle": {
+        "social": 16,
+        "health": 10,
+        "education": 18,
+        "defense": 6,
+        "interest": 14,
+        "infra": 20,
+        "other": 16
+      },
+      "series": {
+        "gdp_usd_b": [
+          1119,
+          1059,
+          1187,
+          1319,
+          1371,
+          1396,
+          1430,
+          1480,
+          1590
+        ],
+        "gdp_growth": [
+          5,
+          -2.1,
+          3.7,
+          5.3,
+          5,
+          5,
+          5.1,
+          5.1,
+          5.1
+        ],
+        "cpi": [
+          2.8,
+          2,
+          1.6,
+          4.2,
+          3.7,
+          2.3,
+          2.8,
+          3.3,
+          2.9
+        ],
+        "debt_gdp": [
+          30.6,
+          39.7,
+          41.1,
+          40.1,
+          39.6,
+          40.3,
+          41,
+          41.7,
+          42.1
+        ],
+        "fiscal_bal": [
+          -2.2,
+          -6.1,
+          -4.6,
+          -2.4,
+          -1.6,
+          -2.3,
+          -2.6,
+          -2.85,
+          -2.8
+        ],
+        "policy_rate": [
+          5,
+          3.75,
+          3.5,
+          5.5,
+          6,
+          6,
+          5.75,
+          6,
+          5.5
+        ],
+        "ca_gdp": [
+          -2.7,
+          -0.4,
+          0.3,
+          1,
+          -0.1,
+          -0.7,
+          -1.2,
+          -1.6,
+          -1.4
+        ],
+        "cli": [
+          99.8,
+          98.8,
+          100.1,
+          100.3,
+          100.2,
+          100.3,
+          100.4,
+          100.6,
+          100.7
+        ],
+        "rev_gdp": [
+          14.2,
+          12.5,
+          13.6,
+          15.2,
+          15.1,
+          14.9,
+          14.8,
+          14.8,
+          15
+        ],
+        "exp_gdp": [
+          16.4,
+          18.6,
+          18.2,
+          17.6,
+          16.7,
+          17.2,
+          17.4,
+          17.7,
+          17.8
+        ],
+        "primary_bal": [
+          -0.5,
+          -4.1,
+          -2.5,
+          -0.4,
+          0.4,
+          -0.2,
+          -0.5,
+          -0.6,
+          -0.5
+        ],
+        "interest_gdp": [
+          1.7,
+          2,
+          2.1,
+          2,
+          2,
+          2.1,
+          2.1,
+          2.25,
+          2.3
+        ]
+      },
+      "notes": {
+        "tr": "Yasal %3 bütçe açığı tavanına yakın mali disiplin ve %5,1 istikrarlı büyüme öne çıkıyor. Ancak %14,8'lik düşük kamu geliri/GSYH oranı nedeniyle faiz giderleri gelirlerin %15,5'ini oluşturuyor.",
+        "en": "Steady 5.1% growth anchored by the statutory 3% fiscal deficit ceiling. Still, a narrow revenue base (14.8% of GDP) means interest payments consume ~15.5% of government revenues."
+      }
+    },
+    {
+      "code": "SAU",
+      "group": "EM",
+      "region": "EMEA",
+      "currency": "SAR",
+      "name": {
+        "tr": "Suudi Arabistan",
+        "en": "Saudi Arabia"
+      },
+      "centralBank": {
+        "tr": "Suudi Merkez Bankası (SAMA)",
+        "en": "Saudi Central Bank (SAMA)"
+      },
+      "pop_m": 34.4,
+      "latest": {
+        "gdp_usd_b": 1340,
+        "gdp_growth": 1.8,
+        "cpi": 1.9,
+        "core_cpi": 2.1,
+        "unemp": 3.2,
+        "policy_rate": 4.25,
+        "y10": 5.35,
+        "y2": 4.65,
+        "fiscal_bal": -6,
+        "primary_bal": -4.9,
+        "rev_gdp": 26.8,
+        "exp_gdp": 33.3,
+        "debt_gdp": 35.4,
+        "interest_rev": 4.1,
+        "ca_gdp": -3.5,
+        "reserves_b": 446,
+        "reer": 105.6,
+        "cli": 99.4,
+        "cli_mom": -0.2,
+        "pmi": 53.2,
+        "ind_prod": -1.8,
+        "bci": 100.5,
+        "cci": 100.2,
+        "credit_gap": 3.8
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Calendar)",
+        "y2024_act": {
+          "bal": -2.8,
+          "rev": 29.8,
+          "exp": 32.6,
+          "debt": 29.3
+        },
+        "y2025_budget": -2.3,
+        "y2025_act": {
+          "bal": -5.3,
+          "rev": 27.6,
+          "exp": 32.9,
+          "debt": 32.1,
+          "local_tr": "MoF 2025 kesin: Açık -SAR 276,6 mr (-%5,3 GSYH), başlangıç planının 2 katından fazla",
+          "local_en": "MoF 2025 actual: Deficit widened to -SAR 276.6B (-5.3% GDP), more than double initial plan"
+        },
+        "y2026_budget": -3.5,
+        "y2026_est": -6,
+        "y2027_budget": -5.2,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Eylül 2026 (MoF 9 Ay)",
+          "period_en": "Jan–Sep 2026 (MoF 9M)",
+          "rev_local": "894 mr SAR",
+          "exp_local": "1.089 mr SAR",
+          "bal_local": "-195 mr SAR",
+          "exec_pct": 117.9,
+          "pace_ref_pct": 75,
+          "source_tr": "Suudi Arabistan Maliye Bakanlığı (MoF Quarterly)",
+          "source_en": "Saudi Ministry of Finance (Quarterly Budget)",
+          "note_tr": "2026 başlangıç bütçesi SAR 165,4 mr açık öngördü; ancak Vizyon 2030 yatırımları ve düşük petrol geliriyle yıl sonu beklentisi SAR 244,3 mr'a (~$65,3 mr, -%6,0 GSYH) yükseldi.",
+          "note_en": "Initial 2026 budget targeted SAR 165.4B deficit, but Vision 2030 capex and softer oil receipts pushed full-year Ministry guidance to SAR 244.3B (~$65.3B, -6.0% GDP)."
+        },
+        "y2025_dev_pp": -3,
+        "y2026_dev_pp": -2.5
+      },
+      "sovereign": {
+        "sp": "A",
+        "moodys": "A1",
+        "fitch": "A+",
+        "outlook": "Stable",
+        "rating_score": 17,
+        "avg_maturity_yr": 8.9,
+        "foreign_held_pct": 36.2,
+        "fx_debt_pct": 41.5,
+        "fiscal_rule_tr": "Vizyon 2030 Orta Vadeli Mali Sürdürülebilirlik",
+        "fiscal_rule_en": "Vision 2030 Fiscal Sustainability Program"
+      },
+      "monetary": {
+        "cpi_target": 2,
+        "last_move_tr": "SAMA Repo Faizi: %4,25 (USD Çıpası)",
+        "last_move_en": "SAMA Repo Rate: 4.25% (USD Peg)"
+      },
+      "waffle": {
+        "social": 14,
+        "health": 16,
+        "education": 18,
+        "defense": 21,
+        "interest": 4,
+        "infra": 17,
+        "other": 10
+      },
+      "series": {
+        "gdp_usd_b": [
+          839,
+          734,
+          874,
+          1109,
+          1068,
+          1110,
+          1230,
+          1340,
+          1410
+        ],
+        "gdp_growth": [
+          1.1,
+          -3.6,
+          5.1,
+          7.5,
+          -0.8,
+          1.4,
+          3.2,
+          1.8,
+          3.5
+        ],
+        "cpi": [
+          -2.1,
+          3.4,
+          3.1,
+          2.5,
+          2.3,
+          1.7,
+          1.8,
+          1.9,
+          2
+        ],
+        "debt_gdp": [
+          22.5,
+          31,
+          28.6,
+          23.8,
+          26.2,
+          29.3,
+          32.1,
+          35.4,
+          38.2
+        ],
+        "fiscal_bal": [
+          -4.2,
+          -10.7,
+          -2.2,
+          2.5,
+          -2,
+          -2.8,
+          -5.3,
+          -6,
+          -5.2
+        ],
+        "policy_rate": [
+          2.25,
+          1,
+          1,
+          5,
+          6,
+          5,
+          4.5,
+          4.25,
+          4
+        ],
+        "ca_gdp": [
+          4.8,
+          -3.1,
+          5.1,
+          13.6,
+          3.2,
+          0.4,
+          -1.8,
+          -3.5,
+          -2.4
+        ],
+        "cli": [
+          99.4,
+          98.6,
+          100.4,
+          101.4,
+          100,
+          99.8,
+          99.6,
+          99.4,
+          99.9
+        ],
+        "rev_gdp": [
+          29.4,
+          28.4,
+          29.5,
+          30.6,
+          30.2,
+          29.8,
+          27.6,
+          26.8,
+          27.4
+        ],
+        "exp_gdp": [
+          33.6,
+          39.1,
+          31.7,
+          28.1,
+          32.2,
+          32.6,
+          32.9,
+          33.3,
+          32.6
+        ],
+        "primary_bal": [
+          -3.6,
+          -9.8,
+          -1.3,
+          3.3,
+          -1.1,
+          -1.8,
+          -4.3,
+          -5.4,
+          -4
+        ],
+        "interest_gdp": [
+          0.6,
+          0.9,
+          0.9,
+          0.8,
+          0.9,
+          1,
+          1,
+          0.6,
+          1.2
+        ]
+      },
+      "notes": {
+        "tr": "USD kur çıpası nedeniyle SAMA faizi Fed ile paralel hareket ediyor. Vizyon 2030 yatırımları petrol-dışı PMI'ı güçlü (53,2) tutarken petrol üretim/fiyat oynaklığı mali açığı (-%6,5) genişletti.",
+        "en": "USD currency peg ties SAMA rates closely to the Fed. Vision 2030 capex keeps non-oil PMI buoyant (53.2), while oil output dynamics widened the fiscal deficit to -6.5% of GDP."
+      }
+    },
+    {
+      "code": "ARG",
+      "group": "EM",
+      "region": "Americas",
+      "currency": "ARS",
+      "name": {
+        "tr": "Arjantin",
+        "en": "Argentina"
+      },
+      "centralBank": {
+        "tr": "Arjantin Merkez Bankası (BCRA)",
+        "en": "Central Bank of Argentina (BCRA)"
+      },
+      "pop_m": 47.4,
+      "latest": {
+        "gdp_usd_b": 768,
+        "gdp_growth": 2.1,
+        "cpi": 28.5,
+        "core_cpi": 26.8,
+        "unemp": 7.6,
+        "policy_rate": 24,
+        "y10": 11.2,
+        "y2": 10.4,
+        "fiscal_bal": 0.4,
+        "primary_bal": 1.6,
+        "rev_gdp": 32.8,
+        "exp_gdp": 32.4,
+        "debt_gdp": 69.3,
+        "interest_rev": 5.2,
+        "ca_gdp": 0.6,
+        "reserves_b": 34,
+        "reer": 118.2,
+        "cli": 100.4,
+        "cli_mom": 0.6,
+        "pmi": 50.6,
+        "ind_prod": 3.4,
+        "bci": 100.3,
+        "cci": 99.5,
+        "credit_gap": -4.8
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
+        "fiscal_year_en": "Jan 1 – Dec 31 (Cash Budget / Zero Deficit)",
+        "y2024_act": {
+          "bal": 0.3,
+          "rev": 33.1,
+          "exp": 32.8,
+          "debt": 85.3
+        },
+        "y2025_budget": 0,
+        "y2025_act": {
+          "bal": 0.5,
+          "rev": 32.9,
+          "exp": 32.4,
+          "debt": 74.8,
+          "local_tr": "Ekonomi Bakanlığı 2025 kesin: Faiz dışı fazla +%1,5 GSYH, finansal fazla +%0,5 (G20'de tek)",
+          "local_en": "MinEcon 2025 actual: Primary surplus +1.5% GDP, overall financial surplus +0.5% (sole G20 surplus)"
+        },
+        "y2026_budget": 0.2,
+        "y2026_est": 0.4,
+        "y2027_budget": 0.6,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Ocak–Ekim 2026 (MinEcon 10 Ay)",
+          "period_en": "Jan–Oct 2026 (MinEcon 10M)",
+          "rev_local": "118,4 tr ARS",
+          "exp_local": "112,6 tr ARS",
+          "bal_local": "+5,8 tr ARS",
+          "exec_pct": 109,
+          "pace_ref_pct": 83.3,
+          "source_tr": "Arjantin Ekonomi Bakanlığı (Hacienda) & IMF",
+          "source_en": "Argentina Ministry of Economy & IMF",
+          "note_tr": "G20'de genel devlet fazlası veren tek ekonomi. Yalnız Ekim 2026'da 1,93 tr ARS faiz dışı ve 1,58 tr ARS finansal fazla verildi; yıllık faiz dışı fazla %1,5 IMF hedefini aşıyor.",
+          "note_en": "Sole G20 country running an overall fiscal surplus. Oct 2026 alone delivered ARS 1.93T primary and ARS 1.58T financial surplus, beating the 1.5% GDP IMF primary target."
+        },
+        "y2025_dev_pp": 0.5,
+        "y2026_dev_pp": 0.2
+      },
+      "sovereign": {
+        "sp": "CCC+",
+        "moodys": "Caa3",
+        "fitch": "CCC",
+        "outlook": "Positive",
+        "rating_score": 5,
+        "avg_maturity_yr": 6.4,
+        "foreign_held_pct": 48,
+        "fx_debt_pct": 73.5,
+        "fiscal_rule_tr": "Sıfır Mali Açık Kuralı (Fazla Veriyor)",
+        "fiscal_rule_en": "Zero-Deficit Rule (Running Surplus)"
+      },
+      "monetary": {
+        "cpi_target": 18,
+        "last_move_tr": "BCRA Politika Faizi: %24,00",
+        "last_move_en": "BCRA Policy Rate: 24.00%"
+      },
+      "waffle": {
+        "social": 42,
+        "health": 14,
+        "education": 13,
+        "defense": 3,
+        "interest": 6,
+        "infra": 10,
+        "other": 12
+      },
+      "series": {
+        "gdp_usd_b": [
+          452,
+          386,
+          487,
+          631,
+          646,
+          604,
+          685,
+          768,
+          825
+        ],
+        "gdp_growth": [
+          -2,
+          -9.9,
+          10.4,
+          5.3,
+          -1.6,
+          -2.8,
+          4.5,
+          2.1,
+          3.2
+        ],
+        "cpi": [
+          53.5,
+          42,
+          48.4,
+          72.4,
+          133.5,
+          219.9,
+          54,
+          28.5,
+          18
+        ],
+        "debt_gdp": [
+          88.8,
+          103.8,
+          80.9,
+          84.5,
+          155.4,
+          85.3,
+          74.8,
+          69.3,
+          64.5
+        ],
+        "fiscal_bal": [
+          -4.4,
+          -8.6,
+          -4.3,
+          -4.1,
+          -6,
+          0.3,
+          0.5,
+          0.4,
+          0.6
+        ],
+        "policy_rate": [
+          55,
+          38,
+          38,
+          75,
+          100,
+          32,
+          29,
+          24,
+          18
+        ],
+        "ca_gdp": [
+          -0.8,
+          0.7,
+          1.4,
+          -0.6,
+          -3.2,
+          0.9,
+          0.8,
+          0.6,
+          0.5
+        ],
+        "cli": [
+          98,
+          97.2,
+          100.6,
+          100.1,
+          98.2,
+          98.1,
+          99.8,
+          100.4,
+          100.9
+        ],
+        "rev_gdp": [
+          33.5,
+          33.4,
+          33.6,
+          33.8,
+          32.5,
+          33.1,
+          32.9,
+          32.8,
+          32.9
+        ],
+        "exp_gdp": [
+          37.9,
+          42,
+          37.9,
+          37.9,
+          38.5,
+          32.8,
+          32.4,
+          32.4,
+          32.3
+        ],
+        "primary_bal": [
+          -0.5,
+          -6.5,
+          -2.5,
+          -2.1,
+          -2.9,
+          1.8,
+          1.5,
+          1.6,
+          1.7
+        ],
+        "interest_gdp": [
+          3.9,
+          2.1,
+          1.8,
+          2,
+          3.1,
+          1.5,
+          1,
+          1.2,
+          1.1
+        ]
+      },
+      "notes": {
+        "tr": "G20 içinde 2026'da genel devlet bütçe fazlası (+%0,4) veren tek ekonomi. Sert dezenflasyon (%220'den %28,5'e) ve +%2,1 faiz dışı fazla borç/GSYH oranını hızla düşürüyor. (10Y getiri: yeniden yapılandırılmış USD tahvil referansı.)",
+        "en": "The only G20 economy running an overall fiscal surplus (+0.4% of GDP) in 2026. Rapid disinflation and a +2.1% primary surplus drive steep deleveraging. (10Y yield reflects restructured USD sovereign benchmark.)"
+      }
+    },
+    {
+      "code": "ZAF",
+      "group": "EM",
+      "region": "EMEA",
+      "currency": "ZAR",
+      "name": {
+        "tr": "Güney Afrika",
+        "en": "South Africa"
+      },
+      "centralBank": {
+        "tr": "Güney Afrika Merkez Bankası (SARB)",
+        "en": "South African Reserve Bank (SARB)"
+      },
+      "pop_m": 63.8,
+      "latest": {
+        "gdp_usd_b": 489,
+        "gdp_growth": 1,
+        "cpi": 4.4,
+        "core_cpi": 4.3,
+        "unemp": 33.2,
+        "policy_rate": 8,
+        "y10": 8.8,
+        "y2": 7.9,
+        "fiscal_bal": -4.2,
+        "primary_bal": 1,
+        "rev_gdp": 27.6,
+        "exp_gdp": 32,
+        "debt_gdp": 78,
+        "interest_rev": 19.2,
+        "ca_gdp": -0.7,
+        "reserves_b": 65,
+        "reer": 94.5,
+        "cli": 99.5,
+        "cli_mom": 0.1,
+        "pmi": 49.7,
+        "ind_prod": 0.6,
+        "bci": 99.2,
+        "cci": 98.4,
+        "credit_gap": -2.2
+      },
+      "fiscal_actuals": {
+        "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
+        "fiscal_year_en": "Apr 1 – Mar 31 (FY25-26 / FY26-27)",
+        "y2024_act": {
+          "bal": -4.8,
+          "rev": 27.5,
+          "exp": 32.3,
+          "debt": 75.5
+        },
+        "y2025_budget": -4.6,
+        "y2025_act": {
+          "bal": -4.5,
+          "rev": 27.7,
+          "exp": 32.2,
+          "debt": 76.9,
+          "local_tr": "National Treasury FY25-26: Gelir aşımıyla ana açık hedeften R12,4 mr iyi; konsolide -%4,5",
+          "local_en": "National Treasury FY25-26: Revenue beat cut main deficit by R12.4B; consolidated -4.5%"
+        },
+        "y2026_budget": -4,
+        "y2026_est": -4.2,
+        "y2027_budget": -3.7,
+        "ytd": {
+          "status": "ytd",
+          "period_tr": "Nis–Eki 2026 (Treasury 7 Ay)",
+          "period_en": "Apr–Oct 2026 (Treasury 7M)",
+          "rev_local": "1,02 tr ZAR",
+          "exp_local": "1,24 tr ZAR",
+          "bal_local": "-218 mr ZAR",
+          "exec_pct": 60.4,
+          "pace_ref_pct": 58.3,
+          "source_tr": "Güney Afrika Ulusal Hazinesi (MTBPS)",
+          "source_en": "South African National Treasury (MTBPS)",
+          "note_tr": "Faiz dışı fazla (+%1,0) büyüse de vergi gelirlerinin %19,2'si borç faizine gidiyor. FY26-27 konsolide açığı -%4,0–4,2 patikasında; kredi notunda pozitif ivme (S&P BB+).",
+          "note_en": "Despite a growing +1.0% primary surplus, debt service absorbs 19.2% of revenue. FY26-27 consolidated deficit narrows toward -4.0–4.2%, supporting positive sovereign rating momentum."
+        },
+        "y2025_dev_pp": 0.1,
+        "y2026_dev_pp": -0.2
+      },
+      "sovereign": {
+        "sp": "BB+",
+        "moodys": "Ba2",
+        "fitch": "BB-",
+        "outlook": "Positive",
+        "rating_score": 11,
+        "avg_maturity_yr": 10.6,
+        "foreign_held_pct": 25.1,
+        "fx_debt_pct": 10.8,
+        "fiscal_rule_tr": "MTBPS Faiz Dışı Fazla & Borç Sabitleme",
+        "fiscal_rule_en": "MTBPS Primary Surplus & Debt Stabilization"
+      },
+      "monetary": {
+        "cpi_target": 4.5,
+        "last_move_tr": "SARB Repo Faizi: %8,00",
+        "last_move_en": "SARB Repo Rate: 8.00%"
+      },
+      "waffle": {
+        "social": 21,
+        "health": 14,
+        "education": 20,
+        "defense": 4,
+        "interest": 17,
+        "infra": 11,
+        "other": 13
+      },
+      "series": {
+        "gdp_usd_b": [
+          389,
+          338,
+          420,
+          405,
+          381,
+          403,
+          448,
+          489,
+          514
+        ],
+        "gdp_growth": [
+          0.3,
+          -6.2,
+          5,
+          1.9,
+          0.7,
+          1,
+          1.2,
+          1,
+          1.5
+        ],
+        "cpi": [
+          4.1,
+          3.3,
+          4.6,
+          6.9,
+          5.9,
+          4.5,
+          4.3,
+          4.4,
+          4.2
+        ],
+        "debt_gdp": [
+          56.1,
+          69,
+          68.8,
+          70.9,
+          73.4,
+          75.5,
+          76.9,
+          78,
+          78.4
+        ],
+        "fiscal_bal": [
+          -5.1,
+          -9.7,
+          -5.5,
+          -4.3,
+          -4.9,
+          -4.8,
+          -4.5,
+          -4.2,
+          -3.7
+        ],
+        "policy_rate": [
+          6.5,
+          3.5,
+          3.75,
+          7,
+          8.25,
+          7.75,
+          7.75,
+          8,
+          7.5
+        ],
+        "ca_gdp": [
+          -2.6,
+          2,
+          3.7,
+          -0.5,
+          -1.6,
+          -1.1,
+          -0.9,
+          -0.7,
+          -0.9
+        ],
+        "cli": [
+          99.3,
+          98.4,
+          100.7,
+          99.8,
+          99.1,
+          99.2,
+          99.4,
+          99.5,
+          99.8
+        ],
+        "rev_gdp": [
+          27,
+          25.3,
+          27.4,
+          28,
+          27.4,
+          27.5,
+          27.7,
+          27.6,
+          27.9
+        ],
+        "exp_gdp": [
+          32.1,
+          35,
+          32.9,
+          32.3,
+          32.3,
+          32.3,
+          32.2,
+          31.8,
+          31.6
+        ],
+        "primary_bal": [
+          -1.5,
+          -5.5,
+          -1.2,
+          0.4,
+          0.2,
+          0.5,
+          0.8,
+          1,
+          1.3
+        ],
+        "interest_gdp": [
+          3.6,
+          4.2,
+          4.3,
+          4.7,
+          5.1,
+          5.3,
+          5.3,
+          5.2,
+          5
+        ]
+      },
+      "notes": {
+        "tr": "Faiz dışı fazla (+%0,9) verilmesine rağmen vergi gelirlerinin %19,2'si borç faizine gidiyor. %33,2'lik yapısal işsizlik ve düşük potansiyel büyüme (%1,0) mali esnekliği sınırlıyor.",
+        "en": "Despite returning to a +0.9% primary surplus, debt service absorbs 19.2% of revenue. Structural unemployment (33.2%) and muted 1.0% growth weigh on medium-term fiscal flexibility."
+      }
+    }
   ]
 };

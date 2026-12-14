@@ -1,125 +1,292 @@
-/* ==========================================================================
-   G20 Makro & Kamu Hesabı — Sıfır Dış Kütüphaneli Özel SVG Grafik Motoru
-   Waffle, Sütun (taralı tahmin), Çoklu Çizgi, 4-Kadran Döngü Saati,
-   G20 Dünya Haritası, Yatay Sıralama + CSV / PNG / Tablo ihracı
-   ========================================================================== */
-window.G20Charts = (function () {
+/* =========================================================================
+   G20 Kamu Hesabı — Publication-Grade SVG Chart, Map & Editorial PNG Engine
+   Zero external dependencies · Collision-free labels · Anti-clip margins
+   ========================================================================= */
+(function () {
   "use strict";
 
-  const NS = "http://www.w3.org/2000/svg";
-  let tooltipEl = null;
-
-  function ensureTooltip() {
-    if (!tooltipEl) {
-      tooltipEl = document.createElement("div");
-      tooltipEl.className = "svg-tooltip";
-      document.body.appendChild(tooltipEl);
-    }
-    return tooltipEl;
-  }
-
-  function showTip(evt, html) {
-    const t = ensureTooltip();
-    t.innerHTML = html;
-    t.style.display = "block";
-    const pad = 14;
-    let x = evt.clientX + pad;
-    let y = evt.clientY + pad;
-    const rect = t.getBoundingClientRect();
-    if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
-    if (y + rect.height > window.innerHeight - 10) y = evt.clientY - rect.height - pad;
-    t.style.left = Math.max(8, x) + "px";
-    t.style.top = Math.max(8, y) + "px";
-  }
-
-  function hideTip() {
-    if (tooltipEl) tooltipEl.style.display = "none";
-  }
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
   function el(tag, attrs, parent) {
-    const node = document.createElementNS(NS, tag);
+    const node = document.createElementNS(SVG_NS, tag);
     if (attrs) {
       for (const [k, v] of Object.entries(attrs)) {
-        if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+        if (v !== null && v !== undefined) node.setAttribute(k, String(v));
       }
     }
     if (parent) parent.appendChild(node);
     return node;
   }
 
-  function fmt(v, dec = 1, lang = "tr") {
-    if (v === null || v === undefined || Number.isNaN(v)) return "—";
-    return Number(v).toLocaleString(lang === "tr" ? "tr-TR" : "en-US", {
+  function cssVar(name, fallback) {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  function fmt(n, dec = 1, lang = "tr") {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return Number(n).toLocaleString(lang === "tr" ? "tr-TR" : "en-US", {
       minimumFractionDigits: dec,
       maximumFractionDigits: dec
     });
   }
 
-  /* ---------- PNG & CSV DIŞA AKTARIM ---------- */
-  function exportSvgToPng(svgNode, filename) {
-    if (!svgNode) return;
-    const clone = svgNode.cloneNode(true);
-    const vb = svgNode.viewBox.baseVal;
-    const w = vb && vb.width ? vb.width : 800;
-    const h = vb && vb.height ? vb.height : 360;
-    clone.setAttribute("width", w * 2);
-    clone.setAttribute("height", h * 2);
-
-    const bg = document.documentElement.getAttribute("data-theme") === "dark" ? "#171a21" : "#ffffff";
-    const bgRect = el("rect", { x: 0, y: 0, width: w, height: h, fill: bg });
-    clone.insertBefore(bgRect, clone.firstChild);
-
-    const xml = new XMLSerializer().serializeToString(clone);
-    const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = function () {
-      const canvas = document.createElement("canvas");
-      canvas.width = w * 2;
-      canvas.height = h * 2;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
-      URL.revokeObjectURL(url);
-      const a = document.createElement("a");
-      a.download = (filename || "g20-grafik") + ".png";
-      a.href = canvas.toDataURL("image/png");
-      a.click();
-    };
-    img.src = url;
+  function signedFmt(n, dec = 1, lang = "tr") {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    const s = fmt(Math.abs(n), dec, lang);
+    return n > 0 ? `+${s}` : n < 0 ? `−${s}` : s;
   }
 
-  function downloadCsv(headers, rows, filename) {
-    const esc = (s) => {
-      const str = String(s ?? "");
-      return /[",;\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-    };
-    const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = (filename || "g20-veri") + ".csv";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 500);
+  /* ---------- Global Floating Tooltip ---------- */
+  let tipEl = null;
+  function getTip() {
+    if (!tipEl) {
+      tipEl = document.createElement("div");
+      tipEl.className = "chart-tooltip";
+      document.body.appendChild(tipEl);
+    }
+    return tipEl;
+  }
+  function showTip(evt, html) {
+    const t = getTip();
+    t.innerHTML = html;
+    t.classList.add("visible");
+    const pad = 14;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = t.getBoundingClientRect();
+    let x = evt.clientX + pad;
+    let y = evt.clientY + pad;
+    if (x + rect.width > vw - 10) x = Math.max(10, evt.clientX - rect.width - pad);
+    if (y + rect.height > vh - 10) y = Math.max(10, evt.clientY - rect.height - pad);
+    t.style.left = x + "px";
+    t.style.top = y + "px";
+  }
+  function hideTip() {
+    if (tipEl) tipEl.classList.remove("visible");
   }
 
-  /* ---------- 1. 10x10 WAFFLE GRAFİĞİ ---------- */
+  /* ---------- Iterative 2D Label Collision Solver ---------- */
+  function resolveLabelCollisions(nodes, bounds, iters = 34) {
+    // nodes: [{ x, y, ax, ay, w, h }]
+    for (let step = 0; step < iters; step++) {
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const minX = (a.w + b.w) / 2 + 4;
+          const minY = (a.h + b.h) / 2 + 3;
+          if (Math.abs(dx) < minX && Math.abs(dy) < minY) {
+            const penX = minX - Math.abs(dx);
+            const penY = minY - Math.abs(dy);
+            if (penY <= penX) {
+              const push = (penY / 2) + 0.6;
+              const dir = dy >= 0 ? 1 : -1;
+              a.y += dir * push;
+              b.y -= dir * push;
+            } else {
+              const push = (penX / 2) + 0.6;
+              const dir = dx >= 0 ? 1 : -1;
+              a.x += dir * push;
+              b.x -= dir * push;
+            }
+          }
+        }
+      }
+      // Gentle spring back toward anchor + strict bounds clamp
+      for (const n of nodes) {
+        n.x += (n.ax - n.x) * 0.06;
+        n.y += (n.ay - n.y) * 0.06;
+        n.x = Math.max(bounds.minX + n.w / 2, Math.min(bounds.maxX - n.w / 2, n.x));
+        n.y = Math.max(bounds.minY + n.h / 2, Math.min(bounds.maxY - n.h / 2, n.y));
+      }
+    }
+  }
+
+  /* ---------- Color Scale Helper ---------- */
+  function mapColor(val, cfg) {
+    if (val === null || val === undefined || Number.isNaN(val)) return cssVar("--map-land", "#e4e2d9");
+    const { domain, stops } = cfg;
+    // stops: [good, midGood, mid, midBad, bad] (5-step editorial choropleth)
+    const t = Math.max(0, Math.min(1, (val - domain[0]) / Math.max(0.0001, domain[1] - domain[0])));
+    const idx = Math.min(stops.length - 1, Math.floor(t * stops.length));
+    return stops[idx];
+  }
+
+  /* ---------- 1. REAL NATURAL EARTH CHOROPLETH MAP + EUROPE INSET ---------- */
+  function renderG20Map(worldHost, europeHost, countries, metricCfg, lang, onSelect) {
+    worldHost.innerHTML = "";
+    if (europeHost) europeHost.innerHTML = "";
+    const geo = window.G20_WORLD_MAP;
+    if (!geo) return null;
+
+    const byCode = Object.fromEntries(countries.map((c) => [c.code, c]));
+    const landBg = cssVar("--map-land", "#e4e2d9");
+    const strokeCol = cssVar("--map-stroke", "#ffffff");
+    const ink = cssVar("--ink", "#14161a");
+    const surface = cssVar("--surface", "#ffffff");
+    const borderStrong = cssVar("--border-strong", "#ccc8bc");
+
+    const buildTip = (c) => {
+      const val = metricCfg.get(c);
+      const act = c.fiscal_actuals;
+      const ytdLine = act && act.ytd
+        ? `<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.16);opacity:.9">${act.ytd.period_tr ? (lang === "tr" ? act.ytd.period_tr : act.ytd.period_en) : ""}: <b>${act.ytd.bal_local}</b></div>`
+        : "";
+      return `<strong>${c.name[lang]} (${c.code})</strong><br>${metricCfg.label}: <b>${metricCfg.fmt(val)}</b><br>${lang === "tr" ? "Borç" : "Debt"}: %${fmt(c.latest.debt_gdp, 1, lang)} · ${lang === "tr" ? "Kredi Notu" : "Rating"}: ${c.sovereign.sp}${ytdLine}`;
+    };
+
+    /* --- Main World Map (Robinson 960x470) --- */
+    const W = geo.world.width, H = geo.world.height;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": metricCfg.label }, worldHost);
+
+    // Subtle ocean graticule lines
+    for (let y = 85; y < H - 40; y += 90) {
+      el("line", { x1: 18, y1: y, x2: W - 18, y2: y, stroke: borderStrong, "stroke-opacity": 0.25, "stroke-dasharray": "3,5" }, svg);
+    }
+
+    // Background non-G20 countries
+    el("path", { d: geo.world.bg, fill: landBg, stroke: strokeCol, "stroke-width": 0.45 }, svg);
+
+    // EU-27 non-G20 member states -> clickable for EUN
+    const euC = byCode.EUN;
+    const euFill = mapColor(metricCfg.get(euC), metricCfg);
+    const euPath = el("path", {
+      d: geo.world.euOther, fill: euFill, stroke: strokeCol, "stroke-width": 0.55,
+      opacity: 0.88, style: "cursor:pointer;transition:opacity .14s"
+    }, svg);
+    euPath.addEventListener("pointermove", (e) => { euPath.setAttribute("opacity", "1"); showTip(e, buildTip(euC)); });
+    euPath.addEventListener("pointerleave", () => { euPath.setAttribute("opacity", "0.88"); hideTip(); });
+    euPath.addEventListener("click", () => onSelect("EUN"));
+
+    // Individual 19 G20 countries
+    for (const [code, dPath] of Object.entries(geo.world.g20)) {
+      const c = byCode[code];
+      if (!c) continue;
+      const fill = mapColor(metricCfg.get(c), metricCfg);
+      const p = el("path", {
+        d: dPath, fill, stroke: strokeCol, "stroke-width": 0.7,
+        style: "cursor:pointer;transition:filter .14s"
+      }, svg);
+      p.addEventListener("pointermove", (e) => { p.style.filter = "brightness(1.12)"; showTip(e, buildTip(c)); });
+      p.addEventListener("pointerleave", () => { p.style.filter = ""; hideTip(); });
+      p.addEventListener("click", () => onSelect(code));
+    }
+
+    // Europe zoom highlight box on World Map
+    el("rect", {
+      x: 432, y: 80, width: 128, height: 84, rx: 5,
+      fill: "none", stroke: "#c8102e", "stroke-width": 1.3, "stroke-dasharray": "4,3", opacity: 0.9
+    }, svg);
+    const ezTxt = lang === "tr" ? "AVRUPA YAKINLAŞTIRMA →" : "EUROPE INSET →";
+    const ezW = ezTxt.length * 5.8 + 12;
+    el("rect", {
+      x: 432, y: 61, width: ezW, height: 15, rx: 3,
+      fill: surface, "fill-opacity": 0.94, stroke: "#c8102e", "stroke-width": 0.8
+    }, svg);
+    const ezLbl = el("text", { x: 438, y: 71.5, fill: "#c8102e", "font-size": 8.8, "font-weight": 700, "letter-spacing": "0.03em" }, svg);
+    ezLbl.textContent = ezTxt;
+
+    // Crisp non-Europe callout pill labels (Europe countries are labeled cleanly in the inset!)
+    const WORLD_TAG_POS = {
+      CAN: [224, 96], USA: [232, 166], MEX: [215, 224], BRA: [344, 304], ARG: [305, 386],
+      RUS: [678, 86], SAU: [596, 212], ZAF: [544, 368], IND: [684, 228],
+      CHN: [744, 174], KOR: [805, 160], JPN: [864, 180], IDN: [780, 294], AUS: [816, 356]
+    };
+
+    for (const [code, [tx, ty]] of Object.entries(WORLD_TAG_POS)) {
+      const c = byCode[code];
+      if (!c) continue;
+      const val = metricCfg.get(c);
+      const g = el("g", { style: "cursor:pointer" }, svg);
+      const txtStr = `${code} ${metricCfg.shortFmt(val)}`;
+      const pillW = Math.max(46, txtStr.length * 6.0 + 10);
+      el("rect", {
+        x: tx - pillW / 2, y: ty - 9.5, width: pillW, height: 18, rx: 4,
+        fill: surface, "fill-opacity": 0.92, stroke: borderStrong, "stroke-width": 0.9
+      }, g);
+      const dotCol = mapColor(val, metricCfg);
+      el("circle", { cx: tx - pillW / 2 + 6, cy: ty - 0.5, r: 3, fill: dotCol }, g);
+      const t = el("text", {
+        x: tx + 3, y: ty + 3, "text-anchor": "middle", fill: ink,
+        "font-size": 9.5, "font-weight": 700, "font-variant-numeric": "tabular-nums"
+      }, g);
+      t.textContent = txtStr;
+      g.addEventListener("pointermove", (e) => showTip(e, buildTip(c)));
+      g.addEventListener("pointerleave", hideTip);
+      g.addEventListener("click", () => onSelect(code));
+    }
+
+    /* --- Docked Europe Zoom Inset (300x210, clipped cleanly) --- */
+    if (europeHost) {
+      const EW = geo.europe.width, EH = geo.europe.height;
+      const esvg = el("svg", { viewBox: `0 0 ${EW} ${EH}`, role: "img", "aria-label": "Europe G20 Inset" }, europeHost);
+      const clipId = "euClip_" + Math.random().toString(36).slice(2, 7);
+      const defs = el("defs", {}, esvg);
+      const cp = el("clipPath", { id: clipId }, defs);
+      el("rect", { x: 0, y: 0, width: EW, height: EH, rx: 4 }, cp);
+      const layer = el("g", { "clip-path": `url(#${clipId})` }, esvg);
+
+      el("path", { d: geo.europe.bg, fill: landBg, stroke: strokeCol, "stroke-width": 0.6 }, layer);
+      const eEu = el("path", {
+        d: geo.europe.euOther, fill: euFill, stroke: strokeCol, "stroke-width": 0.7,
+        opacity: 0.88, style: "cursor:pointer"
+      }, layer);
+      eEu.addEventListener("pointermove", (e) => { eEu.setAttribute("opacity", "1"); showTip(e, buildTip(euC)); });
+      eEu.addEventListener("pointerleave", () => { eEu.setAttribute("opacity", "0.88"); hideTip(); });
+      eEu.addEventListener("click", () => onSelect("EUN"));
+
+      for (const [code, dPath] of Object.entries(geo.europe.g20)) {
+        const c = byCode[code];
+        if (!c) continue;
+        const fill = mapColor(metricCfg.get(c), metricCfg);
+        const p = el("path", { d: dPath, fill, stroke: strokeCol, "stroke-width": 0.9, style: "cursor:pointer" }, layer);
+        p.addEventListener("pointermove", (e) => { p.style.filter = "brightness(1.12)"; showTip(e, buildTip(c)); });
+        p.addEventListener("pointerleave", () => { p.style.filter = ""; hideTip(); });
+        p.addEventListener("click", () => onSelect(code));
+      }
+
+      // Collision-free manual coordinates inside 300x210 Europe inset
+      const EU_TAGS = {
+        GBR: [48, 66], FRA: [74, 128], DEU: [122, 86], ITA: [130, 162], EUN: [188, 92], TUR: [242, 168]
+      };
+      for (const [code, [tx, ty]] of Object.entries(EU_TAGS)) {
+        const c = byCode[code];
+        if (!c) continue;
+        const val = metricCfg.get(c);
+        const g = el("g", { style: "cursor:pointer" }, layer);
+        const txtStr = `${code} ${metricCfg.shortFmt(val)}`;
+        const pw = Math.max(48, txtStr.length * 5.8 + 10);
+        el("rect", {
+          x: tx - pw / 2, y: ty - 9, width: pw, height: 17, rx: 3.5,
+          fill: surface, "fill-opacity": 0.94, stroke: code === "TUR" ? "#c8102e" : borderStrong, "stroke-width": code === "TUR" ? 1.2 : 0.9
+        }, g);
+        const t = el("text", {
+          x: tx, y: ty + 3, "text-anchor": "middle", fill: ink,
+          "font-size": 9, "font-weight": 700, "font-variant-numeric": "tabular-nums"
+        }, g);
+        t.textContent = txtStr;
+        g.addEventListener("pointermove", (e) => showTip(e, buildTip(c)));
+        g.addEventListener("pointerleave", hideTip);
+        g.addEventListener("click", () => onSelect(code));
+      }
+    }
+
+    return svg;
+  }
+
+  /* ---------- 2. 10x10 COFOG WAFFLE CHART ---------- */
   function renderWaffle(gridEl, legendEl, waffleObj, categories, expGdp, gdpUsdB, lang) {
     gridEl.innerHTML = "";
     legendEl.innerHTML = "";
     const cells = [];
     categories.forEach((cat) => {
-      const count = Math.max(0, Math.round(waffleObj[cat.key] || 0));
+      const count = waffleObj[cat.key] || 0;
       for (let i = 0; i < count; i++) cells.push(cat);
     });
-    while (cells.length < 100) cells.push(categories[categories.length - 1]);
-    cells.length = 100;
-
     const totalExpUsd = (gdpUsdB * expGdp) / 100;
     const cellNodes = [];
-
     cells.forEach((cat) => {
       const d = document.createElement("div");
       d.className = "waffle-cell";
@@ -135,11 +302,7 @@ window.G20Charts = (function () {
       gridEl.appendChild(d);
       cellNodes.push(d);
     });
-
-    const highlight = (key) => {
-      cellNodes.forEach((n) => n.classList.toggle("dim", Boolean(key) && n.dataset.cat !== key));
-    };
-
+    const highlight = (key) => cellNodes.forEach((n) => n.classList.toggle("dim", Boolean(key) && n.dataset.cat !== key));
     categories.forEach((cat) => {
       const pct = waffleObj[cat.key] || 0;
       const usdB = (totalExpUsd * pct) / 100;
@@ -151,7 +314,7 @@ window.G20Charts = (function () {
           <span class="wl-dot" style="background:${cat.color}"></span>
           <div>
             <span class="wl-name">${lbl}</span>
-            <span class="wl-sub">~${fmt(usdB, 0, lang)} ${lang === "tr" ? "milyar USD" : "B USD"} (${lang === "tr" ? "GSYH %" : "% GDP "}${fmt((expGdp * pct) / 100, 1, lang)})</span>
+            <span class="wl-sub">~${fmt(usdB, 0, lang)} ${lang === "tr" ? "mr USD" : "B USD"} · ${lang === "tr" ? "GSYH %" : "% GDP "}${fmt((expGdp * pct) / 100, 1, lang)}</span>
           </div>
         </div>
         <span class="wl-pct">${lang === "tr" ? "%" + pct : pct + "%"}</span>
@@ -162,15 +325,25 @@ window.G20Charts = (function () {
     });
   }
 
-  /* ---------- 2. SÜTUN GRAFİĞİ (POZİTİF/NEGATİF + TARALI TAHMİN) ---------- */
+  /* ---------- 3. BAR CHART (SOLID ACTUALS + HATCHED FORECAST + OPTIONAL BUDGET TARGET DOTS) ---------- */
   function renderBarChart(container, cfg) {
     const {
-      labels, values, unit = "%", color = "#c8102e", negColor = "#c8102e", posColor = "#0b5d63",
-      diverging = false, forecastFromIdx = 99, dec = 1, lang = "tr", height = 270
+      labels, values, targetDots = null, unit = "%", color = "#c8102e", negColor = "#c8102e", posColor = "#0b5d63",
+      diverging = false, forecastFromIdx = 99, dec = 1, lang = "tr", height = 275
     } = cfg;
     container.innerHTML = "";
     const W = 680, H = height;
-    const pad = { top: 24, right: 18, bottom: 34, left: 48 };
+    const allNums = [...values, ...(targetDots || [])].filter((v) => v !== null && v !== undefined && !Number.isNaN(v));
+    let minV = Math.min(0, ...allNums);
+    let maxV = Math.max(0, ...allNums);
+    if (minV === maxV) maxV += 1;
+    const span = maxV - minV;
+    minV = minV < 0 ? minV - span * 0.18 : 0;
+    maxV = maxV > 0 ? maxV + span * 0.18 : 0;
+
+    // Dynamic left margin from longest Y-axis tick
+    const sampleTick = fmt(Math.max(Math.abs(minV), Math.abs(maxV)), Math.abs(maxV - minV) < 5 ? 1 : 0, lang);
+    const pad = { top: 26, right: 20, bottom: 36, left: Math.max(48, sampleTick.length * 7.5 + 16) };
     const cw = W - pad.left - pad.right;
     const ch = H - pad.top - pad.bottom;
 
@@ -178,37 +351,35 @@ window.G20Charts = (function () {
     const defs = el("defs", {}, svg);
     const patId = "hatch_" + Math.random().toString(36).slice(2, 8);
     const pat = el("pattern", { id: patId, width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-    el("rect", { width: 7, height: 7, fill: "rgba(255,255,255,0.18)" }, pat);
-    el("line", { x1: 0, y1: 0, x2: 0, y2: 7, stroke: "rgba(255,255,255,0.55)", "stroke-width": 2.4 }, pat);
-
-    const nums = values.filter((v) => v !== null && !Number.isNaN(v));
-    let minV = Math.min(0, ...nums);
-    let maxV = Math.max(0, ...nums);
-    if (minV === maxV) { maxV += 1; }
-    const span = maxV - minV;
-    minV = minV < 0 ? minV - span * 0.14 : 0;
-    maxV = maxV > 0 ? maxV + span * 0.14 : 0;
+    el("rect", { width: 7, height: 7, fill: "rgba(255,255,255,0.16)" }, pat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 7, stroke: "rgba(255,255,255,0.58)", "stroke-width": 2.3 }, pat);
 
     const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * ch;
     const zeroY = yOf(0);
-    const ink = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#64748b";
-    const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--border").trim() || "#e3e1d9";
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const gridCol = cssVar("--border", "#e2dfd6");
 
-    // Y gridlines
-    const ticks = 5;
+    // Soft shaded forecast zone
+    if (forecastFromIdx < labels.length) {
+      const slot = cw / labels.length;
+      const fx = pad.left + slot * forecastFromIdx;
+      el("rect", { x: fx, y: pad.top, width: W - pad.right - fx, height: ch, fill: cssVar("--surface-2", "#f2f0e9"), opacity: 0.55 }, svg);
+      el("line", { x1: fx, y1: pad.top, x2: fx, y2: H - pad.bottom, stroke: muted, "stroke-dasharray": "4,3", "stroke-width": 1 }, svg);
+    }
+
+    const ticks = 4;
     for (let i = 0; i <= ticks; i++) {
       const val = minV + ((maxV - minV) * i) / ticks;
       const y = yOf(val);
-      el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": val === 0 ? "" : "3,3" }, svg);
-      const t = el("text", { x: pad.left - 7, y: y + 4, "text-anchor": "end", fill: ink, "font-size": 11, "font-variant-numeric": "tabular-nums" }, svg);
+      el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": Math.abs(val) < 0.001 ? "" : "3,3" }, svg);
+      const t = el("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: muted, "font-size": 10.5, "font-variant-numeric": "tabular-nums" }, svg);
       t.textContent = fmt(val, Math.abs(maxV - minV) < 5 ? 1 : 0, lang);
     }
-
-    // Zero baseline
-    el("line", { x1: pad.left, y1: zeroY, x2: W - pad.right, y2: zeroY, stroke: ink, "stroke-width": 1.2 }, svg);
+    el("line", { x1: pad.left, y1: zeroY, x2: W - pad.right, y2: zeroY, stroke: muted, "stroke-width": 1.2 }, svg);
 
     const slot = cw / labels.length;
-    const barW = Math.min(46, slot * 0.62);
+    const barW = Math.min(42, slot * 0.62);
 
     values.forEach((v, i) => {
       const cx = pad.left + slot * i + slot / 2;
@@ -219,33 +390,42 @@ window.G20Charts = (function () {
       const bh = Math.max(2, Math.abs(yVal - zeroY));
 
       const g = el("g", { style: "cursor:pointer" }, svg);
-      el("rect", {
-        x: cx - barW / 2, y: yTop, width: barW, height: bh, rx: 3,
-        fill: fillCol, opacity: isFc ? 0.8 : 0.94
-      }, g);
-      if (isFc) {
-        el("rect", { x: cx - barW / 2, y: yTop, width: barW, height: bh, rx: 3, fill: `url(#${patId})` }, g);
-      }
+      el("rect", { x: cx - barW / 2, y: yTop, width: barW, height: bh, rx: 3, fill: fillCol, opacity: isFc ? 0.84 : 0.95 }, g);
+      if (isFc) el("rect", { x: cx - barW / 2, y: yTop, width: barW, height: bh, rx: 3, fill: `url(#${patId})` }, g);
 
+      // Value label clamped inside SVG
+      const rawY = v >= 0 ? yTop - 6 : yTop + bh + 13;
+      const clampedY = Math.max(pad.top + 8, Math.min(H - pad.bottom - 3, rawY));
       const valTxt = el("text", {
-        x: cx,
-        y: v >= 0 ? yTop - 6 : yTop + bh + 13,
-        "text-anchor": "middle",
-        fill: getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#14161a",
-        "font-size": 10.5,
-        "font-weight": 700
+        x: cx, y: clampedY, "text-anchor": "middle", fill: ink,
+        "font-size": 10, "font-weight": 700, "font-variant-numeric": "tabular-nums"
       }, g);
       valTxt.textContent = fmt(v, dec, lang);
 
+      // Optional target diamond marker (e.g. Budget Target)
+      if (targetDots && targetDots[i] !== null && targetDots[i] !== undefined) {
+        const ty = yOf(targetDots[i]);
+        el("polygon", {
+          points: `${cx},${ty - 5.5} ${cx + 5.5},${ty} ${cx},${ty + 5.5} ${cx - 5.5},${ty}`,
+          fill: "#f59e0b", stroke: "#111827", "stroke-width": 1.2
+        }, g);
+      }
+
       const xTxt = el("text", {
-        x: cx, y: H - 10, "text-anchor": "middle", fill: ink, "font-size": 11,
+        x: cx, y: H - 10, "text-anchor": "middle", fill: muted, "font-size": 10.5,
         "font-weight": isFc ? 700 : 500
       }, svg);
-      xTxt.textContent = isFc ? `${labels[i]}T` : String(labels[i]);
+      const suffix = i === labels.length - 1 && isFc ? "B" : (isFc ? "T" : "");
+      xTxt.textContent = `${labels[i]}${suffix}`;
 
       g.addEventListener("pointermove", (e) => {
-        const fcNote = isFc ? ` <span style="opacity:.75">(${lang === "tr" ? "IMF Tahmin" : "IMF Forecast"})</span>` : "";
-        showTip(e, `<strong>${labels[i]}${fcNote}</strong><br>${fmt(v, dec, lang)} ${unit}`);
+        const tag = isFc
+          ? (i === labels.length - 1 ? (lang === "tr" ? "Bütçe / Hedef" : "Budget / Target") : (lang === "tr" ? "2026 YTD / Tahmin" : "2026 YTD / Est."))
+          : (lang === "tr" ? "Kesin Gerçekleşme" : "Actual Outturn");
+        const tLine = targetDots && targetDots[i] !== null && targetDots[i] !== undefined
+          ? `<br>${lang === "tr" ? "Başlangıç Bütçe Hedefi" : "Initial Budget Target"}: <b>${fmt(targetDots[i], dec, lang)} ${unit}</b>`
+          : "";
+        showTip(e, `<strong>${labels[i]} (${tag})</strong><br>${fmt(v, dec, lang)} ${unit}${tLine}`);
       });
       g.addEventListener("pointerleave", hideTip);
     });
@@ -253,69 +433,198 @@ window.G20Charts = (function () {
     return svg;
   }
 
-  /* ---------- 3. ÇOKLU ÇİZGİ GRAFİĞİ ---------- */
-  function renderLineChart(container, cfg) {
+  /* ---------- 4. GROUPED BAR CHART (BUDGET vs ACTUAL / REVENUE vs EXPENDITURE) ---------- */
+  function renderGroupedBarChart(container, cfg) {
     const {
-      labels, series, unit = "%", dec = 1, lang = "tr", height = 290, refLine = null
+      labels, series, unit = "%", dec = 1, lang = "tr", height = 275, forecastFromIdx = 99
     } = cfg;
+    // series: [{ name, color, values }] (2 series side-by-side)
     container.innerHTML = "";
-    const W = 720, H = height;
-    const pad = { top: 24, right: 20, bottom: 38, left: 52 };
+    const W = 680, H = height;
+    const allVals = series.flatMap((s) => s.values).filter((v) => v !== null && !Number.isNaN(v));
+    let minV = Math.min(0, ...allVals);
+    let maxV = Math.max(0, ...allVals);
+    const span = Math.max(1, maxV - minV);
+    minV = minV < 0 ? minV - span * 0.14 : 0;
+    maxV = maxV > 0 ? maxV + span * 0.14 : 0;
+
+    const sampleTick = fmt(Math.max(Math.abs(minV), Math.abs(maxV)), 0, lang);
+    const pad = { top: 20, right: 18, bottom: 34, left: Math.max(46, sampleTick.length * 7.5 + 14) };
     const cw = W - pad.left - pad.right;
     const ch = H - pad.top - pad.bottom;
 
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
-    const allVals = series.flatMap((s) => s.values).filter((v) => v !== null && !Number.isNaN(v));
-    if (refLine !== null) allVals.push(refLine);
-    let minV = Math.min(...allVals);
-    let maxV = Math.max(...allVals);
-    const span = Math.max(1, maxV - minV);
-    minV -= span * 0.12;
-    maxV += span * 0.12;
+    const defs = el("defs", {}, svg);
+    const patId = "ghatch_" + Math.random().toString(36).slice(2, 7);
+    const pat = el("pattern", { id: patId, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "rgba(255,255,255,0.52)", "stroke-width": 2 }, pat);
 
-    const xOf = (i) => pad.left + (labels.length === 1 ? cw / 2 : (i / (labels.length - 1)) * cw);
     const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * ch;
+    const zeroY = yOf(0);
+    const muted = cssVar("--muted", "#646c79");
+    const gridCol = cssVar("--border", "#e2dfd6");
 
-    const ink = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#64748b";
-    const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--border").trim() || "#e3e1d9";
+    if (forecastFromIdx < labels.length) {
+      const slot = cw / labels.length;
+      const fx = pad.left + slot * forecastFromIdx;
+      el("rect", { x: fx, y: pad.top, width: W - pad.right - fx, height: ch, fill: cssVar("--surface-2", "#f2f0e9"), opacity: 0.55 }, svg);
+    }
 
     for (let i = 0; i <= 4; i++) {
       const val = minV + ((maxV - minV) * i) / 4;
       const y = yOf(val);
       el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": "3,3" }, svg);
-      const t = el("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: ink, "font-size": 11 }, svg);
+      const t = el("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: muted, "font-size": 10.5 }, svg);
+      t.textContent = fmt(val, Math.abs(maxV - minV) < 6 ? 1 : 0, lang);
+    }
+    el("line", { x1: pad.left, y1: zeroY, x2: W - pad.right, y2: zeroY, stroke: muted, "stroke-width": 1.1 }, svg);
+
+    const slot = cw / labels.length;
+    const groupW = Math.min(46, slot * 0.72);
+    const subW = (groupW - 3) / series.length;
+
+    labels.forEach((lbl, i) => {
+      const gx = pad.left + slot * i + (slot - groupW) / 2;
+      const isFc = i >= forecastFromIdx;
+      const g = el("g", { style: "cursor:pointer" }, svg);
+
+      series.forEach((s, si) => {
+        const v = s.values[i];
+        const yVal = yOf(v);
+        const yTop = Math.min(zeroY, yVal);
+        const bh = Math.max(2, Math.abs(yVal - zeroY));
+        const bx = gx + si * (subW + 3);
+        el("rect", { x: bx, y: yTop, width: subW, height: bh, rx: 2.5, fill: s.color, opacity: isFc ? 0.82 : 0.94 }, g);
+        if (isFc) el("rect", { x: bx, y: yTop, width: subW, height: bh, rx: 2.5, fill: `url(#${patId})` }, g);
+      });
+
+      const xTxt = el("text", {
+        x: gx + groupW / 2, y: H - 10, "text-anchor": "middle", fill: muted, "font-size": 10.5,
+        "font-weight": isFc ? 700 : 500
+      }, svg);
+      xTxt.textContent = isFc ? `${lbl}${i === labels.length - 1 ? "B" : "T"}` : String(lbl);
+
+      g.addEventListener("pointermove", (e) => {
+        const rows = series.map((s) => `<span style="color:${s.color}">●</span> ${s.name}: <b>${fmt(s.values[i], dec, lang)} ${unit}</b>`).join("<br>");
+        const diff = series.length === 2 ? `<br>${lang === "tr" ? "Fark" : "Spread"}: <b>${signedFmt(series[0].values[i] - series[1].values[i], dec, lang)} ${unit}</b>` : "";
+        showTip(e, `<strong>${lbl}</strong><br>${rows}${diff}`);
+      });
+      g.addEventListener("pointerleave", hideTip);
+    });
+
+    return svg;
+  }
+
+  /* ---------- 5. LINE CHART (ANTI-COLLISION END LABELS + FORECAST SHADING) ---------- */
+  function renderLineChart(container, cfg) {
+    const {
+      labels, series, unit = "%", dec = 1, lang = "tr", height = 300, refLine = null, forecastFromIdx = 99
+    } = cfg;
+    container.innerHTML = "";
+    const W = 720, H = height;
+    const allVals = series.flatMap((s) => s.values).filter((v) => v !== null && !Number.isNaN(v));
+    if (refLine !== null) allVals.push(refLine);
+    let minV = Math.min(...allVals);
+    let maxV = Math.max(...allVals);
+    const span = Math.max(1, maxV - minV);
+    minV -= span * 0.14;
+    maxV += span * 0.14;
+
+    const maxTickLen = fmt(Math.max(Math.abs(minV), Math.abs(maxV)), 1, lang).length;
+    const maxEndLblLen = Math.max(...series.map((s) => (s.shortName || s.name).length), 6);
+    const pad = {
+      top: 22,
+      right: Math.min(138, Math.max(76, maxEndLblLen * 6.4 + 26)),
+      bottom: 36,
+      left: Math.max(48, maxTickLen * 7.2 + 14)
+    };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const xOf = (i) => pad.left + (labels.length === 1 ? cw / 2 : (i / (labels.length - 1)) * cw);
+    const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * ch;
+
+    const muted = cssVar("--muted", "#646c79");
+    const gridCol = cssVar("--border", "#e2dfd6");
+
+    if (forecastFromIdx < labels.length) {
+      const fx = xOf(forecastFromIdx) - (cw / Math.max(1, labels.length - 1)) * 0.35;
+      el("rect", { x: fx, y: pad.top, width: W - pad.right - fx, height: ch, fill: cssVar("--surface-2", "#f2f0e9"), opacity: 0.55 }, svg);
+      el("line", { x1: fx, y1: pad.top, x2: fx, y2: H - pad.bottom, stroke: muted, "stroke-dasharray": "4,3", "stroke-width": 1 }, svg);
+    }
+
+    for (let i = 0; i <= 4; i++) {
+      const val = minV + ((maxV - minV) * i) / 4;
+      const y = yOf(val);
+      el("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: gridCol, "stroke-dasharray": "3,3" }, svg);
+      const t = el("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: muted, "font-size": 10.5 }, svg);
       t.textContent = fmt(val, Math.abs(maxV - minV) < 6 ? 1 : 0, lang);
     }
 
     if (refLine !== null) {
       const ry = yOf(refLine);
-      el("line", { x1: pad.left, y1: ry, x2: W - pad.right, y2: ry, stroke: ink, "stroke-width": 1.3, "stroke-dasharray": "5,4" }, svg);
+      el("line", { x1: pad.left, y1: ry, x2: W - pad.right, y2: ry, stroke: muted, "stroke-width": 1.3, "stroke-dasharray": "5,4" }, svg);
     }
 
     labels.forEach((lbl, i) => {
-      const t = el("text", { x: xOf(i), y: H - 12, "text-anchor": "middle", fill: ink, "font-size": 11 }, svg);
-      t.textContent = String(lbl);
+      const isFc = i >= forecastFromIdx;
+      const t = el("text", { x: xOf(i), y: H - 10, "text-anchor": "middle", fill: muted, "font-size": 10.5, "font-weight": isFc ? 700 : 500 }, svg);
+      t.textContent = isFc ? `${lbl}${i === labels.length - 1 ? "B" : "T"}` : String(lbl);
     });
 
+    // Draw lines + collect right-end labels for collision avoidance
+    const endLabels = [];
     series.forEach((s) => {
       const pts = s.values.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
       el("polyline", {
-        points: pts,
-        fill: "none",
-        stroke: s.color,
-        "stroke-width": s.dashed ? 2.2 : 2.8,
+        points: pts, fill: "none", stroke: s.color,
+        "stroke-width": s.dashed ? 2.1 : 2.7,
         "stroke-dasharray": s.dashed ? "6,4" : "",
-        "stroke-linejoin": "round",
-        "stroke-linecap": "round"
+        "stroke-linejoin": "round", "stroke-linecap": "round"
       }, svg);
-
       s.values.forEach((v, i) => {
-        el("circle", { cx: xOf(i), cy: yOf(v), r: 3.6, fill: s.color, stroke: "#fff", "stroke-width": 1.2 }, svg);
+        el("circle", { cx: xOf(i), cy: yOf(v), r: 3.4, fill: s.color, stroke: cssVar("--surface", "#fff"), "stroke-width": 1.2 }, svg);
+      });
+      const lastV = s.values[s.values.length - 1];
+      endLabels.push({
+        y: yOf(lastV),
+        rawY: yOf(lastV),
+        color: s.color,
+        text: `${s.shortName || s.name} ${fmt(lastV, dec, lang)}`
       });
     });
 
-    // Hover columns
-    const guide = el("line", { x1: 0, y1: pad.top, x2: 0, y2: H - pad.bottom, stroke: ink, "stroke-dasharray": "2,2", opacity: 0 }, svg);
+    // Resolve vertical overlaps on right-end direct labels
+    endLabels.sort((a, b) => a.y - b.y);
+    const minGap = 14;
+    for (let pass = 0; pass < 12; pass++) {
+      for (let i = 1; i < endLabels.length; i++) {
+        const diff = endLabels[i].y - endLabels[i - 1].y;
+        if (diff < minGap) {
+          const shift = (minGap - diff) / 2;
+          endLabels[i - 1].y -= shift;
+          endLabels[i].y += shift;
+        }
+      }
+      for (const elbl of endLabels) {
+        elbl.y = Math.max(pad.top + 8, Math.min(H - pad.bottom - 4, elbl.y));
+      }
+    }
+    const endX = xOf(labels.length - 1);
+    endLabels.forEach((lb) => {
+      if (Math.abs(lb.y - lb.rawY) > 4) {
+        el("line", { x1: endX + 4, y1: lb.rawY, x2: endX + 10, y2: lb.y, stroke: lb.color, "stroke-width": 0.9, opacity: 0.6 }, svg);
+      }
+      const txt = el("text", {
+        x: endX + 12, y: lb.y + 3.5, fill: lb.color,
+        "font-size": 10, "font-weight": 700, "font-variant-numeric": "tabular-nums"
+      }, svg);
+      txt.textContent = lb.text;
+    });
+
+    // Interactive hover guide
+    const guide = el("line", { x1: 0, y1: pad.top, x2: 0, y2: H - pad.bottom, stroke: muted, "stroke-dasharray": "2,2", opacity: 0 }, svg);
     labels.forEach((lbl, i) => {
       const slot = cw / Math.max(1, labels.length - 1);
       const rx = Math.max(pad.left, xOf(i) - slot / 2);
@@ -328,25 +637,103 @@ window.G20Charts = (function () {
         const lines = series.map((s) => `<span style="color:${s.color}">●</span> ${s.name}: <b>${fmt(s.values[i], dec, lang)} ${unit}</b>`).join("<br>");
         showTip(e, `<strong>${lbl}</strong><br>${lines}`);
       });
-      hit.addEventListener("pointerleave", () => {
-        guide.setAttribute("opacity", 0);
-        hideTip();
-      });
+      hit.addEventListener("pointerleave", () => { guide.setAttribute("opacity", 0); hideTip(); });
     });
 
     return svg;
   }
 
-  /* ---------- 4. 4-KADRANLI G20 DÖNGÜ SAATİ (BUSINESS CYCLE CLOCK) ---------- */
+  /* ---------- 6. HORIZONTAL RANKING / DIVERGING BARS (DYNAMIC ANTI-OVERHANG MARGINS) ---------- */
+  function renderHorizontalBars(container, items, cfg) {
+    const {
+      unit = "%", dec = 1, lang = "tr", diverging = false,
+      color = "#c8102e", posColor = "#0b5d63", negColor = "#c8102e",
+      signed = false, highlightCode = "TUR", onSelect = null
+    } = cfg;
+    container.innerHTML = "";
+
+    const rowH = 27;
+    const W = 680;
+    const H = Math.max(180, items.length * rowH + 34);
+    const maxLblLen = Math.max(...items.map((x) => x.label.length), 10);
+    const leftPad = Math.min(186, Math.max(134, Math.round(maxLblLen * 6.9 + 18)));
+    const negValPad = diverging ? 54 : 0;
+    const barStartX = leftPad + negValPad;
+    const rightPad = 68;
+    const topPad = 14;
+    const cw = W - barStartX - rightPad;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const vals = items.map((x) => x.value);
+    const minV = diverging ? Math.min(0, ...vals) : 0;
+    const maxV = diverging ? Math.max(0, ...vals) : Math.max(1, ...vals);
+    const span = Math.max(0.01, maxV - minV);
+    const xOf = (v) => barStartX + ((v - minV) / span) * cw;
+    const zeroX = xOf(0);
+
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const gridCol = cssVar("--border", "#e2dfd6");
+
+    el("line", { x1: zeroX, y1: topPad - 4, x2: zeroX, y2: H - 14, stroke: muted, "stroke-width": 1.1 }, svg);
+
+    items.forEach((it, idx) => {
+      const y = topPad + idx * rowH;
+      const isHi = highlightCode && it.code === highlightCode;
+      const g = el("g", { style: onSelect ? "cursor:pointer" : "" }, svg);
+
+      if (isHi) {
+        el("rect", { x: 4, y: y - 2, width: W - 8, height: rowH - 2, rx: 4, fill: cssVar("--red-soft", "rgba(200,16,46,0.08)") }, g);
+      }
+      el("line", { x1: leftPad, y1: y + rowH - 2, x2: W - 12, y2: y + rowH - 2, stroke: gridCol, opacity: 0.45 }, g);
+
+      const lbl = el("text", {
+        x: leftPad - 10, y: y + 15.5, "text-anchor": "end",
+        fill: isHi ? cssVar("--red", "#c8102e") : ink,
+        "font-size": 11.2, "font-weight": isHi ? 700 : 600
+      }, g);
+      lbl.textContent = it.label;
+
+      const xVal = xOf(it.value);
+      const bx = Math.min(zeroX, xVal);
+      const bw = Math.max(2, Math.abs(xVal - zeroX));
+      const fill = it.color || (diverging ? (it.value >= 0 ? posColor : negColor) : color);
+
+      el("rect", { x: bx, y: y + 4, width: bw, height: 15, rx: 3, fill, opacity: isHi ? 1 : 0.88 }, g);
+
+      const valStr = (signed ? signedFmt(it.value, dec, lang) : fmt(it.value, dec, lang)) + (unit ? ` ${unit}` : "");
+      const isPos = it.value >= 0;
+      const rawTx = isPos ? bx + bw + 6 : bx - 6;
+      const anchor = isPos ? "start" : "end";
+      // With dedicated negValPad & rightPad, labels always sit cleanly outside the bar
+      const safeX = isPos ? Math.min(W - 6, rawTx) : Math.max(leftPad + 2, rawTx);
+
+      const vt = el("text", {
+        x: safeX, y: y + 15.5, "text-anchor": anchor, fill: ink,
+        "font-size": 10.5, "font-weight": 700, "font-variant-numeric": "tabular-nums"
+      }, g);
+      vt.textContent = valStr;
+
+      g.addEventListener("pointermove", (e) => {
+        const extra = it.sub ? `<br><span style="opacity:.82">${it.sub}</span>` : "";
+        showTip(e, `<strong>${it.label}</strong><br><b>${valStr}</b>${extra}`);
+      });
+      g.addEventListener("pointerleave", hideTip);
+      if (onSelect && it.code) g.addEventListener("click", () => onSelect(it.code));
+    });
+
+    return svg;
+  }
+
+  /* ---------- 7. COLLISION-FREE 4-QUADRANT CYCLE CLOCK ---------- */
   function renderCycleClock(container, countries, lang, onSelect) {
     container.innerHTML = "";
-    const W = 820, H = 450;
-    const pad = { top: 34, right: 32, bottom: 48, left: 58 };
+    const W = 840, H = 460;
+    const pad = { top: 34, right: 32, bottom: 48, left: 60 };
     const cw = W - pad.left - pad.right;
     const ch = H - pad.top - pad.bottom;
 
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
-
     const minX = 98.4, maxX = 102.0;
     const minY = -0.75, maxY = 0.85;
     const xOf = (v) => pad.left + ((Math.min(maxX, Math.max(minX, v)) - minX) / (maxX - minX)) * cw;
@@ -355,213 +742,281 @@ window.G20Charts = (function () {
     const cx0 = xOf(100.0);
     const cy0 = yOf(0.0);
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const surface = cssVar("--surface", "#ffffff");
+    const borderStrong = cssVar("--border-strong", "#ccc8bc");
 
-    // 4 quadrant fills
     const quads = [
-      { x: cx0, y: pad.top, w: W - pad.right - cx0, h: cy0 - pad.top, fill: isDark ? "rgba(52,211,153,0.08)" : "rgba(15,118,110,0.07)", title: lang === "tr" ? "GENİŞLEME (Trend Üstü & Yükselen)" : "EXPANSION (Above Trend & Rising)", col: "#0f766e", tx: W - pad.right - 12, ty: pad.top + 20, anchor: "end" },
-      { x: pad.left, y: pad.top, w: cx0 - pad.left, h: cy0 - pad.top, fill: isDark ? "rgba(96,165,250,0.08)" : "rgba(29,78,216,0.06)", title: lang === "tr" ? "TOPARLANMA (Trend Altı & Yükselen)" : "RECOVERY (Below Trend & Rising)", col: "#1d4ed8", tx: pad.left + 12, ty: pad.top + 20, anchor: "start" },
-      { x: pad.left, y: cy0, w: cx0 - pad.left, h: H - pad.bottom - cy0, fill: isDark ? "rgba(220,38,62,0.10)" : "rgba(200,16,46,0.07)", title: lang === "tr" ? "DARALMA / SOĞUMA (Trend Altı & Düşen)" : "CONTRACTION (Below Trend & Falling)", col: "#c8102e", tx: pad.left + 12, ty: H - pad.bottom - 12, anchor: "start" },
-      { x: cx0, y: cy0, w: W - pad.right - cx0, h: H - pad.bottom - cy0, fill: isDark ? "rgba(251,191,36,0.08)" : "rgba(180,83,9,0.07)", title: lang === "tr" ? "YAVAŞLAMA (Trend Üstü & Düşen)" : "SLOWDOWN (Above Trend & Falling)", col: "#b45309", tx: W - pad.right - 12, ty: H - pad.bottom - 12, anchor: "end" }
+      { x: cx0, y: pad.top, w: W - pad.right - cx0, h: cy0 - pad.top, fill: isDark ? "rgba(52,211,153,0.08)" : "rgba(15,118,110,0.06)", title: lang === "tr" ? "GENİŞLEME (Trend Üstü & Hızlanan)" : "EXPANSION (Above Trend & Rising)", col: "#0f766e", tx: W - pad.right - 12, ty: pad.top + 19, anchor: "end" },
+      { x: pad.left, y: pad.top, w: cx0 - pad.left, h: cy0 - pad.top, fill: isDark ? "rgba(96,165,250,0.08)" : "rgba(29,78,216,0.05)", title: lang === "tr" ? "TOPARLANMA (Trend Altı & Yükselen)" : "RECOVERY (Below Trend & Rising)", col: "#1d4ed8", tx: pad.left + 12, ty: pad.top + 19, anchor: "start" },
+      { x: pad.left, y: cy0, w: cx0 - pad.left, h: H - pad.bottom - cy0, fill: isDark ? "rgba(220,38,62,0.10)" : "rgba(200,16,46,0.06)", title: lang === "tr" ? "DARALMA / SOĞUMA (Trend Altı & Düşen)" : "CONTRACTION (Below Trend & Falling)", col: "#c8102e", tx: pad.left + 12, ty: H - pad.bottom - 10, anchor: "start" },
+      { x: cx0, y: cy0, w: W - pad.right - cx0, h: H - pad.bottom - cy0, fill: isDark ? "rgba(251,191,36,0.08)" : "rgba(180,83,9,0.06)", title: lang === "tr" ? "YAVAŞLAMA (Trend Üstü & Düşen)" : "SLOWDOWN (Above Trend & Falling)", col: "#b45309", tx: W - pad.right - 12, ty: H - pad.bottom - 10, anchor: "end" }
     ];
-
     quads.forEach((q) => {
       el("rect", { x: q.x, y: q.y, width: q.w, height: q.h, fill: q.fill }, svg);
-      const t = el("text", { x: q.tx, y: q.ty, "text-anchor": q.anchor, fill: q.col, "font-size": 11, "font-weight": 700, "letter-spacing": "0.03em" }, svg);
+      const t = el("text", { x: q.tx, y: q.ty, "text-anchor": q.anchor, fill: q.col, "font-size": 10.5, "font-weight": 700, opacity: 0.9 }, svg);
       t.textContent = q.title;
     });
 
-    const borderCol = getComputedStyle(document.documentElement).getPropertyValue("--border-strong").trim() || "#cfcbbd";
-    const ink = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#64748b";
-    el("rect", { x: pad.left, y: pad.top, width: cw, height: ch, fill: "none", stroke: borderCol }, svg);
-    el("line", { x1: cx0, y1: pad.top, x2: cx0, y2: H - pad.bottom, stroke: ink, "stroke-width": 1.4, "stroke-dasharray": "4,3" }, svg);
-    el("line", { x1: pad.left, y1: cy0, x2: W - pad.right, y2: cy0, stroke: ink, "stroke-width": 1.4, "stroke-dasharray": "4,3" }, svg);
+    el("rect", { x: pad.left, y: pad.top, width: cw, height: ch, fill: "none", stroke: borderStrong }, svg);
+    el("line", { x1: cx0, y1: pad.top, x2: cx0, y2: H - pad.bottom, stroke: muted, "stroke-width": 1.3, "stroke-dasharray": "5,4" }, svg);
+    el("line", { x1: pad.left, y1: cy0, x2: W - pad.right, y2: cy0, stroke: muted, "stroke-width": 1.3, "stroke-dasharray": "5,4" }, svg);
 
-    // Axis ticks & labels
+    // Axis ticks & titles
     [98.5, 99.0, 99.5, 100.0, 100.5, 101.0, 101.5, 102.0].forEach((xv) => {
-      const tx = el("text", { x: xOf(xv), y: H - 24, "text-anchor": "middle", fill: ink, "font-size": 10.5 }, svg);
-      tx.textContent = fmt(xv, 1, lang);
+      const x = xOf(xv);
+      const t = el("text", { x, y: H - pad.bottom + 16, "text-anchor": "middle", fill: muted, "font-size": 10 }, svg);
+      t.textContent = fmt(xv, 1, lang);
     });
     [-0.6, -0.3, 0, 0.3, 0.6].forEach((yv) => {
-      const ty = el("text", { x: pad.left - 8, y: yOf(yv) + 4, "text-anchor": "end", fill: ink, "font-size": 10.5 }, svg);
-      ty.textContent = (yv > 0 ? "+" : "") + fmt(yv, 1, lang);
+      const y = yOf(yv);
+      const t = el("text", { x: pad.left - 8, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 10 }, svg);
+      t.textContent = signedFmt(yv, 1, lang);
     });
+    const xl = el("text", { x: pad.left + cw / 2, y: H - 8, "text-anchor": "middle", fill: ink, "font-size": 11, "font-weight": 700 }, svg);
+    xl.textContent = lang === "tr" ? "OECD Bileşik Öncü Gösterge (CLI) Seviyesi · 100 = Uzun Dönem Trend" : "OECD Composite Leading Indicator (CLI) Level · 100 = Long-Run Trend";
+    const yl = el("text", { x: 16, y: pad.top + ch / 2, "text-anchor": "middle", fill: ink, "font-size": 11, "font-weight": 700, transform: `rotate(-90 16 ${pad.top + ch / 2})` }, svg);
+    yl.textContent = lang === "tr" ? "3 Aylık CLI İvmesi (Momentum)" : "3-Month CLI Momentum";
 
-    const xl = el("text", { x: pad.left + cw / 2, y: H - 6, "text-anchor": "middle", fill: ink, "font-size": 11.5, "font-weight": 600 }, svg);
-    xl.textContent = lang === "tr" ? "OECD Bileşik Öncü Gösterge Seviyesi (CLI, 100 = Uzun Dönem Trend)" : "OECD Composite Leading Indicator Level (CLI, 100 = Trend)";
-    const yl = el("text", {
-      x: 16, y: pad.top + ch / 2, "text-anchor": "middle", fill: ink, "font-size": 11.5, "font-weight": 600,
-      transform: `rotate(-90 16 ${pad.top + ch / 2})`
-    }, svg);
-    yl.textContent = lang === "tr" ? "3 Aylık İvme (Momentum)" : "3-Month Momentum";
+    // Draw bubbles first, then collision-resolved callout pills
+    const pts = countries.map((c) => {
+      const bx = xOf(c.latest.cli);
+      const by = yOf(c.latest.cli_mom);
+      const r = Math.max(6, Math.min(20, 4.5 + Math.sqrt(c.latest.gdp_usd_b / 130)));
+      const col = c.latest.cli >= 100 ? (c.latest.cli_mom >= 0 ? "#0f766e" : "#b45309") : (c.latest.cli_mom >= 0 ? "#1d4ed8" : "#c8102e");
+      return { c, bx, by, r, col };
+    }).sort((a, b) => b.r - a.r);
 
-    countries.forEach((c) => {
-      const x = xOf(c.latest.cli);
-      const y = yOf(c.latest.cli_mom);
-      const r = Math.max(10, Math.min(24, 7 + Math.sqrt(c.latest.gdp_usd_b) * 0.085));
-      const col = c.latest.cli >= 100
-        ? (c.latest.cli_mom >= 0 ? "#0f766e" : "#b45309")
-        : (c.latest.cli_mom >= 0 ? "#1d4ed8" : "#c8102e");
-
-      const g = el("g", { style: "cursor:pointer" }, svg);
-      el("circle", { cx: x, cy: y, r, fill: col, "fill-opacity": 0.84, stroke: "#fff", "stroke-width": 1.8 }, g);
-      const lbl = el("text", { x, y: y + 3.5, "text-anchor": "middle", fill: "#fff", "font-size": r > 15 ? 9.5 : 8.5, "font-weight": 800 }, g);
-      lbl.textContent = c.code;
-
-      g.addEventListener("pointermove", (e) => {
-        const sp = Math.round((c.latest.y10 - c.latest.y2) * 100);
-        showTip(e, `
-          <strong>${c.flag} ${c.name[lang]} (${c.code})</strong><br>
-          CLI: <b>${fmt(c.latest.cli, 1, lang)}</b> (${c.latest.cli_mom >= 0 ? "+" : ""}${fmt(c.latest.cli_mom, 1, lang)})<br>
-          PMI: <b>${fmt(c.latest.pmi, 1, lang)}</b> · 10Y–2Y: <b>${sp >= 0 ? "+" : ""}${sp} bp</b><br>
-          ${lang === "tr" ? "2026 Büyüme" : "2026 Growth"}: <b>%${fmt(c.latest.gdp_growth, 1, lang)}</b><br>
-          <span style="opacity:.75">${lang === "tr" ? "Karneyi açmak için tıklayın" : "Click to open country card"}</span>
-        `);
+    pts.forEach(({ c, bx, by, r, col }) => {
+      const circ = el("circle", { cx: bx, cy: by, r, fill: col, "fill-opacity": 0.72, stroke: surface, "stroke-width": 1.6, style: "cursor:pointer" }, svg);
+      circ.addEventListener("pointermove", (e) => {
+        showTip(e, `<strong>${c.name[lang]} (${c.code})</strong><br>CLI: <b>${fmt(c.latest.cli, 1, lang)}</b> (${lang === "tr" ? "İvme" : "Mom"}: ${signedFmt(c.latest.cli_mom, 1, lang)})<br>PMI: <b>${fmt(c.latest.pmi, 1, lang)}</b> · ${lang === "tr" ? "Büyüme" : "Growth"}: %${fmt(c.latest.gdp_growth, 1, lang)}`);
       });
-      g.addEventListener("pointerleave", hideTip);
-      g.addEventListener("click", () => onSelect && onSelect(c.code));
+      circ.addEventListener("pointerleave", hideTip);
+      circ.addEventListener("click", () => onSelect(c.code));
     });
 
-    return svg;
-  }
+    const labelNodes = pts.map(({ c, bx, by, r, col }) => ({
+      c, bx, by, r, col,
+      x: bx, y: by - r - 10,
+      ax: bx, ay: by - r - 10,
+      w: 36, h: 16
+    }));
+    resolveLabelCollisions(labelNodes, { minX: pad.left + 6, maxX: W - pad.right - 6, minY: pad.top + 24, maxY: H - pad.bottom - 22 }, 45);
 
-  /* ---------- 5. İNTERAKTİF G20 DÜNYA HARİTASI ---------- */
-  function renderG20Map(container, countries, metricCfg, lang, onSelect) {
-    container.innerHTML = "";
-    const W = 940, H = 430;
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const landFill = isDark ? "#232834" : "#eceae3";
-    const landStroke = isDark ? "#333b4d" : "#d6d3c8";
-
-    // Stilize temiz kıta silüetleri (sıfır dış topojson bağımlılığı)
-    const continents = [
-      "M95,70 L270,65 L310,120 L275,185 L230,225 L195,235 L165,195 L130,140 Z",
-      "M255,250 L335,260 L368,315 L320,405 L282,400 L265,330 L245,280 Z",
-      "M440,85 L560,72 L580,145 L535,172 L475,170 L445,140 Z",
-      "M445,188 L545,188 L595,245 L565,375 L515,382 L475,305 L435,245 Z",
-      "M565,72 L835,80 L860,175 L795,245 L725,265 L655,255 L585,220 L565,155 Z",
-      "M725,278 L805,282 L810,302 L735,300 Z",
-      "M760,320 L862,320 L875,378 L815,392 L760,368 Z"
-    ];
-    continents.forEach((d) => {
-      el("path", { d, fill: landFill, stroke: landStroke, "stroke-width": 1.2, "stroke-linejoin": "round" }, svg);
-    });
-
-    [130, 225, 320].forEach((y) => {
-      el("line", { x1: 30, y1: y, x2: W - 30, y2: y, stroke: landStroke, "stroke-dasharray": "2,4", opacity: 0.5 }, svg);
-    });
-
-    const vals = countries.map((c) => metricCfg.get(c));
-    const minV = Math.min(...vals);
-    const maxV = Math.max(...vals);
-
-    function colorFor(val) {
-      if (metricCfg.colorFn) return metricCfg.colorFn(val);
-      const t = maxV === minV ? 0.5 : (val - minV) / (maxV - minV);
-      if (metricCfg.higherBad) {
-        if (t > 0.66) return "#c8102e";
-        if (t > 0.35) return "#d97706";
-        return "#0b5d63";
-      } else {
-        if (t > 0.66) return "#0b5d63";
-        if (t > 0.35) return "#2563eb";
-        return "#c8102e";
+    labelNodes.forEach((n) => {
+      const dist = Math.hypot(n.x - n.bx, n.y - n.by);
+      if (dist > n.r + 7) {
+        el("line", { x1: n.bx, y1: n.by, x2: n.x, y2: n.y, stroke: n.col, "stroke-width": 0.9, opacity: 0.65 }, svg);
       }
-    }
-
-    countries.forEach((c) => {
-      const [cx, cy] = c.coords;
-      const val = metricCfg.get(c);
-      const fill = colorFor(val);
-      const r = Math.max(13, Math.min(24, 10 + Math.sqrt(c.latest.gdp_usd_b) * 0.08));
-
       const g = el("g", { style: "cursor:pointer" }, svg);
-      el("circle", { cx, cy, r: r + 3, fill, opacity: 0.18 }, g);
-      el("circle", { cx, cy, r, fill, stroke: "#fff", "stroke-width": 1.8 }, g);
-      const txt = el("text", { x: cx, y: cy + 3.5, "text-anchor": "middle", fill: "#fff", "font-size": 9, "font-weight": 800 }, g);
-      txt.textContent = c.code;
-
-      g.addEventListener("pointermove", (e) => {
-        showTip(e, `
-          <strong>${c.flag} ${c.name[lang]}</strong><br>
-          ${metricCfg.label}: <b>${metricCfg.fmt(val, lang)}</b><br>
-          GSYH: <b>$${fmt(c.latest.gdp_usd_b, 0, lang)} mr</b> · CLI: <b>${fmt(c.latest.cli, 1, lang)}</b><br>
-          <span style="opacity:.75">${lang === "tr" ? "Ülke karnesini aç" : "Open country card"}</span>
-        `);
-      });
-      g.addEventListener("pointerleave", hideTip);
-      g.addEventListener("click", () => onSelect && onSelect(c.code));
-    });
-
-    return svg;
-  }
-
-  /* ---------- 6. YATAY SIRALAMA ÇUBUK GRAFİĞİ ---------- */
-  function renderHorizontalBars(container, items, cfg) {
-    const { unit = "%", dec = 1, lang = "tr", diverging = false, posColor = "#0b5d63", negColor = "#c8102e", color = "#c8102e", onSelect } = cfg;
-    container.innerHTML = "";
-    const rowH = 26;
-    const W = 640;
-    const H = Math.max(180, items.length * rowH + 34);
-    const pad = { top: 12, right: 56, bottom: 18, left: 132 };
-    const cw = W - pad.left - pad.right;
-
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
-    const vals = items.map((d) => d.value);
-    const minV = Math.min(0, ...vals);
-    const maxV = Math.max(0, ...vals);
-    const span = Math.max(1, maxV - minV);
-    const xOf = (v) => pad.left + ((v - minV) / span) * cw;
-    const zeroX = xOf(0);
-
-    const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#14161a";
-    const muted = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#64748b";
-    el("line", { x1: zeroX, y1: pad.top, x2: zeroX, y2: H - pad.bottom, stroke: muted, "stroke-width": 1.1 }, svg);
-
-    items.forEach((item, i) => {
-      const y = pad.top + i * rowH;
-      const vx = xOf(item.value);
-      const bx = Math.min(zeroX, vx);
-      const bw = Math.max(2, Math.abs(vx - zeroX));
-      const fill = diverging ? (item.value >= 0 ? posColor : negColor) : color;
-
-      const g = el("g", { style: onSelect ? "cursor:pointer" : "" }, svg);
-      const lbl = el("text", { x: pad.left - 8, y: y + 16, "text-anchor": "end", fill: ink, "font-size": 11.5, "font-weight": 600 }, g);
-      lbl.textContent = item.label;
-
-      el("rect", { x: bx, y: y + 4, width: bw, height: 16, rx: 3, fill, opacity: 0.9 }, g);
-
-      const vt = el("text", {
-        x: item.value >= 0 ? bx + bw + 6 : bx - 6,
-        y: y + 16,
-        "text-anchor": item.value >= 0 ? "start" : "end",
-        fill: ink,
-        "font-size": 11,
-        "font-weight": 700
+      el("rect", {
+        x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 3.5,
+        fill: surface, "fill-opacity": 0.93, stroke: n.c.code === "TUR" ? "#c8102e" : n.col, "stroke-width": n.c.code === "TUR" ? 1.4 : 0.9
       }, g);
-      vt.textContent = `${fmt(item.value, dec, lang)}${unit}`;
-
-      if (onSelect && item.code) {
-        g.addEventListener("click", () => onSelect(item.code));
-      }
+      const t = el("text", { x: n.x, y: n.y + 3.4, "text-anchor": "middle", fill: ink, "font-size": 9.5, "font-weight": 700 }, g);
+      t.textContent = n.c.code;
       g.addEventListener("pointermove", (e) => {
-        showTip(e, `<strong>${item.label}</strong><br>${fmt(item.value, dec, lang)} ${unit}`);
+        showTip(e, `<strong>${n.c.name[lang]} (${n.c.code})</strong><br>CLI: <b>${fmt(n.c.latest.cli, 1, lang)}</b> · ${lang === "tr" ? "İvme" : "Mom"}: ${signedFmt(n.c.latest.cli_mom, 1, lang)}<br>PMI: <b>${fmt(n.c.latest.pmi, 1, lang)}</b>`);
       });
       g.addEventListener("pointerleave", hideTip);
+      g.addEventListener("click", () => onSelect(n.c.code));
     });
 
     return svg;
   }
 
-  return {
-    fmt,
-    exportSvgToPng,
-    downloadCsv,
+  /* ---------- 8. DEBT SUSTAINABILITY SCATTER MATRIX (r - g vs PRIMARY BALANCE) ---------- */
+  function renderDebtMatrix(container, countries, lang, onSelect) {
+    container.innerHTML = "";
+    const W = 820, H = 400;
+    const pad = { top: 30, right: 30, bottom: 46, left: 60 };
+    const cw = W - pad.left - pad.right;
+    const ch = H - pad.top - pad.bottom;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+    const minX = -6, maxX = 11;   // r - g_nom (clamped nicely, extreme outliers noted)
+    const minY = -7.5, maxY = 3.0; // primary balance % GDP
+    const xOf = (v) => pad.left + ((Math.min(maxX, Math.max(minX, v)) - minX) / (maxX - minX)) * cw;
+    const yOf = (v) => pad.top + ((maxY - Math.min(maxY, Math.max(minY, v))) / (maxY - minY)) * ch;
+
+    const x0 = xOf(0), y0 = yOf(0);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const muted = cssVar("--muted", "#646c79");
+    const ink = cssVar("--ink", "#14161a");
+    const surface = cssVar("--surface", "#ffffff");
+    const borderStrong = cssVar("--border-strong", "#ccc8bc");
+
+    // 4 sustainability zones
+    el("rect", { x: pad.left, y: pad.top, width: x0 - pad.left, height: y0 - pad.top, fill: isDark ? "rgba(52,211,153,0.10)" : "rgba(15,118,110,0.07)" }, svg);
+    el("rect", { x: x0, y: y0, width: W - pad.right - x0, height: H - pad.bottom - y0, fill: isDark ? "rgba(239,68,86,0.11)" : "rgba(200,16,46,0.07)" }, svg);
+    el("rect", { x: pad.left, y: pad.top, width: cw, height: ch, fill: "none", stroke: borderStrong }, svg);
+    el("line", { x1: x0, y1: pad.top, x2: x0, y2: H - pad.bottom, stroke: muted, "stroke-dasharray": "5,4", "stroke-width": 1.2 }, svg);
+    el("line", { x1: pad.left, y1: y0, x2: W - pad.right, y2: y0, stroke: muted, "stroke-dasharray": "5,4", "stroke-width": 1.2 }, svg);
+
+    const z1 = el("text", { x: pad.left + 10, y: pad.top + 17, fill: "#0f766e", "font-size": 10, "font-weight": 700 }, svg);
+    z1.textContent = lang === "tr" ? "GÜVENLİ ALAN (r < g & Faiz Dışı Fazla)" : "FAVORABLE (r < g & Primary Surplus)";
+    const z2 = el("text", { x: W - pad.right - 10, y: H - pad.bottom - 10, "text-anchor": "end", fill: "#c8102e", "font-size": 10, "font-weight": 700 }, svg);
+    z2.textContent = lang === "tr" ? "BORÇ KARTOPU BÖLGESİ (r > g & Faiz Dışı Açık)" : "DEBT SNOWBALL ZONE (r > g & Primary Deficit)";
+
+    [-5, -2.5, 0, 2.5, 5, 7.5, 10].forEach((xv) => {
+      const t = el("text", { x: xOf(xv), y: H - pad.bottom + 15, "text-anchor": "middle", fill: muted, "font-size": 10 }, svg);
+      t.textContent = signedFmt(xv, 1, lang);
+    });
+    [-6, -4, -2, 0, 2].forEach((yv) => {
+      const t = el("text", { x: pad.left - 8, y: yOf(yv) + 3.5, "text-anchor": "end", fill: muted, "font-size": 10 }, svg);
+      t.textContent = signedFmt(yv, 0, lang) + "%";
+    });
+    const xl = el("text", { x: pad.left + cw / 2, y: H - 7, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700 }, svg);
+    xl.textContent = lang === "tr" ? "10Y Faiz − Nominal Büyüme Farkı (r − g_nom, puan)" : "10Y Yield − Nominal GDP Growth (r − g_nom, pp)";
+    const yl = el("text", { x: 16, y: pad.top + ch / 2, "text-anchor": "middle", fill: ink, "font-size": 10.8, "font-weight": 700, transform: `rotate(-90 16 ${pad.top + ch / 2})` }, svg);
+    yl.textContent = lang === "tr" ? "Faiz Dışı Denge (% GSYH)" : "Primary Balance (% GDP)";
+
+    const pts = countries.map((c) => {
+      const gNom = ((1 + c.latest.gdp_growth / 100) * (1 + c.latest.cpi / 100) - 1) * 100;
+      const rg = +(c.latest.y10 - gNom).toFixed(1);
+      const bx = xOf(rg);
+      const by = yOf(c.latest.primary_bal);
+      const r = Math.max(6, Math.min(18, 4.5 + Math.sqrt(c.latest.debt_gdp / 1.2)));
+      const col = rg > 0 && c.latest.primary_bal < 0 ? "#c8102e" : (rg <= 0 && c.latest.primary_bal >= 0 ? "#0f766e" : "#b45309");
+      return { c, rg, gNom: +gNom.toFixed(1), bx, by, r, col };
+    }).sort((a, b) => b.r - a.r);
+
+    pts.forEach(({ c, rg, gNom, bx, by, r, col }) => {
+      const circ = el("circle", { cx: bx, cy: by, r, fill: col, "fill-opacity": 0.72, stroke: surface, "stroke-width": 1.5, style: "cursor:pointer" }, svg);
+      circ.addEventListener("pointermove", (e) => {
+        showTip(e, `<strong>${c.name[lang]} (${c.code})</strong><br>r − g_nom: <b>${signedFmt(rg, 1, lang)} p</b> (10Y %${fmt(c.latest.y10, 2, lang)} vs g_nom %${fmt(gNom, 1, lang)})<br>${lang === "tr" ? "Faiz dışı denge" : "Primary bal"}: <b>${signedFmt(c.latest.primary_bal, 1, lang)}%</b> · ${lang === "tr" ? "Borç" : "Debt"}: %${fmt(c.latest.debt_gdp, 1, lang)}`);
+      });
+      circ.addEventListener("pointerleave", hideTip);
+      circ.addEventListener("click", () => onSelect(c.code));
+    });
+
+    const nodes = pts.map((p, idx) => {
+      // Fan densely clustered central economies cleanly left/right so pills never stack over circles
+      const xBias = p.c.code === "IDN" ? -34 : p.c.code === "JPN" ? -28 : p.c.code === "AUS" ? -32 : p.c.code === "EUN" ? -34 : p.c.code === "DEU" ? -34 : p.c.code === "CAN" ? 30 : 0;
+      const yBias = p.c.code === "JPN" ? -16 : p.c.code === "IDN" ? -6 : p.c.code === "AUS" ? 6 : p.c.code === "DEU" ? 14 : -p.r - 12;
+      return { ...p, x: p.bx + xBias, y: p.by + yBias, ax: p.bx + xBias, ay: p.by + yBias, w: 40, h: 19 };
+    });
+    resolveLabelCollisions(nodes, { minX: pad.left + 8, maxX: W - pad.right - 8, minY: pad.top + 24, maxY: H - pad.bottom - 22 }, 55);
+    nodes.forEach((n) => {
+      if (Math.hypot(n.x - n.bx, n.y - n.by) > n.r + 7) {
+        el("line", { x1: n.bx, y1: n.by, x2: n.x, y2: n.y, stroke: n.col, "stroke-width": 0.85, opacity: 0.65 }, svg);
+      }
+      const g = el("g", { style: "cursor:pointer" }, svg);
+      el("rect", {
+        x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 3.5,
+        fill: surface, "fill-opacity": 0.93, stroke: n.c.code === "TUR" ? "#c8102e" : n.col, "stroke-width": n.c.code === "TUR" ? 1.4 : 0.9
+      }, g);
+      const t = el("text", { x: n.x, y: n.y + 3.4, "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700 }, g);
+      t.textContent = n.c.code;
+      g.addEventListener("click", () => onSelect(n.c.code));
+    });
+
+    return svg;
+  }
+
+  /* ---------- 9. EDITORIAL PNG EXPORT (RESOLVES CSS VARS + TITLE/BRAND FRAME) ---------- */
+  function exportSvgToPng(svgEl, filename, meta = {}) {
+    if (!svgEl) return;
+    const vb = (svgEl.getAttribute("viewBox") || "0 0 800 400").split(/\s+/).map(Number);
+    const sw = vb[2] || 800, sh = vb[3] || 400;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const bgCol = isDark ? "#131922" : "#ffffff";
+    const inkCol = isDark ? "#edf1f7" : "#14161a";
+    const mutedCol = isDark ? "#8b97a8" : "#646c79";
+
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute("xmlns", SVG_NS);
+    clone.setAttribute("width", sw);
+    clone.setAttribute("height", sh);
+    // Inline computed font-family so Canvas renders clean typography
+    clone.querySelectorAll("text").forEach((t) => {
+      if (!t.getAttribute("font-family")) t.setAttribute("font-family", "Inter, Segoe UI, Arial, sans-serif");
+    });
+
+    let serialized = new XMLSerializer().serializeToString(clone);
+    // Replace any lingering CSS var(--...) references with resolved hex/rgb values
+    serialized = serialized.replace(/var\((--[a-zA-Z0-9-]+)\)/g, (_, vName) => cssVar(vName, inkCol));
+
+    const blob = new Blob([serialized], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const scale = 2;
+      const headH = meta.title ? 68 : 26;
+      const footH = 38;
+      const padX = 28;
+      const cw = sw + padX * 2;
+      const ch = sh + headH + footH;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = cw * scale;
+      canvas.height = ch * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = bgCol;
+      ctx.fillRect(0, 0, cw, ch);
+      // Crimson top editorial stripe
+      ctx.fillStyle = "#c8102e";
+      ctx.fillRect(0, 0, cw, 6);
+
+      if (meta.title) {
+        ctx.fillStyle = inkCol;
+        ctx.font = "bold 18px Georgia, 'Libre Caslon Text', serif";
+        ctx.fillText(meta.title, padX, 34);
+        if (meta.sub) {
+          ctx.fillStyle = mutedCol;
+          ctx.font = "12px Inter, 'Segoe UI', sans-serif";
+          ctx.fillText(meta.sub, padX, 53);
+        }
+      }
+
+      ctx.drawImage(img, padX, headH, sw, sh);
+
+      // Editorial footer
+      ctx.strokeStyle = isDark ? "#253042" : "#e2dfd6";
+      ctx.beginPath(); ctx.moveTo(padX, ch - footH + 6); ctx.lineTo(cw - padX, ch - footH + 6); ctx.stroke();
+      ctx.fillStyle = mutedCol;
+      ctx.font = "11px Inter, 'Segoe UI', sans-serif";
+      ctx.fillText("G20 Kamu Hesabı · IMF WEO, Ulusal Hazineler, Eurostat, OECD, BIS", padX, ch - 13);
+      ctx.textAlign = "right";
+      ctx.fillText("mfgyatirim.github.io/g20-hesabi · 14 Ara 2026", cw - padX, ch - 13);
+
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.download = `${filename}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+    img.src = url;
+  }
+
+  function downloadCsv(headers, rows, filename) {
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${filename}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+
+  window.G20Charts = {
+    renderG20Map,
     renderWaffle,
     renderBarChart,
+    renderGroupedBarChart,
     renderLineChart,
+    renderHorizontalBars,
     renderCycleClock,
-    renderG20Map,
-    renderHorizontalBars
+    renderDebtMatrix,
+    exportSvgToPng,
+    downloadCsv,
+    fmt,
+    signedFmt
   };
 })();

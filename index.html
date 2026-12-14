@@ -3,73 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G20 Kamu Hesabı — Makro, Kamu Maliyesi ve Öncü Göstergeler</title>
-  <meta name="description" content="19 G20 ülkesi ve Avrupa Birliği için kamu maliyesi, borç dinamiği, merkez bankası faizleri ve öncü göstergeler (OECD CLI, PMI, 10Y-2Y getiri eğrisi) platformu." />
-  <link rel="stylesheet" href="css/site.css" />
+  <title>G20 Kamu Hesabı — Bütçe Hedefleri, Fiilî Gerçekleşmeler, Borç ve Makro Gözlemevi</title>
+  <meta name="description" content="19 G20 ülkesi ve Avrupa Birliği için 2019–2027 kesinleşen bütçe gerçekleşmeleri, 2026 yıl içi (YTD) mali performans, bütçe sapmaları, kamu borcu, ülke kredi notları, faiz yükü ve OECD CLI döngü göstergeleri." />
+  <meta name="theme-color" content="#c8102e" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://mfgyatirim.github.io/g20-hesabi/" />
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/caslon-700-lat.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="G20 Kamu Hesabı" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="G20 Kamu Hesabı — Bütçe Hedefleri, Gerçekleşmeler ve Kamu Borcu" />
+  <meta property="og:description" content="19 G20 ekonomisi + AB için kesinleşen bütçe gerçekleşmeleri, 2026 YTD hazine verileri, bütçe sapmaları, ülke kredi notları ve OECD CLI döngü analizi." />
+  <meta property="og:url" content="https://mfgyatirim.github.io/g20-hesabi/" />
+  <meta property="og:image" content="https://mfgyatirim.github.io/g20-hesabi/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="G20 Kamu Hesabı — Bütçe, Gerçekleşme ve Makro Gözlemevi" />
+  <meta name="twitter:description" content="G20 ülkelerinde bütçe hedefi vs fiilî gerçekleşme, yıl içi hazine performansı, kamu borcu ve kredi notu analizi." />
+  <meta name="twitter:image" content="https://mfgyatirim.github.io/g20-hesabi/og-card.png" />
+
+  <link rel="stylesheet" href="css/site.css?v=20261214" />
 </head>
 <body>
-  <!-- Üst Kırmızı Editorial Bant -->
+  <!-- Tek Temiz Kırmızı Editorial Üst Bant -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#genel" class="brand">
         <span class="brand-mark">G20</span>
         <div>
           <span class="brand-title" id="brandTitle">G20 Kamu Hesabı</span>
-          <span class="brand-sub" id="brandSub">MAKRO & ÖNCÜ GÖSTERGELER</span>
+          <span class="brand-sub" id="brandSub">BÜTÇE, GERÇEKLEŞME &amp; MAKRO</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Ana menü">
         <button type="button" class="nav-btn active" data-view="genel">Genel Bakış</button>
+        <button type="button" class="nav-btn" data-view="gerceklesme">Bütçe &amp; Gerçekleşme</button>
         <button type="button" class="nav-btn" data-view="ulke">Ülke Karnesi</button>
         <button type="button" class="nav-btn" data-view="dongu">Döngü Saati</button>
         <button type="button" class="nav-btn" data-view="kiyasla">Ülke Kıyasla</button>
-        <button type="button" class="nav-btn" data-view="simulator">Borç Simülatörü</button>
         <button type="button" class="nav-btn" data-view="yontem">Yöntem &amp; Veri</button>
       </nav>
 
       <div class="topbar-actions">
+        <a href="https://mfgyatirim.github.io/kamu-hesabi/" target="_blank" rel="noopener" class="top-pill sister-link" id="sisterLink" title="Türkiye 64 sayfalık detaylı kamu maliyesi platformu">Kamu Hesabı ↗</a>
         <button type="button" class="top-pill" id="btnOpenSearch" title="Hızlı Arama (Ctrl+K)">
-          <span>🔍</span><span>Ara</span><kbd>Ctrl K</kbd>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <span id="lblSearch">Ara</span><kbd>Ctrl K</kbd>
         </button>
-        <button type="button" class="top-pill" id="btnLiveSync" title="IMF DataMapper canlı senkronizasyon">↻ Canlı Veri</button>
         <button type="button" class="icon-circle" id="btnLang" title="Dil değiştir (TR/EN)">EN</button>
         <button type="button" class="icon-circle" id="btnTheme" title="Açık / Koyu Tema">☾</button>
       </div>
     </div>
   </header>
 
-  <!-- 20 Ülke Hızlı Atlama Şeridi -->
+  <!-- İnce 20 Ülke Hızlı Atlama Şeridi (SVG Bayraklı) -->
   <div class="country-ribbon">
     <div class="country-ribbon-inner" id="countryRibbon"></div>
-  </div>
-
-  <!-- Global Grafik Birim Çubuğu -->
-  <div class="unitbar">
-    <div class="unitbar-inner">
-      <div class="unit-group">
-        <span class="unit-label" id="unitBarLabel">GRAFİK BİRİMİ</span>
-        <div class="segmented" id="unitSeg">
-          <button type="button" class="seg-btn active" data-unit="pct_gdp">% GSYH</button>
-          <button type="button" class="seg-btn" data-unit="usd_b">Milyar USD</button>
-          <button type="button" class="seg-btn" data-unit="per_capita">Kişi Başı USD</button>
-          <button type="button" class="seg-btn" data-unit="index_100">Endeks (2020=100)</button>
-        </div>
-      </div>
-      <span class="unit-hint" id="unitHint">Uluslararası kıyaslamalar için standart GSYH oranı</span>
-    </div>
-  </div>
-
-  <!-- Güncelleme Şeridi -->
-  <div class="announce-bar" id="announceBar">
-    <div class="announce-inner">
-      <div class="announce-left">
-        <span class="badge-teal">YENİ GÜNCELLEME</span>
-        <span id="announceText"></span>
-        <a href="#dongu" id="announceCta" style="font-weight:700">Döngü saatini aç →</a>
-      </div>
-      <button type="button" class="announce-close" id="announceClose">Kapat ×</button>
-    </div>
   </div>
 
   <!-- Ana İçerik -->
@@ -79,12 +73,17 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong style="color:var(--ink)">G20 Makro &amp; Kamu Hesabı</strong><br />
-        IMF WEO &amp; Fiscal Monitor · OECD CLI/COFOG · BIS · Dünya Bankası · Merkez Bankaları
+        <strong class="footer-brand">G20 Kamu Hesabı</strong>
+        <p class="footer-desc" id="footerDesc">19 egemen G20 ülkesi ve Avrupa Birliği için bütçe hedefleri, kesinleşen hazine gerçekleşmeleri, kamu borcu, ülke kredi notları ve öncü döngü göstergeleri. Veriler IMF WEO &amp; Fiscal Monitor, ulusal hazineler (ABD MTS, Eurostat, ONS, HMB, MoF, CGA, BCB, SHCP, APBN), OECD, BIS ve Dünya Bankası resmî yayınlarından derlenmiştir.</p>
       </div>
-      <div>
-        Sıfır dış bağımlılıklı statik platform · Lokal (<code>file://</code>) &amp; GitHub Pages uyumlu ·
-        <a href="#yontem">Metodoloji &amp; Açık Veri</a>
+      <div class="footer-links">
+        <a href="https://mfgyatirim.github.io/kamu-hesabi/" target="_blank" rel="noopener"><strong>Kamu Hesabı (Türkiye — 64 Sayfa) ↗</strong></a>
+        <span>·</span>
+        <a href="#gerceklesme" id="ftLinkAct">Bütçe &amp; Gerçekleşmeler</a>
+        <span>·</span>
+        <a href="#yontem" id="ftLinkMethod">Metodoloji &amp; Açık Veri</a>
+        <span>·</span>
+        <a href="https://github.com/mfgyatirim/g20-hesabi/issues/new" target="_blank" rel="noopener" id="ftLinkIssue">Hata bildir / Veri öner</a>
       </div>
     </div>
   </footer>
@@ -101,7 +100,7 @@
   <!-- Ctrl+K Hızlı Arama Modalı -->
   <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <input type="text" id="modalSearchInput" class="modal-search-input" placeholder="Ülke, merkez bankası veya araç arayın... (ESC ile kapat)" />
+      <input type="text" id="modalSearchInput" class="modal-search-input" placeholder="Ülke, merkez bankası, kredi notu veya bölüm arayın... (ESC ile kapat)" />
       <div class="modal-results" id="modalResults"></div>
     </div>
   </div>
@@ -109,9 +108,11 @@
   <!-- Toast Bildirimi -->
   <div class="toast" id="toast" role="status"></div>
 
-  <!-- Veri & Uygulama Betikleri (file:// uyumlu sıra) -->
-  <script src="data/g20_data.js"></script>
-  <script src="js/charts.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Veri & Uygulama Betikleri (Sıfır Dış Bağımlılık, file:// & GitHub Pages Uyumlu) -->
+  <script src="js/flags.js?v=20261214"></script>
+  <script src="js/world_map.js?v=20261214"></script>
+  <script src="data/g20_data.js?v=20261214"></script>
+  <script src="js/charts.js?v=20261214"></script>
+  <script src="js/app.js?v=20261214"></script>
 </body>
 </html>

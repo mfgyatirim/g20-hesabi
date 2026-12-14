@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mfgyatirim.github.io/g20-hesabi/sitemap.xml
