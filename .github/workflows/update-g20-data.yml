@@ -1,8 +1,8 @@
-name: Haftalık G20 Veri Güncellemesi
+name: 2 Saatlik Otomatik G20 Veri Senkronu
 
 on:
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,18 +15,28 @@ jobs:
       - name: Depoyu indir
         uses: actions/checkout@v4
 
+      - name: Node.js 20 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Python 3.12 kur
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Resmî G20 verilerini çek (IMF, WB, BIS)
+      - name: Canlı G20 piyasa ve merkez bankası verilerini senkronize et (FRED, ECB, BoC, BCB, US MSPD, BIS, TCMB)
+        run: node scripts/sync_live_g20.mjs
+
+      - name: Resmî G20 makro verilerini kontrol et (IMF, WB, BIS)
         run: python scripts/fetch_g20_data.py
 
-      - name: Değişiklik varsa commit et
+      - name: 1.183+ kural doğrulama kapısı (Zorunlu)
+        run: node scripts/validate_g20.mjs
+
+      - name: Değişiklik varsa commit ve push et
         run: |
           git config user.name "g20-hesabi-bot"
           git config user.email "actions@github.com"
           git add data/g20_data.json data/g20_data.js
-          git diff --staged --quiet || git commit -m "chore(data): G20 resmî verileri güncellendi ($(date +%Y-%m-%d))"
-          git push
+          git diff --staged --quiet || (git commit -m "chore(data): 2 saatlik G20 canlı veri senkronu ($(date -u +%Y-%m-%dT%H:%MZ))" && git push)
