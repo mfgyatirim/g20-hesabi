@@ -235,8 +235,8 @@ window.G20_DATA = {
         "max_age_days": 14
       },
       "cpi_latest": {
-        "period_tr": "Eki 2026 – Kas 2026 · 14 ülke istatistik kurumundan otomatik · yayımlandığında elle, yoksa BIS'ten: Çin, Hindistan, Meksika, Rusya, Suudi Arabistan, Güney Afrika",
-        "period_en": "Oct 2026 – Nov 2026 · 14 countries automatic from the statistics office · by hand on release, otherwise from BIS: China, India, Mexico, Russia, Saudi Arabia, South Africa",
+        "period_tr": "Eki 2026 – Kas 2026 · 16 ülke istatistik kurumundan otomatik · yayımlandığında elle, yoksa BIS'ten: Hindistan, Meksika, Suudi Arabistan, Güney Afrika",
+        "period_en": "Oct 2026 – Nov 2026 · 16 countries automatic from the statistics office · by hand on release, otherwise from BIS: India, Mexico, Saudi Arabia, South Africa",
         "source": "TÜİK · BLS · Eurostat · IBGE · NBS · Ulusal İstat.",
         "kind_tr": "Fiilî Gerçekleşme",
         "kind_en": "Actual Release",
@@ -598,9 +598,9 @@ window.G20_DATA = {
           "meeting": ""
         },
         "cpi": {
+          "src": "NBS",
           "period": "2026-11",
-          "due": "2027-01-14",
-          "manual": true
+          "due": "2027-01-14"
         },
         "cds": {
           "manual": true,
@@ -633,9 +633,9 @@ window.G20_DATA = {
           "meeting": ""
         },
         "cpi": {
+          "src": "Rosstat",
           "period": "2026-10",
-          "due": "2026-12-18",
-          "manual": true
+          "due": "2026-12-18"
         },
         "ytd": {
           "period": "2026-11",
@@ -1671,7 +1671,12 @@ window.G20_DATA = {
       "checks": 2058,
       "errors": 0,
       "warnings": 0
-    }
+    },
+    "source_failures": [
+      "Politika faizi RUS: HTTP 403",
+      "Rusya MB eğrisi: HTTP 403",
+      "TÜFE RUS: HTTP 403"
+    ]
   },
   "glossary": {
     "cli": {
