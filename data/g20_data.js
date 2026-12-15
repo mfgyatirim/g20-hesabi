@@ -293,8 +293,8 @@ window.G20_DATA = {
         "freq_en": "Monthly"
       },
       "fx_rates": {
-        "period_tr": "2019–2026 BIS Dönem Ort. · Spot: 14 Aralık 2026",
-        "period_en": "2019–2026 BIS Period Avg · Spot: Dec 14, 2026",
+        "period_tr": "2019–2026 BIS Dönem Ort. · Spot: 15 Aralık 2026",
+        "period_en": "2019–2026 BIS Period Avg · Spot: Dec 15, 2026",
         "source": "BIS WS_XRU (Yıllık/Aylık/Günlük) · ECB EXR · TCMB",
         "kind_tr": "Resmî Kur (Akım=Ort. / Stok=Spot)",
         "kind_en": "Official FX (Flow=Avg / Stock=Spot)",
@@ -305,7 +305,7 @@ window.G20_DATA = {
     },
     "updated": "2026-12-15",
     "api_watermarks": {
-      "usa_policy": "2026-12-14",
+      "usa_policy": "2026-12-15",
       "ecb_policy": "2026-12-01",
       "can_policy": "2026-12-09",
       "bra_policy": "2026-12-09",
@@ -1287,7 +1287,7 @@ window.G20_DATA = {
       "latest": {
         "gdp_usd_b": 21546.4,
         "gdp_growth": 4.5,
-        "cpi": 1.0,
+        "cpi": 1,
         "core_cpi": 1.1,
         "unemp": 5.1,
         "policy_rate": 3,
@@ -2991,7 +2991,7 @@ window.G20_DATA = {
       "latest": {
         "gdp_usd_b": 4341.99,
         "gdp_growth": 0.7,
-        "cpi": 2.0,
+        "cpi": 2,
         "core_cpi": 2.2,
         "unemp": 2.5,
         "policy_rate": 1.25,
@@ -3558,7 +3558,7 @@ window.G20_DATA = {
       "latest": {
         "gdp_usd_b": 4060.21,
         "gdp_growth": 7,
-        "cpi": 5.0,
+        "cpi": 5,
         "core_cpi": 3.8,
         "unemp": 5,
         "policy_rate": 6,
@@ -9228,7 +9228,7 @@ window.G20_DATA = {
         "tr": "Türkiye Cumhuriyet Merkez Bankası (TCMB)",
         "en": "Central Bank of Türkiye (CBRT)"
       },
-      "pop_m": 86.25,
+      "pop_m": 85.9,
       "latest": {
         "gdp_usd_b": 1817.99,
         "gdp_growth": 2.7,
@@ -9782,12 +9782,12 @@ window.G20_DATA = {
           "2024": 32.87,
           "2025": 39.57,
           "2026": 46.4762,
-          "2027": 51.2305
+          "2027": 51.2554
         },
         "ytd_avg": 46.4762,
         "ytd_window": "2026-01..2026-11",
-        "spot": 51.2305,
-        "spot_date": "2026-12-14",
+        "spot": 51.2554,
+        "spot_date": "2026-12-15",
         "spot_source": "TCMB"
       }
     },
@@ -10926,7 +10926,7 @@ window.G20_DATA = {
         "ytd_avg": 3.75,
         "ytd_window": "2026-01..2026-09",
         "spot": 3.75,
-        "spot_date": "2026-12-14",
+        "spot_date": "2026-12-15",
         "spot_source": "SAMA Sabit Kur"
       }
     },
