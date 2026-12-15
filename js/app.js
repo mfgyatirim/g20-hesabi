@@ -260,6 +260,54 @@
     setTimeout(cleanup, 4000);
   }
 
+  function triggerFullPdfExport() {
+    if (!window.G20PDF || typeof window.G20PDF.exportCurrentViewPdf !== "function") {
+      window.print();
+      return;
+    }
+    const iso = new Date().toISOString().slice(0, 10);
+    const viewTitles = {
+      genel: t("Genel Bakış & G20 Haritası", "Overview & G20 Map"),
+      gerceklesme: t("Bütçe Hedefleri, Fiilî Gerçekleşmeler & Mevsimsellik", "Budget Targets, Actuals & Seasonality"),
+      portfoy: t("Portföy Masası (Tahvil, CDS, Likidite & İtfa Duvarı)", "Portfolio Desk (Bonds, CDS, Liquidity & Wall)"),
+      dongu: t("Ekonomik Döngü Saati & Öncü Göstergeler", "Economic Cycle Clock & Leading Indicators"),
+      kiyasla: t("Çoklu Ülke Kıyaslama", "Multi-Country Comparison"),
+      yontem: t("Metodoloji, Kaynak Denetimi & Sözlük", "Methodology, Provenance Audit & Glossary")
+    };
+    let title = viewTitles[state.view] || "G20";
+    let slug = state.view;
+    if (state.view === "ulke") {
+      const c = getCountry(state.country);
+      const ccyTag = isLocalCcy(c) ? c.fx.code : "USD";
+      title = `${c.name[state.lang]} (${c.code} · ${ccyTag})`;
+      slug = `${c.code}-${ccyTag}`;
+    }
+    const renderSilent = (newTheme) => {
+      state.theme = newTheme;
+      document.documentElement.setAttribute("data-theme", newTheme);
+      const root = document.getElementById("appRoot");
+      if (state.view === "genel") renderOverview(root);
+      else if (state.view === "gerceklesme") renderActualsView(root);
+      else if (state.view === "portfoy") renderPortfolioDesk(root);
+      else if (state.view === "ulke") renderCountryCard(root);
+      else if (state.view === "dongu") renderCycleView(root);
+      else if (state.view === "kiyasla") renderCompareView(root);
+      else if (state.view === "yontem") renderMethodView(root);
+      normalizeTrPct(root);
+      attachExpandButtons(root);
+      renderChrome();
+    };
+    window.G20PDF.exportCurrentViewPdf({
+      lang: state.lang,
+      theme: state.theme,
+      title,
+      filename: `g20-kamu-hesabi-${slug.toLowerCase()}-${iso}.pdf`,
+      onPrepareTheme: renderSilent,
+      onRestoreTheme: renderSilent,
+      onToast: showToast
+    });
+  }
+
   function fmtCalDate(iso) {
     if (!iso) return "";
     const [y, m, d] = iso.split("-").map(Number);
@@ -627,7 +675,8 @@
           <button class="pill-btn teal" id="btnGoPortfolio">${t("Portföy Masası (Eğri · CDS · EM Emsal) →", "Portfolio Desk (Curves · CDS · EM Peers) →")}</button>
           <button class="pill-btn" id="btnDlAllCsv">↓ ${t("Tam Matris (CSV)", "Full Matrix (CSV)")}</button>
           <button class="pill-btn" id="btnDlJson">↓ JSON</button>
-          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-export>↓ ${t("PDF İndir", "Download PDF")}</button>
+          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn" id="btnCopyLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -922,8 +971,9 @@
         <h1 class="editorial-h1">${t(`Bütçeden gerçekleşmeye G20 mali bilançosu: 2026 sapması ${signedFmt(avgDev26, 2)} puan, ${tighteningNeeded} ülkede mali uyum gerekiyor`, `G20 fiscal balance sheet: ${signedFmt(avgDev26, 2)} pp average 2026 slippage, ${tighteningNeeded} economies require consolidation`)}</h1>
         <p class="hero-lead">${t("Başlangıç bütçe hedefleri, 2025 kesin / 2026 YTD hazine gerçekleşmeleri, Brüt vs Net borç, GFN, CAPB, OECD vergi yükü, NATO/SIPRI savunma & bütçe kalitesi ve +100 bp faiz / %20 kur şoku hassasiyeti tek raporda.", "Inspect initial budgets vs 2025 finals & 2026 YTD national Treasury actuals, Gross vs Net Debt, GFN, CAPB, OECD tax burden, NATO/SIPRI spending quality, and +100 bps rate / 20% FX shock sensitivities.")}</p>
         <div class="meta-actions">
-          <button class="pill-btn teal" id="btnDlActCsv">↓ ${t("Tam Maliye, Gerçekleşme & Stres Raporu (CSV)", "Full Fiscal, Actuals & Stress Report (CSV)")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
-          
+          <button class="pill-btn teal" id="btnDlActCsv">↓ ${t("Tam Maliye, Gerçekleşme & Stres Raporu (CSV)", "Full Fiscal, Actuals & Stress Report (CSV)")}</button>
+          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-export>↓ ${t("PDF İndir", "Download PDF")}</button>
+          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
         </div>
       </section>
 
@@ -1545,7 +1595,8 @@
         <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 11 kurumsal karar masası: serbest 4'lü getiri eğrisi & vade primi, OLS CDS + CDS-ima edilen not radarı, canlı FRED G4 bilançosu, Petrol & DXY şok matrisi, 2027–2036 10 yıllık ülke borç itfa duvarı (canlı 465 CUSIP ABD + HMB/AFT/MEF/MoF/STN), yabancı pozisyonlanma (WGBI/GBI-EM) ve 14 ülkeli EM Emsal Gözlemevi.", "Eleven institutional desks for Fixed Income, FX & Multi-Asset PMs: interactive 4-country yield curves & term premium, OLS CDS + CDS-implied rating radar, live FRED G4 balance sheet, Oil & DXY shock simulator, 2027–2036 10-year sovereign maturity wall (live 465-CUSIP USA + HMB/AFT/MEF/MoF/STN), foreign positioning (WGBI/GBI-EM), and 14-nation EM Peer Monitor.")}</p>
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlPmCsv">↓ ${t("Portföy Masası Matrisi (CSV)", "Portfolio Desk Matrix (CSV)")}</button>
-          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-export>↓ ${t("PDF İndir", "Download PDF")}</button>
+          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn" id="btnCopyPmLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -2673,11 +2724,12 @@
         <h1 class="editorial-h1">${t(headlineTr, headlineEn)}</h1>
         <div class="meta-actions">
           <select id="countryPicker" class="ui-select">${DATA.countries.map((x) => `<option value="${x.code}" ${x.code === c.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>
-          <button class="pill-btn red" id="btnPrintIc">↓ ${t("Yatırım Komitesi (IC) 1 Sayfa Yazdır", "Print 1-Page IC Brief")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button class="pill-btn red" id="btnPrintIc">↓ ${t("Yatırım Komitesi (IC) 1 Sayfa Yazdır", "Print 1-Page IC Brief")}</button>
+          <button type="button" class="pill-btn teal pdf-dl-btn" id="btnCountryPdf" data-pdf-export>↓ ${t("Tam Karne (PDF İndir)", "Full Dossier (Download PDF)")}</button>
+          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn teal" id="btnCompareThis">⇄ ${t("Diğer G20 ile Kıyasla", "Compare with G20")}</button>
           <button class="pill-btn" id="btnGoPm">${t("Portföy Masası →", "Portfolio Desk →")}</button>
           <button class="pill-btn" id="btnGoAct">${t("Tüm G20 Gerçekleşmeleri →", "All G20 Actuals →")}</button>
-          
           <button class="pill-btn" id="btnCopyCountryLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -3646,6 +3698,8 @@
     document.getElementById("brandTitle").textContent = t("G20 Kamu Hesabı", "G20 Public Finance");
     document.getElementById("brandSub").textContent = t("BÜTÇE, GERÇEKLEŞME & PORTFÖY", "BUDGETS, ACTUALS & PM DESK");
     document.getElementById("lblSearch").textContent = t("Ara", "Search");
+    const lblPdf = document.getElementById("lblPdf");
+    if (lblPdf) lblPdf.textContent = t("PDF İndir", "Download PDF");
     document.getElementById("btnLang").textContent = state.lang === "tr" ? "EN" : "TR";
     document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀" : "☾";
 
@@ -3680,7 +3734,12 @@
     document.getElementById("btnLang").addEventListener("click", () => { state.lang = state.lang === "tr" ? "en" : "tr"; localStorage.setItem("g20_lang", state.lang); renderApp(); });
     document.getElementById("btnTheme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem("g20_theme", state.theme); renderApp(); });
     document.getElementById("btnOpenSearch").addEventListener("click", openSearchModal);
-    document.addEventListener("click", (e) => {       const pdfBtn = e.target.closest("[data-pdf-dl]");       if (pdfBtn && window.G20Pdf) { window.G20Pdf.download(pdfBtn); return; }       const btn = e.target.closest("[data-info]");
+    const btnExportPdf = document.getElementById("btnExportPdf");
+    if (btnExportPdf) btnExportPdf.addEventListener("click", triggerFullPdfExport);
+    document.addEventListener("click", (e) => {
+      const pdfBtn = e.target.closest("[data-pdf-export], [data-pdf-dl]");
+      if (pdfBtn) { e.preventDefault(); triggerFullPdfExport(); return; }
+      const btn = e.target.closest("[data-info]");
       if (btn) { e.stopPropagation(); openPopover(btn); return; }
       const titleEl = e.target.closest(".card-title, .diag-title");
       if (titleEl) {
