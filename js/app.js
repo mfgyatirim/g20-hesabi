@@ -914,7 +914,7 @@
         <h1 class="editorial-h1">${t(`Bütçeden gerçekleşmeye G20 mali bilançosu: 2026 sapması ${signedFmt(avgDev26, 2)} puan, ${tighteningNeeded} ülkede mali uyum gerekiyor`, `G20 fiscal balance sheet: ${signedFmt(avgDev26, 2)} pp average 2026 slippage, ${tighteningNeeded} economies require consolidation`)}</h1>
         <p class="hero-lead">${t("Başlangıç bütçe hedefleri, 2025 kesin / 2026 YTD hazine gerçekleşmeleri, Brüt vs Net borç, GFN, CAPB, OECD vergi yükü, NATO/SIPRI savunma & bütçe kalitesi ve +100 bp faiz / %20 kur şoku hassasiyeti tek raporda.", "Inspect initial budgets vs 2025 finals & 2026 YTD national Treasury actuals, Gross vs Net Debt, GFN, CAPB, OECD tax burden, NATO/SIPRI spending quality, and +100 bps rate / 20% FX shock sensitivities.")}</p>
         <div class="meta-actions">
-          <button class="pill-btn teal" id="btnDlActCsv">↓ ${t("Tam Maliye, Gerçekleşme & Stres Raporu (CSV)", "Full Fiscal, Actuals & Stress Report (CSV)")}</button>
+          <button class="pill-btn teal" id="btnDlActCsv">↓ ${t("Tam Maliye, Gerçekleşme & Stres Raporu (CSV)", "Full Fiscal, Actuals & Stress Report (CSV)")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           
         </div>
       </section>
@@ -2664,7 +2664,7 @@
         <h1 class="editorial-h1">${t(headlineTr, headlineEn)}</h1>
         <div class="meta-actions">
           <select id="countryPicker" class="ui-select">${DATA.countries.map((x) => `<option value="${x.code}" ${x.code === c.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>
-          <button class="pill-btn red" id="btnPrintIc">↓ ${t("Yatırım Komitesi (IC) 1 Sayfa Yazdır", "Print 1-Page IC Brief")}</button>
+          <button class="pill-btn red" id="btnPrintIc">↓ ${t("Yatırım Komitesi (IC) 1 Sayfa Yazdır", "Print 1-Page IC Brief")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn teal" id="btnCompareThis">⇄ ${t("Diğer G20 ile Kıyasla", "Compare with G20")}</button>
           <button class="pill-btn" id="btnGoPm">${t("Portföy Masası →", "Portfolio Desk →")}</button>
           <button class="pill-btn" id="btnGoAct">${t("Tüm G20 Gerçekleşmeleri →", "All G20 Actuals →")}</button>
