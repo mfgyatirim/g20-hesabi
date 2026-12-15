@@ -79,8 +79,9 @@
         "type": "fiscal",
         "tr": "Kasım 2026 Merkezi Yönetim Bütçe Gerçekleşmesi",
         "en": "Nov 2026 Central Government Budget Actuals",
-        "note_tr": "Açıklandı: İlk 11 ayda harcama 17,35 tr TL, gelir 15,17 tr TL, açık −2,18 tr TL (Kasım +143,7 mr TL fazla)",
-        "note_en": "Released: 11M outlays TRY 17.35T, rev 15.17T, deficit −2.18T (Nov +143.7B surplus)"
+        "note_tr": "AÇIKLANDI (15 Ara): İlk 11 ayda harcama 17,35 tr TL, gelir 15,17 tr TL, açık −2,18 tr TL (Kasım +143,7 mr TL fazla). Site güncellendi.",
+        "note_en": "RELEASED (Dec 15): 11M outlays TRY 17.35T, rev 15.17T, deficit −2.18T (Nov +143.7B surplus). Live data updated.",
+        "released": true
       },
       {
         "date": "2026-12-17",
@@ -234,8 +235,8 @@
         "max_age_days": 14
       },
       "cpi_latest": {
-        "period_tr": "Eki 2026 – Kas 2026 · 16 ülke istatistik kurumundan otomatik · yayımlandığında elle, yoksa BIS'ten: Hindistan, Meksika, Suudi Arabistan, Güney Afrika",
-        "period_en": "Oct 2026 – Nov 2026 · 16 countries automatic from the statistics office · by hand on release, otherwise from BIS: India, Mexico, Saudi Arabia, South Africa",
+        "period_tr": "Eki 2026 – Kas 2026 · 17 ülke istatistik kurumundan otomatik · yayımlandığında elle, yoksa BIS'ten: Hindistan, Meksika, Suudi Arabistan",
+        "period_en": "Oct 2026 – Nov 2026 · 17 countries automatic from the statistics office · by hand on release, otherwise from BIS: India, Mexico, Saudi Arabia",
         "source": "TÜİK · BLS · Eurostat · IBGE · NBS · Ulusal İstat.",
         "kind_tr": "Fiilî Gerçekleşme",
         "kind_en": "Actual Release",
@@ -635,7 +636,7 @@
         },
         "cpi": {
           "src": "Rosstat",
-          "period": "2026-10",
+          "period": "2026-11",
           "due": "2026-12-18"
         },
         "ytd": {
@@ -710,9 +711,9 @@
           "meeting": ""
         },
         "cpi": {
-          "period": "2026-10",
+          "period": "2026-11",
           "due": "2026-12-27",
-          "manual": true
+          "src": "StatsSA"
         },
         "cds": {
           "manual": true,
@@ -1739,8 +1740,8 @@
     "ytd_exec": {
       "title_tr": "Yıl İçi (YTD) Fiilî Gerçekleşme Hızı (%)",
       "title_en": "Year-to-Date (YTD) Fiscal Execution Pace (%)",
-      "body_tr": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 10/12 ay = %83,3) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir.",
-      "body_en": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 10/12 ay = %83,3) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir."
+      "body_tr": "Ulusal hazine ve maliye bakanlıklarının yıl içinde yayımladığı kesin aylık/çeyreklik tahsilat, harcama ve açık verilerinin yıllık bütçe hedefine oranıdır. Düz takvim referansıyla (ör. 11/12 ay = %91,7) karşılaştırılarak yıl sonu sapma riski önceden tespit edilir.",
+      "body_en": "Ratio of official Treasury/MoF year-to-date fiscal receipts, outlays, and balances to the full-year budget allocation, benchmarked against linear calendar pace (e.g. 11/12 = 91.7%) and 5-year seasonality."
     },
     "sovereign_rating": {
       "title_tr": "Ülke Kredi Notu & Borç Kırılganlığı",
@@ -1877,7 +1878,7 @@
     "y2026t": {
       "title_tr": "2026T (Tahmin / Patika) vs 2026 Fiilî YTD Gerçekleşmesi Nedir?",
       "title_en": "What Does 2026E (Estimate / Track) Mean vs Actual YTD?",
-      "body_tr": "14 Aralık 2026 itibarıyla 2026 takvim yılı henüz kapanmadığından çoğu ülke için tam yıl kesin hesap çıkmamıştır. Bu nedenle 2026T, IMF Fiscal Monitor & WEO (Ekim 2026) tam yıl projeksiyonu ile ulusal hazinelerin yıl içi gerçekleşme patikasının (ör. Türkiye'de OVP −%3,1) birleşik yıl sonu tahminini gösterir. İstisna: Mali yılı Eylül'de biten ABD (FY26) ve Haziran'da biten Avustralya (FY25-26) fiilen KESİNLEŞMİŞTİR. Diğer 18 ülkenin şu ana kadar kesinleşen yıl içi tahsilat ve harcamaları (ör. Türkiye Oca–Eki 10 ay −2,32 tr TL) 'Bütçe & Gerçekleşme → YTD' kartlarında ayrıca gösterilir. 2027B ise 2027 bütçe teklifi / IMF 2027 hedefidir.",
+      "body_tr": "15 Aralık 2026 itibarıyla 2026 takvim yılı henüz kapanmadığından çoğu ülke için tam yıl kesin hesap çıkmamıştır. Bu nedenle 2026T, IMF Fiscal Monitor & WEO (Ekim 2026) tam yıl projeksiyonu ile ulusal hazinelerin yıl içi gerçekleşme patikasının (ör. Türkiye'de OVP −%3,1) birleşik yıl sonu tahminini gösterir. İstisna: Mali yılı Eylül'de biten ABD (FY26) ve Haziran'da biten Avustralya (FY25-26) fiilen KESİNLEŞMİŞTİR. Diğer 18 ülkenin şu ana kadar kesinleşen yıl içi tahsilat ve harcamaları (ör. Türkiye Oca–Eki 10 ay −2,32 tr TL) 'Bütçe & Gerçekleşme → YTD' kartlarında ayrıca gösterilir. 2027B ise 2027 bütçe teklifi / IMF 2027 hedefidir.",
       "body_en": "As of Dec 14, 2026, calendar-year 2026 has not yet closed for most countries. '2026E' reflects IMF Fiscal Monitor / WEO (Oct 2026) full-year projections cross-checked against national YTD Treasury tracks (exception: USA FY26 ended Sep 30 and Australia FY25-26 ended Jun 30 are already final actuals). Actual YTD local-currency collections & outlays are shown separately in the YTD Treasury cards. '2027B' denotes official 2027 budget proposals / IMF projections."
     },
     "rigid_share": {
@@ -2007,10 +2008,10 @@
       "body_en": "Maps each sovereign's next 10 years of principal redemptions (domestic + FX), interest bills, net bond supply from fiscal deficits, and gross borrowing needs. USA (live 465-CUSIP MSPD API), Türkiye (HMB), France (AFT), Italy (MEF), Japan (MoF), and Brazil (Tesouro) use official Treasury schedules; the remaining 14 use calibrated OECD 2026 maturity profiles."
     },
     "budget_seasonality": {
-      "title_tr": "5 Yıllık Bütçe Mevsimsellik Sapması (Düz 10/12 Yerine)",
+      "title_tr": "5 Yıllık Bütçe Mevsimsellik Sapması (Düz Takvim Hızı Yerine)",
       "title_en": "5-Year Budget Seasonality Deviation (Beyond Linear Pace)",
-      "body_tr": "10 aylık bütçe harcamasını düz 10/12 (%83,3) takvim hızıyla kıyaslamak, Aralık ayında yatırım ve transferlerin sıçradığı Türkiye, Fransa veya Brezilya gibi ülkelerde yanıltıcıdır. Bu modül her ülkenin (ve Türkiye'de kalem kalem HMB Muhasebat'ın) güncel gerçekleşmesini 2021–2025 aynı dönem medyanıyla kıyaslayarak mevsimsellik ima edilen yıl sonu bütçe açığını üretir.",
-      "body_en": "Comparing 10M spending to a naive 10/12 (83.3%) linear pace misleads wherever year-end capex and transfers spike (e.g., Türkiye, France, Brazil). This desk benchmarks actual YTD execution against each country's 2021–2025 same-period historical median to derive a seasonality-implied full-year fiscal balance."
+      "body_tr": "Yıl içi bütçe harcamasını düz takvim hızıyla (ör. 11/12 = %91,7) kıyaslamak, Aralık ayında yatırım ve transferlerin sıçradığı Türkiye, Fransa veya Brezilya gibi ülkelerde yanıltıcıdır. Bu modül her ülkenin (ve Türkiye'de kalem kalem HMB Muhasebat'ın) güncel gerçekleşmesini 2021–2025 aynı dönem medyanıyla kıyaslayarak mevsimsellik ima edilen yıl sonu bütçe açığını üretir.",
+      "body_en": "Comparing YTD spending to a naive linear pace (e.g., 11/12 = 91.7%) misleads wherever year-end capex and transfers spike (e.g., Türkiye, France, Brazil). This desk benchmarks actual YTD execution against each country's 2021–2025 same-period historical median to derive a seasonality-implied full-year fiscal balance."
     },
     "net_interest": {
       "title_tr": "Net Faiz Yükü (% GSYH, IMF)",
@@ -2183,8 +2184,8 @@
           "pace_ref_pct": 100,
           "source_tr": "ABD Hazine Bakanlığı (MTS) & CBO",
           "source_en": "U.S. Treasury (MTS) & CBO",
-          "note_tr": "2026 mali yılı (FY2026) federal açığı %12,2 artarak 1.992,5 milyar dolara ulaştı. Net faiz gideri ilk kez ~1,08 trilyon doları (federal gelirin ~%19'u) aşarak savunma harcamasını geride bıraktı.",
-          "note_en": "FY2026 federal deficit rose 12.2% YoY to $1,992.5B. Net interest surpassed ~$1.08T (~19% of federal receipts) for the first time, overtaking defense outlays.",
+          "note_tr": "FY2026 (Eki 25–Eyl 26) federal açığı -$1.992,5 mr olarak kapandı (Kasım MTS revizesi -$1.988,3 mr; faiz gideri $1,06 tr). Yeni mali yıl FY2027 ilk 2 ayda (Eki–Kas 2026, resmî MTS) gelir $726,0 mr, harcama $1.312,7 mr, açık -$586,6 mr (Kasım tek ay -$182,6 mr; yıllık +%28 genişleme).",
+          "note_en": "FY2026 (Oct 25–Sep 26) federal deficit closed at -$1,992.5B (Nov MTS revision -$1,988.3B; net interest $1.06T). In the new FY2027 first 2 months (Oct–Nov 2026 official MTS), receipts reached $726.0B, outlays $1,312.7B, deficit -$586.6B (Nov alone -$182.6B; +28% YoY widening).",
           "primary_url": "https://www.fiscal.treasury.gov/reports-statements/mts/",
           "med5_pct": 100,
           "dev_vs_med5_pp": 8.4,
@@ -10094,7 +10095,7 @@
       "latest": {
         "gdp_usd_b": 2861.16,
         "gdp_growth": 0.9,
-        "cpi": 6.9,
+        "cpi": 7.26,
         "core_cpi": 6.4,
         "unemp": 2.2,
         "policy_rate": 14,
@@ -10136,8 +10137,8 @@
         "edu_health_gdp": 7.5,
         "rigid_share_pct": 35,
         "productive_share_pct": 32,
-        "cpi_period_tr": "Rosstat Eki 2026",
-        "cpi_period_en": "Rosstat Oct 2026",
+        "cpi_period_tr": "Rosstat Kas 2026",
+        "cpi_period_en": "Rosstat Nov 2026",
         "effective_rate": 14,
         "effective_rate_note_tr": "CBR Key / RUONIA",
         "effective_rate_note_en": "CBR Key / RUONIA",
@@ -10412,7 +10413,7 @@
         "spread_10y_bp": null,
         "spread_ref": "NR",
         "real_10y_yield": 12.33,
-        "real_policy_rate": 6.64,
+        "real_policy_rate": 6.28,
         "curve_2y_policy_bp": 123,
         "twin_bal_gdp": 0.6,
         "reserve_ccy": false,
@@ -10424,7 +10425,7 @@
         "priv_debt_gdp": 98.4,
         "total_econ_debt_gdp": 113.2,
         "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
-        "cpi_target_gap": 2.9,
+        "cpi_target_gap": 3.26,
         "regime": "stagflation",
         "regime_tr": "Stagflasyon / Sıkılaşma Baskısı",
         "regime_en": "Stagflation / Tightening Pressure",
@@ -10445,9 +10446,9 @@
         "tags": [
           "watch"
         ],
-        "real_expost_eff": 6.64,
+        "real_expost_eff": 6.28,
         "real_exante_eff": 8.78,
-        "real_expost_headline": 6.64,
+        "real_expost_headline": 6.28,
         "real_exante_headline": 8.78,
         "real_10y_exante": 12,
         "curve": {
@@ -10470,7 +10471,7 @@
         },
         "pub_debt_2024": 14.8,
         "real_2y_exante": 9.95,
-        "real_10y_expost": 9.8,
+        "real_10y_expost": 9.44,
         "real_10y_lt": 12.33,
         "fiscal_impulse_2025": 1.89,
         "fiscal_impulse_2026": -2.1,
@@ -10792,12 +10793,12 @@
           "note_tr": "İlk 11 ayda harcama 17,35 tr TL (18,98 tr başlangıç ödeneğinin %91,4'ü), gelir 15,17 tr TL, faiz dışı denge +507,0 mr TL, faiz gideri 2,68 tr TL (%97,9; verginin %20,5'i). Kasım ayı +143,7 mr TL bütçe fazlası verdi; AB tanımlı borç %22,3, TCMB brüt rezerv $140,25 mr (4 Ara).",
           "note_en": "11M outlays hit TRY 17.35T (91.4% of TRY 18.98T budget), revenue TRY 15.17T, primary balance +TRY 507.0B, interest TRY 2.68T (97.9% of allocation; 20.5% of tax receipts). November posted a +TRY 143.7B surplus; EU-defined debt is 22.3%, CBRT gross reserves $140.25B (Dec 4).",
           "primary_url": "https://mfgyatirim.github.io/kamu-hesabi/",
-          "med5_pct": 83.8,
-          "dev_vs_med5_pp": 7.6,
-          "linear_bias_pp": -7.9,
+          "med5_pct": 84.1,
+          "dev_vs_med5_pp": 7.3,
+          "linear_bias_pp": -7.6,
           "implied_fy_bal_gdp": -3.15,
-          "seasonality_note_tr": "HMB 2021–2025 11A medyanı %83,8 (deprem hariç normal yıllar %87,1); düz 11/12 (%91,7) Aralık harcama yığılmasını gizler.",
-          "seasonality_note_en": "HMB 2021–2025 11M median is 83.8% (87.1% ex-quake years); naive 11/12 (91.7%) masks Dec surge.",
+          "seasonality_note_tr": "HMB 2021–2025 11A medyanı %84,1 (deprem hariç 2022/2025 normal yıllar %87,5); düz 11/12 (%91,7) Aralık harcama yığılmasını gizler.",
+          "seasonality_note_en": "HMB 2021–2025 11M median is 84.1% (87.5% ex-quake normal years); naive 11/12 (91.7%) masks Dec surge.",
           "rev_local_b": 15174.3,
           "exp_local_b": 17352,
           "bal_local_b": -2177.7,
@@ -13003,7 +13004,7 @@
       "latest": {
         "gdp_usd_b": 489.08,
         "gdp_growth": 1,
-        "cpi": 5.2,
+        "cpi": 5.4,
         "core_cpi": 4.3,
         "unemp": 33.2,
         "policy_rate": 7.25,
@@ -13045,8 +13046,8 @@
         "edu_health_gdp": 11.3,
         "rigid_share_pct": 38,
         "productive_share_pct": 45,
-        "cpi_period_tr": "StatsSA Eki 2026",
-        "cpi_period_en": "StatsSA Oct 2026",
+        "cpi_period_tr": "StatsSA Kas 2026",
+        "cpi_period_en": "StatsSA Nov 2026",
         "effective_rate": 7.25,
         "effective_rate_note_tr": "SARB Repo / ZARONIA",
         "effective_rate_note_en": "SARB Repo / ZARONIA",
@@ -13315,7 +13316,7 @@
         "spread_10y_bp": 371,
         "spread_ref": "UST",
         "real_10y_yield": 4.21,
-        "real_policy_rate": 1.95,
+        "real_policy_rate": 1.76,
         "curve_2y_policy_bp": 65,
         "twin_bal_gdp": -5.1,
         "reserve_ccy": false,
@@ -13327,7 +13328,7 @@
         "priv_debt_gdp": 66.8,
         "total_econ_debt_gdp": 142.8,
         "credit_period": "2024-Q4 (BIS Özel + IMF 2024 Kamu — Eş Dönem)",
-        "cpi_target_gap": 0.7,
+        "cpi_target_gap": 0.9,
         "regime": "disinfl_slowdown",
         "regime_tr": "Dezenflasyonist Yavaşlama",
         "regime_en": "Disinflationary Slowdown",
@@ -13350,9 +13351,9 @@
           "duration",
           "watch"
         ],
-        "real_expost_eff": 1.95,
+        "real_expost_eff": 1.76,
         "real_exante_eff": 3.22,
-        "real_expost_headline": 1.95,
+        "real_expost_headline": 1.76,
         "real_exante_headline": 3.22,
         "real_10y_exante": 4.51,
         "curve": {
@@ -13375,7 +13376,7 @@
         },
         "pub_debt_2024": 76,
         "real_2y_exante": 3.85,
-        "real_10y_expost": 3.22,
+        "real_10y_expost": 3.03,
         "real_10y_lt": 4.21,
         "fiscal_impulse_2025": -0.43,
         "fiscal_impulse_2026": -1.22,
@@ -14825,19 +14826,26 @@
     ]
   },
   "seasonality": {
-    "period_tr": "2026 YTD Gerçekleşme vs 2021–2025 (5 Yıllık) Aynı Ay Medyanı",
-    "period_en": "2026 YTD Realization vs 2021–2025 (5-Year) Same-Period Median",
+    "period_tr": "2026 Ocak–Kasım (11 Ay) Gerçekleşme vs 2021–2025 (5 Yıllık) Aynı Ay Medyanı",
+    "period_en": "2026 Jan–Nov (11M) Realization vs 2021–2025 (5-Year) Same-Period Median",
     "tur_summary": {
       "gdp_2026_bn": 85346,
-      "implied_rev_bn": 17143.2,
-      "implied_exp_raw_bn": 20886.5,
-      "implied_bal_raw_bn": -3743.3,
-      "implied_bal_raw_gdp": -4.39,
-      "implied_exp_norm_bn": 19858,
-      "implied_bal_norm_bn": -2714.8,
-      "implied_bal_norm_gdp": -3.18,
+      "implied_rev_bn": 16822.9,
+      "implied_exp_raw_bn": 20632.6,
+      "implied_bal_raw_bn": -3809.7,
+      "implied_bal_raw_gdp": -4.46,
+      "implied_exp_norm_bn": 19830.9,
+      "implied_bal_norm_bn": -3008,
+      "implied_bal_norm_gdp": -3.52,
       "ovp_2026_bal_gdp": -3.1,
-      "kamu_hesabi_model_bal_gdp": -3.3
+      "kamu_hesabi_model_bal_gdp": -3.16,
+      "months": 11,
+      "period_short_tr": "Oca–Kas 26",
+      "period_short_en": "11M 2026",
+      "linear_pct": 91.7,
+      "actual_exp_pct": 91.4,
+      "raw_med5_pct": 84.1,
+      "norm_med5_pct": 87.5
     },
     "tur_items": [
       {
@@ -14845,155 +14853,162 @@
         "name_tr": "Vergi Gelirleri",
         "name_en": "Tax Revenue",
         "side": "rev",
-        "actual_10m_bn": 11543.1,
+        "actual_10m_bn": 13117.2,
         "budget_2026_bn": 13833.1,
         "years_21_25": [
-          77.9,
-          78.3,
-          75.4,
-          78,
-          79
+          90.4,
+          91,
+          90.2,
+          90.3,
+          90.5
         ],
-        "med5_pct": 78,
-        "note_tr": "Kasım 3. geçici kurumlar + Aralık yıl sonu KDV tahsilatı son 2 aya %22 pay bırakır.",
-        "note_en": "Nov Q3 provisional CIT + Dec year-end VAT leave 22% of annual tax receipts in Nov–Dec.",
-        "actual_exec_pct": 83.4,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 5.4,
-        "implied_fy_bn": 14798.8
+        "med5_pct": 90.4,
+        "note_tr": "Kasım 3. geçici kurumlar tahsilatı (426,3 mr TL) ile 11A vergi %94,8'e sıçradı; 5Y medyana göre +4,4p önde.",
+        "note_en": "Nov Q3 provisional CIT (TRY 426.3B) lifted 11M tax realization to 94.8% (+4.4pp ahead of 5Y median).",
+        "actual_exec_pct": 94.8,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 4.4,
+        "implied_fy_bn": 14510.2,
+        "actual_ytd_bn": 13117.2
       },
       {
         "key": "rev",
         "name_tr": "Toplam Bütçe Geliri",
         "name_en": "Total Budget Revenue",
         "side": "rev",
-        "actual_10m_bn": 13406,
-        "budget_2026_bn": 16216.1,
+        "actual_10m_bn": 15174.3,
+        "budget_2026_bn": 16266.1,
         "years_21_25": [
-          77.8,
-          78.5,
-          75.6,
-          78.2,
-          79.1
+          90.7,
+          91,
+          89.5,
+          89.9,
+          90.2
         ],
-        "med5_pct": 78.2,
-        "note_tr": "5Y medyana göre +4,5p önde seyrediyor; mevsimsellik 17,14 tr TL yıl sonu geliri ima ediyor.",
-        "note_en": "Tracking +4.5pp ahead of 5Y median; seasonality implies TRY 17.14T full-year revenue.",
-        "actual_exec_pct": 82.7,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 4.5,
-        "implied_fy_bn": 17143.2
+        "med5_pct": 90.2,
+        "note_tr": "Kasım'da 1.768,2 mr TL rekor tahsilatla 11A gelir 15,17 tr TL (%93,3); mevsimsellik 16,82 tr TL yıl sonu geliri ima ediyor.",
+        "note_en": "Record Nov receipts (TRY 1,768.2B) took 11M revenue to TRY 15.17T (93.3%), implying TRY 16.82T full-year revenue.",
+        "actual_exec_pct": 93.3,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 3.1,
+        "implied_fy_bn": 16822.9,
+        "actual_ytd_bn": 15174.3
       },
       {
         "key": "pers",
         "name_tr": "Personel Giderleri",
         "name_en": "Personnel Expenditure",
         "side": "exp",
-        "actual_10m_bn": 4283,
+        "actual_10m_bn": 4732.9,
         "budget_2026_bn": 4907.3,
         "years_21_25": [
-          84.5,
-          81.9,
-          83,
-          84.3,
-          84.5
+          93.2,
+          92.2,
+          92.9,
+          93.5,
+          93.5
         ],
-        "med5_pct": 84.3,
-        "note_tr": "15 Aralık maaşının yarısı Ocak'a devrettiği için personel ilk 10 ayda %84,3 medyanla önden yüklenir.",
-        "note_en": "Half of Dec 15 payroll carries into Jan, front-loading 10M median to 84.3%.",
-        "actual_exec_pct": 87.3,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 3,
-        "implied_fy_bn": 5080.7
+        "med5_pct": 93.2,
+        "note_tr": "15 Aralık maaşının yarısı Ocak'a devrettiği için 11A personel medyanı %93,2; 2026 11A %96,4 ile ödenek sınırına dayandı.",
+        "note_en": "Half of Dec 15 payroll carries into Jan (5Y 11M median 93.2%); 2026 hit 96.4%, nearing annual allocation.",
+        "actual_exec_pct": 96.4,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 3.2,
+        "implied_fy_bn": 5078.2,
+        "actual_ytd_bn": 4732.9
       },
       {
         "key": "interest",
         "name_tr": "Faiz Giderleri",
         "name_en": "Interest Expenditure",
         "side": "exp",
-        "actual_10m_bn": 2552.4,
+        "actual_10m_bn": 2684.8,
         "budget_2026_bn": 2741.7,
         "years_21_25": [
-          86.3,
-          86.3,
-          79.7,
-          82.6,
-          88.6
+          95,
+          94.1,
+          93.7,
+          94.1,
+          94.3
         ],
-        "med5_pct": 86.3,
-        "note_tr": "Ocak ve Temmuz ağır kupon ayları nedeniyle 10A medyan %86,3; 2026'da %93,1 ile ödenek aşıldı.",
-        "note_en": "Heavy Jan/Jul coupons lift 10M median to 86.3%; 2026 reached 93.1%, exceeding allocation.",
-        "actual_exec_pct": 93.1,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 6.8,
-        "implied_fy_bn": 2957.6
+        "med5_pct": 94.1,
+        "note_tr": "Kasım faizi 132,3 mr TL ile sakin kalsa da 11A toplam 2,68 tr TL (%97,9); 5Y medyanın (%94,1) +3,8p üzerinde.",
+        "note_en": "Despite a calm Nov (TRY 132.3B), 11M interest reached TRY 2.68T (97.9% of budget), +3.8pp above 5Y median.",
+        "actual_exec_pct": 97.9,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 3.8,
+        "implied_fy_bn": 2853.1,
+        "actual_ytd_bn": 2684.8
       },
       {
         "key": "curr_tr",
         "name_tr": "Cari Transferler",
         "name_en": "Current Transfers",
         "side": "exp",
-        "actual_10m_bn": 5646,
+        "actual_10m_bn": 6191.7,
         "budget_2026_bn": 6870.8,
         "years_21_25": [
-          78.5,
-          78.1,
-          76.4,
-          78,
-          80
+          83.8,
+          89.7,
+          86.9,
+          88.9,
+          88.4
         ],
-        "med5_pct": 78.1,
-        "note_tr": "SGK açık kapatma ve BOTAŞ/EÜAŞ görev zararları yıl sonunda yoğunlaşır (10A medyan %78,1).",
-        "note_en": "Social security & BOTAŞ/EÜAŞ duty-loss transfers concentrate in Nov–Dec (10M median 78.1%).",
-        "actual_exec_pct": 82.2,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 4.1,
-        "implied_fy_bn": 7229.2
+        "med5_pct": 88.4,
+        "note_tr": "SGK açık kapatma ve BOTAŞ/EÜAŞ görev zararları Aralık'ta yoğunlaşır; 11A medyan %88,4, gerçekleşme %90,1.",
+        "note_en": "Social security & BOTAŞ/EÜAŞ duty-loss transfers surge in Dec; 11M median is 88.4% vs 90.1% actual.",
+        "actual_exec_pct": 90.1,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 1.7,
+        "implied_fy_bn": 7004.2,
+        "actual_ytd_bn": 6191.7
       },
       {
         "key": "capex",
         "name_tr": "Sermaye Giderleri (Yatırım)",
         "name_en": "Capital Expenditure (Capex)",
         "side": "exp",
-        "actual_10m_bn": 1037.7,
+        "actual_10m_bn": 1181.4,
         "budget_2026_bn": 1312.3,
         "years_21_25": [
-          59.2,
-          55.4,
-          55,
-          67.4,
-          60.2
+          69.2,
+          64.1,
+          66.7,
+          76.8,
+          75
         ],
-        "med5_pct": 59.2,
-        "note_tr": "En sert mevsimsellik! Müteahhit hakedişleri Aralık'a yığıldığı için 10A medyan sadece %59,2 (düz 10/12'den −24,1p sapma).",
-        "note_en": "Extreme seasonality! Year-end contractor billing keeps 10M median at just 59.2% (−24.1pp vs linear 83.3%).",
-        "actual_exec_pct": 79.1,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 19.9,
-        "implied_fy_bn": 1752.9
+        "med5_pct": 69.2,
+        "note_tr": "En sert mevsimsellik! Müteahhit hakedişleri Aralık'a yığıldığı için 11A medyan sadece %69,2; 2026'da %90,0 ile +20,8p önde.",
+        "note_en": "Steepest seasonality: Dec contractor billing keeps 11M median at 69.2%, while 2026 hit 90.0% (+20.8pp).",
+        "actual_exec_pct": 90,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 20.8,
+        "implied_fy_bn": 1707.2,
+        "actual_ytd_bn": 1181.4
       },
       {
         "key": "exp_tot",
         "name_tr": "Toplam Bütçe Gideri",
         "name_en": "Total Budget Expenditure",
         "side": "exp",
-        "actual_10m_bn": 15727.5,
+        "actual_10m_bn": 17352,
         "budget_2026_bn": 18978.8,
         "years_21_25": [
-          74,
-          79.2,
-          70.8,
-          75.3,
-          79.2
+          82.2,
+          87.3,
+          78.8,
+          84.1,
+          87.7
         ],
-        "med5_pct": 75.3,
-        "normal_ex_quake_pct": 79.2,
-        "note_tr": "Ham 5Y medyan (2023–24 deprem Aralıkları dahil) %75,3; normal yıllar (2022/2025) %79,2. Düz %83,3 ile kıyaslamak yanıltıcıdır!",
-        "note_en": "Raw 5Y median (incl. 2023–24 quake Decembers) is 75.3%; normal years (2022/2025) 79.2%. Naive 83.3% linear pace misleads!",
-        "actual_exec_pct": 82.9,
-        "linear_pct": 83.3,
-        "dev_vs_med5_pp": 7.6,
-        "implied_fy_bn": 20886.5
+        "med5_pct": 84.1,
+        "normal_ex_quake_pct": 87.5,
+        "note_tr": "Ham 5Y 11A medyanı (2023–24 deprem Aralıkları dahil) %84,1; normal yıllar (2022/2025) %87,5. Düz 11/12 (%91,7) Aralık yükünü gizler!",
+        "note_en": "Raw 5Y 11M median (incl. 2023–24 quake Decembers) is 84.1%; normal years (2022/2025) 87.5%. Naive 11/12 (91.7%) hides Dec surge!",
+        "actual_exec_pct": 91.4,
+        "linear_pct": 91.7,
+        "dev_vs_med5_pp": 7.3,
+        "implied_fy_bn": 20632.6,
+        "actual_ytd_bn": 17352
       }
     ]
   }

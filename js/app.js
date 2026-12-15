@@ -895,7 +895,7 @@
         <div class="cal-card ${ev.type === "monetary" ? "cal-mon" : ""}" data-jump="${ev.code}">
           <div class="cal-top">
             <span class="cal-date">${fmtCalDate(ev.date)}</span>
-            <span class="status-pill ${ev.type === "monetary" ? "st-con" : "st-rec"}">${ev.type === "monetary" ? t("Merkez Bankası", "Central Bank") : t("Maliye / Bütçe", "Fiscal")}</span>
+            <span class="status-pill ${ev.released ? "st-exp" : ev.type === "monetary" ? "st-con" : "st-rec"}">${ev.released ? t("✓ Açıklandı", "✓ Released") : ev.type === "monetary" ? t("Merkez Bankası", "Central Bank") : t("Maliye / Bütçe", "Fiscal")}</span>
           </div>
           <div class="cal-ev">${flag(ev.code, 15)} ${ev.inst}: ${t(ev.tr, ev.en)}</div>
           <div class="cal-note">${t(ev.note_tr, ev.note_en)}</div>
@@ -1080,7 +1080,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">${t("Bütçe Gerçekleşmelerinde 5 Yıllık Mevsimsellik Sapması & İma Edilen Yıl Sonu Dengesi", "5-Year Budget Seasonality Deviation & Seasonality-Implied Full-Year Balance")} ${infoBadge("budget_seasonality", true)}</h2>
-            <p class="card-sub">${t("Düz takvim hızı (10/12 = %83,3) yerine 2021–2025 aynı dönem medyanıyla kıyaslama — Aralık harcama yığılmalarını arındıran gerçek mali tempo", "Benchmark actual YTD execution against each country's 2021–2025 same-period median instead of naive linear calendar pace (10/12 = 83.3%)")}</p>
+            <p class="card-sub">${t("Düz takvim hızı (ör. 11/12 = %91,7) yerine 2021–2025 aynı dönem medyanıyla kıyaslama — Aralık harcama yığılmalarını arındıran gerçek mali tempo", "Benchmark actual YTD execution against each country's 2021–2025 same-period median instead of naive linear calendar pace (e.g. 11/12 = 91.7%)")}</p>
           </div>
           <div class="card-tools">
             <button class="pill-btn" id="btnPngSeas">↓ PNG</button>
@@ -1098,20 +1098,20 @@
           </div>
         </div>
 
-        <!-- Turkey Item-by-Item 5Y Seasonality Scorecard (HMB Muhasebat 2021–2025 vs Oct 2026) -->
+        <!-- Turkey Item-by-Item 5Y Seasonality Scorecard (HMB Muhasebat 2021–2025 vs YTD 2026) -->
         <div style="padding-top:16px;border-top:1px solid var(--border)" id="secTurSeasonality">
           <div class="card-head" style="margin-bottom:10px">
             <div>
-              <h3 class="card-title" style="font-size:1.04rem">${flag("TUR", 18)} ${t("Türkiye (HMB Muhasebat) Kalem Kalem 5 Yıllık Mevsimsellik Masası — Ocak–Ekim 2026 vs 2021–2025 Medyanı", "Türkiye (HMB) Item-by-Item 5-Year Budget Seasonality — Jan–Oct 2026 vs 2021–2025 Median")}</h3>
-              <p class="card-sub">${t("Neden düz %83,3 yanıltıcı? Türkiye'de sermaye giderlerinin 5Y 10 aylık medyanı yalnızca %59,2 iken faiz %86,3, personel %84,3'tür.", "Why naive 83.3% misleads: Türkiye's 5Y 10M median is just 59.2% for capex vs 86.3% for interest and 84.3% for payroll.")}</p>
+              <h3 class="card-title" style="font-size:1.04rem">${flag("TUR", 18)} ${t(`Türkiye (HMB Muhasebat) Kalem Kalem 5 Yıllık Mevsimsellik Masası — ${(DATA.seasonality?.tur_summary?.months === 12) ? "2026 Tam Yıl" : "Ocak–Kasım 2026"} vs 2021–2025 Medyanı`, `Türkiye (HMB) Item-by-Item 5-Year Budget Seasonality — ${(DATA.seasonality?.tur_summary?.months === 12) ? "FY2026" : "Jan–Nov 2026"} vs 2021–2025 Median`)}</h3>
+              <p class="card-sub">${t(`Neden düz %${fmt(DATA.seasonality?.tur_summary?.linear_pct || 91.7, 1)} yanıltıcı? Türkiye'de sermaye giderlerinin 5Y ${DATA.seasonality?.tur_summary?.months || 11} aylık medyanı yalnızca %69,2 iken faiz %94,1, personel %93,2'dir.`, `Why naive ${fmt(DATA.seasonality?.tur_summary?.linear_pct || 91.7, 1)}% misleads: Türkiye's 5Y ${DATA.seasonality?.tur_summary?.months || 11}M median is just 69.2% for capex vs 94.1% for interest and 93.2% for payroll.`)}</p>
             </div>
             <div class="card-tools">
-              <a class="pill-btn teal" href="https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html#kalibrasyon" target="_blank" rel="noopener">${t("15 Ara Kalibratörünü Aç ↗", "Open Dec 15 Calibrator ↗")}</a>
+              <a class="pill-btn teal" href="https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html#kalibrasyon" target="_blank" rel="noopener">${t("Kasım Sapma & Aralık Tahmin Motoru ↗", "Nov Calibration & Dec Forecast ↗")}</a>
             </div>
           </div>
           <div class="grid-4" id="turSeasKpis" style="margin-bottom:12px"></div>
           <div class="table-wrap compact-table" id="turSeasTableWrap"></div>
-          <div class="chart-footnote"><span>${t("Kaynak: HMB Muhasebat 2021–2026 kesin gerçekleşmeleri ve 2026 Bütçe Kanunu. Ham 5Y gider medyanı (%75,3) 2023–2024 Aralık deprem harcama sıçramalarını içerir; normal yıllar (2022/2025 medyanı %79,2) baz alındığında mevsimsellik ima edilen 2026 açığı −2.715 mr TL (−%3,18 GSYH) ile OVP (−%3,10) patikasına yakınsar.", "Source: HMB Muhasebat 2021–2026 actuals & 2026 Budget Law. Raw 5Y spending median (75.3%) includes 2023–24 earthquake December surges; quake-adjusted normal-year pace (79.2%) implies −TRY 2,715B (−3.18% GDP), closely tracking the −3.10% MTP target.")}</span></div>
+          <div class="chart-footnote"><span>${t(`Kaynak: HMB Muhasebat 2021–2026 kesin gerçekleşmeleri (Ocak–Kasım 2026 dahil) ve 2026 Bütçe Kanunu. Ham 5Y 11A gider medyanı (%${fmt(DATA.seasonality?.tur_summary?.raw_med5_pct || 84.1, 1)}) 2023–2024 Aralık deprem sıçramalarını içerir; normal yıllar (2022/2025 medyanı %${fmt(DATA.seasonality?.tur_summary?.norm_med5_pct || 87.5, 1)}) baz alındığında mevsimsellik ima edilen 2026 açığı ${signedFmt(DATA.seasonality?.tur_summary?.implied_bal_norm_bn || -3008, 0)} mr TL (${signedFmt(DATA.seasonality?.tur_summary?.implied_bal_norm_gdp || -3.52, 2)}% GSYH; Kamu Hesabı kalibre modeli −%3,16, OVP −%3,10) patikasına yakınsar.`, `Source: HMB Muhasebat 2021–2026 actuals (incl. Jan–Nov 2026) & 2026 Budget Law. Raw 5Y 11M spending median (${fmt(DATA.seasonality?.tur_summary?.raw_med5_pct || 84.1, 1)}%) includes 2023–24 earthquake December surges; normal-year pace (${fmt(DATA.seasonality?.tur_summary?.norm_med5_pct || 87.5, 1)}%) implies ${signedFmt(DATA.seasonality?.tur_summary?.implied_bal_norm_bn || -3008, 0)}B TRY (${signedFmt(DATA.seasonality?.tur_summary?.implied_bal_norm_gdp || -3.52, 2)}% GDP; Kamu Hesabı calibrated model −3.16%, MTP −3.10%).`)}</span></div>
         </div>
       </section>
 
@@ -1420,9 +1420,17 @@
     // Turkey 7-Item HMB Seasonality Scorecard
     if (DATA.seasonality) {
       const ts = DATA.seasonality.tur_summary;
+      const mCnt = ts.months || 11;
+      const linP = ts.linear_pct || 91.7;
+      const actP = ts.actual_exp_pct || 91.4;
+      const rawMed = ts.raw_med5_pct || 84.1;
+      const normMed = ts.norm_med5_pct || 87.5;
+      const linDiff = +(actP - linP).toFixed(1);
+      const rawDiff = +(actP - rawMed).toFixed(1);
+      const normDiff = +(actP - normMed).toFixed(1);
       document.getElementById("turSeasKpis").innerHTML = `
-        <div class="lead-tile"><div class="lead-tile-top"><span>${t("Düz 10/12 Yanılsaması", "Naive 10/12 Illusion")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--muted)">%82,9 <span style="font-size:.82rem">vs %83,3</span></div><div class="lead-tile-foot">${t("Doğrusal bakınca −0,4p bütçe altı gibi görünür", "Linear pace falsely suggests −0.4pp underspend")}</div></div>
-        <div class="lead-tile"><div class="lead-tile-top"><span>${t("5Y Medyan Gerçeği (Gider)", "5Y Median Reality (Exp)")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--red)">+7,6 <span style="font-size:.85rem">${t("puan", "pp")}</span></div><div class="lead-tile-foot">${t("Ham 5Y medyan %75,3 · Deprem hariç %79,2 (+3,7p)", "Raw 5Y median 75.3% · Ex-quake 79.2% (+3.7pp)")}</div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t(`Düz ${mCnt}/12 Yanılsaması`, `Naive ${mCnt}/12 Illusion`)}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--muted)">%${fmt(actP, 1)} <span style="font-size:.82rem">vs %${fmt(linP, 1)}</span></div><div class="lead-tile-foot">${t(`Doğrusal bakınca ${signedFmt(linDiff, 1)}p bütçe altı gibi görünür`, `Linear pace falsely suggests ${signedFmt(linDiff, 1)}pp underspend`)}</div></div>
+        <div class="lead-tile"><div class="lead-tile-top"><span>${t("5Y Medyan Gerçeği (Gider)", "5Y Median Reality (Exp)")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--red)">${signedFmt(rawDiff, 1)} <span style="font-size:.85rem">${t("puan", "pp")}</span></div><div class="lead-tile-foot">${t(`Ham 5Y medyan %${fmt(rawMed, 1)} · Deprem hariç %${fmt(normMed, 1)} (${signedFmt(normDiff, 1)}p)`, `Raw 5Y median ${fmt(rawMed, 1)}% · Ex-quake ${fmt(normMed, 1)}% (${signedFmt(normDiff, 1)}pp)`)}</div></div>
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("Ham 5Y İma 2026 Açığı", "Raw 5Y Implied Deficit")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--red)">${signedFmt(ts.implied_bal_raw_gdp, 2)}%</div><div class="lead-tile-foot">${signedFmt(ts.implied_bal_raw_bn, 0)} mr TL (${t("2023–24 Aralık şoku riski", "2023–24 Dec surge risk")})</div></div>
         <div class="lead-tile"><div class="lead-tile-top"><span>${t("Normal Yıl İma 2026 Açığı", "Ex-Quake Implied 2026")}</span></div><div class="lead-tile-val" style="font-size:1.35rem;color:var(--teal)">${signedFmt(ts.implied_bal_norm_gdp, 2)}%</div><div class="lead-tile-foot">${signedFmt(ts.implied_bal_norm_bn, 0)} mr TL · OVP: <strong>${signedFmt(ts.ovp_2026_bal_gdp, 2)}%</strong></div></div>
       `;
@@ -1431,9 +1439,9 @@
           <thead>
             <tr>
               <th class="sticky-col">${t("Bütçe Kalemi (HMB)", "Budget Line (HMB)")}</th>
-              <th class="num">${t("Oca–Eki 26 (mr TL)", "10M 2026 (TRY B)")}</th>
+              <th class="num">${t(`${ts.period_short_tr || "Oca–Kas 26"} (mr TL)`, `${ts.period_short_en || "11M 2026"} (TRY B)`)}</th>
               <th class="num">${t("Gerç. (% Bütçe)", "Exec (% Budget)")}</th>
-              <th class="num">${t("Düz 10/12", "Linear 10/12")}</th>
+              <th class="num">${t(`Düz ${mCnt}/12`, `Linear ${mCnt}/12`)}</th>
               <th class="num">${t("5Y Medyan (21–25)", "5Y Median (21–25)")}</th>
               <th class="num">${t("Mevsim Sapması", "Seasonal Dev")}</th>
               <th class="num">${t("İma Edilen 2026 (mr TL)", "Implied FY26 (TRY B)")}</th>
@@ -1446,9 +1454,9 @@
               const rng = `${fmt(Math.min(...it.years_21_25), 1)}–${fmt(Math.max(...it.years_21_25), 1)}%`;
               return `<tr class="${it.key === "exp_tot" || it.key === "rev" ? "row-tur" : ""}">
                 <td class="sticky-col"><strong>${t(it.name_tr, it.name_en)}</strong><br><span style="font-size:.68rem;color:var(--muted)">21–25: ${rng}</span></td>
-                <td class="num">${fmt(it.actual_10m_bn, 1)}</td>
+                <td class="num">${fmt(it.actual_ytd_bn ?? it.actual_10m_bn, 1)}</td>
                 <td class="num"><strong>%${fmt(it.actual_exec_pct, 1)}</strong></td>
-                <td class="num" style="color:var(--muted)">%${fmt(it.linear_pct || 83.3, 1)}</td>
+                <td class="num" style="color:var(--muted)">%${fmt(it.linear_pct || linP, 1)}</td>
                 <td class="num"><strong>%${fmt(it.med5_pct, 1)}</strong>${it.normal_ex_quake_pct ? `<br><span style="font-size:.67rem;color:var(--teal)">${t("norm:", "norm:")} %${fmt(it.normal_ex_quake_pct, 1)}</span>` : ""}</td>
                 <td class="num ${isGood ? "cell-pos" : "cell-neg"}"><strong>${signedFmt(it.dev_vs_med5_pp, 1)} p</strong></td>
                 <td class="num"><strong>${fmt(it.implied_fy_bn, 0)}</strong></td>
@@ -2746,7 +2754,7 @@
       <div class="bridge-card">
         <div>
           <h3 class="bridge-title">${flag("TUR", 19)} ${t("Türkiye İçin 64 Sayfalık Derin Analiz: Kamu Hesabı", "64-Page Deep Dive for Türkiye: Kamu Hesabı")}</h3>
-          <p class="bridge-desc">${t("266 kurumun 10 aylık ödenek gerçekleşmeleri, Kasım–Ocak 2027 aylık bütçe tahmin motoru, 81 il haritası ve KÖİ/TVF bilançoları için kardeş platforma geçin.", "Explore 266 ministries' YTD realizations, the Nov–Jan 2027 monthly budget forecast engine, 81-province maps, and PPP/SWF balance sheets on Kamu Hesabı.")}</p>
+          <p class="bridge-desc">${t("266 kurumun 11 aylık (Ocak–Kasım 2026) ödenek gerçekleşmeleri, Kasım kalibrasyonlu Aralık–Ocak 2027 aylık bütçe tahmin motoru, 81 il haritası ve KÖİ/TVF bilançoları için kardeş platforma geçin.", "Explore 266 ministries' Jan–Nov 2026 (11M) realizations, the Nov-calibrated Dec–Jan 2027 monthly budget forecast engine, 81-province maps, and PPP/SWF balance sheets on Kamu Hesabı.")}</p>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
           <a href="${DATA.meta.kamu_hesabi_url}karne.html" target="_blank" rel="noopener" class="pill-btn red">${t("Aylık Bütçe Karnesi ↗", "Monthly Scorecard ↗")}</a>

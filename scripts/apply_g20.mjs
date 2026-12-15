@@ -183,6 +183,7 @@ function applyTurkeyBudget(ctx, b) {
       const ex = p1((val / it.budget_2026_bn) * 100);
       Object.assign(it, {
         actual_10m_bn: p1(val),
+        actual_ytd_bn: p1(val),
         actual_12m_bn: p1(val),
         actual_exec_pct: ex,
         linear_pct: 100,
@@ -194,6 +195,12 @@ function applyTurkeyBudget(ctx, b) {
     if (ctx.data.seasonality.tur_summary) {
       Object.assign(ctx.data.seasonality.tur_summary, {
         months: 12,
+        period_short_tr: "Tam Yıl 26",
+        period_short_en: "FY 2026",
+        linear_pct: 100,
+        actual_exp_pct: exec,
+        raw_med5_pct: 100,
+        norm_med5_pct: 100,
         implied_rev_bn: p1(b.gelir),
         implied_exp_raw_bn: p1(b.gider),
         implied_exp_norm_bn: p1(b.gider),
