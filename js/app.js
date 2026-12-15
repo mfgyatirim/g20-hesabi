@@ -360,6 +360,7 @@
       return `<tr class="${cls}" ${r.code ? `data-code="${r.code}"` : ""}>${cols.map((col, idx) => `<td class="${col.num ? "num" : ""} ${idx === 0 ? "sticky-col" : ""} ${col.cellClass ? col.cellClass(r) : ""}">${col.render(r)}</td>`).join("")}</tr>`;
     }).join("")}</tbody></table>`;
     normalizeTrPct(wrapEl);
+    if (window.G20ColTips) window.G20ColTips.attach(wrapEl, state.lang);
 
     wrapEl.querySelectorAll("th[data-skey]").forEach((th) => th.addEventListener("click", () => {
       const k = th.dataset.skey;
@@ -2957,6 +2958,7 @@
         closePopover();
         renderCountryCard(root);
         normalizeTrPct(root);
+        if (window.G20ColTips) window.G20ColTips.attach(root, state.lang);
         attachExpandButtons(root);
         window.scrollTo(0, sy);
         showToast(next === "local"
@@ -3711,6 +3713,7 @@
   function renderApp() {
     closeExpandModal();
     closePopover();
+    if (window.G20ColTips) window.G20ColTips.hide();
     renderChrome();
     const root = document.getElementById("appRoot");
     if (state.view === "genel") renderOverview(root);
@@ -3721,6 +3724,7 @@
     else if (state.view === "kiyasla") renderCompareView(root);
     else if (state.view === "yontem") renderMethodView(root);
     normalizeTrPct(root);
+    if (window.G20ColTips) window.G20ColTips.attach(root, state.lang);
     attachExpandButtons(root);
     window.scrollTo({ top: 0, behavior: "instant" });
   }

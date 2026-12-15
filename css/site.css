@@ -1400,6 +1400,57 @@ button, input, select { font-family: inherit; }
 .popover-close { border: 0; background: transparent; color: var(--muted); font-size: 1.15rem; cursor: pointer; padding: 0 4px; }
 .popover-body { font-size: 0.82rem; color: var(--ink-2); line-height: 1.5; }
 
+/* Informative Table Column-Header Hover Tooltip */
+.g20-table thead th.th-has-tip {
+  text-decoration: underline dotted rgba(11, 93, 99, 0.48);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.g20-table thead th.th-has-tip.sortable { cursor: pointer; }
+.g20-table thead th.th-has-tip:hover {
+  color: var(--teal);
+  text-decoration-color: var(--teal);
+}
+[data-theme="dark"] .g20-table thead th.th-has-tip {
+  text-decoration-color: rgba(45, 212, 191, 0.52);
+}
+.th-tip {
+  position: fixed;
+  z-index: 265;
+  display: none;
+  pointer-events: none;
+  width: min(320px, calc(100vw - 24px));
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--teal);
+  border-radius: 9px;
+  box-shadow: var(--shadow-md);
+  padding: 10px 13px 9px;
+}
+.th-tip.open { display: block; }
+.th-tip-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.th-tip-body {
+  font-size: 0.76rem;
+  color: var(--ink-2);
+  line-height: 1.48;
+}
+.th-tip-foot {
+  margin-top: 7px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 /* ==================== SEARCH MODAL & TOOLTIP & TOAST ==================== */
 .modal-backdrop {
   position: fixed;
@@ -2076,6 +2127,7 @@ body.pdf-export [data-act="png"],
 body.pdf-export [id$="Png"],
 body.pdf-export .search-input,
 body.pdf-export .popover,
+body.pdf-export .th-tip,
 body.pdf-export .toast,
 body.pdf-export .modal-backdrop,
 body.pdf-export .expand-backdrop {
@@ -2116,6 +2168,7 @@ body.pdf-export .g20-table td {
 }
 body.pdf-export .g20-table th {
   white-space: normal !important;
+  text-decoration: none !important;
 }
 body.pdf-export .g20-table .sticky-col,
 body.pdf-export .g20-table thead th {
@@ -2157,7 +2210,8 @@ body.pdf-export .fx-bar {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .topbar, .country-ribbon, .card-tools, .meta-actions, .context-bar, .jump-strip, .popover, .modal-backdrop, .expand-backdrop, .expand-btn, .expand-sub-bar, .expand-corner-btn, .info-btn, .sort-ind, .toast, .pdf-overlay { display: none !important; }
+  .g20-table thead th.th-has-tip { text-decoration: none !important; }
+  .topbar, .country-ribbon, .card-tools, .meta-actions, .context-bar, .jump-strip, .popover, .th-tip, .modal-backdrop, .expand-backdrop, .expand-btn, .expand-sub-bar, .expand-corner-btn, .info-btn, .sort-ind, .toast, .pdf-overlay { display: none !important; }
   body { background: #fff !important; color: #111 !important; font-size: 10pt; }
   .card, .lead-tile, .actual-hero-box, .diag-box, .pm-dossier-box { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; border-color: #cbd5e1 !important; }
   .container { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
