@@ -64,8 +64,8 @@
         "type": "fiscal",
         "tr": "Kasım 2026 Merkezi Yönetim Bütçe Gerçekleşmesi",
         "en": "Nov 2026 Central Government Budget Actuals",
-        "note_tr": "İlk 11 ay harcama, vergi ve faiz gerçekleşmeleri (Kamu Hesabı kalibrasyonu)",
-        "note_en": "11M outlays, tax revenue & interest actuals"
+        "note_tr": "Açıklandı: İlk 11 ayda harcama 17,35 tr TL, gelir 15,17 tr TL, açık −2,18 tr TL (Kasım +143,7 mr TL fazla)",
+        "note_en": "Released: 11M outlays TRY 17.35T, rev 15.17T, deficit −2.18T (Nov +143.7B surplus)"
       },
       {
         "date": "2026-12-17",
@@ -302,7 +302,7 @@
         "url": "https://data.bis.org/topics/XRU"
       }
     },
-    "updated": "2026-12-14",
+    "updated": "2026-12-15",
     "api_watermarks": {
       "usa_policy": "2026-12-14",
       "ecb_policy": "2026-12-01",
@@ -9284,7 +9284,7 @@
         "reserves_date_tr": "4 Ara 2026 (TCMB Haftalık)",
         "reserves_date_en": "Dec 4, 2026 (CBRT Weekly)",
         "hmb_eu_debt_gdp": 22.3,
-        "interest_tax": 22.1,
+        "interest_tax": 20.5,
         "reer_date": "2026-10-01",
         "reer_sid": "RBTRBIS",
         "reer_med5": 95.23,
@@ -9329,27 +9329,27 @@
         "y2027_budget": -3.5,
         "ytd": {
           "status": "ytd",
-          "period_tr": "Ocak–Ekim 2026 Kesin (HMB 10 Ay)",
-          "period_en": "Jan–Oct 2026 Actual (HMB 10M)",
-          "rev_local": "13,41 tr TL",
-          "exp_local": "15,73 tr TL",
-          "bal_local": "-2,32 tr TL",
-          "exec_pct": 82.9,
-          "pace_ref_pct": 83.3,
+          "period_tr": "Ocak–Kasım 2026 Kesin (HMB 11 Ay)",
+          "period_en": "Jan–Nov 2026 Actual (HMB 11M)",
+          "rev_local": "15,17 tr TL",
+          "exp_local": "17,35 tr TL",
+          "bal_local": "-2,18 tr TL",
+          "exec_pct": 91.4,
+          "pace_ref_pct": 91.7,
           "source_tr": "T.C. Hazine ve Maliye Bakanlığı (Muhasebat) · Kamu Hesabı",
           "source_en": "Ministry of Treasury and Finance (HMB) · Kamu Hesabı",
-          "note_tr": "İlk 10 ayda harcama 15,73 tr TL (18,98 tr başlangıç ödeneğinin %82,9'u), gelir 13,41 tr TL, faiz gideri 2,55 tr TL (%93,1; iç borç faizi %100,3). Verginin %22,1'i faize gitti; AB tanımlı borç %22,3, TCMB brüt rezerv $140,25 mr (4 Ara).",
-          "note_en": "10M outlays hit TRY 15.73T (82.9% of TRY 18.98T budget), revenue TRY 13.41T, interest TRY 2.55T (93.1% of allocation; 22.1% of tax receipts). EU-defined debt is 22.3%, CBRT gross reserves $140.25B (Dec 4).",
+          "note_tr": "İlk 11 ayda harcama 17,35 tr TL (18,98 tr başlangıç ödeneğinin %91,4'ü), gelir 15,17 tr TL, faiz dışı denge +507,0 mr TL, faiz gideri 2,68 tr TL (%97,9; verginin %20,5'i). Kasım ayı +143,7 mr TL bütçe fazlası verdi; AB tanımlı borç %22,3, TCMB brüt rezerv $140,25 mr (4 Ara).",
+          "note_en": "11M outlays hit TRY 17.35T (91.4% of TRY 18.98T budget), revenue TRY 15.17T, primary balance +TRY 507.0B, interest TRY 2.68T (97.9% of allocation; 20.5% of tax receipts). November posted a +TRY 143.7B surplus; EU-defined debt is 22.3%, CBRT gross reserves $140.25B (Dec 4).",
           "primary_url": "https://mfgyatirim.github.io/kamu-hesabi/",
-          "med5_pct": 75.3,
+          "med5_pct": 83.8,
           "dev_vs_med5_pp": 7.6,
-          "linear_bias_pp": -8,
-          "implied_fy_bal_gdp": -3.18,
-          "seasonality_note_tr": "HMB 2021–2025 10A medyanı %75,3 (deprem hariç normal yıllar %79,2); düz 10/12 (%83,3) Aralık yığılmasını gizler.",
-          "seasonality_note_en": "HMB 2021–2025 10M median is 75.3% (79.2% ex-quake years); naive 10/12 (83.3%) masks Dec surge.",
-          "rev_local_b": 13410,
-          "exp_local_b": 15730,
-          "bal_local_b": -2320
+          "linear_bias_pp": -7.9,
+          "implied_fy_bal_gdp": -3.15,
+          "seasonality_note_tr": "HMB 2021–2025 11A medyanı %83,8 (deprem hariç normal yıllar %87,1); düz 11/12 (%91,7) Aralık harcama yığılmasını gizler.",
+          "seasonality_note_en": "HMB 2021–2025 11M median is 83.8% (87.1% ex-quake years); naive 11/12 (91.7%) masks Dec surge.",
+          "rev_local_b": 15174.3,
+          "exp_local_b": 17352,
+          "bal_local_b": -2177.7
         },
         "y2025_dev_pp": 0.3,
         "y2026_dev_pp": 0.4,
@@ -9529,8 +9529,8 @@
         ]
       },
       "notes": {
-        "tr": "HMB 10 aylık gerçekleşme: 15,73 tr TL harcama, 13,41 tr TL gelir, −2,32 tr TL açık; faiz/toplam gelir %19,0 (faiz/vergi %22,1). HMB borç vadesi 4,0 yıl (iç 2,5y / dış 6,5y), döviz payı %49,95, kamu net borcu %13,8 (IMF brüt %22,5). TCMB 4 Ara brüt rezerv $140,25 mr; kalan vadeli dış borca oran %69,1. BIS geniş REER 110,33 (5Y medyanın +%15,9 üstünde).",
-        "en": "HMB 10M actuals: TRY 15.73T outlays, 13.41T revenue, −2.32T deficit; interest/total revenue 19.0% (interest/tax 22.1%). HMB avg maturity 4.0y (dom 2.5y / ext 6.5y), FX share 49.95%, HMB net debt 13.8% (IMF gross 22.5%). CBRT Dec 4 gross reserves $140.25B; reserves/remaining-mat ST debt 69.1%. BIS Broad REER 110.33 (+15.9% above 5Y median)."
+        "tr": "HMB 11 aylık gerçekleşme (Oca–Kas): 17,35 tr TL harcama, 15,17 tr TL gelir, −2,18 tr TL açık (Kasım +143,7 mr TL fazla; faiz dışı +507,0 mr TL); faiz 2,68 tr TL, faiz/toplam gelir %19,0 (faiz/vergi %20,5). HMB borç vadesi 4,0 yıl (iç 2,5y / dış 6,5y), döviz payı %49,95, kamu net borcu %13,8 (IMF brüt %22,5). TCMB 4 Ara brüt rezerv $140,25 mr; kalan vadeli dış borca oran %69,1. BIS geniş REER 110,33 (5Y medyanın +%15,9 üstünde).",
+        "en": "HMB 11M actuals (Jan–Nov): TRY 17.35T outlays, 15.17T revenue, −2.18T deficit (Nov +TRY 143.7B surplus; primary +507.0B); interest 2.68T, int/total rev 19.0% (int/tax 20.5%). HMB avg maturity 4.0y (dom 2.5y / ext 6.5y), FX share 49.95%, HMB net debt 13.8% (IMF gross 22.5%). CBRT Dec 4 gross reserves $140.25B; reserves/remaining-mat ST debt 69.1%. BIS Broad REER 110.33 (+15.9% above 5Y median)."
       },
       "stress": {
         "rollover_3y_pct": 75,
