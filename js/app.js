@@ -772,7 +772,7 @@
 
         <section class="card" id="rankIntCard">
           <div class="card-head">
-            <div><h2 class="card-title">${t("Faiz Gideri / Toplam Kamu Geliri (%)", "Debt Interest / Total Revenue (%)")} ${infoBadge("interest_rev")}</h2><p class="card-sub">${t("Tüm G20 ülkelerinde birebir aynı kapsam: Faiz / Toplam Kamu Geliri (Türkiye %19,0; merkezi vergi bazında %22,1)", "Harmonized across all G20: Interest / Total Public Revenue (Türkiye 19.0%; 22.1% on central tax basis)")}</p></div>
+            <div><h2 class="card-title">${t("Brüt Faiz Gideri / Toplam Kamu Geliri (%)", "Gross Interest Paid / Total Revenue (%)")} ${infoBadge("interest_rev")}</h2><p class="card-sub">${t("IMF GFS / OECD brüt faiz kapsamı — Brüt borç grafiğiyle eş kapsam (Türkiye %19,0; merkezi vergi %22,1)", "IMF GFS / OECD gross interest paid — matched to gross debt perimeter (Türkiye 19.0%; central tax 22.1%)")}</p></div>
             <div class="card-tools"><button class="pill-btn" data-act="table">${t("Tablo", "Table")}</button><button class="pill-btn" data-act="csv">CSV</button><button class="pill-btn" data-act="png">PNG</button></div>
           </div>
           <div class="svg-host" id="rankIntHost"></div><div class="chart-table-box" style="display:none"></div>
@@ -850,10 +850,10 @@
     const intItems = [...DATA.countries].sort((a, b) => b.latest.interest_rev - a.latest.interest_rev).map((c) => ({
       code: c.code, label: `${c.code} · ${c.name[state.lang]}`, value: c.latest.interest_rev,
       color: c.latest.interest_rev >= 15 ? "#c8102e" : c.latest.interest_rev >= 8 ? "#d97706" : "#0b5d63",
-      sub: `10Y: %${fmt(c.latest.y10, 2)} · ${t("Faiz Dışı", "Primary")}: ${signedFmt(c.latest.primary_bal, 1)}%${c.latest.interest_tax ? ` · ${t("Merkezi Faiz/Vergi", "Central Int/Tax")}: %${fmt(c.latest.interest_tax, 1)}` : ""}`
+      sub: `10Y: %${fmt(c.latest.y10, 2)} · ${t("Faiz Dışı", "Primary")}: ${signedFmt(c.latest.primary_bal, 1)}%${typeof c.latest.net_interest_rev === "number" && Math.abs(c.latest.interest_rev - c.latest.net_interest_rev) >= 0.5 ? ` · ${t("Net Faiz/Gelir", "Net Int/Rev")}: %${fmt(c.latest.net_interest_rev, 1)}` : ""}${c.latest.interest_tax ? ` · ${t("Merkezi Faiz/Vergi", "Central Int/Tax")}: %${fmt(c.latest.interest_tax, 1)}` : ""}`
     }));
     const intSvg = C.renderHorizontalBars(document.getElementById("rankIntHost"), intItems, { unit: "%", dec: 1, lang: state.lang, onSelect: (code) => navigate(`ulke/${code}`) });
-    attachChartTools(document.getElementById("rankIntCard"), () => intSvg, () => ({ headers: [t("Ülke", "Country"), t("Faiz / Toplam Gelir (%)", "Interest / Total Rev (%)")], rows: intItems.map((x) => [x.label, x.value]) }), "g20-faiz-yuku", { title: t("G20 Faiz Gideri / Toplam Kamu Geliri (%)", "G20 Debt Interest / Total Revenue (%)") });
+    attachChartTools(document.getElementById("rankIntCard"), () => intSvg, () => ({ headers: [t("Ülke", "Country"), t("Brüt Faiz / Toplam Gelir (%)", "Gross Interest / Total Rev (%)")], rows: intItems.map((x) => [x.label, x.value]) }), "g20-faiz-yuku", { title: t("G20 Brüt Faiz Gideri / Toplam Kamu Geliri (%)", "G20 Gross Interest Paid / Total Revenue (%)") });
   }
 
   function filteredCountries() {
