@@ -222,8 +222,8 @@ window.G20_DATA = {
         "mode": "manual"
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (11 Ara 2026 – 15 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 11, 2026 – Dec 15, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (13 Ara 2026 – 15 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 13, 2026 – Dec 15, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -231,7 +231,7 @@ window.G20_DATA = {
         "freq_en": "Per meeting",
         "url": "https://data.bis.org/",
         "mode": "mixed",
-        "as_of": "2026-12-11",
+        "as_of": "2026-12-13",
         "max_age_days": 14
       },
       "cpi_latest": {
@@ -351,7 +351,7 @@ window.G20_DATA = {
     "api_watermarks": {
       "usa_policy": "2026-12-15",
       "ecb_policy": "2026-12-01",
-      "can_policy": "2026-12-11",
+      "can_policy": "2026-12-14",
       "bra_policy": "2026-12-15",
       "usa_yields": "2026-12-11",
       "deu_yields": "2026-12-14",
@@ -954,9 +954,9 @@ window.G20_DATA = {
       "CAN": {
         "policy": {
           "src": "Bank of Canada",
-          "date": "2026-12-11",
-          "due": "2026-12-21",
-          "known": 2.75,
+          "date": "2026-12-14",
+          "due": "2026-12-24",
+          "known": 2.5,
           "meeting": ""
         },
         "cpi": {
@@ -1672,11 +1672,7 @@ window.G20_DATA = {
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": [
-      "Politika faizi RUS: HTTP 403",
-      "Rusya MB eğrisi: HTTP 403",
-      "TÜFE RUS: HTTP 403"
-    ]
+    "source_failures": []
   },
   "glossary": {
     "cli": {
@@ -7228,7 +7224,7 @@ window.G20_DATA = {
         "cpi": 2.4,
         "core_cpi": 2.4,
         "unemp": 6.5,
-        "policy_rate": 2.75,
+        "policy_rate": 2.5,
         "y10": 3.55,
         "y2": 3.14,
         "fiscal_bal": -2.49,
@@ -7269,7 +7265,7 @@ window.G20_DATA = {
         "productive_share_pct": 45,
         "cpi_period_tr": "StatCan Kas 2026",
         "cpi_period_en": "StatCan Nov 2026",
-        "effective_rate": 2.75,
+        "effective_rate": 2.5,
         "effective_rate_note_tr": "CORRA efektif",
         "effective_rate_note_en": "CORRA effective",
         "funding_spread_bp": 0,
@@ -7361,8 +7357,8 @@ window.G20_DATA = {
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "9 Ara 2026: +25 bp artışla %2,75",
-        "last_move_en": "Dec 9, 2026: +25 bps hike to 2.75%"
+        "last_move_tr": "14 Ara 2026: −25 bp → %2,50",
+        "last_move_en": "Dec 14, 2026: −25 bps → 2.50%"
       },
       "waffle": {
         "social": 26,
@@ -7437,7 +7433,7 @@ window.G20_DATA = {
           5,
           3.25,
           2.25,
-          2.75,
+          2.5,
           2.5
         ],
         "ca_gdp": [
@@ -7537,8 +7533,8 @@ window.G20_DATA = {
         "spread_10y_bp": -133,
         "spread_ref": "UST",
         "real_10y_yield": 1.47,
-        "real_policy_rate": 0.34,
-        "curve_2y_policy_bp": 39,
+        "real_policy_rate": 0.1,
+        "curve_2y_policy_bp": 64,
         "twin_bal_gdp": -2.6,
         "reserve_ccy": true,
         "import_cover_mo": 1.6,
@@ -7571,13 +7567,13 @@ window.G20_DATA = {
           "duration",
           "defensive"
         ],
-        "real_expost_eff": 0.34,
-        "real_exante_eff": 0.34,
-        "real_expost_headline": 0.34,
-        "real_exante_headline": 0.34,
+        "real_expost_eff": 0.1,
+        "real_exante_eff": 0.1,
+        "real_expost_headline": 0.1,
+        "real_exante_headline": 0.1,
         "real_10y_exante": 1.12,
         "curve": {
-          "eff": 2.75,
+          "eff": 2.5,
           "y2": 3.14,
           "y5": 3.26,
           "y10": 3.55,
@@ -7601,7 +7597,7 @@ window.G20_DATA = {
         "fiscal_impulse_2025": -0.31,
         "fiscal_impulse_2026": 0.65,
         "mon_chg_2025": -1,
-        "mon_chg_2026": 0.5,
+        "mon_chg_2026": 0.25,
         "investor_base": {
           "cb": 16,
           "dom_bank": 18,
