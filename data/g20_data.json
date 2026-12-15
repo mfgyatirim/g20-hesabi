@@ -649,6 +649,12 @@
       "title_en": "5-Year Budget Seasonality Deviation (Beyond Linear Pace)",
       "body_tr": "10 aylık bütçe harcamasını düz 10/12 (%83,3) takvim hızıyla kıyaslamak, Aralık ayında yatırım ve transferlerin sıçradığı Türkiye, Fransa veya Brezilya gibi ülkelerde yanıltıcıdır. Bu modül her ülkenin (ve Türkiye'de kalem kalem HMB Muhasebat'ın) güncel gerçekleşmesini 2021–2025 aynı dönem medyanıyla kıyaslayarak mevsimsellik ima edilen yıl sonu bütçe açığını üretir.",
       "body_en": "Comparing 10M spending to a naive 10/12 (83.3%) linear pace misleads wherever year-end capex and transfers spike (e.g., Türkiye, France, Brazil). This desk benchmarks actual YTD execution against each country's 2021–2025 same-period historical median to derive a seasonality-implied full-year fiscal balance."
+    },
+    "net_interest": {
+      "title_tr": "Net Faiz Yükü (% GSYH, IMF)",
+      "title_en": "Net Interest Burden (% GDP, IMF)",
+      "body_tr": "IMF Fiscal Monitor muhasebe özdeşliğinden (Faiz Dışı Denge − Genel Bütçe Dengesi) elde edilen net faiz yüküdür (ödenen brüt faiz eksi devletin kamu varlıkları ve emeklilik fonlarından kazandığı faiz geliri). Kanada (CPPIB/CDPQ), Japonya (GPIF) ve G. Kore (NPS) gibi yüksek finansal varlığa sahip ülkelerde brüt faizden çok daha düşük veya negatif çıkabilir.",
+      "body_en": "Net interest burden derived from the IMF Fiscal Monitor identity (Primary Balance − Overall Balance), equal to gross interest paid minus interest earned on public financial assets and pension funds (e.g., Canada CPPIB, Japan GPIF, Korea NPS)."
     }
   },
   "waffleCategories": [
@@ -753,7 +759,7 @@
         "defense_src": "NATO 2026",
         "defense_usd_b": 1034.8,
         "edu_health_gdp": 13.4,
-        "rigid_share_pct": 39,
+        "rigid_share_pct": 40,
         "productive_share_pct": 43,
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
@@ -780,7 +786,8 @@
         "r_eff_minus_g": -3.1,
         "r_10y_minus_g": -1.1,
         "gfn_is_est": true,
-        "capb_2024": -4.24
+        "capb_2024": -4.24,
+        "r_eff_gross": 3.39
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Eki – 30 Eyl (FY26)",
@@ -852,9 +859,9 @@
         "health": 22,
         "education": 13,
         "defense": 10,
-        "interest": 10,
+        "interest": 11,
         "infra": 8,
-        "other": 8
+        "other": 7
       },
       "series": {
         "gdp_usd_b": [
@@ -988,6 +995,17 @@
           3.2,
           3.6,
           3.8
+        ],
+        "gross_interest_gdp": [
+          3.2,
+          2.9,
+          3,
+          3.4,
+          3.7,
+          3.9,
+          4.1,
+          4.3,
+          4.5
         ]
       },
       "notes": {
@@ -1308,7 +1326,7 @@
         "defense_src": "SIPRI 2025/26",
         "defense_usd_b": 366.3,
         "edu_health_gdp": 8.1,
-        "rigid_share_pct": 25,
+        "rigid_share_pct": 26,
         "productive_share_pct": 50,
         "cpi_period_tr": "NBS Kas 2026",
         "cpi_period_en": "NBS Nov 2026",
@@ -1335,7 +1353,8 @@
         "r_eff_minus_g": -4.4,
         "r_10y_minus_g": -4,
         "gfn_is_est": true,
-        "capb_2024": -5.77
+        "capb_2024": -5.77,
+        "r_eff_gross": 1.53
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -1410,9 +1429,9 @@
         "health": 10,
         "education": 15,
         "defense": 7,
-        "interest": 4,
+        "interest": 5,
         "infra": 25,
-        "other": 18
+        "other": 17
       },
       "series": {
         "gdp_usd_b": [
@@ -1546,6 +1565,17 @@
           1,
           1.1,
           1.2
+        ],
+        "gross_interest_gdp": [
+          1,
+          1.1,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7
         ]
       },
       "notes": {
@@ -1893,7 +1923,8 @@
         "r_eff_minus_g": -2.1,
         "r_10y_minus_g": -0.8,
         "gfn_is_est": true,
-        "capb_2024": -1.4
+        "capb_2024": -1.4,
+        "r_eff_gross": 2.5
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Eurostat EDP)",
@@ -2101,6 +2132,17 @@
           1.6,
           1.8,
           2
+        ],
+        "gross_interest_gdp": [
+          1.7,
+          1.6,
+          1.5,
+          1.8,
+          1.8,
+          1.9,
+          2,
+          2.2,
+          2.4
         ]
       },
       "notes": {
@@ -2448,7 +2490,8 @@
         "r_eff_minus_g": -2.6,
         "r_10y_minus_g": -0.8,
         "gfn_is_est": true,
-        "capb_2024": -1.3
+        "capb_2024": -1.3,
+        "r_eff_gross": 1.86
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -2656,6 +2699,17 @@
           0.8,
           0.9,
           1.1
+        ],
+        "gross_interest_gdp": [
+          0.8,
+          0.7,
+          0.6,
+          0.7,
+          0.9,
+          1,
+          1.1,
+          1.2,
+          1.3
         ]
       },
       "notes": {
@@ -2976,7 +3030,7 @@
         "defense_src": "SIPRI / MoD 2026",
         "defense_usd_b": 65.1,
         "edu_health_gdp": 10.1,
-        "rigid_share_pct": 45,
+        "rigid_share_pct": 46,
         "productive_share_pct": 38,
         "cpi_period_tr": "MIC Eki 2026",
         "cpi_period_en": "MIC Oct 2026",
@@ -3003,7 +3057,8 @@
         "r_eff_minus_g": -2.3,
         "r_10y_minus_g": -0.2,
         "gfn_is_est": true,
-        "capb_2024": -1.53
+        "capb_2024": -1.53,
+        "r_eff_gross": 0.8
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26)",
@@ -3075,9 +3130,9 @@
         "health": 19,
         "education": 8,
         "defense": 3,
-        "interest": 3,
+        "interest": 4,
         "infra": 11,
-        "other": 14
+        "other": 13
       },
       "series": {
         "gdp_usd_b": [
@@ -3211,6 +3266,17 @@
           0.2,
           0.2,
           0.6
+        ],
+        "gross_interest_gdp": [
+          1.5,
+          1.4,
+          1.3,
+          1.2,
+          1.2,
+          1.3,
+          1.4,
+          1.6,
+          1.9
         ]
       },
       "notes": {
@@ -3558,7 +3624,8 @@
         "r_eff_minus_g": -6.1,
         "r_10y_minus_g": -5.2,
         "gfn_is_est": true,
-        "capb_2024": -2.59
+        "capb_2024": -2.59,
+        "r_eff_gross": 6.38
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -3763,6 +3830,17 @@
           5.2,
           5.2,
           4.9,
+          5.2,
+          5.3,
+          5.5
+        ],
+        "gross_interest_gdp": [
+          4.8,
+          5.8,
+          5.4,
+          5.3,
+          5.3,
+          5.1,
           5.2,
           5.3,
           5.5
@@ -4113,7 +4191,8 @@
         "r_eff_minus_g": -2,
         "r_10y_minus_g": 0.4,
         "gfn_is_est": true,
-        "capb_2024": -3.87
+        "capb_2024": -3.87,
+        "r_eff_gross": 3.14
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -4321,6 +4400,17 @@
           2.6,
           2.7,
           2.7
+        ],
+        "gross_interest_gdp": [
+          2.1,
+          1.9,
+          2.8,
+          4.2,
+          3.2,
+          2.9,
+          3.1,
+          3.2,
+          3.3
         ]
       },
       "notes": {
@@ -4641,7 +4731,7 @@
         "defense_src": "NATO 2026",
         "defense_usd_b": 78.9,
         "edu_health_gdp": 15,
-        "rigid_share_pct": 46,
+        "rigid_share_pct": 47,
         "productive_share_pct": 36,
         "cpi_period_tr": "INSEE/Eurostat Kas 2026",
         "cpi_period_en": "INSEE/Eurostat Nov 2026",
@@ -4668,7 +4758,8 @@
         "r_eff_minus_g": -0.7,
         "r_10y_minus_g": 1.6,
         "gfn_is_est": true,
-        "capb_2024": -3.76
+        "capb_2024": -3.76,
+        "r_eff_gross": 2.28
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -4740,9 +4831,9 @@
         "health": 16,
         "education": 10,
         "defense": 4,
-        "interest": 4,
+        "interest": 5,
         "infra": 10,
-        "other": 14
+        "other": 13
       },
       "series": {
         "gdp_usd_b": [
@@ -4876,6 +4967,17 @@
           2.1,
           2.4,
           2.7
+        ],
+        "gross_interest_gdp": [
+          1.6,
+          1.4,
+          1.5,
+          1.9,
+          1.9,
+          2.1,
+          2.4,
+          2.7,
+          3
         ]
       },
       "notes": {
@@ -5224,7 +5326,8 @@
         "r_eff_minus_g": -1.3,
         "r_10y_minus_g": 0,
         "gfn_is_est": true,
-        "capb_2024": 0.16
+        "capb_2024": 0.16,
+        "r_eff_gross": 3.05
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -5432,6 +5535,17 @@
           3.6,
           3.9,
           4
+        ],
+        "gross_interest_gdp": [
+          3.4,
+          3.5,
+          3.6,
+          4.2,
+          3.8,
+          4,
+          4,
+          4.2,
+          4.3
         ]
       },
       "notes": {
@@ -5750,7 +5864,7 @@
         "defense_src": "NATO 2026",
         "defense_usd_b": 48.6,
         "edu_health_gdp": 15.2,
-        "rigid_share_pct": 31,
+        "rigid_share_pct": 34,
         "productive_share_pct": 45,
         "cpi_period_tr": "StatCan Kas 2026",
         "cpi_period_en": "StatCan Nov 2026",
@@ -5777,7 +5891,8 @@
         "r_eff_minus_g": -3.5,
         "r_10y_minus_g": -0.1,
         "gfn_is_est": true,
-        "capb_2024": -1.82
+        "capb_2024": -1.82,
+        "r_eff_gross": 3.03
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -5849,9 +5964,9 @@
         "health": 21,
         "education": 13,
         "defense": 4,
-        "interest": 5,
+        "interest": 8,
         "infra": 11,
-        "other": 20
+        "other": 17
       },
       "series": {
         "gdp_usd_b": [
@@ -5985,6 +6100,17 @@
           -0.2,
           0.1,
           0.1
+        ],
+        "gross_interest_gdp": [
+          2.8,
+          2.9,
+          2.6,
+          2.9,
+          3.4,
+          3.6,
+          3.5,
+          3.5,
+          3.5
         ]
       },
       "notes": {
@@ -6333,7 +6459,8 @@
         "r_eff_minus_g": 1.7,
         "r_10y_minus_g": 7.8,
         "gfn_is_est": true,
-        "capb_2024": -0.85
+        "capb_2024": -0.85,
+        "r_eff_gross": 8.56
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -6541,6 +6668,17 @@
           7.3,
           7.8,
           7.6
+        ],
+        "gross_interest_gdp": [
+          5.4,
+          4.7,
+          5.2,
+          6,
+          6.3,
+          6.9,
+          7.9,
+          8.3,
+          8.1
         ]
       },
       "notes": {
@@ -6862,7 +7000,7 @@
         "defense_src": "SIPRI 2025/26",
         "defense_usd_b": 58.4,
         "edu_health_gdp": 11.4,
-        "rigid_share_pct": 32,
+        "rigid_share_pct": 31,
         "productive_share_pct": 47,
         "cpi_period_tr": "KOSTAT Kas 2026",
         "cpi_period_en": "KOSTAT Nov 2026",
@@ -6889,7 +7027,8 @@
         "r_eff_minus_g": -5.5,
         "r_10y_minus_g": -2.4,
         "gfn_is_est": true,
-        "capb_2024": -2.39
+        "capb_2024": -2.39,
+        "r_eff_gross": 2.54
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -6961,9 +7100,9 @@
         "health": 17,
         "education": 15,
         "defense": 9,
-        "interest": 4,
+        "interest": 3,
         "infra": 15,
-        "other": 12
+        "other": 13
       },
       "series": {
         "gdp_usd_b": [
@@ -7097,6 +7236,17 @@
           0.3,
           0.3,
           0.2
+        ],
+        "gross_interest_gdp": [
+          0.9,
+          0.9,
+          0.9,
+          1,
+          1.1,
+          1.2,
+          1.2,
+          1.2,
+          1.2
         ]
       },
       "notes": {
@@ -7444,7 +7594,8 @@
         "r_eff_minus_g": 4.2,
         "r_10y_minus_g": 3.8,
         "gfn_is_est": true,
-        "capb_2024": 0.09
+        "capb_2024": 0.09,
+        "r_eff_gross": 9.5
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -7647,6 +7798,17 @@
           4.4,
           4.4,
           5,
+          5.8,
+          6,
+          6.1,
+          5.9,
+          5.7
+        ],
+        "gross_interest_gdp": [
+          4.5,
+          4.5,
+          4.5,
+          5.1,
           5.8,
           6,
           6.1,
@@ -7974,7 +8136,7 @@
         "defense_src": "AU Defence Budget 2026",
         "defense_usd_b": 43.3,
         "edu_health_gdp": 13.9,
-        "rigid_share_pct": 32,
+        "rigid_share_pct": 33,
         "productive_share_pct": 48,
         "cpi_period_tr": "ABS Eki 2026 (Aylık)",
         "cpi_period_en": "ABS Oct 2026 (Monthly)",
@@ -8001,7 +8163,8 @@
         "r_eff_minus_g": -4,
         "r_10y_minus_g": -1.2,
         "gfn_is_est": true,
-        "capb_2024": -1.39
+        "capb_2024": -1.39,
+        "r_eff_gross": 3.61
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Tem – 30 Haz (FY25-26 / FY26-27)",
@@ -8073,9 +8236,9 @@
         "health": 20,
         "education": 15,
         "defense": 6,
-        "interest": 4,
+        "interest": 5,
         "infra": 13,
-        "other": 14
+        "other": 13
       },
       "series": {
         "gdp_usd_b": [
@@ -8209,6 +8372,17 @@
           1,
           1,
           1.1
+        ],
+        "gross_interest_gdp": [
+          1.4,
+          1.5,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2
         ]
       },
       "notes": {
@@ -8502,7 +8676,7 @@
         "exp_gdp": 39.3,
         "debt_gdp": 19.3,
         "interest_rev": 4.2,
-        "net_interest_rev": 3.0,
+        "net_interest_rev": 3,
         "gross_interest_gdp": 1.5,
         "ca_gdp": 3.8,
         "reserves_b": 608.4,
@@ -8557,7 +8731,8 @@
         "r_eff_minus_g": -0.5,
         "r_10y_minus_g": 10.2,
         "gfn_is_est": true,
-        "capb_2024": -2.43
+        "capb_2024": -2.43,
+        "r_eff_gross": 7.77
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -8765,6 +8940,17 @@
           0.3,
           1.1,
           0.8
+        ],
+        "gross_interest_gdp": [
+          0.8,
+          0.9,
+          0.9,
+          1,
+          1.1,
+          1.2,
+          1.4,
+          1.5,
+          1.4
         ]
       },
       "notes": {
@@ -9056,9 +9242,7 @@
         "rev_gdp": 29.5,
         "exp_gdp": 32.6,
         "debt_gdp": 22.5,
-        "interest_rev": 19.0,
-        "net_interest_rev": 19.0,
-        "gross_interest_gdp": 5.6,
+        "interest_rev": 19,
         "ca_gdp": -2.9,
         "reserves_b": 140.25,
         "reer": 110.33,
@@ -9118,7 +9302,9 @@
         "r_eff_minus_g": -14.8,
         "r_10y_minus_g": -0.1,
         "gfn_is_est": true,
-        "capb_2024": -3.25
+        "capb_2024": -3.25,
+        "gross_interest_gdp": 3.4,
+        "r_eff_gross": 15.11
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Merkezi Yönetim / OVP)",
@@ -9329,6 +9515,17 @@
           2.7,
           2.7,
           3.1
+        ],
+        "gross_interest_gdp": [
+          2.3,
+          2.7,
+          2.5,
+          2.1,
+          2.6,
+          2.9,
+          3.3,
+          3.4,
+          3.6
         ]
       },
       "notes": {
@@ -9677,7 +9874,8 @@
         "r_eff_minus_g": -3,
         "r_10y_minus_g": -0.6,
         "gfn_is_est": true,
-        "capb_2024": -0.03
+        "capb_2024": -0.03,
+        "r_eff_gross": 5.52
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (APBN Takvim)",
@@ -9883,6 +10081,17 @@
           2.1,
           2.2,
           2.1,
+          2.3,
+          2.3
+        ],
+        "gross_interest_gdp": [
+          1.9,
+          2.2,
+          2.1,
+          2.1,
+          2.2,
+          2.2,
+          2.2,
           2.3,
           2.3
         ]
@@ -10233,7 +10442,8 @@
         "r_eff_minus_g": 3.4,
         "r_10y_minus_g": 6.8,
         "gfn_is_est": true,
-        "capb_2024": null
+        "capb_2024": null,
+        "r_eff_gross": 2.54
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -10444,6 +10654,17 @@
           0.2,
           0.6,
           0.7
+        ],
+        "gross_interest_gdp": [
+          0.7,
+          0.9,
+          0.8,
+          0.7,
+          0.8,
+          0.8,
+          0.9,
+          0.9,
+          1
         ]
       },
       "notes": {
@@ -10765,7 +10986,7 @@
         "defense_src": "SIPRI 2025/26",
         "defense_usd_b": 5,
         "edu_health_gdp": 8.2,
-        "rigid_share_pct": 48,
+        "rigid_share_pct": 49,
         "productive_share_pct": 37,
         "cpi_period_tr": "INDEC Eki 2026",
         "cpi_period_en": "INDEC Oct 2026",
@@ -10792,7 +11013,8 @@
         "r_eff_minus_g": -33.7,
         "r_10y_minus_g": -24.1,
         "gfn_is_est": true,
-        "capb_2024": 3.49
+        "capb_2024": 3.49,
+        "r_eff_gross": 3.17
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
@@ -10864,9 +11086,9 @@
         "health": 14,
         "education": 13,
         "defense": 3,
-        "interest": 6,
+        "interest": 7,
         "infra": 10,
-        "other": 12
+        "other": 11
       },
       "series": {
         "gdp_usd_b": [
@@ -11000,6 +11222,17 @@
           1.5,
           1.3,
           1.3
+        ],
+        "gross_interest_gdp": [
+          4.4,
+          2.9,
+          2.2,
+          2.6,
+          3.1,
+          2.4,
+          2.3,
+          2.2,
+          2.1
         ]
       },
       "notes": {
@@ -11348,7 +11581,8 @@
         "r_eff_minus_g": 1.6,
         "r_10y_minus_g": 3.4,
         "gfn_is_est": true,
-        "capb_2024": -0.53
+        "capb_2024": -0.53,
+        "r_eff_gross": 7.18
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY25-26 / FY26-27)",
@@ -11556,6 +11790,17 @@
           5.4,
           5.5,
           5.4
+        ],
+        "gross_interest_gdp": [
+          3.7,
+          4.2,
+          4.3,
+          4.7,
+          5,
+          5.3,
+          5.5,
+          5.6,
+          5.5
         ]
       },
       "notes": {
