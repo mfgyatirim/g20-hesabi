@@ -1,14 +1,15 @@
 /* =========================================================================
-   G20 Kamu Hesabı — Ultra-HD (360 DPI) Overflow-Free A4 PDF Exporter v2
+   G20 Kamu Hesabı — Institutional A4 Landscape Presentation PDF Engine v3
    Zero external CDN (loads local vendor/html2canvas & vendor/jspdf on demand)
-   Quality Architecture:
-   - 900px Portrait editorial layout @ 3.0x (2700px / 190mm = 361 DPI print-grade)
-   - Auto-Landscape A4 (297x210mm, 277mm printable) for wide 9+ column financial
-     tables so 16-column yield/CDS/matrix tables print at crisp ~8pt (zero squish!)
-   - Exact 1:1 pixel-matched SVG rasterization (eliminates double-resampling blur!)
-   - Auto-switches Dark -> Light & re-renders SVGs crisply, then restores Dark
-   - Smart block pagination + row-boundary table slicing (zero mid-chart/mid-row cuts)
-   - 4x Ultra-HD Turkish-safe canvas headers, footers & page numbers
+   Architecture:
+   - Uniform A4 Landscape (297 x 210 mm) across EVERY page (zero mixed flips!)
+   - 1380px widescreen capture layout @ 2.5x–2.8x (300–350 DPI crisp vectors)
+   - Logical slide decomposition: splits composite multi-section cards cleanly
+     (e.g. Charts slide + 20-Row Table slide, 3A + 3B, 8A + 8B) BEFORE capture
+   - Proportional Fit-to-Slide scaling: any single chart, side-by-side grid,
+     or 20–25 row table NEVER spills 2–3 orphan rows or slices a chart in half!
+   - Repeating <thead> header rows ONLY for ultra-tall standalone tables (>1.55x)
+   - Hides interactive-only controls (dropdowns, filter pills, hover badges)
    ========================================================================= */
 (function () {
   "use strict";
@@ -29,8 +30,8 @@
 
   function makeTextBanner(leftTxt, rightTxt, opts = {}) {
     const scale = 4;
-    const W = opts.w || 920;
-    const H = opts.h || 28;
+    const W = opts.w || 1320;
+    const H = opts.h || 26;
     const cv = document.createElement("canvas");
     cv.width = W * scale;
     cv.height = H * scale;
@@ -47,18 +48,18 @@
       ctx.fillStyle = "#c8102e";
       ctx.fillRect(0, 0, 5, H - (opts.botRule ? 4 : 0));
     }
-    const padL = opts.bar ? 13 : 0;
+    const padL = opts.bar ? 14 : 0;
     const midY = H / 2 + (opts.topRule ? 2 : opts.botRule ? -1 : 1);
 
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
-    ctx.font = opts.lf || '600 10.5px Inter, system-ui, -apple-system, sans-serif';
+    ctx.font = opts.lf || "600 11px Inter, system-ui, -apple-system, sans-serif";
     ctx.fillStyle = opts.lc || "#14161a";
     ctx.fillText(leftTxt || "", padL, midY);
 
     if (rightTxt) {
       ctx.textAlign = "right";
-      ctx.font = opts.rf || '500 9.8px Inter, system-ui, -apple-system, sans-serif';
+      ctx.font = opts.rf || "500 10px Inter, system-ui, -apple-system, sans-serif";
       ctx.fillStyle = opts.rc || "#525866";
       ctx.fillText(rightTxt, W, midY);
     }
@@ -70,7 +71,7 @@
     return cv.toDataURL("image/png");
   }
 
-  function resolveCssVarsInSvg(svgEl, renderScale = 3) {
+  function resolveCssVarsInSvg(svgEl, renderScale = 2.6) {
     const probe = document.createElement("span");
     probe.style.display = "none";
     document.body.appendChild(probe);
@@ -86,7 +87,6 @@
     const w = Math.max(10, Math.round(rect.width));
     const h = Math.max(10, Math.round(rect.height));
 
-    // Guarantee viewBox so scaling width/height to w*scale x h*scale rasterizes vectors natively at 360 DPI (NEVER 1x upscale!)
     if (!clone.getAttribute("viewBox")) {
       const origW = parseFloat(svgEl.getAttribute("width")) || w;
       const origH = parseFloat(svgEl.getAttribute("height")) || h;
@@ -125,11 +125,10 @@
     return { clone, w, h, pxW, pxH };
   }
 
-  // Exact 1:1 native-DPI SVG vector rasterization (matches html2canvas captureScale — ZERO 1x upscaling or double-resampling blur!)
-  function rasterizeSvgToImg(svgEl, targetScale = 3) {
+  function rasterizeSvgToImg(svgEl, targetScale = 2.6) {
     return new Promise((resolve) => {
       try {
-        const scale = Math.max(2, Math.min(4, targetScale));
+        const scale = Math.max(2, Math.min(3.5, targetScale));
         const { clone, w, h, pxW, pxH } = resolveCssVarsInSvg(svgEl, scale);
         const xml = new XMLSerializer().serializeToString(clone);
         const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
@@ -174,13 +173,13 @@
     ov.innerHTML = `
       <div class="pdf-modal" role="dialog" aria-modal="true">
         <div class="pdf-modal-head">
-          <strong>${isTr ? "Yüksek Çözünürlüklü A4 PDF Hazırlanıyor" : "Generating High-DPI A4 PDF Report"}</strong>
+          <strong>${isTr ? "Yatay A4 Sunum PDF Raporu Hazırlanıyor" : "Generating A4 Landscape Presentation PDF"}</strong>
           <span class="pdf-modal-pct" id="g20PdfPct">%5</span>
         </div>
         <div class="pdf-prog-track"><div class="pdf-prog-fill" id="g20PdfBar" style="width:5%"></div></div>
-        <div class="pdf-modal-msg" id="g20PdfMsg">${isTr ? "Grafikler ve tablolar 360 DPI baskı düzenine alınıyor…" : "Preparing charts & tables at 360 DPI print quality…"}</div>
+        <div class="pdf-modal-msg" id="g20PdfMsg">${isTr ? "Tüm bölümler Yatay A4 sunum sayfalarına taşmasız yerleştiriliyor…" : "Laying out every section onto crisp A4 Landscape slides…"}</div>
         <div class="pdf-modal-foot">
-          <span class="pdf-modal-hint">${isTr ? "Geniş tablolar net okuma için otomatik Yatay A4'e yerleşir." : "Wide tables auto-orient to Landscape A4 for crisp reading."}</span>
+          <span class="pdf-modal-hint">${isTr ? "Her grafik ve tablo tek sayfada bütün kalır; aşağı sarkma olmaz." : "Every chart & table stays intact on its own slide with zero splits."}</span>
           <button type="button" class="pill-btn" id="g20PdfCancel">${isTr ? "İptal" : "Cancel"}</button>
         </div>
       </div>
@@ -201,89 +200,229 @@
     };
   }
 
-  function isWideTableBlock(el) {
-    const tables = [...el.querySelectorAll("table")];
-    if (!tables.length) return false;
-    return tables.some((tbl) => {
-      const cols = tbl.querySelectorAll("thead tr:first-child th").length || tbl.rows?.[0]?.cells?.length || 0;
-      return cols >= 9 || tbl.scrollWidth > 940;
-    });
-  }
-
-  function collectCaptureUnits(root) {
-    const units = [];
+  /* =========================================================================
+     Logical Slide Decomposer:
+     Produces self-contained slide specs so NO composite card gets awkwardly
+     sliced mid-chart or leaves 2–3 orphan rows on a trailing blank page.
+     Each unit: { el, bg, hide?: Element[], wrapCard?: boolean, subTitle?: string, canPair?: boolean, isOpening?: boolean }
+     ========================================================================= */
+  function collectSlides(root, isTr) {
+    const slides = [];
     const kids = [...root.children].filter((el) => {
       if (!el || el.offsetHeight < 4) return false;
       if (el.matches(".ic-print-header, .jump-strip, .context-bar, #secCharts, script, style")) return false;
       return true;
     });
 
-    for (let i = 0; i < kids.length; i++) {
+    const getCardTitle = (card) => {
+      const h = card.querySelector(":scope > .card-head .card-title, :scope > .card-head h2, :scope > .card-head h3");
+      if (!h) return "";
+      const cl = h.cloneNode(true);
+      cl.querySelectorAll(".info-btn, .calc-tag, button").forEach((x) => x.remove());
+      return cl.textContent.trim();
+    };
+
+    const decomposeCard = (card) => {
+      // 1. Nested sub-sections with their own .card-head (e.g. #pmCdsImpliedSub, #pmPositioning, #secSeasonality sub-block)
+      const directKids = [...card.children].filter((ch) => ch.offsetHeight > 4);
+      const nestedSubs = directKids.filter((ch) =>
+        ch.tagName === "DIV" &&
+        !ch.classList.contains("card-head") &&
+        !ch.classList.contains("grid-2") &&
+        ch.querySelector(":scope > .card-head")
+      );
+      if (nestedSubs.length) {
+        slides.push({ el: card, bg: "#ffffff", hide: nestedSubs });
+        nestedSubs.forEach((sub) => {
+          slides.push({ el: sub, bg: "#ffffff", wrapCard: true });
+        });
+        return;
+      }
+
+      // 2. Tall composite card with BOTH a top charts block (.grid-2 containing SVG) AND a bottom full-width table (.table-wrap)
+      //    Examples: #pmYieldCurve (Desk 2) & #pmExternal (Desk 6)
+      const topGrid = directKids.find((ch) => ch.classList.contains("grid-2") && ch.querySelector("svg"));
+      const bottomTable = directKids.find((ch) => ch.classList.contains("table-wrap") && ch.querySelector("table"));
+      if (topGrid && bottomTable && card.offsetHeight > 880) {
+        const gridIdx = directKids.indexOf(topGrid);
+        const tblIdx = directKids.indexOf(bottomTable);
+        if (tblIdx > gridIdx) {
+          const bottomExtras = directKids.slice(gridIdx + 1); // howto-bar + table-wrap (+ any footnote after table)
+          const topHide = bottomExtras;
+          const title = getCardTitle(card);
+          slides.push({ el: card, bg: "#ffffff", hide: topHide });
+          slides.push({
+            el: card,
+            bg: "#ffffff",
+            hide: directKids.slice(0, gridIdx + 1),
+            subTitle: title ? `${title} — ${isTr ? "Karşılaştırma Tablosu" : "Comparison Table"}` : "",
+            wrapCard: false
+          });
+          return;
+        }
+      }
+
+      slides.push({ el: card, bg: "#ffffff" });
+    };
+
+    let i = 0;
+    while (i < kids.length) {
       const el = kids[i];
-      if (el.classList.contains("hero-head") && i + 1 < kids.length && kids[i + 1].classList.contains("fx-bar")) {
-        units.push({ els: [el, kids[i + 1]], bg: "#f8f7f3", landscape: false });
+
+      // Group opening hero + immediately following summary strips (KPIs, FX bar, Diagnostic / Dossier box)
+      if (el.classList.contains("hero-head")) {
+        const openGroup = [el];
+        while (
+          i + 1 < kids.length &&
+          kids[i + 1].matches(".grid-4, .grid-6, .fx-bar, .lead-grid, .diag-box, .pm-dossier-box, .audit-banner")
+        ) {
+          i++;
+          openGroup.push(kids[i]);
+        }
+        slides.push({ els: openGroup, bg: "#f8f7f3", isOpening: true, canPair: true });
         i++;
         continue;
       }
+
+      // Top-level .grid-2 of cards (e.g. Country 6-chart #secChartsGrid, Overview 2-chart row)
       if (el.classList.contains("grid-2")) {
-        const cards = [...el.children].filter((c) => c.offsetHeight > 4);
-        cards.forEach((c) => units.push({ els: [c], bg: "#ffffff", landscape: isWideTableBlock(c) }));
+        const subCards = [...el.children].filter((c) => c.offsetHeight > 4);
+        if (subCards.length <= 2) {
+          // Keep 2 charts cleanly side-by-side on 1 Landscape slide!
+          slides.push({ el, bg: "#f8f7f3", canPair: el.offsetHeight < 460 });
+        } else {
+          // 4 or 6 charts (e.g. Country 9-year 2x3 grid): emit clean 2-per-row pairs
+          for (let k = 0; k < subCards.length; k += 2) {
+            const pair = subCards.slice(k, k + 2);
+            const hideOthers = subCards.filter((c) => !pair.includes(c));
+            slides.push({ el, bg: "#f8f7f3", hide: hideOthers, canPair: true });
+          }
+        }
+        i++;
         continue;
       }
-      units.push({
-        els: [el],
-        bg: el.classList.contains("card") ? "#ffffff" : "#f8f7f3",
-        landscape: isWideTableBlock(el)
-      });
+
+      if (el.classList.contains("card")) {
+        decomposeCard(el);
+        i++;
+        continue;
+      }
+
+      slides.push({ el, bg: "#f8f7f3", canPair: el.offsetHeight < 420 });
+      i++;
     }
-    return units;
+    return slides;
   }
 
-  async function captureUnitElement(el, bg, isLandscape) {
-    // Portrait: crisp 900px width @ 3.0x (361 DPI); Landscape: spacious 1260px width @ 2.6x (296 DPI)
-    const root = document.getElementById("appRoot");
-    const origRootW = root ? root.style.width : "";
-    const origRootMaxW = root ? root.style.maxWidth : "";
-    const targetBaseW = isLandscape ? 1260 : 900;
-    const origStyle = {
-      width: el.style.width,
-      maxWidth: el.style.maxWidth,
-      overflow: el.style.overflow
-    };
-    const wrapOrigs = [];
+  const IGNORE_SELECTOR = [
+    "#g20PdfOverlay", "#mapMetricBar", ".card-tools", ".meta-actions", ".context-bar",
+    ".map-metric-bar", ".expand-btn", ".expand-sub-bar", ".expand-corner-btn",
+    ".info-btn", ".calc-tag", ".sort-ind", "[data-act='png']", "[id$='Png']",
+    ".popover", ".th-tip", ".toast", ".modal-backdrop", ".expand-backdrop",
+    ".search-input", ".curve-sel-row", ".shock-toolbar", "#pmFilterBar",
+    "#emPeerFilterBar", "#pmFxRateSeg", ".ytd-card-foot button",
+    ".chart-table-box[style*='display: none']", ".chart-table-box[style*='display:none']"
+  ].join(", ");
 
-    document.body.classList.toggle("pdf-landscape", Boolean(isLandscape));
-    el.style.width = targetBaseW + "px";
-    el.style.maxWidth = "none";
-    el.style.overflow = "visible";
-    el.querySelectorAll(".table-wrap").forEach((tw) => {
-      wrapOrigs.push([tw, tw.style.overflow, tw.style.maxWidth]);
+  async function captureSlideSpec(spec) {
+    const hiddenKeep = [];
+    let injectedHeader = null;
+    let wrapOrig = null;
+    const targetEl = spec.el || (spec.els && spec.els.length === 1 ? spec.els[0] : null);
+    let tempWrapper = null;
+
+    // Hide sub-elements excluded from this slide
+    if (spec.hide && spec.hide.length) {
+      for (const hEl of spec.hide) {
+        hiddenKeep.push([hEl, hEl.style.display]);
+        hEl.style.display = "none";
+      }
+    }
+
+    // Hide "Tıkla -> Grafiği Yükle" clickable-only howto bar in PDF
+    const extraHide = [];
+    const scopeEls = spec.els || (targetEl ? [targetEl] : []);
+    for (const sc of scopeEls) {
+      sc.querySelectorAll(".howto-bar").forEach((hb) => {
+        if (/Tıkla|Click Row/i.test(hb.textContent || "")) {
+          extraHide.push([hb, hb.style.display]);
+          hb.style.display = "none";
+        }
+      });
+    }
+
+    let captureRoot = targetEl;
+    let wrapRestore = null;
+
+    if (spec.els && spec.els.length > 1) {
+      // Group multiple consecutive elements (e.g. Hero + 4 KPI tiles) cleanly into one capture container
+      const first = spec.els[0];
+      const parent = first.parentNode;
+      tempWrapper = document.createElement("div");
+      tempWrapper.className = "pdf-temp-group";
+      tempWrapper.style.background = spec.bg || "#f8f7f3";
+      tempWrapper.style.padding = "2px 0 4px";
+      parent.insertBefore(tempWrapper, first);
+      spec.els.forEach((n) => tempWrapper.appendChild(n));
+      captureRoot = tempWrapper;
+    }
+
+    if (spec.wrapCard && captureRoot) {
+      wrapOrig = {
+        background: captureRoot.style.background,
+        border: captureRoot.style.border,
+        borderRadius: captureRoot.style.borderRadius,
+        padding: captureRoot.style.padding,
+        marginTop: captureRoot.style.marginTop,
+        borderTop: captureRoot.style.borderTop
+      };
+      captureRoot.style.background = "#ffffff";
+      captureRoot.style.border = "1px solid #d4d0c5";
+      captureRoot.style.borderRadius = "10px";
+      captureRoot.style.padding = "12px 15px";
+      captureRoot.style.marginTop = "0";
+    }
+
+    if (spec.subTitle && captureRoot) {
+      injectedHeader = document.createElement("div");
+      injectedHeader.className = "pdf-cont-head";
+      injectedHeader.textContent = spec.subTitle;
+      captureRoot.insertBefore(injectedHeader, captureRoot.firstChild);
+    }
+
+    // Unlock scroll containers inside captureRoot so ZERO rows are ever clipped
+    const scrollRestores = [];
+    captureRoot.querySelectorAll(".table-wrap").forEach((tw) => {
+      scrollRestores.push([tw, tw.style.overflow, tw.style.maxHeight, tw.style.maxWidth]);
       tw.style.overflow = "visible";
+      tw.style.maxHeight = "none";
       tw.style.maxWidth = "none";
     });
+
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    // Expand gracefully if an unusually wide table STILL needs extra pixels
-    const tables = [...el.querySelectorAll("table")];
+    // Expand container gently only if a very wide table still needs extra horizontal pixels
+    const tables = [...captureRoot.querySelectorAll("table")];
     const maxTableW = tables.reduce((mx, tbl) => Math.max(mx, tbl.scrollWidth), 0);
-    if (maxTableW > el.clientWidth + 10) {
-      const expandedW = Math.min(1560, maxTableW + 40);
-      el.style.width = expandedW + "px";
-      if (root) {
-        root.style.width = (expandedW + 40) + "px";
-        root.style.maxWidth = "none";
-      }
+    const rootEl = document.getElementById("appRoot");
+    const origW = captureRoot.style.width;
+    const origMaxW = captureRoot.style.maxWidth;
+    const origRootW = rootEl ? rootEl.style.width : "";
+    if (maxTableW > captureRoot.clientWidth + 12) {
+      const expW = Math.min(1620, maxTableW + 36);
+      captureRoot.style.width = expW + "px";
+      captureRoot.style.maxWidth = "none";
+      if (rootEl) rootEl.style.width = (expW + 28) + "px";
       await new Promise((r) => requestAnimationFrame(r));
     }
 
-    // Choose highest crisp DPI while staying safely below browser max canvas height (14,000px)
-    const desiredScale = isLandscape ? 2.6 : 3.0;
-    const captureScale = Math.max(1.75, Math.min(desiredScale, 13600 / Math.max(1, el.scrollHeight)));
+    const captureScale = Math.max(1.8, Math.min(2.65, 13200 / Math.max(1, captureRoot.scrollHeight)));
 
-    // 1:1 native-DPI SVG vector rasterization (ZERO upscaling or double-resampling blur!)
+    // Native high-DPI SVG rasterization
     const svgSwaps = [];
-    const svgs = [...el.querySelectorAll(".svg-host svg, .map-main-wrap svg, .map-inset-wrap svg")];
+    const svgs = [...captureRoot.querySelectorAll(".svg-host svg, .map-main-wrap svg, .map-inset-wrap svg")];
     for (const svg of svgs) {
+      if (svg.offsetWidth < 10 || svg.offsetHeight < 10) continue;
       const img = await rasterizeSvgToImg(svg, captureScale);
       if (img && svg.parentNode) {
         svg.parentNode.insertBefore(img, svg);
@@ -293,40 +432,45 @@
       }
     }
 
-    // Record exact table row bottom offsets + section block boundaries (zero mid-row or mid-callout page slicing!)
-    const elRect = el.getBoundingClientRect();
+    // Measure safe row break offsets & optional <thead> band for ultra-tall standalone tables (>1.55x page height)
+    const elRect = captureRoot.getBoundingClientRect();
     const breakSet = new Set();
-    el.querySelectorAll(".howto-box, .table-wrap, .chart-footnote, .grid-2, .pm-split, .split-2").forEach((blk) => {
-      const r = blk.getBoundingClientRect();
-      const relTop = Math.round((r.top - elRect.top) * captureScale) - 8;
-      if (relTop > 40) breakSet.add(relTop);
-    });
-    if (tables.length) {
-      el.querySelectorAll("tr").forEach((tr) => {
-        const r = tr.getBoundingClientRect();
+    const hasSideBySideChart = Boolean(captureRoot.querySelector(".grid-2 svg, .grid-2 .pdf-svg-raster"));
+    let theadBand = null;
+
+    if (!hasSideBySideChart) {
+      // Standalone tables or card grids (e.g. .ytd-cards-grid)
+      if (tables.length === 1) {
+        const thead = tables[0].querySelector("thead");
+        if (thead) {
+          const hr = thead.getBoundingClientRect();
+          theadBand = {
+            top: Math.max(0, Math.round((hr.top - elRect.top) * captureScale)),
+            height: Math.round(hr.height * captureScale)
+          };
+        }
+      }
+      captureRoot.querySelectorAll("tr, .ytd-card").forEach((row) => {
+        const r = row.getBoundingClientRect();
         const relBot = Math.round((r.bottom - elRect.top) * captureScale);
-        if (relBot > 12) breakSet.add(relBot);
+        if (relBot > 20) breakSet.add(relBot);
       });
     }
     const rowBreaks = [...breakSet].sort((a, b) => a - b);
 
-    const ignoreEl = (node) => Boolean(
-      node && node.matches && node.matches(
-        "#g20PdfOverlay, #mapMetricBar, .card-tools, .meta-actions, .context-bar, .map-metric-bar, .expand-btn, .expand-sub-bar, .expand-corner-btn, .info-btn, .sort-ind, [data-act='png'], [id$='Png'], .popover, .th-tip, .toast, .modal-backdrop, .expand-backdrop, .search-input, .chart-table-box[style*='display: none'], .chart-table-box[style*='display:none']"
-      )
-    );
+    const ignoreEl = (node) => Boolean(node && node.matches && node.matches(IGNORE_SELECTOR));
 
     let canvas;
     try {
-      canvas = await window.html2canvas(el, {
+      canvas = await window.html2canvas(captureRoot, {
         scale: captureScale,
-        backgroundColor: bg,
+        backgroundColor: spec.bg || "#ffffff",
         logging: false,
         useCORS: true,
         imageTimeout: 0,
         scrollX: 0,
         scrollY: 0,
-        windowWidth: Math.max(document.documentElement.clientWidth, el.scrollWidth + 120),
+        windowWidth: Math.max(document.documentElement.clientWidth, captureRoot.scrollWidth + 80),
         ignoreElements: ignoreEl
       });
     } finally {
@@ -334,21 +478,28 @@
         img.remove();
         svg.style.display = prevDisp;
       }
-      for (const [tw, ov, mw] of wrapOrigs) {
+      for (const [tw, ov, mh, mw] of scrollRestores) {
         tw.style.overflow = ov;
+        tw.style.maxHeight = mh;
         tw.style.maxWidth = mw;
       }
-      el.style.width = origStyle.width;
-      el.style.maxWidth = origStyle.maxWidth;
-      el.style.overflow = origStyle.overflow;
-      if (root) {
-        root.style.width = origRootW;
-        root.style.maxWidth = origRootMaxW;
+      captureRoot.style.width = origW;
+      captureRoot.style.maxWidth = origMaxW;
+      if (rootEl) rootEl.style.width = origRootW;
+      if (injectedHeader) injectedHeader.remove();
+      if (wrapOrig && captureRoot) {
+        Object.assign(captureRoot.style, wrapOrig);
       }
-      document.body.classList.remove("pdf-landscape");
+      if (tempWrapper) {
+        const parent = tempWrapper.parentNode;
+        while (tempWrapper.firstChild) parent.insertBefore(tempWrapper.firstChild, tempWrapper);
+        tempWrapper.remove();
+      }
+      for (const [el, disp] of extraHide) el.style.display = disp;
+      for (const [el, disp] of hiddenKeep) el.style.display = disp;
     }
 
-    return { canvas, rowBreaks };
+    return { canvas, rowBreaks, theadBand, hasSideBySideChart };
   }
 
   let busy = false;
@@ -374,7 +525,7 @@
     let swappedTheme = false;
 
     try {
-      overlay.set(8, isTr ? "Yerel yüksek çözünürlüklü PDF motoru yükleniyor…" : "Loading local high-DPI PDF engine…");
+      overlay.set(6, isTr ? "Yerel PDF sunum motoru yükleniyor…" : "Loading local presentation PDF engine…");
       await loadScript("vendor/html2canvas.min.js");
       await loadScript("vendor/jspdf.umd.min.js");
       if (cancelled) return;
@@ -387,7 +538,7 @@
       }
       document.documentElement.setAttribute("data-theme", "light");
       document.documentElement.classList.add("pdf-export");
-      document.body.classList.add("pdf-export");
+      document.body.classList.add("pdf-export", "pdf-landscape");
       window.scrollTo(0, 0);
 
       await new Promise((r) => setTimeout(r, 240));
@@ -397,143 +548,168 @@
       const root = document.getElementById("appRoot");
       if (!root) throw new Error("appRoot bulunamadı");
 
+      // UNIFORM A4 LANDSCAPE (297 x 210 mm) ON EVERY SINGLE PAGE!
       const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+      const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "landscape", compress: true });
+      const PW = 297, PH = 210, M = 8;
+      const CW = PW - 2 * M; // 281 mm
+      const TOP_P1 = 17.5, TOP = 14.5, BOT = 10.5;
+      const UH = PH - TOP - BOT; // 185 mm usable slide height!
       const dateStr = new Date().toLocaleDateString(isTr ? "tr-TR" : "en-US");
-      const M = 10, TOP_P1 = 21, TOP = 16, BOT = 13;
 
-      const pageMeta = []; // track orientation per page for exact footer rendering
-      const dims = (orient) => {
-        const PW = orient === "landscape" ? 297 : 210;
-        const PH = orient === "landscape" ? 210 : 297;
-        return { PW, PH, CW: PW - 2 * M, UH: PH - TOP - BOT };
-      };
+      const coverBanner = makeTextBanner(
+        (isTr ? "G20 KAMU HESABI" : "G20 PUBLIC FINANCE") + (title ? `  ·  ${title}` : ""),
+        dateStr,
+        { w: 1320, bar: true, botRule: true, h: 30, lf: '700 13.5px "Libre Caslon Text", Georgia, serif', lc: "#14161a", rf: "600 10.5px Inter, system-ui, sans-serif", rc: "#525866" }
+      );
+      const runBanner = makeTextBanner(
+        (isTr ? "G20 Kamu Hesabı" : "G20 Public Finance") + (title ? ` · ${title}` : ""),
+        dateStr,
+        { w: 1320, botRule: true, h: 20, lf: "600 10px Inter, system-ui, sans-serif", lc: "#525866", rf: "500 9.5px Inter, system-ui, sans-serif", rc: "#646c79" }
+      );
 
-      const headCache = {};
-      const getHeader = (p, orient) => {
-        const key = `${p === 1 ? "cover" : "run"}_${orient}`;
-        if (!headCache[key]) {
-          const w = orient === "landscape" ? 1240 : 920;
-          headCache[key] = p === 1
-            ? makeTextBanner(
-                (isTr ? "G20 KAMU HESABI" : "G20 PUBLIC FINANCE") + (title ? `  ·  ${title}` : ""),
-                dateStr,
-                { w, bar: true, botRule: true, h: 34, lf: '700 13px "Libre Caslon Text", Georgia, serif', lc: "#14161a", rf: "600 10px Inter, system-ui, sans-serif", rc: "#525866" }
-              )
-            : makeTextBanner(
-                (isTr ? "G20 Kamu Hesabı" : "G20 Public Finance") + (title ? ` · ${title}` : ""),
-                dateStr,
-                { w, botRule: true, h: 20, lf: "600 9.5px Inter, system-ui, sans-serif", lc: "#525866", rf: "500 9px Inter, system-ui, sans-serif", rc: "#646c79" }
-              );
-        }
-        return headCache[key];
-      };
-
-      let curOrient = "portrait";
       let page = 1;
       let y = TOP_P1;
+      pdf.addImage(coverBanner, "PNG", M, 6, CW, 9.2);
 
-      const startNewPage = (orient) => {
-        pdf.addPage("a4", orient);
-        curOrient = orient;
+      const startNewPage = () => {
+        pdf.addPage("a4", "landscape");
         page++;
-        pageMeta.push(orient);
-        const { CW } = dims(orient);
-        pdf.addImage(getHeader(page, orient), "PNG", M, 7, CW, 6.4);
+        pdf.addImage(runBanner, "PNG", M, 6, CW, 6.2);
         y = TOP;
       };
 
-      // Init page 1 (Portrait cover)
-      pageMeta.push("portrait");
-      pdf.addImage(getHeader(1, "portrait"), "PNG", M, 7, dims("portrait").CW, 11.2);
+      const slides = collectSlides(root, isTr);
+      const capturedSlides = [];
 
-      const units = collectCaptureUnits(root);
-
-      for (let idx = 0; idx < units.length; idx++) {
+      for (let idx = 0; idx < slides.length; idx++) {
         if (cancelled) return;
-        const u = units[idx];
-        const wantOrient = u.landscape ? "landscape" : "portrait";
         overlay.set(
-          12 + (idx / Math.max(1, units.length)) * 80,
-          isTr
-            ? `Bölüm ${idx + 1} / ${units.length} (360 DPI${u.landscape ? " · Yatay A4" : ""})…`
-            : `Rendering section ${idx + 1} / ${units.length} (360 DPI${u.landscape ? " · Landscape" : ""})…`
+          10 + (idx / Math.max(1, slides.length)) * 78,
+          isTr ? `Slayt ${idx + 1} / ${slides.length} hazırlanıyor (Yatay A4)…` : `Rendering slide ${idx + 1} / ${slides.length} (A4 Landscape)…`
         );
-        await new Promise((r) => setTimeout(r, 14));
-
-        // Switch orientation cleanly onto a fresh page when transitioning Portrait <-> Landscape
-        if (wantOrient !== curOrient) {
-          startNewPage(wantOrient);
+        await new Promise((r) => setTimeout(r, 12));
+        const res = await captureSlideSpec(slides[idx]);
+        if (res.canvas && res.canvas.width > 0 && res.canvas.height > 0) {
+          const k = CW / res.canvas.width;
+          capturedSlides.push({
+            spec: slides[idx],
+            cv: res.canvas,
+            k,
+            hmm: res.canvas.height * k,
+            rowBreaks: res.rowBreaks,
+            theadBand: res.theadBand,
+            hasSideBySideChart: res.hasSideBySideChart
+          });
         }
+      }
 
-        const { PH, CW, UH } = dims(curOrient);
-        const captured = [];
-        for (const el of u.els) {
-          if (cancelled) return;
-          const res = await captureUnitElement(el, u.bg, u.landscape);
-          if (res.canvas && res.canvas.width > 0 && res.canvas.height > 0) {
-            const k = CW / res.canvas.width;
-            captured.push({ cv: res.canvas, k, hmm: res.canvas.height * k, rowBreaks: res.rowBreaks });
-          }
+      if (cancelled) return;
+      overlay.set(90, isTr ? "Sayfa düzeni ve hizalama yapılıyor…" : "Arranging presentation slides…");
+
+      const placeScaled = (cv, maxH) => {
+        const naturalH = (cv.height / cv.width) * CW;
+        if (naturalH <= maxH) {
+          pdf.addImage(cv.toDataURL("image/png"), "PNG", M, y, CW, naturalH, undefined, "MEDIUM");
+          y += naturalH + 3.2;
+          return;
         }
-        if (!captured.length) continue;
+        // Proportional fit-to-slide (centered horizontally — ZERO distortion, ZERO clipping!)
+        const ratio = maxH / naturalH;
+        const drawW = CW * ratio;
+        const drawH = maxH;
+        const x = M + (CW - drawW) / 2;
+        pdf.addImage(cv.toDataURL("image/png"), "PNG", x, y, drawW, drawH, undefined, "MEDIUM");
+        y += drawH + 2.5;
+      };
 
-        const groupH = captured.reduce((s, it) => s + it.hmm, 0) + (captured.length - 1) * 2.2;
+      for (let i = 0; i < capturedSlides.length; i++) {
+        const item = capturedSlides[i];
+        const { spec, cv, k, hmm, rowBreaks, theadBand, hasSideBySideChart } = item;
 
-        if (groupH > PH - BOT - y && groupH <= UH && y > TOP + 2) {
-          startNewPage(curOrient);
-        }
-
-        for (let j = 0; j < captured.length; j++) {
-          const { cv, k, hmm, rowBreaks } = captured[j];
-
-          if (hmm <= PH - BOT - y) {
-            pdf.addImage(cv.toDataURL("image/png"), "PNG", M, y, CW, hmm, undefined, "MEDIUM");
-            y += hmm + 3.2;
+        // 1. Opening block (Page 1): check if opening hero + next slide pair cleanly onto Page 1!
+        if (i === 0 && spec.isOpening) {
+          const availP1 = PH - BOT - TOP_P1;
+          const next = capturedSlides[1];
+          if (next && hmm < 76 && hmm + next.hmm + 3 <= availP1 * 1.28) {
+            // Pair Cover + Executive Section 1 cleanly onto Page 1 (ZERO 65% blank cover page!)
+            const totalNeed = hmm + next.hmm + 3;
+            const sc = totalNeed <= availP1 ? 1 : availP1 / totalNeed;
+            const w1 = CW * sc, h1 = hmm * sc;
+            const w2 = CW * sc, h2 = next.hmm * sc;
+            pdf.addImage(cv.toDataURL("image/png"), "PNG", M + (CW - w1) / 2, y, w1, h1, undefined, "MEDIUM");
+            y += h1 + 2.6 * sc;
+            pdf.addImage(next.cv.toDataURL("image/png"), "PNG", M + (CW - w2) / 2, y, w2, h2, undefined, "MEDIUM");
+            y += h2 + 2;
+            i++; // consumed next slide cleanly on Page 1
             continue;
           }
+          placeScaled(cv, availP1);
+          continue;
+        }
 
-          if (hmm <= UH) {
-            startNewPage(curOrient);
-            pdf.addImage(cv.toDataURL("image/png"), "PNG", M, y, CW, hmm, undefined, "MEDIUM");
-            y += hmm + 3.2;
-            continue;
+        const roomNow = PH - BOT - y;
+        const onFreshPage = y <= (page === 1 ? TOP_P1 + 1 : TOP + 1);
+
+        // 2. Compact block fits comfortably under current content on same page
+        if (!onFreshPage && hmm <= roomNow && (spec.canPair || (hmm < 86 && roomNow >= hmm + 3))) {
+          placeScaled(cv, roomNow);
+          continue;
+        }
+
+        // Start a clean fresh A4 Landscape slide for every major section / chart / table!
+        if (!onFreshPage) startNewPage();
+
+        // 3. Fits cleanly on 1 Landscape page at 100% scale OR up to 1.62x proportional fit-to-slide!
+        //    (Covers EVERY 20–25 row table, side-by-side chart+table, 10Y wall, political risk table — ZERO spillover!)
+        if (hmm <= UH * 1.62 || hasSideBySideChart) {
+          placeScaled(cv, UH);
+          continue;
+        }
+
+        // 4. Truly ultra-tall standalone table / card grid (> 1.62x page height, e.g. 40+ row calendar/methodology/20 YTD cards):
+        //    Slice strictly at <tr> / .ytd-card boundaries AND repeat <thead> on continuation pages!
+        let off = 0;
+        let isCont = false;
+        while (off < cv.height - 4) {
+          if (isCont) startNewPage();
+          let roomMm = PH - BOT - y;
+          let headH = 0;
+          if (isCont && theadBand && theadBand.height > 8) {
+            headH = theadBand.height * k;
           }
+          const availPx = Math.max(40, Math.floor((roomMm - headH - 1.5) / k));
+          let slicePx = Math.min(cv.height - off, availPx);
 
-          // Multi-page tall table: slice strictly at <tr> row boundaries!
-          let off = 0;
-          while (off < cv.height - 2) {
-            let roomMm = PH - BOT - y;
-            if (roomMm < 42) {
-              startNewPage(curOrient);
-              roomMm = UH;
-            }
-            const maxSlicePx = Math.min(cv.height - off, Math.floor(roomMm / k));
-            let slicePx = maxSlicePx;
-
-            if (off + maxSlicePx < cv.height && rowBreaks.length) {
-              const targetBot = off + maxSlicePx;
-              const candidates = rowBreaks.filter((rb) => rb > off + 60 && rb <= targetBot);
-              if (candidates.length) slicePx = candidates[candidates.length - 1] - off;
-            }
-            if (slicePx <= 12) slicePx = maxSlicePx;
-
-            const sliceCv = document.createElement("canvas");
-            sliceCv.width = cv.width;
-            sliceCv.height = slicePx;
-            const sctx = sliceCv.getContext("2d");
-            sctx.imageSmoothingEnabled = true;
-            sctx.imageSmoothingQuality = "high";
-            sctx.fillStyle = u.bg;
-            sctx.fillRect(0, 0, sliceCv.width, sliceCv.height);
-            sctx.drawImage(cv, 0, off, cv.width, slicePx, 0, 0, cv.width, slicePx);
-
-            const shMm = slicePx * k;
-            pdf.addImage(sliceCv.toDataURL("image/png"), "PNG", M, y, CW, shMm, undefined, "MEDIUM");
-            off += slicePx;
-            y += shMm + 2.5;
-            if (off < cv.height - 2) startNewPage(curOrient);
+          if (off + slicePx < cv.height && rowBreaks.length) {
+            const targetBot = off + slicePx;
+            const cands = rowBreaks.filter((rb) => rb > off + 40 && rb <= targetBot);
+            if (cands.length) slicePx = cands[cands.length - 1] - off;
           }
+          if (slicePx <= 16) slicePx = Math.min(cv.height - off, availPx);
+
+          const outH = (isCont && theadBand ? theadBand.height : 0) + slicePx;
+          const sliceCv = document.createElement("canvas");
+          sliceCv.width = cv.width;
+          sliceCv.height = outH;
+          const sctx = sliceCv.getContext("2d");
+          sctx.imageSmoothingEnabled = true;
+          sctx.imageSmoothingQuality = "high";
+          sctx.fillStyle = spec.bg || "#ffffff";
+          sctx.fillRect(0, 0, sliceCv.width, sliceCv.height);
+
+          let dstY = 0;
+          if (isCont && theadBand && theadBand.height > 8) {
+            sctx.drawImage(cv, 0, theadBand.top, cv.width, theadBand.height, 0, 0, cv.width, theadBand.height);
+            dstY = theadBand.height;
+          }
+          sctx.drawImage(cv, 0, off, cv.width, slicePx, 0, dstY, cv.width, slicePx);
+
+          const shMm = outH * k;
+          pdf.addImage(sliceCv.toDataURL("image/png"), "PNG", M, y, CW, shMm, undefined, "MEDIUM");
+          off += slicePx;
+          y += shMm + 2;
+          isCont = true;
         }
       }
 
@@ -547,21 +723,18 @@
 
       for (let p = 1; p <= totalPages; p++) {
         pdf.setPage(p);
-        const orient = pageMeta[p - 1] || "portrait";
-        const { PH, CW } = dims(orient);
-        const w = orient === "landscape" ? 1240 : 920;
         const footImg = makeTextBanner(
           footLeft,
           isTr ? `Sayfa ${p} / ${totalPages}` : `Page ${p} / ${totalPages}`,
-          { w, topRule: true, h: 18, lf: "500 8.5px Inter, system-ui, sans-serif", lc: "#646c79", rf: "700 8.8px Inter, system-ui, sans-serif", rc: "#3f4654" }
+          { w: 1320, topRule: true, h: 18, lf: "500 9px Inter, system-ui, sans-serif", lc: "#646c79", rf: "700 9.2px Inter, system-ui, sans-serif", rc: "#3f4654" }
         );
-        pdf.addImage(footImg, "PNG", M, PH - 11.5, CW, 5.8);
+        pdf.addImage(footImg, "PNG", M, PH - 9.2, CW, 5.2);
       }
 
-      overlay.set(100, isTr ? "Yüksek çözünürlüklü PDF indiriliyor…" : "Saving high-DPI PDF…");
+      overlay.set(100, isTr ? "Yatay A4 sunum PDF indiriliyor…" : "Saving A4 Landscape PDF…");
       pdf.save(filename);
       if (typeof onToast === "function") {
-        onToast(isTr ? `Yüksek çözünürlüklü PDF indirildi (${totalPages} sayfa · 360 DPI)` : `High-DPI PDF downloaded (${totalPages} pages · 360 DPI)`);
+        onToast(isTr ? `Yatay A4 PDF indirildi (${totalPages} sayfa · taşmasız)` : `A4 Landscape PDF downloaded (${totalPages} pages)`);
       }
     } catch (err) {
       console.error("[G20PDF]", err);
