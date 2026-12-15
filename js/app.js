@@ -252,17 +252,49 @@
     return `<span class="status-pill st-exp">${t("Düşük / Net", "Low / Clear")}</span>`;
   }
 
-  function triggerIcPrint() {
-    document.body.classList.add("ic-print");
-    const cleanup = () => document.body.classList.remove("ic-print");
+  function renderSilent(newTheme) {
+    state.theme = newTheme;
+    document.documentElement.setAttribute("data-theme", newTheme);
+    const root = document.getElementById("appRoot");
+    if (state.view === "genel") renderOverview(root);
+    else if (state.view === "gerceklesme") renderActualsView(root);
+    else if (state.view === "portfoy") renderPortfolioDesk(root);
+    else if (state.view === "ulke") renderCountryCard(root);
+    else if (state.view === "dongu") renderCycleView(root);
+    else if (state.view === "kiyasla") renderCompareView(root);
+    else if (state.view === "yontem") renderMethodView(root);
+    normalizeTrPct(root);
+    attachExpandButtons(root);
+    renderChrome();
+  }
+
+  function triggerVectorPrint(icMode = false) {
+    const prevTheme = state.theme;
+    const prevScrollY = window.scrollY;
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      if (icMode) document.body.classList.remove("ic-print");
+      if (prevTheme === "dark") renderSilent("dark");
+      window.scrollTo(0, prevScrollY);
+    };
+    if (prevTheme === "dark") renderSilent("light");
+    if (icMode) document.body.classList.add("ic-print");
     window.addEventListener("afterprint", cleanup, { once: true });
-    setTimeout(() => window.print(), 40);
-    setTimeout(cleanup, 4000);
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanup, 400);
+    }, prevTheme === "dark" ? 160 : 50);
+  }
+
+  function triggerIcPrint() {
+    triggerVectorPrint(true);
   }
 
   function triggerFullPdfExport() {
     if (!window.G20PDF || typeof window.G20PDF.exportCurrentViewPdf !== "function") {
-      window.print();
+      triggerVectorPrint(false);
       return;
     }
     const iso = new Date().toISOString().slice(0, 10);
@@ -282,21 +314,6 @@
       title = `${c.name[state.lang]} (${c.code} · ${ccyTag})`;
       slug = `${c.code}-${ccyTag}`;
     }
-    const renderSilent = (newTheme) => {
-      state.theme = newTheme;
-      document.documentElement.setAttribute("data-theme", newTheme);
-      const root = document.getElementById("appRoot");
-      if (state.view === "genel") renderOverview(root);
-      else if (state.view === "gerceklesme") renderActualsView(root);
-      else if (state.view === "portfoy") renderPortfolioDesk(root);
-      else if (state.view === "ulke") renderCountryCard(root);
-      else if (state.view === "dongu") renderCycleView(root);
-      else if (state.view === "kiyasla") renderCompareView(root);
-      else if (state.view === "yontem") renderMethodView(root);
-      normalizeTrPct(root);
-      attachExpandButtons(root);
-      renderChrome();
-    };
     window.G20PDF.exportCurrentViewPdf({
       lang: state.lang,
       theme: state.theme,
@@ -677,7 +694,7 @@
           <button class="pill-btn" id="btnDlAllCsv">↓ ${t("Tam Matris (CSV)", "Full Matrix (CSV)")}</button>
           <button class="pill-btn" id="btnDlJson">↓ JSON</button>
           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-export>↓ ${t("PDF İndir", "Download PDF")}</button>
-          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn" id="btnCopyLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -974,7 +991,7 @@
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlActCsv">↓ ${t("Tam Maliye, Gerçekleşme & Stres Raporu (CSV)", "Full Fiscal, Actuals & Stress Report (CSV)")}</button>
           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-export>↓ ${t("PDF İndir", "Download PDF")}</button>
-          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
         </div>
       </section>
 
@@ -1597,7 +1614,7 @@
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlPmCsv">↓ ${t("Portföy Masası Matrisi (CSV)", "Portfolio Desk Matrix (CSV)")}</button>
           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-export>↓ ${t("PDF İndir", "Download PDF")}</button>
-          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn" id="btnCopyPmLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -2727,7 +2744,7 @@
           <select id="countryPicker" class="ui-select">${DATA.countries.map((x) => `<option value="${x.code}" ${x.code === c.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>
           <button class="pill-btn red" id="btnPrintIc">↓ ${t("Yatırım Komitesi (IC) 1 Sayfa Yazdır", "Print 1-Page IC Brief")}</button>
           <button type="button" class="pill-btn teal pdf-dl-btn" id="btnCountryPdf" data-pdf-export>↓ ${t("Tam Karne (PDF İndir)", "Full Dossier (Download PDF)")}</button>
-          <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn teal" id="btnCompareThis">⇄ ${t("Diğer G20 ile Kıyasla", "Compare with G20")}</button>
           <button class="pill-btn" id="btnGoPm">${t("Portföy Masası →", "Portfolio Desk →")}</button>
           <button class="pill-btn" id="btnGoAct">${t("Tüm G20 Gerçekleşmeleri →", "All G20 Actuals →")}</button>
@@ -3072,7 +3089,7 @@
       <section class="hero-head">
         <div class="hero-kicker">${t("ÖNCÜ GÖSTERGE & PARA POLİTİKASI RADARI", "LEADING CYCLE & MONETARY RADAR")}</div>
         <h1 class="editorial-h1">${t("G20 İş Döngüsü Saati: Büyüme ivmesi, getiri eğrisi ve reel faiz ayrışması", "G20 Business Cycle Clock: Leading momentum, yield curves & real rate divergence")}</h1>
-        <p class="hero-lead">${t("OECD Bileşik Öncü Göstergesi (CLI), 3 aylık ivme, imalat PMI, 10Y–2Y getiri eğrisi ve güncel politika faizlerinden hesaplanan reel faizler.", "Cyclical positioning via OECD CLI level & momentum, PMI, 10Y–2Y yield curves, and real rates computed from current policy rates.")}</p>         <div class="meta-actions">           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>         </div>       </section>
+        <p class="hero-lead">${t("OECD Bileşik Öncü Göstergesi (CLI), 3 aylık ivme, imalat PMI, 10Y–2Y getiri eğrisi ve güncel politika faizlerinden hesaplanan reel faizler.", "Cyclical positioning via OECD CLI level & momentum, PMI, 10Y–2Y yield curves, and real rates computed from current policy rates.")}</p>         <div class="meta-actions">           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF İndir", "Download PDF")}</button>           <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>         </div>       </section>
 
       <section class="card" id="clockCard">
         <div class="card-head">
@@ -3177,7 +3194,7 @@
         <div class="meta-actions">
           <span>${t("Hazır Kıyaslamalar:", "Research Presets:")}</span>
           ${presets.map((p, i) => `<button type="button" class="quick-chip" data-preset="${i}">${p.label}</button>`).join("")}
-          <button type="button" class="pill-btn teal" id="btnShareCmp">${t("Kıyaslama Linkini Kopyala", "Copy Shareable Link")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
+          <button type="button" class="pill-btn teal" id="btnShareCmp">${t("Kıyaslama Linkini Kopyala", "Copy Shareable Link")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF İndir", "Download PDF")}</button>           <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
         </div>
       </section>
 
@@ -3310,7 +3327,7 @@
       <section class="hero-head">
         <div class="hero-kicker">${t("BİRİNCİL KAYNAK DENETİMİ, VERİ DÖNEMLERİ & AÇIK VERİ", "PRIMARY-SOURCE AUDIT, DATA VINTAGES & OPEN DATA")}</div>
         <h1 class="editorial-h1">${t("Veri Kaynakları, Gösterge Bazlı Güncellik Matrisi ve Metodoloji", "Official Sources, Series-Level Provenance Matrix & Methodology")}</h1>
-        <p class="hero-lead">${t("Her göstergenin kendi veri dönemi, birincil kaynağı, güncelleme sıklığı ve otomatik aritmetik doğrulama durumu ayrı ayrı belgelenir. Hiçbir hesaplamada farklı dönemli veriler sessizce birleştirilmez.", "Every indicator group's exact vintage, primary institution, release frequency, and automated arithmetic verification status is disclosed transparently — with zero silent period mixing.")}</p>         <div class="meta-actions">           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>         </div>       </section>
+        <p class="hero-lead">${t("Her göstergenin kendi veri dönemi, birincil kaynağı, güncelleme sıklığı ve otomatik aritmetik doğrulama durumu ayrı ayrı belgelenir. Hiçbir hesaplamada farklı dönemli veriler sessizce birleştirilmez.", "Every indicator group's exact vintage, primary institution, release frequency, and automated arithmetic verification status is disclosed transparently — with zero silent period mixing.")}</p>         <div class="meta-actions">           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF İndir", "Download PDF")}</button>           <button type="button" class="pill-btn" data-pdf-print title="${t("Sonsuz yakınlaştırmalı vektörel PDF için tarayıcı yazdırma penceresinde 'PDF olarak kaydet' seçin", "Choose 'Save as PDF' in print dialog for infinite-zoom vector PDF")}">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>         </div>       </section>
 
       <div class="audit-banner">
         <div>
@@ -3743,6 +3760,8 @@
     document.addEventListener("click", (e) => {
       const pdfBtn = e.target.closest("[data-pdf-export], [data-pdf-dl]");
       if (pdfBtn) { e.preventDefault(); triggerFullPdfExport(); return; }
+      const printBtn = e.target.closest("[data-pdf-print]");
+      if (printBtn) { e.preventDefault(); triggerVectorPrint(false); return; }
       const btn = e.target.closest("[data-info]");
       if (btn) { e.stopPropagation(); openPopover(btn); return; }
       const titleEl = e.target.closest(".card-title, .diag-title");
