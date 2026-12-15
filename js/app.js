@@ -549,9 +549,10 @@
   function bindInlineUnitBar(root) {
     root.querySelectorAll("#inlineUnitSeg button[data-unit]").forEach((b) => {
       b.addEventListener("click", () => {
+        if (state.unit === b.dataset.unit) return;
         state.unit = b.dataset.unit;
         localStorage.setItem("g20_unit", state.unit);
-        renderApp();
+        renderApp({ preserveScroll: true, anchorSelector: "#inlineUnitSeg" });
       });
     });
   }
@@ -863,8 +864,9 @@
     `;
 
     document.querySelectorAll("#avgModeSeg button").forEach((b) => b.addEventListener("click", () => {
+      if (state.avgMode === b.dataset.am) return;
       state.avgMode = b.dataset.am;
-      renderOverview(root);
+      renderApp({ preserveScroll: true, anchorSelector: "#avgModeSeg" });
     }));
 
     const mapSvg = C.renderG20Map(
@@ -875,7 +877,11 @@
     document.querySelector("#mapCard [data-act='png']").addEventListener("click", () =>
       C.exportSvgToPng(mapSvg, `g20-harita-${state.mapMetric}`, { title: `G20: ${mCfg.label}`, sub: t("Natural Earth Koroplet Haritası · IMF Fiscal Monitor & BIS 2026", "Natural Earth Choropleth Map · IMF Fiscal Monitor & BIS 2026") })
     );
-    document.querySelectorAll("#mapMetricBar button").forEach((b) => b.addEventListener("click", () => { state.mapMetric = b.dataset.mkey; renderOverview(root); }));
+    document.querySelectorAll("#mapMetricBar button").forEach((b) => b.addEventListener("click", () => {
+      if (state.mapMetric === b.dataset.mkey) return;
+      state.mapMetric = b.dataset.mkey;
+      renderApp({ preserveScroll: true, anchorSelector: "#mapMetricBar" });
+    }));
 
     // Calendar rendering (auto-filtered >= today ISO)
     const renderCalendar = () => {
@@ -1465,7 +1471,11 @@
     }).sort((a, b) => a.value - b.value);
     const devSvg = C.renderHorizontalBars(document.getElementById("devChartHost"), devItems, { unit: t("p", "pp"), dec: 1, lang: state.lang, diverging: true, signed: true, posColor: "#0f766e", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
     attachChartTools(document.getElementById("devChartCard"), () => devSvg, () => ({ headers: [t("Ülke", "Country"), t("Sapma (p)", "Dev (pp)")], rows: devItems.map((x) => [x.label, x.value]) }), `g20-butce-sapmasi-${state.devYear}`, { title: t(`G20 ${state.devYear} Bütçe Hedefi vs Gerçekleşme Sapması`, `G20 ${state.devYear} Budget Deviation`) });
-    document.querySelectorAll("#devYearSeg button").forEach((b) => b.addEventListener("click", () => { state.devYear = b.dataset.dy; renderActualsView(root); }));
+    document.querySelectorAll("#devYearSeg button").forEach((b) => b.addEventListener("click", () => {
+      if (state.devYear === b.dataset.dy) return;
+      state.devYear = b.dataset.dy;
+      renderApp({ preserveScroll: true, anchorSelector: "#devYearSeg" });
+    }));
 
     // Gross vs Net Debt
     const netList = DATA.countries.filter((c) => c.latest.net_debt_gdp !== null).sort((a, b) => b.latest.debt_gdp - a.latest.debt_gdp).slice(0, 12);
@@ -3015,13 +3025,7 @@
         localStorage.setItem("g20_unit", "usd_b");
       }
       history.replaceState(null, "", `#ulke/${c.code}?ccy=${next}`);
-      const sy = window.scrollY;
-      closePopover();
-      renderCountryCard(root);
-      normalizeTrPct(root);
-      if (window.G20ColTips) window.G20ColTips.attach(root, state.lang);
-      attachExpandButtons(root);
-      window.scrollTo(0, sy);
+      renderApp({ preserveScroll: true, anchorSelector: fromCharts ? "#inlineCcySeg" : null });
       showToast(next === "local"
         ? t(`${c.name.tr}: Yerel para birimi (${fx.code}) görünümü — BIS yıllık ort. & Spot kur`, `${c.name.en}: Local currency (${fx.code}) view — BIS annual avg & Spot FX`)
         : t(`${c.name.tr}: USD ($) görünümü — resmî BIS dönem ort. kurlarıyla çevrildi`, `${c.name.en}: USD ($) view — converted via official BIS period-avg FX`));
@@ -3203,7 +3207,11 @@
     })).sort((a, b) => b.value - a.value);
     const realSvg = C.renderHorizontalBars(document.getElementById("realRateHost"), realItems, { unit: "%", dec: 1, lang: state.lang, diverging: true, signed: true, posColor: "#0b5d63", negColor: "#c8102e", onSelect: (code) => navigate(`ulke/${code}`) });
     attachChartTools(document.getElementById("realRateCard"), () => realSvg, () => ({ headers: [t("Ülke", "Country"), isCycleEA ? t("Ex-Ante Reel (%)", "Ex-Ante Real (%)") : t("Ex-Post Reel (%)", "Ex-Post Real (%)")], rows: realItems.map((x) => [x.label, x.value]) }), `g20-reel-faiz-${state.realRateMode}`, { title: isCycleEA ? t("G20 Ex-Ante Reel Faiz — Efektif Fonlama / 12A Beklenen (%)", "G20 Ex-Ante Real Rate — Effective / 12M Expected (%)") : t("G20 Ex-Post Reel Faiz — Efektif Fonlama (%)", "G20 Ex-Post Real Rate — Effective (%)") });
-    document.querySelectorAll("#cycleRealSeg button").forEach((b) => b.addEventListener("click", () => { state.realRateMode = b.dataset.rrm; renderCycleView(root); }));
+    document.querySelectorAll("#cycleRealSeg button").forEach((b) => b.addEventListener("click", () => {
+      if (state.realRateMode === b.dataset.rrm) return;
+      state.realRateMode = b.dataset.rrm;
+      renderApp({ preserveScroll: true, anchorSelector: "#cycleRealSeg" });
+    }));
 
     root.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => navigate(`ulke/${b.dataset.jump}`)));
   }
@@ -3304,13 +3312,13 @@
     const qs = `c=${state.compareCodes.filter(Boolean).join(",")}&m=${state.compareMetric}&u=${state.unit}`;
     history.replaceState(null, "", `#kiyasla?${qs}`);
 
-    document.getElementById("cmpMetricSel").addEventListener("change", (e) => { state.compareMetric = e.target.value; renderCompareView(root); });
-    document.querySelectorAll(".cmp-country-sel").forEach((sel) => sel.addEventListener("change", () => { state.compareCodes[Number(sel.dataset.slot)] = sel.value; renderCompareView(root); }));
+    document.getElementById("cmpMetricSel").addEventListener("change", (e) => { state.compareMetric = e.target.value; renderApp({ preserveScroll: true, anchorSelector: "#cmpCard" }); });
+    document.querySelectorAll(".cmp-country-sel").forEach((sel) => sel.addEventListener("change", () => { state.compareCodes[Number(sel.dataset.slot)] = sel.value; renderApp({ preserveScroll: true, anchorSelector: "#cmpCard" }); }));
     document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
       const p = presets[Number(b.dataset.preset)];
       state.compareCodes = [...p.codes];
       state.compareMetric = p.m;
-      renderCompareView(root);
+      renderApp({ preserveScroll: true, anchorSelector: "#cmpCard" });
     }));
     document.getElementById("btnShareCmp").addEventListener("click", copyCurrentLink);
   }
@@ -3496,7 +3504,7 @@
       }
       Object.keys(DATA).forEach((k) => delete DATA[k]);
       Object.assign(DATA, fresh);
-      renderApp();
+      renderApp({ preserveScroll: true });
       showToast(t(`Yeni veri yüklendi (${stamp()}).`, `New data loaded (${stamp()}).`));
     } catch (_err) {
       showToast(t(`Yeni veri alınamadı; sayfadaki veri ${stamp()} tarihli.`, `Could not load new data; this page shows data from ${stamp()}.`));
@@ -3776,7 +3784,12 @@
     ribbon.querySelectorAll("[data-cc]").forEach((b) => b.addEventListener("click", () => navigate(`ulke/${b.dataset.cc}`)));
   }
 
-  function renderApp() {
+  function renderApp(opts = {}) {
+    const preserve = Boolean(opts && opts.preserveScroll);
+    const anchorSel = (opts && opts.anchorSelector) || null;
+    const prevSy = preserve ? window.scrollY : 0;
+    const prevAnchorEl = preserve && anchorSel ? document.querySelector(anchorSel) : null;
+    const prevAnchorTop = prevAnchorEl ? prevAnchorEl.getBoundingClientRect().top : null;
     closeExpandModal();
     closePopover();
     if (window.G20ColTips) window.G20ColTips.hide();
@@ -3792,7 +3805,22 @@
     normalizeTrPct(root);
     if (window.G20ColTips) window.G20ColTips.attach(root, state.lang);
     attachExpandButtons(root);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    if (preserve) {
+      let targetY = prevSy;
+      if (anchorSel && prevAnchorTop !== null) {
+        const newAnchorEl = document.querySelector(anchorSel);
+        if (newAnchorEl) {
+          targetY = window.scrollY + (newAnchorEl.getBoundingClientRect().top - prevAnchorTop);
+        }
+      }
+      window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    htmlEl.style.scrollBehavior = prevBehavior;
   }
 
   function init() {
@@ -3801,8 +3829,8 @@
       const v = b.dataset.view;
       navigate(v === "ulke" ? `ulke/${state.country}` : v);
     }));
-    document.getElementById("btnLang").addEventListener("click", () => { state.lang = state.lang === "tr" ? "en" : "tr"; localStorage.setItem("g20_lang", state.lang); renderApp(); });
-    document.getElementById("btnTheme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem("g20_theme", state.theme); renderApp(); });
+    document.getElementById("btnLang").addEventListener("click", () => { state.lang = state.lang === "tr" ? "en" : "tr"; localStorage.setItem("g20_lang", state.lang); renderApp({ preserveScroll: true }); });
+    document.getElementById("btnTheme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem("g20_theme", state.theme); renderApp({ preserveScroll: true }); });
     document.getElementById("btnOpenSearch").addEventListener("click", openSearchModal);
     const btnExportPdf = document.getElementById("btnExportPdf");
     if (btnExportPdf) btnExportPdf.addEventListener("click", triggerFullPdfExport);
