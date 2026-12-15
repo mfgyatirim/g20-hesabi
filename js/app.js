@@ -619,7 +619,7 @@
           <button class="pill-btn teal" id="btnGoPortfolio">${t("Portföy Masası (Eğri · CDS · EM Emsal) →", "Portfolio Desk (Curves · CDS · EM Peers) →")}</button>
           <button class="pill-btn" id="btnDlAllCsv">↓ ${t("Tam Matris (CSV)", "Full Matrix (CSV)")}</button>
           <button class="pill-btn" id="btnDlJson">↓ JSON</button>
-          <button class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (PDF)", "Print (PDF)")}</button>
+          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn" id="btnCopyLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -915,7 +915,7 @@
         <p class="hero-lead">${t("Başlangıç bütçe hedefleri, 2025 kesin / 2026 YTD hazine gerçekleşmeleri, Brüt vs Net borç, GFN, CAPB, OECD vergi yükü, NATO/SIPRI savunma & bütçe kalitesi ve +100 bp faiz / %20 kur şoku hassasiyeti tek raporda.", "Inspect initial budgets vs 2025 finals & 2026 YTD national Treasury actuals, Gross vs Net Debt, GFN, CAPB, OECD tax burden, NATO/SIPRI spending quality, and +100 bps rate / 20% FX shock sensitivities.")}</p>
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlActCsv">↓ ${t("Tam Maliye, Gerçekleşme & Stres Raporu (CSV)", "Full Fiscal, Actuals & Stress Report (CSV)")}</button>
-          <button class="pill-btn" onclick="window.print()">↓ ${t("Raporu Yazdır (PDF)", "Print Report (PDF)")}</button>
+          
         </div>
       </section>
 
@@ -1534,7 +1534,7 @@
         <p class="hero-lead">${t("Sabit getiri, kur ve çoklu varlık portföy yöneticileri için 11 kurumsal karar masası: serbest 4'lü getiri eğrisi & vade primi, OLS CDS + CDS-ima edilen not radarı, canlı FRED G4 bilançosu, Petrol & DXY şok matrisi, 2027–2036 10 yıllık ülke borç itfa duvarı (canlı 465 CUSIP ABD + HMB/AFT/MEF/MoF/STN), yabancı pozisyonlanma (WGBI/GBI-EM) ve 14 ülkeli EM Emsal Gözlemevi.", "Eleven institutional desks for Fixed Income, FX & Multi-Asset PMs: interactive 4-country yield curves & term premium, OLS CDS + CDS-implied rating radar, live FRED G4 balance sheet, Oil & DXY shock simulator, 2027–2036 10-year sovereign maturity wall (live 465-CUSIP USA + HMB/AFT/MEF/MoF/STN), foreign positioning (WGBI/GBI-EM), and 14-nation EM Peer Monitor.")}</p>
         <div class="meta-actions">
           <button class="pill-btn teal" id="btnDlPmCsv">↓ ${t("Portföy Masası Matrisi (CSV)", "Portfolio Desk Matrix (CSV)")}</button>
-          <button class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (PDF)", "Print (PDF)")}</button>
+          <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
           <button class="pill-btn" id="btnCopyPmLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -2668,7 +2668,7 @@
           <button class="pill-btn teal" id="btnCompareThis">⇄ ${t("Diğer G20 ile Kıyasla", "Compare with G20")}</button>
           <button class="pill-btn" id="btnGoPm">${t("Portföy Masası →", "Portfolio Desk →")}</button>
           <button class="pill-btn" id="btnGoAct">${t("Tüm G20 Gerçekleşmeleri →", "All G20 Actuals →")}</button>
-          <button class="pill-btn" onclick="window.print()">↓ ${t("Tam Karne (PDF)", "Full Dossier (PDF)")}</button>
+          
           <button class="pill-btn" id="btnCopyCountryLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
@@ -3009,8 +3009,7 @@
       <section class="hero-head">
         <div class="hero-kicker">${t("ÖNCÜ GÖSTERGE & PARA POLİTİKASI RADARI", "LEADING CYCLE & MONETARY RADAR")}</div>
         <h1 class="editorial-h1">${t("G20 İş Döngüsü Saati: Büyüme ivmesi, getiri eğrisi ve reel faiz ayrışması", "G20 Business Cycle Clock: Leading momentum, yield curves & real rate divergence")}</h1>
-        <p class="hero-lead">${t("OECD Bileşik Öncü Göstergesi (CLI), 3 aylık ivme, imalat PMI, 10Y–2Y getiri eğrisi ve 14 Aralık 2026 merkez bankası kararlarıyla güncellenen reel politika faizleri.", "Real-time cyclical positioning via OECD CLI level & momentum, PMI, 10Y–2Y yield curves, and Dec 14, 2026 central bank real policy rates.")}</p>
-      </section>
+        <p class="hero-lead">${t("OECD Bileşik Öncü Göstergesi (CLI), 3 aylık ivme, imalat PMI, 10Y–2Y getiri eğrisi ve 14 Aralık 2026 merkez bankası kararlarıyla güncellenen reel politika faizleri.", "Real-time cyclical positioning via OECD CLI level & momentum, PMI, 10Y–2Y yield curves, and Dec 14, 2026 central bank real policy rates.")}</p>         <div class="meta-actions">           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>         </div>       </section>
 
       <section class="card" id="clockCard">
         <div class="card-head">
@@ -3115,7 +3114,7 @@
         <div class="meta-actions">
           <span>${t("Hazır Kıyaslamalar:", "Research Presets:")}</span>
           ${presets.map((p, i) => `<button type="button" class="quick-chip" data-preset="${i}">${p.label}</button>`).join("")}
-          <button type="button" class="pill-btn teal" id="btnShareCmp">${t("Kıyaslama Linkini Kopyala", "Copy Shareable Link")}</button>
+          <button type="button" class="pill-btn teal" id="btnShareCmp">${t("Kıyaslama Linkini Kopyala", "Copy Shareable Link")}</button>           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>
         </div>
       </section>
 
@@ -3215,8 +3214,7 @@
       <section class="hero-head">
         <div class="hero-kicker">${t("BİRİNCİL KAYNAK DENETİMİ, VERİ DÖNEMLERİ & AÇIK VERİ", "PRIMARY-SOURCE AUDIT, DATA VINTAGES & OPEN DATA")}</div>
         <h1 class="editorial-h1">${t("Veri Kaynakları, Gösterge Bazlı Güncellik Matrisi ve Metodoloji", "Official Sources, Series-Level Provenance Matrix & Methodology")}</h1>
-        <p class="hero-lead">${t("Her göstergenin kendi veri dönemi, birincil kaynağı, güncelleme sıklığı ve otomatik aritmetik doğrulama durumu ayrı ayrı belgelenir. Hiçbir hesaplamada farklı dönemli veriler sessizce birleştirilmez.", "Every indicator group's exact vintage, primary institution, release frequency, and automated arithmetic verification status is disclosed transparently — with zero silent period mixing.")}</p>
-      </section>
+        <p class="hero-lead">${t("Her göstergenin kendi veri dönemi, birincil kaynağı, güncelleme sıklığı ve otomatik aritmetik doğrulama durumu ayrı ayrı belgelenir. Hiçbir hesaplamada farklı dönemli veriler sessizce birleştirilmez.", "Every indicator group's exact vintage, primary institution, release frequency, and automated arithmetic verification status is disclosed transparently — with zero silent period mixing.")}</p>         <div class="meta-actions">           <button type="button" class="pill-btn teal pdf-dl-btn" data-pdf-dl>↓ ${t("PDF indir", "Download PDF")}</button>           <button type="button" class="pill-btn" onclick="window.print()">↓ ${t("Yazdır (Vektörel PDF)", "Print (Vector PDF)")}</button>         </div>       </section>
 
       <div class="audit-banner">
         <div>
@@ -3620,8 +3618,7 @@
     document.getElementById("btnLang").addEventListener("click", () => { state.lang = state.lang === "tr" ? "en" : "tr"; localStorage.setItem("g20_lang", state.lang); renderApp(); });
     document.getElementById("btnTheme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem("g20_theme", state.theme); renderApp(); });
     document.getElementById("btnOpenSearch").addEventListener("click", openSearchModal);
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-info]");
+    document.addEventListener("click", (e) => {       const pdfBtn = e.target.closest("[data-pdf-dl]");       if (pdfBtn && window.G20Pdf) { window.G20Pdf.download(pdfBtn); return; }       const btn = e.target.closest("[data-info]");
       if (btn) { e.stopPropagation(); openPopover(btn); return; }
       const titleEl = e.target.closest(".card-title, .diag-title");
       if (titleEl) {
