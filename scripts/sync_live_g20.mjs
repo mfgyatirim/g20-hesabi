@@ -486,7 +486,7 @@ async function main() {
     MEX: { bis: "MX", cur: "MXN", sym: "MX$", win: ["2026-01", "2026-09"], revB: 6020,    expB: 6990,    balB: -969 },
     AUS: { bis: "AU", cur: "AUD", sym: "A$",  win: ["2025-07", "2026-06"], revB: 692,     expB: 714,     balB: -22.3 },
     RUS: { bis: "RU", cur: "RUB", sym: "₽",   win: ["2026-01", "2026-11"], revB: 35200,   expB: 39900,   balB: -4720 },
-    TUR: { bis: "TR", cur: "TRY", sym: "₺",   win: ["2026-01", "2026-10"], revB: 13410,   expB: 15730,   balB: -2320 },
+    TUR: { bis: "TR", cur: "TRY", sym: "₺",   win: ["2026-01", "2026-11"], revB: 15174.3, expB: 17352,   balB: -2177.7 },
     IDN: { bis: "ID", cur: "IDR", sym: "Rp",  win: ["2026-01", "2026-11"], revB: 2510000, expB: 2975000, balB: -464700 },
     SAU: { bis: "SA", cur: "SAR", sym: "SAR", win: ["2026-01", "2026-09"], revB: 894,     expB: 1089,    balB: -195 },
     ARG: { bis: "AR", cur: "ARS", sym: "AR$", win: ["2026-01", "2026-10"], revB: 118400,  expB: 112600,  balB: 5800 },

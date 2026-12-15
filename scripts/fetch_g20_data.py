@@ -73,10 +73,36 @@ def load_existing_dataset() -> dict[str, Any]:
     raise FileNotFoundError("Mevcut g20_data.json veya g20_data.js bulunamadı.")
 
 
+def recompute_fiscal_identities(c: dict[str, Any]) -> None:
+    """Keep IMF net interest_gdp = primary_bal - fiscal_bal and preserve gross interest fields."""
+    series = c.get("series", {})
+    pb = series.get("primary_bal", [])
+    fb = series.get("fiscal_bal", [])
+    if len(pb) == len(fb) and "interest_gdp" in series:
+        series["interest_gdp"] = [round(pb[i] - fb[i], 2) for i in range(len(pb))]
+
+    latest = c.get("latest", {})
+    debt = latest.get("debt_gdp")
+    g_nom = latest.get("g_nom")
+    # Recompute net r_eff if 2026 interest_gdp changed
+    ig = series.get("interest_gdp", [])
+    if len(ig) >= 8 and isinstance(debt, (int, float)) and debt > 0:
+        r_eff = round(ig[7] / debt * 100, 2)
+        latest["r_eff"] = r_eff
+        if isinstance(g_nom, (int, float)):
+            latest["r_eff_minus_g"] = round(r_eff - g_nom, 2)
+            latest["pb_star"] = round(debt * ((r_eff - g_nom) / 100.0) / (1.0 + g_nom / 100.0), 2)
+    # Keep gross r_eff_gross synced if debt_gdp changed while preserving gross_interest_gdp & interest_rev
+    gi = latest.get("gross_interest_gdp")
+    if isinstance(gi, (int, float)) and isinstance(debt, (int, float)) and debt > 0:
+        latest["r_eff_gross"] = round(gi / debt * 100, 2)
+
+
 def update_from_imf(data: dict[str, Any]) -> int:
     years = data["meta"]["years"]
     imf_codes = "/".join(sorted(set(IMF_CODE_MAP.values())))
     updated_points = 0
+    touched_fiscal: set[str] = set()
 
     for imf_id, local_key in IMF_INDICATORS.items():
         url = f"https://www.imf.org/external/datamapper/api/v1/{imf_id}/{imf_codes}"
@@ -91,18 +117,35 @@ def update_from_imf(data: dict[str, Any]) -> int:
             if not series_map:
                 continue
             if local_key in c["series"]:
+                old_arr = c["series"][local_key]
                 new_arr = []
                 for idx, yr in enumerate(years):
                     v = series_map.get(str(yr))
                     if isinstance(v, (int, float)):
-                        new_arr.append(round(float(v), 2))
-                        updated_points += 1
+                        rv = round(float(v), 2)
+                        new_arr.append(rv)
+                        if rv != old_arr[idx]:
+                            updated_points += 1
+                            if local_key in ("fiscal_bal", "primary_bal", "debt_gdp"):
+                                touched_fiscal.add(c["code"])
                     else:
-                        new_arr.append(c["series"][local_key][idx])
+                        new_arr.append(old_arr[idx])
                 c["series"][local_key] = new_arr
-            latest_val = series_map.get("2026") or series_map.get("2025")
-            if isinstance(latest_val, (int, float)):
-                c["latest"][local_key] = round(float(latest_val), 2)
+            latest_val = series_map.get("2026")
+            if latest_val is None:
+                latest_val = series_map.get("2025")
+            if isinstance(latest_val, (int, float)) and local_key in c["latest"]:
+                rl = round(float(latest_val), 2)
+                if rl != c["latest"][local_key]:
+                    c["latest"][local_key] = rl
+                    updated_points += 1
+                    if local_key in ("fiscal_bal", "primary_bal", "debt_gdp"):
+                        touched_fiscal.add(c["code"])
+
+    if touched_fiscal:
+        for c in data["countries"]:
+            if c["code"] in touched_fiscal:
+                recompute_fiscal_identities(c)
     return updated_points
 
 
@@ -127,11 +170,18 @@ def update_from_world_bank(data: dict[str, Any]) -> int:
         for c in data["countries"]:
             wb_iso = WB_CODE_MAP[c["code"]]
             if wb_iso in latest_by_iso:
+                nv = latest_by_iso[wb_iso]
                 if target_field == "pop_m":
-                    c["pop_m"] = latest_by_iso[wb_iso]
+                    if nv != c.get("pop_m"):
+                        c["pop_m"] = nv
+                        updated += 1
                 else:
-                    c["latest"][target_field] = latest_by_iso[wb_iso]
-                updated += 1
+                    # Preserve live weekly/monthly central bank reserve feeds when present
+                    if c["latest"].get("reserves_date_en"):
+                        continue
+                    if nv != c["latest"].get(target_field):
+                        c["latest"][target_field] = nv
+                        updated += 1
     return updated
 
 
@@ -156,7 +206,8 @@ def update_from_dbnomics_bis(data: dict[str, Any]) -> int:
                         cache[bis_cc] = round(float(vals[-1]), 2)
         if bis_cc in cache:
             for c in data["countries"]:
-                if c["code"] == code:
+                # Only backfill missing policy_rate; live rates are managed by sync_live_g20.mjs
+                if c["code"] == code and c["latest"].get("policy_rate") is None:
                     c["latest"]["policy_rate"] = cache[bis_cc]
                     updated += 1
     return updated
@@ -169,7 +220,8 @@ def write_outputs(data: dict[str, Any]) -> None:
         "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
     ]
     data["meta"]["updated_at"] = today.isoformat()
-    data["meta"]["version"] = today.strftime("%Y.%m.%d")
+    data["meta"]["updated"] = today.isoformat()
+    data["meta"]["version"] = f"{today.strftime('%Y.%m.%d')}-v9"
     data["meta"]["updated_label_tr"] = f"{today.day} {months_tr[today.month]} {today.year}"
     data["meta"]["updated_label_en"] = today.strftime("%B %d, %Y")
 
@@ -193,7 +245,7 @@ def main() -> int:
     if imf_n + wb_n + bis_n > 0:
         write_outputs(data)
     else:
-        print("[BİLGİ] Harici API erişimi yok; mevcut veri korundu.")
+        print("[BİLGİ] Yeni değişiklik yok; mevcut veri korundu.")
     return 0
 
 
