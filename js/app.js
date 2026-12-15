@@ -515,6 +515,7 @@
   }
 
   function renderUnitBarHtml(c = null) {
+    const isNonUsd = Boolean(c && c.fx && c.fx.code && c.fx.code !== "USD");
     const loc = c && isLocalCcy(c);
     const cc = loc ? c.fx.code : "USD";
     const units = [
@@ -523,6 +524,11 @@
       ["per_capita", t(`Kişi Başı ${cc}`, `${cc} / Capita`)],
       ["index_100", t("Endeks (2019=100)", "Index (2019=100)")]
     ];
+    const ccyToggle = isNonUsd ? `
+          <div class="segmented" id="inlineCcySeg" title="${t("Grafik ve tabloları Yerel Para Birimi ↔ USD arasında değiştirin", "Toggle charts & tables between Local Currency ↔ USD")}">
+            <button type="button" class="seg-btn ${loc ? "active" : ""}" data-ccy="local">${flag(c.code, 13)} ${c.fx.code}</button>
+            <button type="button" class="seg-btn ${!loc ? "active" : ""}" data-ccy="usd">${flag("USA", 13)} USD</button>
+          </div>` : "";
     return `
       <div class="context-bar">
         <div class="context-bar-left">
@@ -530,6 +536,7 @@
           <div class="segmented" id="inlineUnitSeg">
             ${units.map(([k, lbl]) => `<button type="button" class="seg-btn ${state.unit === k ? "active" : ""}" data-unit="${k}">${lbl}</button>`).join("")}
           </div>
+          ${ccyToggle}
         </div>
         <div class="chart-legend-bar" style="margin:0">
           <span class="lg-item"><span class="lg-dot" style="background:#0b5d63"></span> ${t("2019–2025 Kesin (IMF FM)", "2019–2025 Actual (IMF FM)")}</span>
@@ -1046,6 +1053,10 @@
               <option value="exec_desc" ${state.actualCardSort === "exec_desc" ? "selected" : ""}>${t("Sırala: En Yüksek Gerçekleşme %", "Sort: Highest Exec %")}</option>
               <option value="name_asc" ${state.actualCardSort === "name_asc" ? "selected" : ""}>${t("Sırala: A → Z", "Sort: A → Z")}</option>
             </select>
+            <div class="segmented" id="actualCcySeg" title="${t("20 ülkenin YTD bütçe tutarlarını Yerel Para Birimi ↔ USD (BIS YTD ort. kur) arasında çevirin", "Toggle all 20 countries' YTD budget figures between Local Currency ↔ USD (BIS YTD-avg FX)")}">
+              <button type="button" class="seg-btn ${state.countryCcy === "local" ? "active" : ""}" data-accy="local">${t("Yerel", "Local")}</button>
+              <button type="button" class="seg-btn ${state.countryCcy === "usd" ? "active" : ""}" data-accy="usd">USD ($)</button>
+            </div>
             <div class="segmented" id="actualLayoutSeg">
               <button type="button" class="seg-btn ${state.actualLayout === "cards" ? "active" : ""}" data-al="cards">${t("Kart Görünümü", "Cards View")}</button>
               <button type="button" class="seg-btn ${state.actualLayout === "table" ? "active" : ""}" data-al="table">${t("Analist Tablosu", "Analyst Table")}</button>
@@ -1270,6 +1281,11 @@
           const fillCol = c.code === "ARG" ? "#0f766e" : overPace ? "#c8102e" : "#0b5d63";
           const devCls = fa.y2026_dev_pp < 0 ? "cell-neg" : fa.y2026_dev_pp > 0 ? "cell-pos" : "";
           const scopeHtml = fa.scope_note_tr ? `<div class="scope-note-pill"><strong>${t("Kapsam Notu:", "Scope Note:")}</strong> ${t(fa.scope_note_tr, fa.scope_note_en)}</div>` : "";
+          const ytdFx = (c.fx && c.fx.ytd_avg) || (c.fx && c.fx.spot) || 1;
+          const showUsd = state.countryCcy === "usd" && c.fx && c.fx.code !== "USD" && ytd.rev_local_b !== undefined;
+          const balStr = showUsd ? fmtMoneyB(ytd.bal_local_b / ytdFx, null, true) : ytd.bal_local;
+          const revStr = showUsd ? fmtMoneyB(ytd.rev_local_b / ytdFx) : ytd.rev_local;
+          const expStr = showUsd ? fmtMoneyB(ytd.exp_local_b / ytdFx) : ytd.exp_local;
           return `<article class="ytd-card ${c.code === "TUR" ? "is-tur" : ""}">
             <div class="ytd-card-head">
               <div class="ytd-card-title" data-code="${c.code}">${flag(c.code, 20)} <span>${c.name[state.lang]}</span> <span style="font-size:.73rem;color:var(--muted);font-weight:600">${c.code}</span> <span class="rating-badge ${ratingClass(c.sovereign.rating_score)}">${c.sovereign.sp}</span></div>
@@ -1282,8 +1298,8 @@
               <div class="ytd-mini"><div class="ytd-mini-k">2027 ${t("Bütçe", "Plan")}</div><div class="ytd-mini-v">${signedFmt(fa.y2027_budget, 1)}%</div></div>
             </div>
             <div class="ytd-local-strip">
-              <span><strong>${t("Fiilî Denge:", "Actual Bal:")}</strong> <strong style="color:${c.latest.fiscal_bal >= 0 ? "var(--green)" : "var(--red)"}">${ytd.bal_local}</strong></span>
-              <span style="color:var(--muted)">${t("Gelir:", "Rev:")} <b>${ytd.rev_local}</b> · ${t("Gider:", "Exp:")} <b>${ytd.exp_local}</b></span>
+              <span><strong>${t("Fiilî Denge:", "Actual Bal:")}</strong> <strong style="color:${c.latest.fiscal_bal >= 0 ? "var(--green)" : "var(--red)"}">${balStr}</strong></span>
+              <span style="color:var(--muted)">${t("Gelir:", "Rev:")} <b>${revStr}</b> · ${t("Gider:", "Exp:")} <b>${expStr}</b></span>
             </div>
             <div>
               <div class="exec-meter-head"><span>${t("Gerçekleşme Hızı:", "Execution:")} <strong>%${fmt(ytd.exec_pct, 1)}</strong></span><span>${t("Takvim Referansı:", "Calendar Pace:")} %${fmt(ytd.pace_ref_pct, 0)}</span></div>
@@ -1314,15 +1330,30 @@
             { key: "e26", label: "2026T", num: true, sortVal: (c) => c.fiscal_actuals.y2026_est, cellClass: (c) => (c.fiscal_actuals.y2026_est < -5 ? "cell-neg" : c.fiscal_actuals.y2026_est >= 0 ? "cell-pos" : ""), render: (c) => `${signedFmt(c.fiscal_actuals.y2026_est, 1)}%` },
             { key: "dev26", label: t("Sapma (p)", "Dev (pp)"), num: true, sortVal: (c) => c.fiscal_actuals.y2026_dev_pp, cellClass: (c) => (c.fiscal_actuals.y2026_dev_pp < -0.25 ? "cell-neg" : c.fiscal_actuals.y2026_dev_pp >= 0 ? "cell-pos" : ""), render: (c) => signedFmt(c.fiscal_actuals.y2026_dev_pp, 1) },
             { key: "b27", label: "2027B", num: true, sortVal: (c) => c.fiscal_actuals.y2027_budget, render: (c) => `${signedFmt(c.fiscal_actuals.y2027_budget, 1)}%` },
-            { key: "exec", label: t("Gerç. Hızı", "Exec %"), num: true, sortVal: (c) => c.fiscal_actuals.ytd.exec_pct, render: (c) => `<strong>%${fmt(c.fiscal_actuals.ytd.exec_pct, 1)}</strong> <span style="font-size:.71rem;color:var(--muted)">(${c.fiscal_actuals.ytd.bal_local})</span>` },
+            { key: "exec", label: t("Gerç. Hızı", "Exec %"), num: true, sortVal: (c) => c.fiscal_actuals.ytd.exec_pct, render: (c) => {
+              const y = c.fiscal_actuals.ytd, fxY = (c.fx && c.fx.ytd_avg) || 1;
+              const bTxt = state.countryCcy === "usd" && c.fx && c.fx.code !== "USD" && y.bal_local_b !== undefined ? fmtMoneyB(y.bal_local_b / fxY, null, true) : y.bal_local;
+              return `<strong>%${fmt(y.exec_pct, 1)}</strong> <span style="font-size:.71rem;color:var(--muted)">(${bTxt})</span>`;
+            } },
             { key: "src", label: t("Kaynak", "Source"), num: false, sortable: false, render: (c) => `<a href="${c.fiscal_actuals.ytd.primary_url}" target="_blank" rel="noopener" class="source-badge" onclick="event.stopPropagation()">${t("Resmî", "Official")} ↗</a>` }
           ]
         });
       }
+      normalizeTrPct(host);
+      if (window.G20ColTips) window.G20ColTips.attach(host, state.lang);
     };
     renderActualsContent();
 
     document.getElementById("cardSortSel").addEventListener("change", (e) => { state.actualCardSort = e.target.value; renderActualsContent(); });
+    document.querySelectorAll("#actualCcySeg button").forEach((b) => b.addEventListener("click", () => {
+      state.countryCcy = b.dataset.accy;
+      localStorage.setItem("g20_ccy", state.countryCcy);
+      document.querySelectorAll("#actualCcySeg button").forEach((x) => x.classList.toggle("active", x === b));
+      renderActualsContent();
+      showToast(state.countryCcy === "usd"
+        ? t("20 ülke YTD gerçekleşmeleri BIS dönem ort. kurlarıyla USD ($) olarak gösteriliyor", "All 20 YTD actuals shown in USD ($) via BIS window-avg FX")
+        : t("20 ülke YTD gerçekleşmeleri yerel para birimleriyle gösteriliyor", "All 20 YTD actuals shown in local currencies"));
+    }));
     document.querySelectorAll("#actualLayoutSeg button").forEach((b) => b.addEventListener("click", () => {
       state.actualLayout = b.dataset.al;
       document.querySelectorAll("#actualLayoutSeg button").forEach((x) => x.classList.toggle("active", x === b));
@@ -2714,31 +2745,24 @@
         </div>
       </div>` : "";
 
-    const fxBarHtml = `
-      <div class="fx-bar" id="fxBasisBar">
-        <div class="fx-bar-left">
-          <span class="context-label">${t("PARA BİRİMİ:", "CURRENCY:")}</span>
-          ${isNonUsd ? `
-            <div class="segmented" id="ccyToggleSeg">
-              <button type="button" class="seg-btn ${useLoc ? "active" : ""}" data-ccy="local">${flag(c.code, 14)} ${t("Yerel", "Local")} (${fx.code})</button>
-              <button type="button" class="seg-btn ${!useLoc ? "active" : ""}" data-ccy="usd">${flag("USA", 14)} USD ($)</button>
-            </div>` : `
-            <span class="fx-pill-static">${flag("USA", 14)} USD ($) — ${t("Baz Para Birimi", "Base Currency")}</span>`}
+    const heroCcyBoxHtml = `
+      <div class="hero-ccy-box" id="fxBasisBar">
+        <div class="hero-ccy-top">
+          <span>${t("PARA BİRİMİ", "CURRENCY")}</span>
+          <span class="hero-ccy-src">${isNonUsd ? `BIS + ${fxSpotSrcLbl}` : t("Baz Para Birimi", "Base Currency")} ${infoBadge("fx_method")}</span>
         </div>
-        <div class="fx-bar-meta">
-          ${isNonUsd ? `
-            <span>${t("Resmî Kur Bazı", "Official FX Basis")} (BIS + ${fxSpotSrcLbl}):</span>
-            <strong>2026 ${t("Ort.", "Avg")}</strong> 1 USD = <strong>${fmtFxRate(fx26)}</strong> ${fx.code}
-            <span>·</span>
-            <strong>YTD (${fmtWindowLabel(fx.ytd_window)})</strong> <strong>${fmtFxRate(fxYtd)}</strong>
-            <span>·</span>
-            <strong>Spot</strong> <strong>${fmtFxRate(fxSpot)}</strong> (${fmtCalDate(fx.spot_date)})
-            ${infoBadge("fx_method")}
-          ` : `
-            <span>${t("ABD verileri doğrudan resmî ABD Doları ($) bazındadır · Diğer 19 G20 ekonomisi BIS + ECB + TCMB resmî kurlarıyla Yerel ↔ USD çevrilebilir.", "US figures are natively in official USD ($) · All other 19 G20 economies toggle live between Local ↔ USD via BIS + ECB + TCMB official rates.")}</span>
-            ${infoBadge("fx_method")}
-          `}
-        </div>
+        ${isNonUsd ? `
+          <div class="hero-ccy-seg" id="ccyToggleSeg" role="group" aria-label="${t("Para birimi seçimi", "Currency selector")}">
+            <button type="button" class="hero-ccy-btn ${useLoc ? "active" : ""}" data-ccy="local">${flag(c.code, 15)} ${t("Yerel", "Local")} (${fx.code})</button>
+            <button type="button" class="hero-ccy-btn ${!useLoc ? "active" : ""}" data-ccy="usd">${flag("USA", 15)} USD ($)</button>
+          </div>
+          <div class="hero-ccy-rates">
+            <strong>2026 Ort:</strong> ${fmtFxRate(fx26)} · <strong>YTD:</strong> ${fmtFxRate(fxYtd)} · <strong>Spot:</strong> ${fmtFxRate(fxSpot)} (${fmtCalDate(fx.spot_date)})
+          </div>` : `
+          <div class="hero-ccy-seg" role="group">
+            <span class="hero-ccy-btn active" style="grid-column:1/-1;cursor:default">${flag("USA", 15)} USD ($) — ${t("Resmî Baz", "Official Base")}</span>
+          </div>
+          <div class="hero-ccy-rates">${t("Diğer 19 G20 ekonomisi BIS + ECB + TCMB kurlarıyla Yerel ↔ USD çevrilebilir.", "All other 19 G20 economies toggle Local ↔ USD via BIS + ECB + CBRT rates.")}</div>`}
       </div>`;
 
     root.innerHTML = `
@@ -2748,14 +2772,19 @@
       </div>
 
       <section class="hero-head">
-        <div class="hero-kicker">
-          <span>${flag(c.code, 18)} ${c.name[state.lang].toUpperCase()} (${c.code})</span>
-          <span>·</span><span>${c.centralBank[state.lang]}</span>
-          <span>·</span><span class="rating-badge ${ratingClass(sov.rating_score)}">S&amp;P ${sov.sp} / ${sov.moodys}</span>
-          <span>·</span>${pmScoreBadge(c)}
-          <span>·</span>${regimePill(c.pm)}
+        <div class="country-hero-row">
+          <div class="country-hero-main">
+            <div class="hero-kicker">
+              <span>${flag(c.code, 18)} ${c.name[state.lang].toUpperCase()} (${c.code})</span>
+              <span>·</span><span>${c.centralBank[state.lang]}</span>
+              <span>·</span><span class="rating-badge ${ratingClass(sov.rating_score)}">S&amp;P ${sov.sp} / ${sov.moodys}</span>
+              <span>·</span>${pmScoreBadge(c)}
+              <span>·</span>${regimePill(c.pm)}
+            </div>
+            <h1 class="editorial-h1">${t(headlineTr, headlineEn)}</h1>
+          </div>
+          ${heroCcyBoxHtml}
         </div>
-        <h1 class="editorial-h1">${t(headlineTr, headlineEn)}</h1>
         <div class="meta-actions">
           <select id="countryPicker" class="ui-select">${DATA.countries.map((x) => `<option value="${x.code}" ${x.code === c.code ? "selected" : ""}>${x.code} — ${x.name[state.lang]}</option>`).join("")}</select>
           <button class="pill-btn red" id="btnPrintIc">↓ ${t("Yatırım Komitesi (IC) 1 Sayfa Yazdır", "Print 1-Page IC Brief")}</button>
@@ -2767,8 +2796,6 @@
           <button class="pill-btn" id="btnCopyCountryLink">${t("Linki kopyala", "Copy link")}</button>
         </div>
       </section>
-
-      ${fxBarHtml}
 
       <nav class="jump-strip" aria-label="${t("Karne bölümleri", "Dossier sections")}">
         <span class="context-label" style="margin-right:4px">${t("BÖLÜMLER:", "SECTIONS:")}</span>
@@ -2978,27 +3005,33 @@
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
 
-    // Bind Local <-> USD segmented currency switcher (persisted + reflected in URL)
-    const ccySeg = document.getElementById("ccyToggleSeg");
-    if (ccySeg) {
-      ccySeg.querySelectorAll("button[data-ccy]").forEach((btn) => btn.addEventListener("click", () => {
-        const next = btn.dataset.ccy;
-        if (state.countryCcy === next) return;
-        state.countryCcy = next;
-        localStorage.setItem("g20_ccy", next);
-        history.replaceState(null, "", `#ulke/${c.code}?ccy=${next}`);
-        const sy = window.scrollY;
-        closePopover();
-        renderCountryCard(root);
-        normalizeTrPct(root);
-        if (window.G20ColTips) window.G20ColTips.attach(root, state.lang);
-        attachExpandButtons(root);
-        window.scrollTo(0, sy);
-        showToast(next === "local"
-          ? t(`${c.name.tr}: Yerel para birimi (${fx.code}) görünümü — BIS yıllık ort. & Spot kur`, `${c.name.en}: Local currency (${fx.code}) view — BIS annual avg & Spot FX`)
-          : t(`${c.name.tr}: USD ($) görünümü — resmî BIS dönem ort. kurlarıyla çevrildi`, `${c.name.en}: USD ($) view — converted via official BIS period-avg FX`));
-      }));
-    }
+    // Bind BOTH top-right hero & inline 9Y-chart Local <-> USD currency switchers (persisted + reflected in URL)
+    const switchCountryCcy = (next, fromCharts = false) => {
+      if (state.countryCcy === next && !(fromCharts && state.unit === "pct_gdp")) return;
+      state.countryCcy = next;
+      localStorage.setItem("g20_ccy", next);
+      if (fromCharts && state.unit === "pct_gdp") {
+        state.unit = "usd_b";
+        localStorage.setItem("g20_unit", "usd_b");
+      }
+      history.replaceState(null, "", `#ulke/${c.code}?ccy=${next}`);
+      const sy = window.scrollY;
+      closePopover();
+      renderCountryCard(root);
+      normalizeTrPct(root);
+      if (window.G20ColTips) window.G20ColTips.attach(root, state.lang);
+      attachExpandButtons(root);
+      window.scrollTo(0, sy);
+      showToast(next === "local"
+        ? t(`${c.name.tr}: Yerel para birimi (${fx.code}) görünümü — BIS yıllık ort. & Spot kur`, `${c.name.en}: Local currency (${fx.code}) view — BIS annual avg & Spot FX`)
+        : t(`${c.name.tr}: USD ($) görünümü — resmî BIS dönem ort. kurlarıyla çevrildi`, `${c.name.en}: USD ($) view — converted via official BIS period-avg FX`));
+    };
+    root.querySelectorAll("#ccyToggleSeg button[data-ccy]").forEach((btn) =>
+      btn.addEventListener("click", () => switchCountryCcy(btn.dataset.ccy, false))
+    );
+    root.querySelectorAll("#inlineCcySeg button[data-ccy]").forEach((btn) =>
+      btn.addEventListener("click", () => switchCountryCcy(btn.dataset.ccy, true))
+    );
 
     bindInlineUnitBar(root);
     C.renderWaffle(document.getElementById("waffleGrid"), document.getElementById("waffleLegend"), c.waffle, DATA.waffleCategories, L.exp_gdp, L.gdp_usd_b, state.lang, fxWaffleOpts);
