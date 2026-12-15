@@ -172,6 +172,37 @@ function applyTurkeyBudget(ctx, b) {
   Object.assign(L.hmb_ytd, { period_tr: `Oca–Ara ${b.year}`, period_en: `Jan–Dec ${b.year}`, revenue_bn: b.gelir, tax_bn: b.vergi, interest_bn: b.faiz });
   L.interest_rev_central = p1((b.faiz / b.gelir) * 100);
   L.interest_tax = intTax;
+
+  // 12 ay tamamlandığında kalem bazlı Türkiye mevsimsellik tablosunu da hmb-aylik.json'dan otomatik güncelle
+  if (ctx.data.seasonality?.tur_items) {
+    const map12 = { tax: b.vergi, rev: b.gelir, pers: b.personel, interest: b.faiz, curr_tr: b.cari_transfer, exp_tot: b.gider };
+    for (const it of ctx.data.seasonality.tur_items) {
+      const val = map12[it.key];
+      if (typeof val !== "number" || !Number.isFinite(val)) continue;
+      const ex = p1((val / it.budget_2026_bn) * 100);
+      Object.assign(it, {
+        actual_10m_bn: p1(val),
+        actual_12m_bn: p1(val),
+        actual_exec_pct: ex,
+        linear_pct: 100,
+        med5_pct: 100,
+        dev_vs_med5_pp: p1(ex - 100),
+        implied_fy_bn: p1(val),
+      });
+    }
+    if (ctx.data.seasonality.tur_summary) {
+      Object.assign(ctx.data.seasonality.tur_summary, {
+        months: 12,
+        implied_rev_bn: p1(b.gelir),
+        implied_exp_raw_bn: p1(b.gider),
+        implied_exp_norm_bn: p1(b.gider),
+        implied_bal_raw_bn: p1(b.denge),
+        implied_bal_norm_bn: p1(b.denge),
+        implied_bal_raw_gdp: r2((b.denge / gdp) * 100),
+        implied_bal_norm_gdp: r2((b.denge / gdp) * 100),
+      });
+    }
+  }
 }
 
 /* ---------- Gecikme takibi ---------- */

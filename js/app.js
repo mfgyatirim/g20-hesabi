@@ -1377,7 +1377,7 @@
                 <td class="sticky-col"><strong>${t(it.name_tr, it.name_en)}</strong><br><span style="font-size:.68rem;color:var(--muted)">21–25: ${rng}</span></td>
                 <td class="num">${fmt(it.actual_10m_bn, 1)}</td>
                 <td class="num"><strong>%${fmt(it.actual_exec_pct, 1)}</strong></td>
-                <td class="num" style="color:var(--muted)">%83,3</td>
+                <td class="num" style="color:var(--muted)">%${fmt(it.linear_pct || 83.3, 1)}</td>
                 <td class="num"><strong>%${fmt(it.med5_pct, 1)}</strong>${it.normal_ex_quake_pct ? `<br><span style="font-size:.67rem;color:var(--teal)">${t("norm:", "norm:")} %${fmt(it.normal_ex_quake_pct, 1)}</span>` : ""}</td>
                 <td class="num ${isGood ? "cell-pos" : "cell-neg"}"><strong>${signedFmt(it.dev_vs_med5_pp, 1)} p</strong></td>
                 <td class="num"><strong>${fmt(it.implied_fy_bn, 0)}</strong></td>

@@ -1018,9 +1018,9 @@ window.G20_DATA = {
           "due": "2026-12-29"
         },
         "ytd": {
-          "period": "2026-09",
+          "period": "2026-10",
           "manual": true,
-          "due": "2026-12-03"
+          "due": "2027-01-02"
         }
       },
       "TUR": {
@@ -9029,30 +9029,30 @@ window.G20_DATA = {
         "y2027_budget": -3.9,
         "ytd": {
           "status": "ytd",
-          "period_tr": "Ocak–Eylül 2026 (SHCP 9 Ay)",
-          "period_en": "Jan–Sep 2026 (SHCP 9M)",
-          "rev_local": "6,02 tr MXN",
-          "exp_local": "6,99 tr MXN",
-          "bal_local": "-969 mr MXN",
-          "exec_pct": 84.3,
-          "pace_ref_pct": 75,
+          "period_tr": "Ocak–Ekim 2026 (SHCP 10 Ay)",
+          "period_en": "Jan–Oct 2026 (SHCP 10M)",
+          "rev_local": "6,99 tr MXN",
+          "exp_local": "7,94 tr MXN",
+          "bal_local": "−950 mr MXN",
+          "exec_pct": 77.9,
+          "pace_ref_pct": 83.3,
           "source_tr": "Meksika Maliye Bakanlığı (SHCP)",
           "source_en": "Ministry of Finance & Public Credit (SHCP)",
-          "note_tr": "2024'teki −%5,9'luk zirvenin ardından konsolidasyon sürüyor; ilk 9 ayda kamu açığı 969 milyar MXN ile −%4,1 hedefine yakın (−%4,2) ilerliyor. Pemex transferleri ve faiz risk unsuru.",
-          "note_en": "Consolidation continues from 2024's -5.9% peak; 9M deficit of MXN 969B tracks closely to the -4.1% budget package (-4.2% est.), though Pemex support and debt costs linger.",
+          "note_tr": "SHCP 10 aylık (Comunicado 97) gerçekleşmesinde gelirler 6,99 tr MXN (KDV reel +%14,0; petrol −%15,8), net harcama 7,94 tr MXN (PEF 2026'nın %77,9'u; programın 558 mr MXN altında) oldu. Bütçe açığı 950 mr MXN (RFSP 977 mr MXN), faiz dışı fazla +81 mr MXN ile konsolidasyon patikasına uyumlu.",
+          "note_en": "SHCP 10M (Comunicado 97) revenues reached MXN 6.99T (VAT +14.0% real; oil −15.8%) against MXN 7.94T net outlays (77.9% of PEF 2026; MXN 558B below schedule). Budget deficit of MXN 950B (RFSP MXN 977B) and MXN +81B primary surplus stay aligned with consolidation.",
           "primary_url": "https://www.finanzaspublicas.hacienda.gob.mx/",
-          "med5_pct": 74.2,
-          "dev_vs_med5_pp": 10.1,
-          "linear_bias_pp": -0.8,
-          "implied_fy_bal_gdp": -4.5,
-          "seasonality_note_tr": "Meksika SHCP 9A (Oca–Eyl) medyanı %74,2; %84,3 hız Pemex desteği ve borç faizi baskısını gösteriyor.",
-          "seasonality_note_en": "Mexico SHCP 9M median is 74.2%; 84.3% pace highlights Pemex & debt-service pressure.",
-          "rev_local_b": 6020,
-          "exp_local_b": 6990,
-          "bal_local_b": -969,
+          "med5_pct": 81.2,
+          "dev_vs_med5_pp": -3.3,
+          "linear_bias_pp": -2.1,
+          "implied_fy_bal_gdp": -4.1,
+          "seasonality_note_tr": "Meksika SHCP 10A (Oca–Eki) medyanı %81,2; %77,9 gerçekleşme hızı programdan 558 mr MXN daha sıkı harcama disiplinini gösteriyor.",
+          "seasonality_note_en": "Mexico SHCP 10M median is 81.2%; 77.9% execution reflects MXN 558B under-budget spending discipline.",
+          "rev_local_b": 6990,
+          "exp_local_b": 7940,
+          "bal_local_b": -950,
           "window": [
             "2026-01",
-            "2026-09"
+            "2026-10"
           ]
         },
         "y2025_dev_pp": -1,
@@ -9485,8 +9485,8 @@ window.G20_DATA = {
           "2026": 17.6258,
           "2027": 19.9323
         },
-        "ytd_avg": 17.3943,
-        "ytd_window": "2026-01..2026-09",
+        "ytd_avg": 17.4977,
+        "ytd_window": "2026-01..2026-10",
         "spot": 19.9323,
         "spot_date": "2026-12-14",
         "spot_source": "ECB"
