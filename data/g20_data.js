@@ -323,8 +323,8 @@ window.G20_DATA = {
         "max_age_days": 45
       },
       "budget_seasonality": {
-        "period_tr": "Ocak–Ekim 2026 vs 2021–2025 (5Y) Aynı Dönem Medyanı",
-        "period_en": "Jan–Oct 2026 vs 2021–2025 (5Y) Same-Period Median",
+        "period_tr": "Ocak–Kasım 2026 vs 2021–2025 (5Y) Aynı Dönem Medyanı",
+        "period_en": "Jan–Nov 2026 vs 2021–2025 (5Y) Same-Period Median",
         "source": "HMB Muhasebat (2021–2026) · Ulusal Hazineler · IMF FM",
         "url": "https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html#kalibrasyon",
         "kind_tr": "Gerçekleşme + 5Y Medyan Hesap",
