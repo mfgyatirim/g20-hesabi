@@ -3305,7 +3305,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">${t("Ülke Bazında Kaynak, Tarih ve Gecikme Durumu", "Source, Date & Overdue Status by Country")}</h2>
-            <p class="card-sub">${t("🟢 resmî kaynaktan otomatik · ✍ elle girilir · 🟠 beklenen güncelleme günü geçti. Elle girilenlerde tarih, değerin siteye girildiği gündür; gözlem tarihi değildir.", "🟢 automatic from the official source · ✍ entered by hand · 🟠 the expected update date has passed. For hand-entered values the date is the day the value was entered, not the observation date.")} <strong>${overdue.length ? t(`Geciken kalem: ${overdue.length}`, `Overdue items: ${overdue.length}`) : t("Geciken kalem yok.", "Nothing is overdue.")}</strong></p>
+            <p class="card-sub">${t("🟢 resmî kaynaktan otomatik · ✍ elle girilir · 🟠 beklenen güncelleme günü geçti. Elle girilenlerde tarih, değerin siteye girildiği gündür; gözlem tarihi değildir.", "🟢 automatic from the official source · ✍ entered by hand · 🟠 the expected update date has passed. For hand-entered values the date is the day the value was entered, not the observation date.")} <strong>${overdue.length ? t(`Geciken kalem: ${overdue.length}`, `Overdue items: ${overdue.length}`) : t("Geciken kalem yok.", "Nothing is overdue.")}</strong>${(DATA.meta.source_failures || []).length ? `<br>${t("Son çalışmada yanıt vermeyen kaynaklar (eski değer korundu):", "Sources that did not respond in the last run (previous value kept):")} ${DATA.meta.source_failures.map((s) => s.replace(/[<>&]/g, "")).join(" · ")}` : ""}</p>
           </div>
         </div>
         <div class="table-wrap">

@@ -125,7 +125,8 @@ export function cpiPeriod(label) { const m = label.match(new RegExp(`(${EN.slice
 function setCpi(ctx, x, fallback) {
   const c = ctx.C.get(x.code), L = c ? c.latest : ctx.P.get(x.code), cell = ctx.cell(x.code, "cpi");
   const have = c ? cpiPeriod(L.cpi_period_en) : L.cpi_period || "";
-  if (fallback && x.period < have) delete cell.src; // elle daha yeni bir dönem girilmiş
+  // BIS'ten daha yeni dönem: BIS kaynaklıysa elle girilmiştir. Doğrudan kaynak bir tur yanıt vermediyse etiketi korunur
+  if (fallback && x.period < have && cell.src === "BIS") delete cell.src;
   if (fallback ? x.period <= have : x.period < have) return;
   if (!fallback) cell.src = x.src;
   if (x.period > have || Math.abs(x.value - L.cpi) >= 0.06) {

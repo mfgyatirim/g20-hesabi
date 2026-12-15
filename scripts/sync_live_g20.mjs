@@ -464,6 +464,7 @@ async function main() {
   const held = [];
   const got = await feedsPromise;
   sourcesReached += got.yields.length + got.policy.length + got.policyBis.length + got.cpi.length;
+  data.meta.source_failures = sourceWarnings(); // son çalışmada yanıt vermeyen kaynaklar (Yöntem sayfasında gösterilir)
   applyFeeds(data, got, todayIso, noteChange, (m) => { held.push(m); console.warn(`  [BEKLETİLDİ] ${m}`); });
   data.countries.forEach(recomputeCurve);
 

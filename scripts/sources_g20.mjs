@@ -244,7 +244,7 @@ async function turkeyBudget() {
 }
 
 const warnings = [];
-export const sourceWarnings = () => warnings;
+export const sourceWarnings = () => [...warnings].sort();
 function warn(name, e) { warnings.push(`${name}: ${e.message}`);
   console.warn(`  [UYARI] ${name} alınamadı: ${e.message}`); }
 
