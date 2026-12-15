@@ -211,15 +211,17 @@
         "max_age_days": 215
       },
       "ytd_treasury": {
-        "period_tr": "Eki / Kas 2026 (ABD & AUS FY Kesin)",
-        "period_en": "Oct / Nov 2026 (US & AUS FY Final)",
+        "period_tr": "TR (HMB Kas 2026), ABD (MTS), BK (ONS Eki 2026) otomatik · diğer 17 ekonomi ulusal hazine yayınında elle",
+        "period_en": "TR (HMB Nov 2026), US (MTS), UK (ONS Oct 2026) automatic · other 17 economies updated on treasury release",
         "source": "20 Ulusal Hazine & Maliye Bakanlığı",
         "kind_tr": "Fiilî Gerçekleşme",
         "kind_en": "Actual Outturn",
         "freq_tr": "Aylık / Çeyreklik",
         "freq_en": "Monthly / Quarterly",
         "url": "https://www.hmb.gov.tr/",
-        "mode": "manual"
+        "mode": "mixed",
+        "as_of": "2026-10",
+        "max_age_days": 75
       },
       "policy_rates": {
         "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (13 Ara 2026 – 15 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
@@ -323,15 +325,17 @@
         "max_age_days": 45
       },
       "budget_seasonality": {
-        "period_tr": "Ocak–Kasım 2026 vs 2021–2025 (5Y) Aynı Dönem Medyanı",
-        "period_en": "Jan–Nov 2026 vs 2021–2025 (5Y) Same-Period Median",
+        "period_tr": "TR 7 kalem (HMB Kas 2026) otomatik · diğer ülkeler ulusal hazine takviminde",
+        "period_en": "TR 7 items (HMB Nov 2026) automatic · other economies on national treasury schedule",
         "source": "HMB Muhasebat (2021–2026) · Ulusal Hazineler · IMF FM",
         "url": "https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html#kalibrasyon",
         "kind_tr": "Gerçekleşme + 5Y Medyan Hesap",
         "kind_en": "Actuals + 5Y Median Calc",
         "freq_tr": "Aylık",
         "freq_en": "Monthly",
-        "mode": "manual"
+        "mode": "mixed",
+        "as_of": "2026-11",
+        "max_age_days": 60
       },
       "fx_rates": {
         "source": "BIS WS_XRU (Yıllık/Aylık/Günlük) · ECB EXR · TCMB",
@@ -637,7 +641,7 @@
         "cpi": {
           "src": "Rosstat",
           "period": "2026-11",
-          "due": "2026-12-18"
+          "due": "2027-01-18"
         },
         "ytd": {
           "period": "2026-11",
@@ -712,7 +716,7 @@
         },
         "cpi": {
           "period": "2026-11",
-          "due": "2026-12-27",
+          "due": "2027-01-27",
           "src": "StatsSA"
         },
         "cds": {
@@ -759,8 +763,9 @@
         },
         "ytd": {
           "period": "2026-10",
-          "manual": true,
-          "due": "2026-12-24"
+          "manual": false,
+          "due": "2026-12-24",
+          "src": "ONS"
         }
       },
       "BRA": {
@@ -877,8 +882,9 @@
         },
         "ytd": {
           "period": "2026-09",
-          "manual": true,
-          "due": "2027-01-15"
+          "manual": false,
+          "due": "2027-01-15",
+          "src": "U.S. Treasury MTS"
         }
       },
       "DEU": {
@@ -958,7 +964,7 @@
           "src": "Bank of Canada",
           "date": "2026-12-14",
           "due": "2026-12-24",
-          "known": 2.5,
+          "known": 2.75,
           "meeting": ""
         },
         "cpi": {
@@ -1674,7 +1680,9 @@
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": []
+    "source_failures": [
+      "TÜFE ARG: fetch failed (EAI_AGAIN)"
+    ]
   },
   "glossary": {
     "cli": {
@@ -2184,8 +2192,8 @@
           "pace_ref_pct": 100,
           "source_tr": "ABD Hazine Bakanlığı (MTS) & CBO",
           "source_en": "U.S. Treasury (MTS) & CBO",
-          "note_tr": "FY2026 (Eki 25–Eyl 26) federal açığı -$1.992,5 mr olarak kapandı (Kasım MTS revizesi -$1.988,3 mr; faiz gideri $1,06 tr). Yeni mali yıl FY2027 ilk 2 ayda (Eki–Kas 2026, resmî MTS) gelir $726,0 mr, harcama $1.312,7 mr, açık -$586,6 mr (Kasım tek ay -$182,6 mr; yıllık +%28 genişleme).",
-          "note_en": "FY2026 (Oct 25–Sep 26) federal deficit closed at -$1,992.5B (Nov MTS revision -$1,988.3B; net interest $1.06T). In the new FY2027 first 2 months (Oct–Nov 2026 official MTS), receipts reached $726.0B, outlays $1,312.7B, deficit -$586.6B (Nov alone -$182.6B; +28% YoY widening).",
+          "note_tr": "FY2026 (Eki 25–Eyl 26) federal açığı -$1.992,5 mr olarak kapandı (Kasım MTS revizesi -$1.988,3 mr; faiz gideri $1,06 tr). Yeni mali yıl FY2027 ilk 2 ayda (Eki–Kas 2026, resmî MTS) gelir $726,0 mr, harcama $1.312,7 mr, açık -$586,6 mr (Kasım tek ay -$182,6 mr).",
+          "note_en": "FY2026 (Oct 25–Sep 26) federal deficit closed at -$1,992.5B (Nov MTS revision -$1,988.3B; net interest $1.06T). In the new FY2027 first 2 months (Oct–Nov 2026 official MTS), receipts reached $726.0B, outlays $1,312.7B, balance -$586.6B (Nov alone -$182.6B).",
           "primary_url": "https://www.fiscal.treasury.gov/reports-statements/mts/",
           "med5_pct": 100,
           "dev_vs_med5_pp": 8.4,
@@ -7238,7 +7246,7 @@
         "cpi": 2.4,
         "core_cpi": 2.4,
         "unemp": 6.5,
-        "policy_rate": 2.5,
+        "policy_rate": 2.75,
         "y10": 3.55,
         "y2": 3.14,
         "fiscal_bal": -2.49,
@@ -7279,7 +7287,7 @@
         "productive_share_pct": 45,
         "cpi_period_tr": "StatCan Kas 2026",
         "cpi_period_en": "StatCan Nov 2026",
-        "effective_rate": 2.5,
+        "effective_rate": 2.75,
         "effective_rate_note_tr": "CORRA efektif",
         "effective_rate_note_en": "CORRA effective",
         "funding_spread_bp": 0,
@@ -7371,8 +7379,8 @@
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "14 Ara 2026: −25 bp → %2,50",
-        "last_move_en": "Dec 14, 2026: −25 bps → 2.50%"
+        "last_move_tr": "14 Ara 2026: +25 bp → %2,75",
+        "last_move_en": "Dec 14, 2026: +25 bps → 2.75%"
       },
       "waffle": {
         "social": 26,
@@ -7447,7 +7455,7 @@
           5,
           3.25,
           2.25,
-          2.5,
+          2.75,
           2.5
         ],
         "ca_gdp": [
@@ -7547,8 +7555,8 @@
         "spread_10y_bp": -133,
         "spread_ref": "UST",
         "real_10y_yield": 1.47,
-        "real_policy_rate": 0.1,
-        "curve_2y_policy_bp": 64,
+        "real_policy_rate": 0.34,
+        "curve_2y_policy_bp": 39,
         "twin_bal_gdp": -2.6,
         "reserve_ccy": true,
         "import_cover_mo": 1.6,
@@ -7581,13 +7589,13 @@
           "duration",
           "defensive"
         ],
-        "real_expost_eff": 0.1,
-        "real_exante_eff": 0.1,
-        "real_expost_headline": 0.1,
-        "real_exante_headline": 0.1,
+        "real_expost_eff": 0.34,
+        "real_exante_eff": 0.34,
+        "real_expost_headline": 0.34,
+        "real_exante_headline": 0.34,
         "real_10y_exante": 1.12,
         "curve": {
-          "eff": 2.5,
+          "eff": 2.75,
           "y2": 3.14,
           "y5": 3.26,
           "y10": 3.55,
@@ -7611,7 +7619,7 @@
         "fiscal_impulse_2025": -0.31,
         "fiscal_impulse_2026": 0.65,
         "mon_chg_2025": -1,
-        "mon_chg_2026": 0.25,
+        "mon_chg_2026": 0.5,
         "investor_base": {
           "cb": 16,
           "dom_bank": 18,

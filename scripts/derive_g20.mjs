@@ -121,7 +121,18 @@ export function provenanceFields(data) {
       max_age_days: 215,
       source: "IMF Fiscal Monitor & WEO (Eki 2026) · IMF SDMX 3.0 (GFS_BS · MFS · MCDREO)",
     },
-    ytd_treasury: { mode: "manual" },
+    ytd_treasury: (() => {
+      const turEnd = C.get("TUR").fiscal_actuals.ytd.window[1];
+      const gbrEnd = C.get("GBR").fiscal_actuals.ytd.window[1];
+      const autoPer = [turEnd, gbrEnd].filter(Boolean).sort();
+      return {
+        mode: "mixed",
+        as_of: autoPer[0],
+        max_age_days: 75,
+        period_tr: `TR (HMB ${dTr(turEnd)}), ABD (MTS), BK (ONS ${dTr(gbrEnd)}) otomatik · diğer 17 ekonomi ulusal hazine yayınında elle`,
+        period_en: `TR (HMB ${dEn(turEnd)}), US (MTS), UK (ONS ${dEn(gbrEnd)}) automatic · other 17 economies updated on treasury release`,
+      };
+    })(),
     cpi_latest: {
       mode: "mixed", as_of: iPer[0], max_age_days: 75,
       period_tr: `${dTr(iPer[0])} – ${dTr(iPer.at(-1))} · ${iAuto.length} ülke istatistik kurumundan otomatik · yayımlandığında elle, yoksa BIS'ten: ${names(iHand, "tr") || "yok"}`,
@@ -129,7 +140,16 @@ export function provenanceFields(data) {
     },
     bis_total_credit: { mode: "manual" },
     tur_hmb_tcmb: { mode: "manual", ...(resDate ? { due: addDays(resDate, 14) } : {}) }, // TCMB rezervi her perşembe yayımlar
-    budget_seasonality: { mode: "manual" },
+    budget_seasonality: (() => {
+      const turEnd = C.get("TUR").fiscal_actuals.ytd.window[1];
+      return {
+        mode: "mixed",
+        as_of: turEnd,
+        max_age_days: 60,
+        period_tr: `TR 7 kalem (HMB ${dTr(turEnd)}) otomatik · diğer ülkeler ulusal hazine takviminde`,
+        period_en: `TR 7 items (HMB ${dEn(turEnd)}) automatic · other economies on national treasury schedule`,
+      };
+    })(),
     policy_rates: {
       mode: "mixed", as_of: pDates[0], max_age_days: 14,
       period_tr: `2019–2025 BIS yıl sonu · güncel oran ${pDirect.length} ülkede merkez bankasından (${dTr(pDates[0])} – ${dTr(pDates.at(-1))})${pBis.length ? ` · BIS'ten: ${names(pBis, "tr")}` : ""}${pHand.length ? ` · elle: ${names(pHand, "tr")}` : ""}`,

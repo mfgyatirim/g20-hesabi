@@ -261,7 +261,104 @@ async function cpiBis(today) {
 /* ---------- Türkiye bütçesi: kamu-hesabi sitesinin HMB aylık verisi ---------- */
 async function turkeyBudget() {
   const j = await getJson("https://raw.githubusercontent.com/mfgyatirim/kamu-hesabi/main/data/hmb-aylik.json");
-  return { year: j.year, months: j.months_count, unit: j.unit, ...j.ytd };
+  const lastM = j.monthly && j.latest_month ? j.monthly[j.latest_month] : null;
+  return {
+    year: String(j.year),
+    months: Number(j.months_count),
+    latest_month: j.latest_month || null,
+    unit: j.unit,
+    ...j.ytd,
+    bud: j.bud || null,
+    last_month: lastM,
+    borc: j.borc || null,
+    parsed_at: j.parsed_at || null,
+  };
+}
+
+/* ---------- ABD federal bütçesi: U.S. Treasury Monthly Treasury Statement (MTS Table 1) ---------- */
+async function usaBudget() {
+  const j = await getJson("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?sort=-record_date&page[size]=35");
+  const rows = j?.data || [];
+  if (!rows.length) return null;
+  const recDate = rows[0].record_date;
+  const fy = Number(rows[0].record_fiscal_year);
+  const batch = rows.filter((r) => r.record_date === recDate);
+  const ytdRow = batch.find((r) => /^Year-to-Date$/i.test(String(r.classification_desc || "").trim()));
+  if (!ytdRow) return null;
+  const rcpt = num(ytdRow.current_month_gross_rcpt_amt);
+  const out = num(ytdRow.current_month_gross_outly_amt);
+  if (rcpt === null || out === null) return null;
+  const recY = Number(recDate.slice(0, 4)), recM = Number(recDate.slice(5, 7));
+  const months = recM >= 10 ? recM - 9 : recM + 3; // US FY: Oct (1) .. Sep (12)
+  const fyStartY = fy - 1;
+  const startYm = `${fyStartY}-10`, endYm = `${recY}-${pad(recM)}`;
+  const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const curMonthName = monthNames[recM];
+  const mRows = batch.filter((r) => String(r.classification_desc || "").trim() === curMonthName && num(r.current_month_gross_outly_amt) !== null);
+  const curMRow = mRows.at(-1); // current FY month appears after prior FY table block
+  return {
+    fy,
+    months,
+    record_date: recDate,
+    start_ym: startYm,
+    end_ym: endYm,
+    rcpt_b: Math.round((rcpt / 1e9) * 10) / 10,
+    out_b: Math.round((out / 1e9) * 10) / 10,
+    bal_b: Math.round(((rcpt - out) / 1e9) * 10) / 10,
+    last_month_num: recM,
+    last_rcpt_b: curMRow ? Math.round((num(curMRow.current_month_gross_rcpt_amt) / 1e9) * 10) / 10 : null,
+    last_out_b: curMRow ? Math.round((num(curMRow.current_month_gross_outly_amt) / 1e9) * 10) / 10 : null,
+    last_bal_b: curMRow ? Math.round(((num(curMRow.current_month_gross_rcpt_amt) - num(curMRow.current_month_gross_outly_amt)) / 1e9) * 10) / 10 : null,
+  };
+}
+
+/* ---------- Birleşik Krallık kamu maliyesi: UK ONS PUSF (jw2o / kx5q / j5ii) ---------- */
+async function ukBudget() {
+  const base = "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries";
+  const [rcpt, exp, psnb] = await Promise.all(["jw2o", "kx5q", "j5ii"].map((id) => getJson(`${base}/${id}/pusf/data`)));
+  const rMap = new Map((rcpt?.months || []).map((x) => [x.date, num(x.value)]));
+  const eMap = new Map((exp?.months || []).map((x) => [x.date, num(x.value)]));
+  const pMap = new Map((psnb?.months || []).map((x) => [x.date, num(x.value)]));
+  const latest = (psnb?.months || []).filter((x) => rMap.get(x.date) !== null && eMap.get(x.date) !== null && num(x.value) !== null).at(-1);
+  if (!latest) return null;
+  const [yStr, mStr] = latest.date.split(" ");
+  const y = Number(yStr), m = MON[mStr.slice(0, 3).toLowerCase()];
+  if (!y || !m) return null;
+  const fyStart = m >= 4 ? y : y - 1;
+  const FY_MS = ["APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC", "JAN", "FEB", "MAR"];
+  const months = m >= 4 ? m - 3 : m + 9;
+  let rSum = 0, eSum = 0, pSum = 0;
+  for (let i = 0; i < months; i++) {
+    const key = `${i < 9 ? fyStart : fyStart + 1} ${FY_MS[i]}`;
+    const rv = rMap.get(key), ev = eMap.get(key), pv = pMap.get(key);
+    if (rv == null || ev == null || pv == null) return null;
+    rSum += rv; eSum += ev; pSum += pv;
+  }
+  // 5 yıllık gerçek ONS TME medyanı (son 5 tamamlanmış mali yıl)
+  const medVals = [];
+  for (let fy = fyStart - 5; fy < fyStart; fy++) {
+    const vals = FY_MS.map((mn, i) => eMap.get(`${i < 9 ? fy : fy + 1} ${mn}`));
+    if (vals.every((v) => typeof v === "number" && Number.isFinite(v))) {
+      const tot = vals.reduce((a, b) => a + b, 0);
+      const cum = vals.slice(0, months).reduce((a, b) => a + b, 0);
+      if (tot > 0) medVals.push(Math.round((cum / tot) * 1000) / 10);
+    }
+  }
+  medVals.sort((a, b) => a - b);
+  const med5 = medVals.length ? medVals[Math.floor(medVals.length / 2)] : Math.round((months / 12) * 1000) / 10;
+  const lastBal = Math.round((pMap.get(latest.date) / 1000) * 10) / 10;
+  return {
+    fy_start: fyStart,
+    months,
+    start_ym: `${fyStart}-04`,
+    end_ym: `${y}-${pad(m)}`,
+    rcpt_b: Math.round((rSum / 1000) * 10) / 10,
+    exp_b: Math.round((eSum / 1000) * 10) / 10,
+    bal_b: Math.round((pSum / 1000) * 10) / 10,
+    last_month_num: m,
+    last_bal_b: lastBal,
+    med5_pct: med5,
+  };
 }
 
 const warnings = [];
@@ -271,13 +368,15 @@ function warn(name, e) { warnings.push(`${name}: ${e.message}`);
 
 export async function collect(today, known = {}) {
   const tryAll = async (list) => (await Promise.all(list.map(async ([n, f]) => { try { const r = await f(); const bad = r.filter((x) => typeof x.value !== "number" || !Number.isFinite(x.value) || !(x.date || x.period)); if (bad.length) warn(n, new Error(`${bad.length} okunamayan değer`)); return r.filter((x) => !bad.includes(x)); } catch (e) { warn(n, e); return []; } }))).flat();
-  const [yields, policyBis, policy, cpi, cpiFallback, budget] = await Promise.all([
+  const [yields, policyBis, policy, cpi, cpiFallback, budget, usaBud, ukBud] = await Promise.all([
     tryAll([["ECB eğrisi", ecbAllIssuers], ["Japonya MoF", japanMof], ["RBA", australiaRba], ["Bank of Korea", () => koreaEcos(today)], ["ChinaBond", () => chinaBond(today)], ["Rusya MB eğrisi", russiaCbr], ["RBI", indiaRbi], ["SARB", southAfricaSarb], ["Bank of England eğrisi", () => ukBoe(today)], ["Tesouro Nacional", () => brazilTesouro(today, known.bra_yields)], ["Riksbank (Fransa)", franceRiksbank]]),
     tryAll([["BIS politika faizi", () => bisPolicy(today)]]),
     tryAll([["Merkez bankaları", () => directPolicy(today)]]),
     tryAll([["Enflasyon", () => cpiDirect(today)]]),
     tryAll([["BIS enflasyon", () => cpiBis(today)]]),
     turkeyBudget().catch((e) => { warn("kamu-hesabi bütçe", e); return null; }),
+    usaBudget().catch((e) => { warn("ABD MTS bütçe", e); return null; }),
+    ukBudget().catch((e) => { warn("BK ONS bütçe", e); return null; }),
   ]);
-  return { yields, policyBis, policy, cpi, cpiFallback, budget };
+  return { yields, policyBis, policy, cpi, cpiFallback, budget, usaBudget: usaBud, ukBudget: ukBud };
 }
