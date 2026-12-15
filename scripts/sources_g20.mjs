@@ -12,10 +12,11 @@ const num = (s) => { const v = Number(String(s ?? "").trim().replace(",", "."));
 const r2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
 const pad = (n) => String(n).padStart(2, "0");
 const monthsBack = (iso, n) => new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1 - n, 1)).toISOString().slice(0, 7);
+const ymEnd = (ym) => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).toISOString().slice(0, 10);
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const dmy = (s) => { const [d, m, y] = s.trim().split(/[./-]/); return `${y}-${pad(m)}-${pad(d)}`; }; // 14.12.2026
 const dMonY = (s) => { const m = s.trim().match(/^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -](\d{4})$/); return m ? `${m[3]}-${pad(MON[m[2].toLowerCase()])}-${pad(m[1])}` : null; }; // 14 Dec 2026
-const plain = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;?/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
+const plain = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;?/g, " ").replace(/&#x27;|'/g, "'").replace(/\s+/g, " ");
 
 export async function getBuffer(url, { headers = {}, ms = 30000 } = {}) {
   for (let attempt = 1; ; attempt++) {
@@ -177,7 +178,17 @@ async function directPolicy(today) {
     GBR: async () => { const y = Number(today.slice(0, 4)); const l = (await getText(`https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Nov/${today.slice(5) < "02-15" ? y - 1 : y}&Dateto=now&SeriesCodes=IUDBEDR,IUDSOIA&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N`)).trim().split(/\r?\n/).map((x) => x.split(",")); const b = l.filter((x) => num(x[1]) !== null).at(-1), s = l.filter((x) => num(x[2]) !== null).at(-1); return { value: num(b[1]), date: dMonY(b[0]), eff: r2(num(s[2])), src: "Bank of England" }; },
     KOR: async () => { const f = new Date(Date.parse(today) - 9 * 86400000).toISOString().slice(0, 10).replace(/-/g, ""); const r = (await getJson(`https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/722Y001/D/${f}/${today.replace(/-/g, "")}/0101000`)).StatisticSearch.row.at(-1); return { value: num(r.DATA_VALUE), date: r.TIME.replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3"), src: "Bank of Korea" }; },
     MEX: async () => { const t = plain(await getText("https://www.banxico.org.mx/tipcamb/llenarTasasInteresAction.do?idioma=sp")); const m = t.match(/Tasa objetivo (\d\d\/\d\d\/\d{4}) ([\d.]+)/), f = t.match(/TIIE de fondeo \d\d\/\d\d\/\d{4} ([\d.]+)/); return { value: num(m[2]), date: dmy(m[1]), eff: f ? r2(num(f[1])) : undefined, src: "Banxico" }; },
-    RUS: async () => { const t = plain(await getText("https://www.cbr.ru/eng/hd_base/KeyRate/")); const m = t.match(/(\d\d\.\d\d\.20\d\d) (\d{1,2}\.\d\d)/); return { value: num(m[2]), date: dmy(m[1]), src: "CBR" }; },
+    RUS: async () => {
+      try {
+        const t = plain(await getText("https://www.cbr.ru/eng/hd_base/KeyRate/"));
+        const m = t.match(/(\d\d\.\d\d\.20\d\d) (\d{1,2}\.\d\d)/);
+        return { value: num(m[2]), date: dmy(m[1]), src: "CBR" };
+      } catch {
+        const doc = (await getJson("https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/M.RU?observations=1&limit=1&metadata=false")).series.docs[0];
+        const i = doc.value.findLastIndex((v) => num(v) !== null);
+        return { value: r2(num(doc.value[i])), date: ymEnd(doc.period[i]), src: "BIS (DBnomics)" };
+      }
+    },
     IND: async () => { const t = plain(await getText("https://www.rbi.org.in/")); return { value: num(t.match(/Policy Repo Rate : ([\d.]+)%/)[1]), date: today, src: "RBI" }; },
     JPN: async () => {
       // BoJ hedef faizi, bankaların BoJ mevduatına uygulanan faizle aynıdır; efektif = TONA
@@ -221,7 +232,17 @@ async function cpiDirect(today) {
       return [{ code: "CHN", value: v ? (/down|fell|decre|decli/i.test(v[1]) ? -1 : 1) * num(v[2]) : flat ? 0 : null, period: `${a[2]}-${pad(MON[a[1].slice(0, 3).toLowerCase()])}`, src: "NBS" }];
     },
     ARG: async () => { const r = parseCsv((await getBuffer("https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv")).toString("latin1"), ";").filter((x) => x.Region === "Nacional" && /^NIVEL GENERAL$/i.test(x.Descripcion)).at(-1); return [{ code: "ARG", value: num(r.v_i_a_IPC), period: r.Periodo.replace(/(\d{4})(\d\d)/, "$1-$2"), src: "INDEC" }]; },
-    RUS: async () => { const t = plain(await getText("https://www.cbr.ru/eng/hd_base/infl/")); const m = t.match(/(\d\d)\.(20\d\d) (\d{1,2}\.\d\d) (\d{1,2}\.\d\d)/); return [{ code: "RUS", value: num(m[4]), period: `${m[2]}-${m[1]}`, src: "Rosstat" }]; },
+    RUS: async () => {
+      try {
+        const t = plain(await getText("https://www.cbr.ru/eng/hd_base/infl/"));
+        const m = t.match(/(\d\d)\.(20\d\d) (\d{1,2}\.\d\d) (\d{1,2}\.\d\d)/);
+        return [{ code: "RUS", value: num(m[4]), period: `${m[2]}-${m[1]}`, src: "Rosstat" }];
+      } catch {
+        const doc = (await getJson("https://api.db.nomics.world/v22/series/BIS/WS_LONG_CPI/M.RU.771?observations=1&limit=1&metadata=false")).series.docs[0];
+        const i = doc.value.findLastIndex((v) => num(v) !== null);
+        return [{ code: "RUS", value: Math.round(num(doc.value[i]) * 10) / 10, period: doc.period[i], src: "BIS (DBnomics)" }];
+      }
+    },
     IDN: async () => { const t = plain(await getText("https://www.bi.go.id/en/statistik/indikator/data-inflasi.aspx")); const m = t.match(/(January|February|March|April|May|June|July|August|September|October|November|December) (20\d\d) ([\d.]+) ?%/); return [{ code: "IDN", value: num(m[3]), period: `${m[2]}-${pad(MON[m[1].slice(0, 3).toLowerCase()])}`, src: "BPS" }]; },
     KOR: async () => { const q = async (a, b) => (await getJson(`https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y009/M/${a}/${b}/0`)).StatisticSearch?.row || []; const now = new Date(), ym = (k) => { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - k, 1)); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}`; }; const a = (await q(ym(5), ym(0))).at(-1); const p = (await q(`${Number(a.TIME.slice(0, 4)) - 1}${a.TIME.slice(4)}`, `${Number(a.TIME.slice(0, 4)) - 1}${a.TIME.slice(4)}`))[0]; return [{ code: "KOR", value: Math.round(1000 * (a.DATA_VALUE / p.DATA_VALUE - 1)) / 10, period: a.TIME.replace(/(\d{4})(\d\d)/, "$1-$2"), src: "KOSTAT" }]; },
   };
