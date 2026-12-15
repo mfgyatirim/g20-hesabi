@@ -275,6 +275,19 @@ button, input, select { font-family: inherit; }
 }
 .icon-circle:hover { background: rgba(255, 255, 255, 0.26); }
 
+@media (min-width: 821px) and (max-width: 1300px) {
+  .topbar-inner { padding: 0 12px; gap: 6px; }
+  .brand { gap: 8px; }
+  .brand-title { font-size: 0.98rem; }
+  .brand-sub { font-size: 0.61rem; letter-spacing: 0.05em; }
+  .nav-links { gap: 2px; }
+  .nav-btn { padding: 5px 7px; font-size: 0.74rem; }
+  .topbar-actions { gap: 4px; }
+  .top-pill { padding: 4px 8px; font-size: 0.71rem; }
+  .top-pill kbd { display: none; }
+  .icon-circle { width: 28px; height: 28px; font-size: 0.7rem; }
+}
+
 /* ==================== SLIM COUNTRY RIBBON ==================== */
 .country-ribbon {
   background: var(--surface);
