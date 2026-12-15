@@ -12,14 +12,20 @@
  *   4. Banco Central do Brasil SGS API: Brezilya Selic hedef faizi (Seri 432).
  *   5. U.S. Treasury Fiscal Data API: MSPD Table 3 (tüm ABD Hazine CUSIP'lerinin 10Y itfa duvarı)
  *      — yeni ay yayımlandığında otomatik güncellenir.
+ *   6. Diğer ülkelerin merkez bankası, hazine ve istatistik kurumları: scripts/sources_g20.mjs
+ *      (yazma kuralları, sıçrama denetimi ve gecikme takibi: scripts/apply_g20.mjs)
  *
  * Kullanım:
  *   node scripts/sync_live_g20.mjs
  *   node scripts/sync_live_g20.mjs --dry-run
+ * Türetilmiş alanlar ve güncellik etiketleri: scripts/derive_g20.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { recomputeDerived, refreshLabels } from "./derive_g20.mjs";
+import { collect, sourceWarnings } from "./sources_g20.mjs";
+import { applyFeeds, finishFeeds, overdueList } from "./apply_g20.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -30,16 +36,11 @@ const TIMEOUT_MS = 18000;
 
 const MONTHS_TR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const MONTHS_EN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const MONTHS_TR_SHORT = ["", "Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 const MONTHS_EN_SHORT = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function fmtIsoTr(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${MONTHS_TR[m]} ${y}`;
-}
-function fmtIsoEn(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${MONTHS_EN_SHORT[m]} ${d}, ${y}`;
 }
 function fmtMonthTr(iso) {
   const [y, m] = iso.split("-").map(Number);
@@ -50,6 +51,7 @@ function fmtMonthEn(iso) {
   return `${MONTHS_EN_SHORT[m]} ${y}`;
 }
 
+let sourcesReached = 0;
 async function fetchText(url) {
   const ac = new AbortController();
   const tm = setTimeout(() => ac.abort(), TIMEOUT_MS);
@@ -59,7 +61,9 @@ async function fetchText(url) {
       headers: { "User-Agent": "G20KamuHesabi/2.0 (+https://mfgyatirim.github.io/g20-hesabi/)" },
     });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.text();
+    const body = await r.text();
+    sourcesReached++;
+    return body;
   } finally {
     clearTimeout(tm);
   }
@@ -130,6 +134,8 @@ function recomputeCurve(c) {
 
 async function main() {
   const data = JSON.parse(fs.readFileSync(JSON_PATH, "utf8"));
+  const before = JSON.stringify(data);
+  const todayIso = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10); // Türkiye saati
   data.meta.api_watermarks = data.meta.api_watermarks || {
     usa_policy: "2026-12-09",
     ecb_policy: "2026-12-01",
@@ -150,18 +156,16 @@ async function main() {
   const byCode = new Map(data.countries.map((c) => [c.code, c]));
 
   console.log("=== G20 CANLI RESMÎ API SENKRONİZASYONU BAŞLADI ===");
+  const feedsPromise = collect(todayIso, { bra_yields: data.meta.feeds?.BRA?.yields?.date });
 
   // 1. FRED US Yield Curve, Fed Rates, Liquidity, Oil, DXY, VIX, FX
   const fredIds = [
     "DGS2", "DGS5", "DGS10", "DGS30", "EFFR", "DFEDTARU", "DFEDTARL", "T10YIE",
-    "WALCL", "ECBASSETSW", "JPNASSETS", "DEXUSEU", "DEXJPUS", "DCOILBRENTEU", "DTWEXBGS", "VIXCLS",
+    "WALCL", "ECBASSETSW", "JPNASSETS", "DEXUSEU", "DEXJPUS", "DCOILBRENTEU", "DTWEXBGS",
   ];
   const fredMap = {};
   await Promise.all(fredIds.map(async (id) => { fredMap[id] = await fetchFredSeries(id); }));
   const fredLast = (id) => (fredMap[id]?.length ? fredMap[id][fredMap[id].length - 1] : null);
-
-  let latestMarketDate = "2026-12-10";
-  const bumpMarketDate = (d) => { if (d && d > latestMarketDate) latestMarketDate = d; };
 
   // 1a. USA Yields & Fed Rate
   const usa = byCode.get("USA");
@@ -173,7 +177,6 @@ async function main() {
         noteChange(`USA.${field}`, usa.latest[field], nv, `FRED ${fid} ${o.date}`);
         usa.latest[field] = nv;
         setWm("usa_yields", o.date);
-        bumpMarketDate(o.date);
       }
     }
     const effr = fredLast("EFFR");
@@ -181,14 +184,13 @@ async function main() {
       const nv = round(effr.val, 2);
       noteChange("USA.effective_rate", usa.latest.effective_rate, nv, `FRED EFFR ${effr.date}`);
       usa.latest.effective_rate = nv;
-      bumpMarketDate(effr.date);
     }
     const tarU = fredLast("DFEDTARU"), tarL = fredLast("DFEDTARL");
     if (tarU && tarL && isFresh("usa_policy", tarU.date)) {
       const mid = round((tarU.val + tarL.val) / 2, 2);
       noteChange("USA.policy_rate", usa.latest.policy_rate, mid, `FRED Fed Target ${tarU.date}`);
       usa.latest.policy_rate = mid;
-      if (usa.series?.policy_rate?.length >= 8) usa.series.policy_rate[7] = mid;
+      if (usa.series?.policy_rate?.length >= 8 && todayIso.startsWith(String(data.meta.years[7]))) usa.series.policy_rate[7] = mid;
       setWm("usa_policy", tarU.date);
     }
     const t10 = fredLast("T10YIE");
@@ -208,45 +210,43 @@ async function main() {
   const usdJpy = fredLast("DEXJPUS");
   const brent = fredLast("DCOILBRENTEU");
   const dxy = fredLast("DTWEXBGS");
-  const vix = fredLast("VIXCLS");
 
   if (data.g4_liquidity?.latest) {
     const g4 = data.g4_liquidity;
     const L = g4.latest;
-    let liqDate = L.date || "2026-12-10";
     if (walcl) {
       const fedT = round(walcl.val / 1e6, 2);
       noteChange("G4.fed", L.fed, fedT, `FRED WALCL ${walcl.date}`);
       L.fed = fedT;
-      if (walcl.date > liqDate) liqDate = walcl.date;
+      L.date = walcl.date;
+      setWm("usa_g4", walcl.date);
     }
     if (ecbA && eurUsd) {
       // ECBASSETSW is in EUR millions; * EUR/USD / 1e6 = USD trillions
       const ecbT = round((ecbA.val * eurUsd.val) / 1e6, 2);
       noteChange("G4.ecb", L.ecb, ecbT, `FRED ECBASSETSW*DEXUSEU ${ecbA.date}`);
       L.ecb = ecbT;
+      setWm("ecb_g4", ecbA.date);
     }
     if (jpnA && usdJpy) {
       // JPNASSETS is in 100 million JPY (0.1B JPY); / 10 = B JPY; / usdJpy / 1000 = USD trillions
       const bojT = round((jpnA.val * 1e8) / usdJpy.val / 1e12, 2);
       noteChange("G4.boj", L.boj, bojT, `FRED JPNASSETS/DEXJPUS ${jpnA.date}`);
       L.boj = bojT;
+      setWm("jpn_g4", jpnA.date);
     }
     if (brent) {
       const bVal = round(brent.val, 1);
       noteChange("G4.brent", L.brent, bVal, `FRED DCOILBRENTEU ${brent.date}`);
       L.brent = bVal;
       g4.brent_live = bVal;
+      setWm("brent", brent.date);
     }
     if (dxy) {
       const dVal = round(dxy.val, 1);
       noteChange("G4.dxy_broad", L.dxy_broad, dVal, `FRED DTWEXBGS ${dxy.date}`);
       L.dxy_broad = dVal;
       g4.dxy_broad_live = dVal;
-      bumpMarketDate(dxy.date);
-    }
-    if (vix) {
-      bumpMarketDate(vix.date);
     }
     const newTot = round(L.fed + L.ecb + L.boj + L.pboc, 2);
     noteChange("G4.total", L.total, newTot, "G4 sum");
@@ -267,18 +267,9 @@ async function main() {
       g4.vs_peak_usd_t = round(L.total - g4.peak.total, 2);
       g4.vs_peak_pct = round(((L.total - g4.peak.total) / g4.peak.total) * 100, 1);
     }
-    L.date = liqDate;
     const lastRow = g4.series[g4.series.length - 1];
     if (lastRow && lastRow.period === L.period) {
       Object.assign(lastRow, L);
-    }
-    if (walcl) {
-      g4.as_of_tr = `${fmtIsoTr(walcl.date)} (FRED WALCL · ECBASSETSW · JPNASSETS · PBoC)`;
-      g4.as_of_en = `${fmtIsoEn(walcl.date)} (FRED WALCL · ECBASSETSW · JPNASSETS · PBoC)`;
-      if (data.meta?.provenance?.g4_liquidity) {
-        data.meta.provenance.g4_liquidity.period_tr = `${fmtIsoTr(walcl.date)} (Fed/ECB/BoJ/PBoC + Brent $${String(L.brent).replace(".", ",")})`;
-        data.meta.provenance.g4_liquidity.period_en = `${fmtIsoEn(walcl.date)} (Fed/ECB/BoJ/PBoC + Brent $${L.brent})`;
-      }
     }
   }
 
@@ -290,6 +281,8 @@ async function main() {
     const last = lines[lines.length - 1].split(",");
     const tIdx = header.indexOf("TIME_PERIOD"), vIdx = header.indexOf("OBS_VALUE");
     const dfrVal = Number(last[vIdx]), dfrDate = last[tIdx];
+    // Bu seri yalnızca faiz DEĞİŞİKLİKLERİNİ listeler; güncelliği gösteren, serinin bugün okunabilmiş olmasıdır
+    if (Number.isFinite(dfrVal)) setWm("ecb_policy_checked", todayIso);
     if (Number.isFinite(dfrVal) && isFresh("ecb_policy", dfrDate)) {
       const nv = round(dfrVal, 2);
       for (const code of ["EUN", "DEU", "FRA", "ITA"]) {
@@ -298,7 +291,7 @@ async function main() {
         noteChange(`${code}.policy_rate`, c.latest.policy_rate, nv, `ECB DFR ${dfrDate}`);
         c.latest.policy_rate = nv;
         c.latest.effective_rate = nv;
-        if (c.series?.policy_rate?.length >= 8) c.series.policy_rate[7] = nv;
+        if (c.series?.policy_rate?.length >= 8 && todayIso.startsWith(String(data.meta.years[7]))) c.series.policy_rate[7] = nv;
         recomputeCurve(c);
       }
       setWm("ecb_policy", dfrDate);
@@ -323,7 +316,6 @@ async function main() {
           noteChange(`DEU.${field}`, deu.latest[field], nv, `ECB AAA YC ${tn} ${dt}`);
           deu.latest[field] = nv;
           setWm("deu_yields", dt);
-          bumpMarketDate(dt);
         }
       }
       recomputeCurve(deu);
@@ -339,8 +331,8 @@ async function main() {
     const can = byCode.get("CAN");
     if (can && Array.isArray(boc.observations)) {
       const latestOf = (k) => {
-        for (let i = boc.observations.length - 1; i >= 0; i--) {
-          const r = boc.observations[i];
+        // API en yeni günü başta döndürüyor; sıraya güvenmeden tarihe göre en yeniyi al
+        for (const r of [...boc.observations].sort((a, b) => b.d.localeCompare(a.d))) {
           if (r[k]?.v !== undefined && r[k].v !== "") return { date: r.d, val: Number(r[k].v) };
         }
         return null;
@@ -351,7 +343,7 @@ async function main() {
         noteChange("CAN.policy_rate", can.latest.policy_rate, nv, `BoC V39079 ${ov.date}`);
         can.latest.policy_rate = nv;
         can.latest.effective_rate = nv;
-        if (can.series?.policy_rate?.length >= 8) can.series.policy_rate[7] = nv;
+        if (can.series?.policy_rate?.length >= 8 && todayIso.startsWith(String(data.meta.years[7]))) can.series.policy_rate[7] = nv;
         setWm("can_policy", ov.date);
       }
       for (const [k, field] of [
@@ -366,7 +358,6 @@ async function main() {
           noteChange(`CAN.${field}`, can.latest[field], nv, `BoC ${k} ${o.date}`);
           can.latest[field] = nv;
           setWm("can_yields", o.date);
-          bumpMarketDate(o.date);
         }
       }
       recomputeCurve(can);
@@ -386,7 +377,10 @@ async function main() {
         noteChange("BRA.policy_rate", bra.latest.policy_rate, nv, `BCB SGS 432 (${bcb[0].data})`);
         bra.latest.policy_rate = nv;
         bra.latest.effective_rate = round(nv - 0.1, 2);
-        if (bra.series?.policy_rate?.length >= 8) bra.series.policy_rate[7] = nv;
+        if (bra.series?.policy_rate?.length >= 8 && todayIso.startsWith(String(data.meta.years[7]))) bra.series.policy_rate[7] = nv;
+        // BCB hedef faizi bir sonraki toplantıya kadar ileri tarihle yayımlar; bugünden ileri tarih yazılmaz
+        const bcbIso = String(bcb[0].data).split("/").reverse().join("-");
+        setWm("bra_policy", bcbIso < todayIso ? bcbIso : todayIso);
         recomputeCurve(bra);
       }
     }
@@ -458,6 +452,7 @@ async function main() {
         mw.wall_2027_b = mw.schedule[0].principal_b;
         mw.wall_3y_b = round(mw.schedule[0].principal_b + mw.schedule[1].principal_b + mw.schedule[2].principal_b, 1);
         mw.as_of_date = recDate;
+        mw.cusip_count = cusipCnt;
         noteChange("USA.maturity_wall", "2026-11-30", `${recDate} (${cusipCnt} CUSIP, 2027=$${mw.wall_2027_b}B)`, "US Treasury MSPD API");
       }
     }
@@ -465,32 +460,40 @@ async function main() {
     console.warn(`  [UYARI] US Treasury MSPD kontrolü atlandı: ${e.message}`);
   }
 
+  // 6a. Diğer ülkelerin faiz, getiri, enflasyon ve Türkiye bütçe verileri
+  const held = [];
+  const got = await feedsPromise;
+  sourcesReached += got.yields.length + got.policy.length + got.policyBis.length + got.cpi.length;
+  applyFeeds(data, got, todayIso, noteChange, (m) => { held.push(m); console.warn(`  [BEKLETİLDİ] ${m}`); });
+  data.countries.forEach(recomputeCurve);
+
   // 6b. Official Primary-Source FX Rates for All 20 G20 Economies (BIS WS_XRU Annual/Monthly/Daily + ECB Daily + TCMB XML)
   // Methodology (IMF/OECD/SNA 2008):
   //   - Flows (2019–2026 budget, GDP, COFOG): Exact period-average official FX (BIS WS_XRU A..A & M..A)
   //   - YTD Treasury Actuals: Exact average of BIS monthly rates matching each country's fiscal window
   //   - Stocks & Future Walls (Reserves, 10Y Maturity Wall, 2027B baseline): Latest official Spot FX (TCMB / ECB / BIS)
+  // Bütçe dönemi (window) ve yerel para tutarları data/g20_data.json → fiscal_actuals.ytd içindedir
   const FX_META = {
-    USA: { bis: null, cur: "USD", sym: "$",   win: ["2025-10", "2026-09"], revB: 5403,    expB: 7396,    balB: -1992.5 },
-    CHN: { bis: "CN", cur: "CNY", sym: "¥",   win: ["2026-01", "2026-10"], revB: 19570,   expB: 22800,   balB: -3230 },
-    EUN: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-06"], revB: 4280,    expB: 4590,    balB: -312 },
-    DEU: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-06"], revB: 1041,    expB: 1112,    balB: -71.3 },
-    JPN: { bis: "JP", cur: "JPY", sym: "¥",   win: ["2026-04", "2026-10"], revB: 45800,   expB: 68900,   balB: -23100 },
-    IND: { bis: "IN", cur: "INR", sym: "₹",   win: ["2026-04", "2026-10"], revB: 19980,   expB: 29520,   balB: -9540 },
-    GBR: { bis: "GB", cur: "GBP", sym: "£",   win: ["2026-04", "2026-10"], revB: 628,     expB: 739,     balB: -111.3 },
-    FRA: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-10"], revB: 289,     expB: 445,     balB: -156 },
-    ITA: { bis: "XM", cur: "EUR", sym: "€",   win: ["2026-01", "2026-10"], revB: 521,     expB: 586,     balB: -65 },
-    CAN: { bis: "CA", cur: "CAD", sym: "C$",  win: ["2026-04", "2026-09"], revB: 242,     expB: 265,     balB: -23.1 },
-    BRA: { bis: "BR", cur: "BRL", sym: "R$",  win: ["2026-01", "2026-10"], revB: 2190,    expB: 2260,    balB: -918 },
-    KOR: { bis: "KR", cur: "KRW", sym: "₩",   win: ["2026-01", "2026-10"], revB: 514000,  expB: 528000,  balB: -14200 },
-    MEX: { bis: "MX", cur: "MXN", sym: "MX$", win: ["2026-01", "2026-09"], revB: 6020,    expB: 6990,    balB: -969 },
-    AUS: { bis: "AU", cur: "AUD", sym: "A$",  win: ["2025-07", "2026-06"], revB: 692,     expB: 714,     balB: -22.3 },
-    RUS: { bis: "RU", cur: "RUB", sym: "₽",   win: ["2026-01", "2026-11"], revB: 35200,   expB: 39900,   balB: -4720 },
-    TUR: { bis: "TR", cur: "TRY", sym: "₺",   win: ["2026-01", "2026-11"], revB: 15174.3, expB: 17352,   balB: -2177.7 },
-    IDN: { bis: "ID", cur: "IDR", sym: "Rp",  win: ["2026-01", "2026-11"], revB: 2510000, expB: 2975000, balB: -464700 },
-    SAU: { bis: "SA", cur: "SAR", sym: "SAR", win: ["2026-01", "2026-09"], revB: 894,     expB: 1089,    balB: -195 },
-    ARG: { bis: "AR", cur: "ARS", sym: "AR$", win: ["2026-01", "2026-10"], revB: 118400,  expB: 112600,  balB: 5800 },
-    ZAF: { bis: "ZA", cur: "ZAR", sym: "R",   win: ["2026-04", "2026-10"], revB: 1020,    expB: 1240,    balB: -218 },
+    USA: { bis: null, cur: "USD", sym: "$" },
+    CHN: { bis: "CN", cur: "CNY", sym: "¥" },
+    EUN: { bis: "XM", cur: "EUR", sym: "€" },
+    DEU: { bis: "XM", cur: "EUR", sym: "€" },
+    JPN: { bis: "JP", cur: "JPY", sym: "¥" },
+    IND: { bis: "IN", cur: "INR", sym: "₹" },
+    GBR: { bis: "GB", cur: "GBP", sym: "£" },
+    FRA: { bis: "XM", cur: "EUR", sym: "€" },
+    ITA: { bis: "XM", cur: "EUR", sym: "€" },
+    CAN: { bis: "CA", cur: "CAD", sym: "C$" },
+    BRA: { bis: "BR", cur: "BRL", sym: "R$" },
+    KOR: { bis: "KR", cur: "KRW", sym: "₩" },
+    MEX: { bis: "MX", cur: "MXN", sym: "MX$" },
+    AUS: { bis: "AU", cur: "AUD", sym: "A$" },
+    RUS: { bis: "RU", cur: "RUB", sym: "₽" },
+    TUR: { bis: "TR", cur: "TRY", sym: "₺" },
+    IDN: { bis: "ID", cur: "IDR", sym: "Rp" },
+    SAU: { bis: "SA", cur: "SAR", sym: "SAR" },
+    ARG: { bis: "AR", cur: "ARS", sym: "AR$" },
+    ZAF: { bis: "ZA", cur: "ZAR", sym: "R" },
   };
   const parseBisCsv = (txt) => {
     const map = {};
@@ -556,17 +559,11 @@ async function main() {
     for (const c of data.countries) {
       const fm = FX_META[c.code];
       if (!fm) continue;
-      // Ensure exact numeric local YTD actuals (billions of local currency)
-      if (c.fiscal_actuals?.ytd) {
-        c.fiscal_actuals.ytd.rev_local_b = fm.revB;
-        c.fiscal_actuals.ytd.exp_local_b = fm.expB;
-        c.fiscal_actuals.ytd.bal_local_b = fm.balB;
-      }
       if (c.code === "USA") {
         const ann = {};
         for (let y = 2019; y <= 2027; y++) ann[String(y)] = 1;
         c.fx = {
-          code: "USD", symbol: "$", annual_avg: ann, ytd_avg: 1, ytd_window: "2025-10..2026-09",
+          code: "USD", symbol: "$", annual_avg: ann, ytd_avg: 1, ytd_window: c.fiscal_actuals.ytd.window.join(".."),
           spot: 1, spot_date: newestFxDate, spot_source: "Baz Para Birimi",
         };
         continue;
@@ -584,7 +581,7 @@ async function main() {
       annual_avg["2026"] = round(avg26, 4);
 
       // Exact fiscal-window YTD average from BIS monthly rates
-      const [wStart, wEnd] = fm.win;
+      const [wStart, wEnd] = c.fiscal_actuals.ytd.window;
       const winVals = Object.entries(monMap).filter(([k]) => k >= wStart && k <= wEnd).map(([, v]) => v);
       const ytdAvg = winVals.length ? winVals.reduce((s, v) => s + v, 0) / winVals.length : avg26;
 
@@ -623,14 +620,10 @@ async function main() {
     }
 
     if (data.meta?.provenance) {
-      data.meta.provenance.fx_rates = {
-        period_tr: `2019–2026 BIS Dönem Ort. · Spot: ${fmtIsoTr(newestFxDate)}`,
-        period_en: `2019–2026 BIS Period Avg · Spot: ${fmtIsoEn(newestFxDate)}`,
+      data.meta.provenance.fx_rates = { // dönem ve sıklık metni refreshLabels() içinde yazılır
         source: "BIS WS_XRU (Yıllık/Aylık/Günlük) · ECB EXR · TCMB",
         kind_tr: "Resmî Kur (Akım=Ort. / Stok=Spot)",
         kind_en: "Official FX (Flow=Avg / Stock=Spot)",
-        freq_tr: "Günlük (09:05 & 20:05)",
-        freq_en: "Twice Daily (09:05 & 20:05)",
         url: "https://data.bis.org/topics/XRU",
       };
     }
@@ -638,20 +631,18 @@ async function main() {
     console.warn(`  [UYARI] BIS/ECB/TCMB FX senkronizasyonu atlandı: ${e.message}`);
   }
 
-  // 7. Update metadata timestamps cleanly
-  const now = new Date();
-  const ist = new Date(now.getTime() + 3 * 3600 * 1000);
-  const todayIso = ist.toISOString().slice(0, 10);
+  // 7. Hiçbir kaynağa ulaşılamadıysa veriye ve tarihe dokunma
+  if (sourcesReached === 0) {
+    console.warn("[UYARI] Hiçbir kaynağa ulaşılamadı; veri ve güncellik tarihi değiştirilmedi.");
+    return;
+  }
   const [, tm, td] = todayIso.split("-").map(Number);
 
-  if (data.meta?.provenance?.yields_cds) {
-    data.meta.provenance.yields_cds.period_tr = `${fmtIsoTr(latestMarketDate)} Piyasa Kapanışı`;
-    data.meta.provenance.yields_cds.period_en = `${fmtIsoEn(latestMarketDate)} Market Close`;
-  }
-  if (data.meta?.provenance?.policy_rates) {
-    data.meta.provenance.policy_rates.period_tr = `2019–2025 BIS Yıl Sonu · ${td} ${MONTHS_TR_SHORT[tm]} ${todayIso.slice(0, 4)} Güncel`;
-    data.meta.provenance.policy_rates.period_en = `2019–2025 BIS Year-End · ${MONTHS_EN_SHORT[tm]} ${td}, ${todayIso.slice(0, 4)} Live`;
-  }
+  // 8. Faiz/kur/enflasyondan türeyen alanlar, kaynak tarihleri ve gecikme takibi
+  finishFeeds(data, todayIso);
+  recomputeDerived(data).forEach((ch) => changes.push(`${ch} (türetilmiş)`));
+  refreshLabels(data);
+
   if (newestReerDate > "2026-10-01" && data.meta?.provenance?.reer_bis) {
     data.meta.provenance.reer_bis.period_tr = `${fmtMonthTr(newestReerDate)} (10 Yıllık Seri)`;
     data.meta.provenance.reer_bis.period_en = `${fmtMonthEn(newestReerDate)} (10Y Window)`;
@@ -675,7 +666,18 @@ async function main() {
     calAlerts.forEach((ev) => console.log(`  - ${ev.date} | ${ev.code} | ${ev.inst} | ${ev.tr}`));
   }
 
-  if (!DRY_RUN && (changes.length > 0 || data.meta.updated_at !== todayIso)) {
+  const overdue = overdueList(data, todayIso);
+  const report = [
+    `## G20 veri senkronu — ${todayIso}`,
+    `- Değişen alan: ${changes.length}`,
+    `- Yanıt vermeyen kaynak: ${sourceWarnings().length ? sourceWarnings().join("; ") : "yok"}`,
+    `- Bekletilen değer: ${held.length ? held.join("; ") : "yok"}`,
+    `- Geciken kalem: ${overdue.length ? overdue.map((o) => `${o.code} ${o.item} (son gün ${o.due})`).join("; ") : "yok"}`,
+  ].join("\n");
+  console.log(`\n${report}`);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${report}\n`); // Actions sayfasında özet
+
+  if (!DRY_RUN && (JSON.stringify(data) !== before || data.meta.updated_at !== todayIso)) {
     data.meta.updated_at = todayIso;
     data.meta.updated_label_tr = fmtIsoTr(todayIso);
     data.meta.updated_label_en = `${MONTHS_EN[tm]} ${td}, ${todayIso.slice(0, 4)}`;

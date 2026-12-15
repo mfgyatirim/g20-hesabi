@@ -1531,15 +1531,21 @@
     const fxCode = fxOpts && fxOpts.code ? fxOpts.code : "USD";
     const fxSym = fxOpts && fxOpts.symbol ? fxOpts.symbol : "$";
     const isUsd = !fxOpts || fxCode === "USD";
-    const rows = mw.schedule.map((r) => ({
-      ...r,
-      principal_dom_b: r.principal_dom_b * fxRate,
-      principal_fx_b: r.principal_fx_b * fxRate,
-      principal_b: r.principal_b * fxRate,
-      interest_b: r.interest_b * fxRate,
-      net_supply_b: r.net_supply_b * fxRate,
-      gross_borrowing_b: r.gross_borrowing_b * fxRate
-    }));
+    const rows = mw.schedule.map((r) => {
+      // Resmî programda yerel para tutarı varsa kurla çevirmek yerine doğrudan o kullanılır
+      const loc = !isUsd && r.local && r.local.currency === fxCode ? r.local : null;
+      const netSupply = r.net_supply_b * fxRate;
+      const principal = loc ? loc.principal_dom_b + loc.principal_fx_b : r.principal_b * fxRate;
+      return {
+        ...r,
+        principal_dom_b: loc ? loc.principal_dom_b : r.principal_dom_b * fxRate,
+        principal_fx_b: loc ? loc.principal_fx_b : r.principal_fx_b * fxRate,
+        principal_b: principal,
+        interest_b: loc ? loc.interest_b : r.interest_b * fxRate,
+        net_supply_b: netSupply,
+        gross_borrowing_b: loc ? principal + Math.max(0, netSupply) : r.gross_borrowing_b * fxRate
+      };
+    });
     const W = 740, H = 315;
     const pad = { top: 28, right: 20, bottom: 38, left: 68 };
     const cw = W - pad.left - pad.right;

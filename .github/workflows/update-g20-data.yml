@@ -2,41 +2,56 @@ name: 2 Saatlik Otomatik G20 Veri Senkronu
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    # Her 2 saatte bir, 17. dakikada (Türkiye saatiyle 01:17, 03:17 … 23:17).
+    # Saat başları GitHub'ın en yoğun anıdır; zamanlanmış işler o dakikada gecikebiliyor veya atlanabiliyor.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Elle başlatılan ve zamanlanmış iki çalışma aynı anda yazmasın; ikinci sırada bekler
+concurrency:
+  group: g20-veri-senkronu
+  cancel-in-progress: false
+
 jobs:
-  update-data:
+  update-g20:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: Depoyu indir
+      - name: Depoyu al
         uses: actions/checkout@v4
 
-      - name: Node.js 20 kur
+      - name: Node.js kur
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
-      - name: Python 3.12 kur
+      - name: Python kur
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Canlı G20 piyasa ve merkez bankası verilerini senkronize et (FRED, ECB, BoC, BCB, US MSPD, BIS, TCMB)
+      - name: Faiz, getiri, enflasyon, kur ve bilançoları resmî kaynaklardan çek
         run: node scripts/sync_live_g20.mjs
 
-      - name: Resmî G20 makro verilerini kontrol et (IMF, WB, BIS)
+      - name: IMF verilerini çek
         run: python scripts/fetch_g20_data.py
 
-      - name: 1.183+ kural doğrulama kapısı (Zorunlu)
+      - name: Doğrulama kapısı (hata varsa yayımlanmaz)
         run: node scripts/validate_g20.mjs
 
-      - name: Değişiklik varsa commit ve push et
+      - name: Değişiklik varsa yayımla
         run: |
           git config user.name "g20-hesabi-bot"
           git config user.email "actions@github.com"
           git add data/g20_data.json data/g20_data.js
-          git diff --staged --quiet || (git commit -m "chore(data): 2 saatlik G20 canlı veri senkronu ($(date -u +%Y-%m-%dT%H:%MZ))" && git push)
+          if git diff --staged --quiet; then
+            echo "Veri değişmedi."
+            exit 0
+          fi
+          git commit -m "chore(data): 2 saatlik G20 canlı veri senkronu ($(date -u +%Y-%m-%dT%H:%MZ))"
+          # Bu sırada depoya başka bir dosya yüklendiyse önce onu al, sonra gönder
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

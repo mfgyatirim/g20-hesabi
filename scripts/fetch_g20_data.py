@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import pathlib
 import sys
 import urllib.error
@@ -29,6 +30,14 @@ IMF_CODE_MAP = {
 
 WB_CODE_MAP = {**IMF_CODE_MAP, "EUN": "EUU"}
 
+# AB satırında nominal GSYH AB-27 toplamıdır (IMF WEO "EU"). Fiscal Monitor göstergeleri
+# DataMapper'da AB-27 için yok; bu yüzden oranlar Euro Bölgesi ("EURO") kodunda kalır.
+IMF_CODE_OVERRIDES = {"NGDPD": {"EUN": "EU"}}
+
+# latest içindeki bu alanlar ulusal istatistik kurumlarının aylık verisidir. IMF yıllık
+# ortalaması yalnızca series dizisine yazılır, latest değerinin üstüne yazılmaz.
+LATEST_NATIONAL_FIELDS = {"cpi"}
+
 IMF_INDICATORS = {
     "NGDPD": "gdp_usd_b",
     "NGDP_RPCH": "gdp_growth",
@@ -43,6 +52,9 @@ IMF_INDICATORS = {
     "GGCBP_G01_PGDP_PT": "capb_gdp",
     "BCA_NGDPD": "ca_gdp",
 }
+
+# Bunlardan biri değişince türetilmiş faiz/borç oranları yeniden hesaplanır.
+FISCAL_IDENTITY_FIELDS = ("fiscal_bal", "primary_bal", "debt_gdp", "rev_gdp")
 
 TIMEOUT_SEC = 20
 
@@ -74,7 +86,7 @@ def load_existing_dataset() -> dict[str, Any]:
 
 
 def recompute_fiscal_identities(c: dict[str, Any]) -> None:
-    """Keep IMF net interest_gdp = primary_bal - fiscal_bal and preserve gross interest fields."""
+    """Keep IMF net interest_gdp = primary_bal - fiscal_bal and resync gross interest ratios."""
     series = c.get("series", {})
     pb = series.get("primary_bal", [])
     fb = series.get("fiscal_bal", [])
@@ -92,15 +104,20 @@ def recompute_fiscal_identities(c: dict[str, Any]) -> None:
         if isinstance(g_nom, (int, float)):
             latest["r_eff_minus_g"] = round(r_eff - g_nom, 2)
             latest["pb_star"] = round(debt * ((r_eff - g_nom) / 100.0) / (1.0 + g_nom / 100.0), 2)
-    # Keep gross r_eff_gross synced if debt_gdp changed while preserving gross_interest_gdp & interest_rev
+    # Keep gross r_eff_gross synced if debt_gdp changed while preserving gross_interest_gdp
     gi = latest.get("gross_interest_gdp")
     if isinstance(gi, (int, float)) and isinstance(debt, (int, float)) and debt > 0:
         latest["r_eff_gross"] = round(gi / debt * 100, 2)
+    # interest_rev her ülkede genel devlet kapsamıdır: brüt faiz / toplam gelir
+    rev = latest.get("rev_gdp")
+    if isinstance(gi, (int, float)) and isinstance(rev, (int, float)) and rev > 0:
+        latest["interest_rev"] = round(gi / rev * 100, 1)
 
 
 def update_from_imf(data: dict[str, Any]) -> int:
     years = data["meta"]["years"]
-    imf_codes = "/".join(sorted(set(IMF_CODE_MAP.values())))
+    override_codes = {code for m in IMF_CODE_OVERRIDES.values() for code in m.values()}
+    imf_codes = "/".join(sorted(set(IMF_CODE_MAP.values()) | override_codes))
     updated_points = 0
     touched_fiscal: set[str] = set()
 
@@ -112,7 +129,7 @@ def update_from_imf(data: dict[str, Any]) -> int:
             continue
         values_by_country = payload.get("values", {}).get(imf_id, {})
         for c in data["countries"]:
-            imf_code = IMF_CODE_MAP[c["code"]]
+            imf_code = IMF_CODE_OVERRIDES.get(imf_id, {}).get(c["code"], IMF_CODE_MAP[c["code"]])
             series_map = values_by_country.get(imf_code, {})
             if not series_map:
                 continue
@@ -126,11 +143,13 @@ def update_from_imf(data: dict[str, Any]) -> int:
                         new_arr.append(rv)
                         if rv != old_arr[idx]:
                             updated_points += 1
-                            if local_key in ("fiscal_bal", "primary_bal", "debt_gdp"):
+                            if local_key in FISCAL_IDENTITY_FIELDS:
                                 touched_fiscal.add(c["code"])
                     else:
                         new_arr.append(old_arr[idx])
                 c["series"][local_key] = new_arr
+            if local_key in LATEST_NATIONAL_FIELDS:
+                continue
             latest_val = series_map.get("2026")
             if latest_val is None:
                 latest_val = series_map.get("2025")
@@ -139,13 +158,18 @@ def update_from_imf(data: dict[str, Any]) -> int:
                 if rl != c["latest"][local_key]:
                     c["latest"][local_key] = rl
                     updated_points += 1
-                    if local_key in ("fiscal_bal", "primary_bal", "debt_gdp"):
+                    if local_key in FISCAL_IDENTITY_FIELDS:
                         touched_fiscal.add(c["code"])
 
     if touched_fiscal:
         for c in data["countries"]:
             if c["code"] in touched_fiscal:
                 recompute_fiscal_identities(c)
+    # İkiz açık, bütçe dengesi veya cari denge değişince yeniden hesaplanır (derive_g20.mjs ile aynı formül)
+    for c in data["countries"]:
+        latest, pm = c["latest"], c.get("pm", {})
+        if "twin_bal_gdp" in pm:
+            pm["twin_bal_gdp"] = math.floor((latest["fiscal_bal"] + latest["ca_gdp"]) * 10 + 0.5 + 1e-9) / 10
     return updated_points
 
 
@@ -214,7 +238,8 @@ def update_from_dbnomics_bis(data: dict[str, Any]) -> int:
 
 
 def write_outputs(data: dict[str, Any]) -> None:
-    today = dt.date.today()
+    # GitHub sunucusu UTC çalışır; gece 00:00–03:00 arasında yanlış gün yazmamak için Türkiye saati
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     months_tr = [
         "", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
         "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
