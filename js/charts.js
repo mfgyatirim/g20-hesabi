@@ -920,7 +920,7 @@
       circ.addEventListener("pointermove", (e) => {
         showTip(e,
           `<strong>${c.name[lang]} (${c.code})</strong><br>` +
-          `r_eff − g (${lang === "tr" ? "stok maliyeti" : "stock cost"}): <b>${signedFmt(rgEff, 1, lang)} p</b> (r_eff %${fmt(c.latest.r_eff, 1, lang)} vs g %${fmt(gNom, 1, lang)})<br>` +
+          `r_eff − g (${lang === "tr" ? "stok maliyeti" : "stock cost"}): <b>${signedFmt(rgEff, 1, lang)} p</b> (r_eff %${fmt(c.latest.r_eff, 1, lang)} vs g %${fmt(gNom, 1, lang)})<br>` +           `${typeof c.latest.r_eff_gross === "number" && Math.abs(c.latest.r_eff_gross - c.latest.r_eff) >= 0.4 ? `${lang === "tr" ? "Brüt" : "Gross"} r_eff: <b>%${fmt(c.latest.r_eff_gross, 1, lang)}</b> (${lang === "tr" ? "Net" : "Net"}: %${fmt(c.latest.r_eff, 1, lang)})<br>` : ""}` +
           `r_10Y − g (${lang === "tr" ? "marjinal piyasa" : "marginal 10Y"}): <b>${signedFmt(rg10y, 1, lang)} p</b> (10Y %${fmt(c.latest.y10, 2, lang)})<br>` +
           `${lang === "tr" ? "Faiz dışı / pb*" : "Primary / pb*"}: <b>${signedFmt(c.latest.primary_bal, 1, lang)}%</b> / <b>${signedFmt(c.latest.pb_star, 1, lang)}%</b>`
         );
@@ -948,7 +948,7 @@
       const t = el("text", { x: n.x, y: n.y + 3.4, "text-anchor": "middle", fill: ink, "font-size": 9.3, "font-weight": 700 }, g);
       t.textContent = n.clampedLeft ? `←${n.c.code}` : n.clampedRight ? `${n.c.code}→` : n.c.code;
       g.addEventListener("pointermove", (e) => {
-        showTip(e, `<strong>${n.c.name[lang]} (${n.c.code})</strong><br>r_eff − g: <b>${signedFmt(n.rgEff, 1, lang)} p</b> · r_10Y − g: <b>${signedFmt(n.rg10y, 1, lang)} p</b><br>pb: <b>${signedFmt(n.c.latest.primary_bal, 1, lang)}%</b> · pb*: <b>${signedFmt(n.c.latest.pb_star, 1, lang)}%</b>`);
+        showTip(e, `<strong>${n.c.name[lang]} (${n.c.code})</strong><br>r_eff − g: <b>${signedFmt(n.rgEff, 1, lang)} p</b> · r_10Y − g: <b>${signedFmt(n.rg10y, 1, lang)} p</b><br>${typeof n.c.latest.r_eff_gross === "number" && Math.abs(n.c.latest.r_eff_gross - n.c.latest.r_eff) >= 0.4 ? `${lang === "tr" ? "Brüt" : "Gross"} r_eff: <b>%${fmt(n.c.latest.r_eff_gross, 1, lang)}</b> (Net: %${fmt(n.c.latest.r_eff, 1, lang)})<br>` : ""}pb: <b>${signedFmt(n.c.latest.primary_bal, 1, lang)}%</b> · pb*: <b>${signedFmt(n.c.latest.pb_star, 1, lang)}%</b>`);
       });
       g.addEventListener("pointerleave", hideTip);
       g.addEventListener("click", () => onSelect(n.c.code));
