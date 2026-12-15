@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { recomputeDerived, refreshLabels } from "./derive_g20.mjs";
 import { collect, sourceWarnings } from "./sources_g20.mjs";
 import { applyFeeds, finishFeeds, overdueList } from "./apply_g20.mjs";
+import { syncImfSdmxSupplements } from "./imf_sdmx_supplements.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -630,6 +631,15 @@ async function main() {
     }
   } catch (e) {
     console.warn(`  [UYARI] BIS/ECB/TCMB FX senkronizasyonu atlandı: ${e.message}`);
+  }
+
+  // 6b. IMF SDMX 3.0 & DataMapper Tamamlayıcı Birincil Seriler (CHN/IND/ARG/RUS Nakit-Net Borç, SAU Petrol Dışı CAPB, EUN PPP Payı)
+  try {
+    const imfSupp = await syncImfSdmxSupplements(data, { noteChange, todayIso });
+    sourcesReached += imfSupp.reached;
+    imfSupp.warnings.forEach((w) => console.warn(`  [UYARI] ${w}`));
+  } catch (e) {
+    console.warn(`  [UYARI] IMF SDMX 3.0 tamamlayıcı senkronizasyon atlandı: ${e.message}`);
   }
 
   // 7. Hiçbir kaynağa ulaşılamadıysa veriye ve tarihe dokunma

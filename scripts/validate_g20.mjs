@@ -31,6 +31,14 @@ check(d.meta.provenance && Object.keys(d.meta.provenance).length >= 7, 'Missing 
 
 for (const c of d.countries) {
   const L = c.latest, m = c.pm, s = c.series;
+  // 1b. Zero missing core fiscal / PPP indicators across all 20 G20 economies
+  check(typeof L.net_debt_gdp === 'number' && !Number.isNaN(L.net_debt_gdp), `${c.code}: Missing net_debt_gdp`);
+  check(typeof L.capb_gdp === 'number' && !Number.isNaN(L.capb_gdp), `${c.code}: Missing capb_gdp`);
+  check(typeof L.ppp_world_share === 'number' && L.ppp_world_share > 0, `${c.code}: Missing ppp_world_share`);
+  if (L.net_debt_basis === 'imf_cash_net') {
+    check(typeof L.net_debt_assets_gdp === 'number' && Math.abs((L.debt_gdp - L.net_debt_assets_gdp) - L.net_debt_gdp) <= 0.05, `${c.code}: Cash-net debt mismatch (${L.debt_gdp} - ${L.net_debt_assets_gdp} != ${L.net_debt_gdp})`);
+  }
+
   // 2. 9-year arithmetic identity checks: bal + net_int = primary_bal (180 cells!)
   for (let i = 0; i < 9; i++) {
     const yr = d.meta.years[i];

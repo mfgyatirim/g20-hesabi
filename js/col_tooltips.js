@@ -38,8 +38,8 @@
       en: ["2026E Fiscal Balance (% GDP)", "Expected full-year 2026 general government fiscal balance (IMF FM Oct 2026 + live Treasury YTD trajectory)."]
     },
     "capb": {
-      tr: ["CAPB — Yapısal Faiz Dışı Denge (% Pot. GSYH)", "Ekonomideki geçici büyüme/daralma dalgalanmaları ile borç faiz ödemeleri arındırıldıktan sonra kalan kalıcı bütçe dengesidir. Hükümetin gerçek mali disiplinini gösterir: derin eksi değer yapısal genişlemeyi, artı değer kalıcı sıkılaştırmayı işaret eder."],
-      en: ["CAPB — Cyclically Adjusted Primary Balance", "Underlying fiscal stance stripped of business-cycle swings and interest costs (% of potential GDP). Deeply negative = structural fiscal loosening; positive = durable tightening."]
+      tr: ["CAPB — Yapısal Faiz Dışı Denge (% Pot. GSYH)", "Ekonomideki geçici büyüme/daralma dalgalanmaları ile borç faiz ödemeleri arındırıldıktan sonra kalan kalıcı bütçe dengesidir. Suudi Arabistan gibi petrol ihracatçılarında IMF'nin standart çıktı açığı yerine yayımladığı resmî MCDREO 'Petrol dışı' mali denge (% petrol dışı GSYH) otomatik çekilir."],
+      en: ["CAPB — Cyclically Adjusted Primary Balance", "Underlying fiscal stance stripped of business-cycle swings and interest costs (% of potential GDP). For Saudi Arabia, automatically pulls IMF MCDREO official Non-Oil Fiscal Balance (% of non-oil GDP)."]
     },
     "sapma": {
       tr: ["2026 Bütçe Hedefinden Sapma (Puan)", "2026 yıl sonu tahmini (2026T) ile yıl başında Meclis'ten geçen başlangıç bütçe hedefi arasındaki farktır. Kırmızı (−) = bütçe açığı hedefi aştı; Yeşil (+) = bütçe hedeften daha iyi seyrediyor."],
@@ -54,8 +54,8 @@
       en: ["Gross Public Debt (% GDP)", "Total general government gross debt stock relative to GDP (IMF Fiscal Monitor). Readings above 100% are flagged crimson."]
     },
     "net_borc": {
-      tr: ["Net Kamu Borcu (% GSYH)", "Brüt kamu borcundan devletin elindeki likit finansal varlıklar (nakit, rezerv, emeklilik/varlık fonu alacakları) düşülerek bulunur. Kanada, Japonya ve G. Kore'de brüt ile net arasında çok büyük fark vardır."],
-      en: ["Net Public Debt (% GDP)", "Gross public debt minus liquid government financial assets. Captures large sovereign asset buffers (e.g., Canada, Japan, South Korea)."]
+      tr: ["Net Kamu Borcu (% GSYH)", "Brüt kamu borcundan devletin elindeki likit finansal varlıklar düşülerek bulunur (IMF Fiscal Monitor). IMF FM'nin standart net borç yayımlamadığı Çin, Hindistan, Arjantin ve Rusya'da 'Nakit-net' (IMF Brüt Borç − IMF MFS/GFS kamu nakit ve mevduatı) otomatik hesaplanır."],
+      en: ["Net Public Debt (% GDP)", "Gross public debt minus liquid government financial assets (IMF Fiscal Monitor). For China, India, Argentina, and Russia, automatically computes 'Cash-net' (IMF Gross Debt minus IMF MFS/GFS government cash & deposits)."]
     },
     "gfn": {
       tr: ["GFN — Brüt Finansman İhtiyacı (% GSYH)", "Devletin önümüzdeki 12 ayda piyasadan bulması gereken toplam borçlanma tutarıdır (Bütçe Açığı + Vadesi Dolan Anapara İtfaları). Yüksek GFN (%20+), tahvil piyasasında arz ve faiz şoku hassasiyetini artırır."],

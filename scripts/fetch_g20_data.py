@@ -32,7 +32,7 @@ WB_CODE_MAP = {**IMF_CODE_MAP, "EUN": "EUU"}
 
 # AB satırında nominal GSYH AB-27 toplamıdır (IMF WEO "EU"). Fiscal Monitor göstergeleri
 # DataMapper'da AB-27 için yok; bu yüzden oranlar Euro Bölgesi ("EURO") kodunda kalır.
-IMF_CODE_OVERRIDES = {"NGDPD": {"EUN": "EU"}}
+IMF_CODE_OVERRIDES = {"NGDPD": {"EUN": "EU"}, "PPPSH": {"EUN": "EU"}}
 
 # latest içindeki bu alanlar ulusal istatistik kurumlarının aylık verisidir. IMF yıllık
 # ortalaması yalnızca series dizisine yazılır, latest değerinin üstüne yazılmaz.
@@ -51,6 +51,7 @@ IMF_INDICATORS = {
     "GGXWDN_G01_GDP_PT": "net_debt_gdp",
     "GGCBP_G01_PGDP_PT": "capb_gdp",
     "BCA_NGDPD": "ca_gdp",
+    "PPPSH": "ppp_world_share",
 }
 
 # Bunlardan biri değişince türetilmiş faiz/borç oranları yeniden hesaplanır.
@@ -112,6 +113,11 @@ def recompute_fiscal_identities(c: dict[str, Any]) -> None:
     rev = latest.get("rev_gdp")
     if isinstance(gi, (int, float)) and isinstance(rev, (int, float)) and rev > 0:
         latest["interest_rev"] = round(gi / rev * 100, 1)
+    # Nakit-net borç (IMF MFS/GFS) kullanan ülkelerde brüt borç değişince net borcu senkron tut
+    if latest.get("net_debt_basis") == "imf_cash_net" and isinstance(debt, (int, float)):
+        assets = latest.get("net_debt_assets_gdp")
+        if isinstance(assets, (int, float)):
+            latest["net_debt_gdp"] = round(debt - assets, 2)
 
 
 def update_from_imf(data: dict[str, Any]) -> int:

@@ -84,7 +84,7 @@ async function russiaCbr() {
   const t = plain(await getText("https://www.cbr.ru/eng/hd_base/zcyc_params/zcyc/"));
   const m = t.match(/Yield Curve (\d\d\.\d\d\.\d{4})\s+Remaining maturity ([\d. ]+?) Yield, % per annum ([\d. ]+)/);
   const T = m[2].trim().split(" ").map(Number), Y = m[3].trim().split(" ").map(Number);
-  return [[2, "y2"], [5, "y5"], [10, "y10"]].map(([n, f]) => ({ code: "RUS", field: f, value: Y[T.indexOf(n)], date: dmy(m[1]), src: "CBR" }));
+  return [[2, "y2"], [5, "y5"], [10, "y10"], [30, "y30"]].map(([n, f]) => ({ code: "RUS", field: f, value: Y[T.indexOf(n)], date: dmy(m[1]), src: "CBR" })).filter((x) => typeof x.value === "number" && Number.isFinite(x.value));
 }
 async function indiaRbi() {
   const t = plain(await getText("https://www.rbi.org.in/"));

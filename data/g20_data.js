@@ -200,7 +200,7 @@ window.G20_DATA = {
       "fiscal_imf": {
         "period_tr": "2019–2025 Kesin · 2026T/2027B Tahmin",
         "period_en": "2019–2025 Actual · 2026E/2027B Est.",
-        "source": "IMF Fiscal Monitor & WEO (Eki 2026)",
+        "source": "IMF Fiscal Monitor & WEO (Eki 2026) · IMF SDMX 3.0 (GFS_BS · MFS · MCDREO)",
         "kind_tr": "Karma (Kesin + Tahmin)",
         "kind_en": "Mixed (Actual + Est.)",
         "freq_tr": "Yılda 2 kez",
@@ -360,7 +360,8 @@ window.G20_DATA = {
       "ecb_g4": "2026-12-11",
       "jpn_g4": "2026-11-01",
       "brent": "2026-12-08",
-      "ecb_policy_checked": "2026-12-15"
+      "ecb_policy_checked": "2026-12-15",
+      "imf_sdmx_supplements": "2026-12-15"
     },
     "feeds": {
       "SAU": {
@@ -620,7 +621,8 @@ window.G20_DATA = {
           "auto": {
             "y2": "2026-12-15",
             "y5": "2026-12-15",
-            "y10": "2026-12-15"
+            "y10": "2026-12-15",
+            "y30": "2026-12-15"
           },
           "date": "2026-12-15",
           "due": "2026-12-25"
@@ -1668,7 +1670,7 @@ window.G20_DATA = {
       }
     },
     "audit": {
-      "checks": 2058,
+      "checks": 2122,
       "errors": 0,
       "warnings": 0
     },
@@ -2104,7 +2106,7 @@ window.G20_DATA = {
         "bci": 100.6,
         "cci": 99.4,
         "credit_gap": -1.8,
-        "ppp_world_share": 14.55,
+        "ppp_world_share": 14.56,
         "net_debt_gdp": 98.38,
         "capb_gdp": -4.88,
         "capb_2025": -4.38,
@@ -2676,7 +2678,7 @@ window.G20_DATA = {
         "cci": 96.2,
         "credit_gap": 4.2,
         "ppp_world_share": 19.87,
-        "net_debt_gdp": null,
+        "net_debt_gdp": 100.35,
         "capb_gdp": -6.7,
         "capb_2025": -6.58,
         "tax_gdp": 19.2,
@@ -2719,7 +2721,13 @@ window.G20_DATA = {
         "r_10y_minus_g": -4,
         "gfn_is_est": true,
         "capb_2024": -5.77,
-        "r_eff_gross": 1.53
+        "r_eff_gross": 1.53,
+        "net_debt_basis": "imf_cash_net",
+        "net_debt_assets_gdp": 4.02,
+        "net_debt_period": "2025-10",
+        "net_debt_src": "IMF MFS_NSRF (PBOC) / WEO",
+        "net_debt_note_tr": "Nakit-net kamu borcu: IMF FM brüt borç (%104,4) eksi PBoC kamu mali mevduatları (IMF MFS_NSRF 2025-10: %4,02 GSYH).",
+        "net_debt_note_en": "Cash-net public debt: IMF FM gross debt (104.4%) minus PBoC government fiscal deposits (IMF MFS_NSRF 2025-10: 4.02% GDP)."
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -3249,7 +3257,7 @@ window.G20_DATA = {
         "bci": 100.4,
         "cci": 99.2,
         "credit_gap": -3.1,
-        "ppp_world_share": null,
+        "ppp_world_share": 13.79,
         "net_debt_gdp": 75.1,
         "capb_gdp": -1.67,
         "capb_2025": -1.27,
@@ -4963,7 +4971,7 @@ window.G20_DATA = {
         "cci": 101.4,
         "credit_gap": 2.1,
         "ppp_world_share": 8.56,
-        "net_debt_gdp": null,
+        "net_debt_gdp": 81.65,
         "capb_gdp": -2.08,
         "capb_2025": -2.83,
         "tax_gdp": 17.8,
@@ -5006,7 +5014,13 @@ window.G20_DATA = {
         "r_10y_minus_g": -5.2,
         "gfn_is_est": true,
         "capb_2024": -2.59,
-        "r_eff_gross": 6.38
+        "r_eff_gross": 6.38,
+        "net_debt_basis": "imf_cash_net",
+        "net_debt_assets_gdp": 1.43,
+        "net_debt_period": "2026-09",
+        "net_debt_src": "IMF MFS_DC / WEO",
+        "net_debt_note_tr": "Nakit-net kamu borcu: IMF FM brüt borç (%83,1) eksi merkez bankası ve mevduat bankalarındaki kamu mevduatları (IMF MFS_DC 2026-09: %1,43 GSYH).",
+        "net_debt_note_en": "Cash-net public debt: IMF FM gross debt (83.1%) minus central government deposits in depository corporations (IMF MFS_DC 2026-09: 1.43% GDP)."
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Nis – 31 Mar (FY26-27)",
@@ -10106,7 +10120,7 @@ window.G20_DATA = {
         "cci": 98.8,
         "credit_gap": 3.4,
         "ppp_world_share": 3.36,
-        "net_debt_gdp": null,
+        "net_debt_gdp": 11.7,
         "capb_gdp": -2.22,
         "capb_2025": -4.32,
         "tax_gdp": 28.4,
@@ -10141,7 +10155,7 @@ window.G20_DATA = {
         "reer_z10": 0.73,
         "reer_pct10": 82,
         "y5": 16.84,
-        "y30": null,
+        "y30": 17.68,
         "lt_cpi_exp": 4.5,
         "lt_cpi_src": "CBR / IMF 5Y",
         "g_nom": 7.1,
@@ -10149,7 +10163,13 @@ window.G20_DATA = {
         "r_10y_minus_g": 10.3,
         "gfn_is_est": true,
         "capb_2024": -2.43,
-        "r_eff_gross": 7.77
+        "r_eff_gross": 7.77,
+        "net_debt_basis": "imf_cash_net",
+        "net_debt_assets_gdp": 7.61,
+        "net_debt_period": "2025",
+        "net_debt_src": "IMF GFS_BS (F2_A_SP)",
+        "net_debt_note_tr": "Nakit-net kamu borcu: IMF FM brüt borç (%19,3) eksi IMF GFS genel devlet nakit ve mevduat varlıkları (NWF likit hesaplar dahil, 2025: %7,61).",
+        "net_debt_note_en": "Cash-net public debt: IMF FM gross debt (19.3%) minus IMF GFS general government currency & deposit assets incl. liquid NWF (2025: 7.61%)."
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -10436,9 +10456,9 @@ window.G20_DATA = {
           "y2": 15.23,
           "y5": 16.84,
           "y10": 17.38,
-          "y30": null,
+          "y30": 17.68,
           "s2s10_bp": 215,
-          "s10s30_bp": null,
+          "s10s30_bp": 30,
           "y10_med5": 11.4,
           "y10_z10": 2.08,
           "y10_pct10": 96,
@@ -10674,7 +10694,7 @@ window.G20_DATA = {
         "bci": 98.6,
         "cci": 97.4,
         "credit_gap": -3.5,
-        "ppp_world_share": 1.79,
+        "ppp_world_share": 1.8,
         "net_debt_gdp": 18.32,
         "capb_gdp": -0.24,
         "capb_2025": -0.26,
@@ -11279,7 +11299,7 @@ window.G20_DATA = {
         "bci": 100.7,
         "cci": 101.1,
         "credit_gap": -0.4,
-        "ppp_world_share": 2.44,
+        "ppp_world_share": 2.45,
         "net_debt_gdp": 39.54,
         "capb_gdp": -0.63,
         "capb_2025": -0.73,
@@ -11853,8 +11873,8 @@ window.G20_DATA = {
         "credit_gap": 3.8,
         "ppp_world_share": 1.22,
         "net_debt_gdp": 27.86,
-        "capb_gdp": null,
-        "capb_2025": null,
+        "capb_gdp": -22.91,
+        "capb_2025": -23.59,
         "tax_gdp": 9.4,
         "tax_src": "IMF GFS / Saudi MoF (Petrol dışı vergi)",
         "gfn_gdp": 10.5,
@@ -11894,8 +11914,12 @@ window.G20_DATA = {
         "r_eff_minus_g": 3.02,
         "r_10y_minus_g": 6.9,
         "gfn_is_est": true,
-        "capb_2024": null,
-        "r_eff_gross": 2.54
+        "capb_2024": -24.61,
+        "r_eff_gross": 2.54,
+        "capb_basis": "non_oil_gdp",
+        "capb_src": "IMF MCDREO (GGXOFBXO_GDPXO)",
+        "capb_note_tr": "IMF MCDREO resmî petrol dışı mali denge (% petrol dışı GSYH; petrol ihracatçılarında standart çıktı açığı CAPB yerine kullanılır).",
+        "capb_note_en": "IMF MCDREO official non-oil fiscal balance (% of non-oil GDP; standard structural stance metric for oil exporters)."
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Takvim)",
@@ -12203,8 +12227,8 @@ window.G20_DATA = {
         "real_2y_exante": 2.4,
         "real_10y_expost": 3.59,
         "real_10y_lt": 3.28,
-        "fiscal_impulse_2025": 3.2,
-        "fiscal_impulse_2026": 0.3,
+        "fiscal_impulse_2025": -1.02,
+        "fiscal_impulse_2026": -0.68,
         "mon_chg_2025": -0.75,
         "mon_chg_2026": 0,
         "investor_base": {
@@ -12427,7 +12451,7 @@ window.G20_DATA = {
         "cci": 99.5,
         "credit_gap": -4.8,
         "ppp_world_share": 0.7,
-        "net_debt_gdp": null,
+        "net_debt_gdp": 65.4,
         "capb_gdp": 2.41,
         "capb_2025": 1.97,
         "tax_gdp": 27.6,
@@ -12470,7 +12494,13 @@ window.G20_DATA = {
         "r_10y_minus_g": -24.1,
         "gfn_is_est": true,
         "capb_2024": 3.49,
-        "r_eff_gross": 3.17
+        "r_eff_gross": 3.17,
+        "net_debt_basis": "imf_cash_net",
+        "net_debt_assets_gdp": 3.95,
+        "net_debt_period": "2026-08",
+        "net_debt_src": "IMF MFS_DC / WEO",
+        "net_debt_note_tr": "Nakit-net kamu borcu: IMF FM brüt borç (%69,3) eksi merkez bankası ve mevduat bankalarındaki kamu mevduatları (IMF MFS_DC 2026-08: %3,95 GSYH).",
+        "net_debt_note_en": "Cash-net public debt: IMF FM gross debt (69.3%) minus central government deposits in depository corporations (IMF MFS_DC 2026-08: 3.95% GDP)."
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",

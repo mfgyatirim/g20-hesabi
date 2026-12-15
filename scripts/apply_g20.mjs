@@ -29,6 +29,7 @@ function accept(ctx, key, kind, oldV, newV, stamp) {
   const holds = ctx.data.meta.feed_holds;
   if (!(newV >= RANGE[kind][0] && newV <= RANGE[kind][1])) { ctx.warn(`${key}: ${newV} olası aralığın dışında, yazılmadı`); return false; }
   const limit = JUMP[kind](oldV);
+  if (oldV === null || oldV === undefined) { delete holds[key]; return true; }
   if (Math.abs(newV - oldV) <= limit) { delete holds[key]; return true; }
   const h = holds[key];
   if (h && stamp > h.stamp && Math.abs(newV - h.value) <= limit) { delete holds[key]; return true; } // daha yeni gözlem de aynı düzeyde

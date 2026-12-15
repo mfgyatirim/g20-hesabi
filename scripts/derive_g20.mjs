@@ -115,7 +115,12 @@ export function provenanceFields(data) {
   const iAuto = codes.filter((k) => cell(k, "cpi").src), iHand = codes.filter((k) => !cell(k, "cpi").src), iPer = latest(iAuto, "cpi", "period");
   const resDate = isoFromTr(C.get("TUR").latest.reserves_date_tr);
   return {
-    fiscal_imf: { mode: "auto", as_of: "2026-10", max_age_days: 215 },
+    fiscal_imf: {
+      mode: "auto",
+      as_of: "2026-10",
+      max_age_days: 215,
+      source: "IMF Fiscal Monitor & WEO (Eki 2026) · IMF SDMX 3.0 (GFS_BS · MFS · MCDREO)",
+    },
     ytd_treasury: { mode: "manual" },
     cpi_latest: {
       mode: "mixed", as_of: iPer[0], max_age_days: 75,
