@@ -1681,14 +1681,7 @@
       "warnings": 0
     },
     "source_failures": [
-      "Bank of Korea: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "Politika faizi IND: HTTP 418",
-      "Politika faizi KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "Politika faizi TUR: fetch failed (ETIMEDOUT)",
-      "RBI: HTTP 418",
-      "TÜFE BRA: Unexpected token '<', \"<?xml vers\"... is not valid JSON",
-      "TÜFE KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "TÜFE TUR: fetch failed (ETIMEDOUT)"
+      "TÜFE CHN: fetch failed (ETIMEDOUT)"
     ]
   },
   "glossary": {
@@ -11265,13 +11258,13 @@
           "2024": 32.87,
           "2025": 39.57,
           "2026": 46.4762,
-          "2027": 51.2826
+          "2027": 51.2805
         },
         "ytd_avg": 46.4762,
         "ytd_window": "2026-01..2026-11",
-        "spot": 51.2826,
+        "spot": 51.2805,
         "spot_date": "2026-12-16",
-        "spot_source": "ECB"
+        "spot_source": "TCMB"
       }
     },
     {
