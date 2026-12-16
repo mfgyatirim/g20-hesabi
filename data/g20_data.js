@@ -634,8 +634,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "CBR",
-          "date": "2026-12-15",
-          "due": "2026-12-25",
+          "date": "2026-12-16",
+          "due": "2026-12-26",
           "known": 14,
           "meeting": ""
         },
@@ -654,12 +654,12 @@ window.G20_DATA = {
         "yields": {
           "src": "RBI",
           "auto": {
-            "y5": "2026-12-14",
-            "y10": "2026-12-14",
-            "y30": "2026-12-14"
+            "y5": "2026-12-15",
+            "y10": "2026-12-15",
+            "y30": "2026-12-15"
           },
-          "date": "2026-12-14",
-          "due": "2026-12-24",
+          "date": "2026-12-15",
+          "due": "2026-12-25",
           "hand": [
             "y2"
           ],
@@ -1682,7 +1682,9 @@ window.G20_DATA = {
       "warnings": 0
     },
     "source_failures": [
-      "TÜFE BRA: HTTP 304"
+      "Bank of Korea: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "Politika faizi KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "TÜFE KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     ]
   },
   "glossary": {
