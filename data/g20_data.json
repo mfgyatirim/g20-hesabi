@@ -224,8 +224,8 @@
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (13 Ara 2026 – 16 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 13, 2026 – Dec 16, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (14 Ara 2026 – 16 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 14, 2026 – Dec 16, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -233,7 +233,7 @@
         "freq_en": "Per meeting",
         "url": "https://data.bis.org/",
         "mode": "mixed",
-        "as_of": "2026-12-13",
+        "as_of": "2026-12-14",
         "max_age_days": 14
       },
       "cpi_latest": {
@@ -561,8 +561,8 @@
         },
         "policy": {
           "src": "Bank of Korea",
-          "date": "2026-12-13",
-          "due": "2026-12-23",
+          "date": "2026-12-14",
+          "due": "2026-12-24",
           "known": 3.25,
           "meeting": ""
         },
@@ -752,8 +752,8 @@
         },
         "cpi": {
           "src": "ONS",
-          "period": "2026-10",
-          "due": "2026-12-25"
+          "period": "2026-11",
+          "due": "2027-01-25"
         },
         "cds": {
           "manual": true,
@@ -1681,9 +1681,7 @@
       "warnings": 0
     },
     "source_failures": [
-      "Bank of Korea: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "Politika faizi KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "TÜFE KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "TÜFE CHN: fetch failed (ETIMEDOUT)"
     ]
   },
   "glossary": {
@@ -4960,7 +4958,7 @@
         "core_cpi": 3.8,
         "unemp": 5,
         "policy_rate": 6,
-        "y10": 7.21,
+        "y10": 7.19,
         "y2": 6.7,
         "fiscal_bal": -7.51,
         "primary_bal": -2.17,
@@ -5015,8 +5013,8 @@
         "reer_dev10_pct": -8.8,
         "reer_z10": -2.29,
         "reer_pct10": 6,
-        "y5": 7.08,
-        "y30": 7.65,
+        "y5": 7.06,
+        "y30": 7.62,
         "lt_cpi_exp": 4.2,
         "lt_cpi_src": "RBI / IMF 5Y",
         "g_nom": 12.4,
@@ -5271,9 +5269,9 @@
         "investable": true,
         "y10_ccy": "INR",
         "cds_5y_bp": 88,
-        "spread_10y_bp": 235,
+        "spread_10y_bp": 233,
         "spread_ref": "UST",
-        "real_10y_yield": 2.89,
+        "real_10y_yield": 2.87,
         "real_policy_rate": -0.21,
         "curve_2y_policy_bp": 75,
         "twin_bal_gdp": -9.0,
@@ -5311,15 +5309,15 @@
         "real_exante_eff": 1.48,
         "real_expost_headline": -0.16,
         "real_exante_headline": 1.53,
-        "real_10y_exante": 2.69,
+        "real_10y_exante": 2.67,
         "curve": {
           "eff": 5.95,
           "y2": 6.7,
-          "y5": 7.08,
-          "y10": 7.21,
-          "y30": 7.65,
-          "s2s10_bp": 51,
-          "s10s30_bp": 44,
+          "y5": 7.06,
+          "y10": 7.19,
+          "y30": 7.62,
+          "s2s10_bp": 49,
+          "s10s30_bp": 43,
           "y10_med5": 7.02,
           "y10_z10": 0.66,
           "y10_pct10": 85,
@@ -5332,8 +5330,8 @@
         },
         "pub_debt_2024": 84.8,
         "real_2y_exante": 2.2,
-        "real_10y_expost": 0.98,
-        "real_10y_lt": 2.89,
+        "real_10y_expost": 0.96,
+        "real_10y_lt": 2.87,
         "fiscal_impulse_2025": 0.24,
         "fiscal_impulse_2026": -0.75,
         "mon_chg_2025": -1.25,
@@ -5575,8 +5573,8 @@
         "edu_health_gdp": 13.5,
         "rigid_share_pct": 42,
         "productive_share_pct": 40,
-        "cpi_period_tr": "ONS Eki 2026",
-        "cpi_period_en": "ONS Oct 2026",
+        "cpi_period_tr": "ONS Kas 2026",
+        "cpi_period_en": "ONS Nov 2026",
         "effective_rate": 3.99,
         "effective_rate_note_tr": "SONIA efektif",
         "effective_rate_note_en": "SONIA effective",
