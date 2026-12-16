@@ -299,8 +299,8 @@
         "due": "2026-12-18"
       },
       "g4_liquidity": {
-        "period_tr": "Fed 9 Ara 2026 · ECB 11 Ara 2026 · BoJ Kas 2026 · Brent 8 Ara 2026 · PBoC elle girilir",
-        "period_en": "Fed Dec 9, 2026 · ECB Dec 11, 2026 · BoJ Nov 2026 · Brent Dec 8, 2026 · PBoC entered by hand",
+        "period_tr": "Fed 9 Ara 2026 · ECB 11 Ara 2026 · BoJ Kas 2026 · Brent 15 Ara 2026 · PBoC elle girilir",
+        "period_en": "Fed Dec 9, 2026 · ECB Dec 11, 2026 · BoJ Nov 2026 · Brent Dec 15, 2026 · PBoC entered by hand",
         "source": "FRED WALCL · ECBASSETSW · JPNASSETS · DCOILBRENTEU · PBoC",
         "kind_tr": "Haftalık / Aylık Yayın",
         "kind_en": "Weekly / Monthly Release",
@@ -363,7 +363,7 @@
       "usa_g4": "2026-12-09",
       "ecb_g4": "2026-12-11",
       "jpn_g4": "2026-11-01",
-      "brent": "2026-12-08",
+      "brent": "2026-12-15",
       "ecb_policy_checked": "2026-12-16",
       "imf_sdmx_supplements": "2026-12-16"
     },
@@ -14601,8 +14601,8 @@
     ]
   },
   "g4_liquidity": {
-    "as_of_tr": "Fed 9 Ara 2026 · ECB 11 Ara 2026 · BoJ Kas 2026 · Brent 8 Ara 2026 · PBoC elle girilir",
-    "as_of_en": "Fed Dec 9, 2026 · ECB Dec 11, 2026 · BoJ Nov 2026 · Brent Dec 8, 2026 · PBoC entered by hand",
+    "as_of_tr": "Fed 9 Ara 2026 · ECB 11 Ara 2026 · BoJ Kas 2026 · Brent 15 Ara 2026 · PBoC elle girilir",
+    "as_of_en": "Fed Dec 9, 2026 · ECB Dec 11, 2026 · BoJ Nov 2026 · Brent Dec 15, 2026 · PBoC entered by hand",
     "latest": {
       "period": "2026-Q4",
       "date": "2026-12-09",
@@ -14611,7 +14611,7 @@
       "boj": 3.89,
       "pboc": 7.62,
       "total": 24.61,
-      "brent": 101.4,
+      "brent": 83.3,
       "dxy_broad": 125.2,
       "yoy_usd_t": -0.47,
       "yoy_pct": -1.9
@@ -14632,7 +14632,7 @@
     "regime_en": "Mild Tightening (ECB & BoJ QT vs PBoC Expansion · Fed Flat)",
     "em_signal_tr": "G4 bilançosu 2025 sonuna göre −$0,47 tr (−%1,9) değişti: Fed +$0,10 tr, ECB −$0,87 tr, BoJ −$0,43 tr, PBoC +$0,73 tr. Toplamdaki daralma EM tahvil akımları için hafif olumsuz.",
     "em_signal_en": "G4 balance sheets changed by −$0.47T (−1.9%) versus end-2025: Fed +$0.10T, ECB −$0.87T, BoJ −$0.43T, PBoC +$0.73T. The overall contraction is a mild headwind for EM bond flows.",
-    "brent_live": 101.4,
+    "brent_live": 83.3,
     "dxy_broad_live": 125.2,
     "series": [
       {
@@ -14825,7 +14825,7 @@
         "boj": 3.89,
         "pboc": 7.62,
         "total": 24.61,
-        "brent": 101.4,
+        "brent": 83.3,
         "dxy_broad": 125.2,
         "yoy_usd_t": -0.47,
         "yoy_pct": -1.9
