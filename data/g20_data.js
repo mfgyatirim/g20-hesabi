@@ -624,13 +624,13 @@ window.G20_DATA = {
         "yields": {
           "src": "CBR",
           "auto": {
-            "y2": "2026-12-15",
-            "y5": "2026-12-15",
-            "y10": "2026-12-15",
-            "y30": "2026-12-15"
+            "y2": "2026-12-16",
+            "y5": "2026-12-16",
+            "y10": "2026-12-16",
+            "y30": "2026-12-16"
           },
-          "date": "2026-12-15",
-          "due": "2026-12-25"
+          "date": "2026-12-16",
+          "due": "2026-12-26"
         },
         "policy": {
           "src": "CBR",
@@ -1681,9 +1681,7 @@ window.G20_DATA = {
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": [
-      "TÜFE CHN: fetch failed (ETIMEDOUT)"
-    ]
+    "source_failures": []
   },
   "glossary": {
     "cli": {
@@ -10108,8 +10106,8 @@ window.G20_DATA = {
         "core_cpi": 6.4,
         "unemp": 2.2,
         "policy_rate": 14,
-        "y10": 17.38,
-        "y2": 15.23,
+        "y10": 17.33,
+        "y2": 15.16,
         "fiscal_bal": -3.17,
         "primary_bal": -2.1,
         "rev_gdp": 36.07,
@@ -10163,13 +10161,13 @@ window.G20_DATA = {
         "reer_dev10_pct": 10.6,
         "reer_z10": 0.73,
         "reer_pct10": 82,
-        "y5": 16.84,
-        "y30": 17.68,
+        "y5": 16.74,
+        "y30": 17.65,
         "lt_cpi_exp": 4.5,
         "lt_cpi_src": "CBR / IMF 5Y",
         "g_nom": 7.1,
         "r_eff_minus_g": -1.56,
-        "r_10y_minus_g": 10.3,
+        "r_10y_minus_g": 10.2,
         "gfn_is_est": true,
         "capb_2024": -2.43,
         "r_eff_gross": 7.77,
@@ -10421,9 +10419,9 @@ window.G20_DATA = {
         "cds_5y_bp": null,
         "spread_10y_bp": null,
         "spread_ref": "NR",
-        "real_10y_yield": 12.33,
+        "real_10y_yield": 12.28,
         "real_policy_rate": 6.28,
-        "curve_2y_policy_bp": 123,
+        "curve_2y_policy_bp": 116,
         "twin_bal_gdp": 0.6,
         "reserve_ccy": false,
         "import_cover_mo": 16.8,
@@ -10459,15 +10457,15 @@ window.G20_DATA = {
         "real_exante_eff": 8.78,
         "real_expost_headline": 6.28,
         "real_exante_headline": 8.78,
-        "real_10y_exante": 12,
+        "real_10y_exante": 11.96,
         "curve": {
           "eff": 14,
-          "y2": 15.23,
-          "y5": 16.84,
-          "y10": 17.38,
-          "y30": 17.68,
-          "s2s10_bp": 215,
-          "s10s30_bp": 30,
+          "y2": 15.16,
+          "y5": 16.74,
+          "y10": 17.33,
+          "y30": 17.65,
+          "s2s10_bp": 217,
+          "s10s30_bp": 32,
           "y10_med5": 11.4,
           "y10_z10": 2.08,
           "y10_pct10": 96,
@@ -10479,9 +10477,9 @@ window.G20_DATA = {
           "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 14.8,
-        "real_2y_exante": 9.95,
-        "real_10y_expost": 9.44,
-        "real_10y_lt": 12.33,
+        "real_2y_exante": 9.89,
+        "real_10y_expost": 9.39,
+        "real_10y_lt": 12.28,
         "fiscal_impulse_2025": 1.89,
         "fiscal_impulse_2026": -2.1,
         "mon_chg_2025": -5,
