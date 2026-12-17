@@ -634,8 +634,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "CBR",
-          "date": "2026-12-16",
-          "due": "2026-12-26",
+          "date": "2026-12-17",
+          "due": "2026-12-27",
           "known": 14,
           "meeting": ""
         },
@@ -654,12 +654,12 @@ window.G20_DATA = {
         "yields": {
           "src": "RBI",
           "auto": {
-            "y5": "2026-12-15",
-            "y10": "2026-12-15",
-            "y30": "2026-12-15"
+            "y5": "2026-12-16",
+            "y10": "2026-12-16",
+            "y30": "2026-12-16"
           },
-          "date": "2026-12-15",
-          "due": "2026-12-25",
+          "date": "2026-12-16",
+          "due": "2026-12-26",
           "hand": [
             "y2"
           ],
@@ -1681,9 +1681,7 @@ window.G20_DATA = {
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": [
-      "TÜFE CHN: fetch failed (ETIMEDOUT)"
-    ]
+    "source_failures": []
   },
   "glossary": {
     "cli": {
