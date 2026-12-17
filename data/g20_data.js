@@ -3236,7 +3236,7 @@ window.G20_DATA = {
         "tr": "Avrupa Merkez Bankası (ECB)",
         "en": "European Central Bank (ECB)"
       },
-      "pop_m": 452.0,
+      "pop_m": 452,
       "latest": {
         "gdp_usd_b": 22806.15,
         "gdp_growth": 1.1,
@@ -6097,7 +6097,7 @@ window.G20_DATA = {
         "tr": "ECB / Banque de France",
         "en": "ECB / Banque de France"
       },
-      "pop_m": 69.0,
+      "pop_m": 69,
       "latest": {
         "gdp_usd_b": 3554.16,
         "gdp_growth": 0.4,
