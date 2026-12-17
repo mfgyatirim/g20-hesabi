@@ -275,8 +275,8 @@ window.G20_DATA = {
         "mode": "manual"
       },
       "yields_cds": {
-        "period_tr": "14 ülke otomatik (9 Ara 2026 – 16 Ara 2026) · elle: İtalya, Meksika, Türkiye, Endonezya, Suudi Arabistan, Arjantin · tüm CDS'ler elle girilir",
-        "period_en": "14 countries automatic (Dec 9, 2026 – Dec 16, 2026) · by hand: Italy, Mexico, Türkiye, Indonesia, Saudi Arabia, Argentina · all CDS entered by hand",
+        "period_tr": "14 ülke otomatik (9 Ara 2026 – 17 Ara 2026) · elle: İtalya, Meksika, Türkiye, Endonezya, Suudi Arabistan, Arjantin · tüm CDS'ler elle girilir",
+        "period_en": "14 countries automatic (Dec 9, 2026 – Dec 17, 2026) · by hand: Italy, Mexico, Türkiye, Indonesia, Saudi Arabia, Argentina · all CDS entered by hand",
         "source": "Ulusal merkez bankaları ve hazineler (ülke tablosunda) · World Gov Bonds 5Y CDS",
         "kind_tr": "Piyasa Kapanışı",
         "kind_en": "Market Close",
@@ -552,13 +552,13 @@ window.G20_DATA = {
         "yields": {
           "src": "Bank of Korea",
           "auto": {
-            "y2": "2026-12-16",
-            "y5": "2026-12-16",
-            "y10": "2026-12-16",
-            "y30": "2026-12-16"
+            "y2": "2026-12-17",
+            "y5": "2026-12-17",
+            "y10": "2026-12-17",
+            "y30": "2026-12-17"
           },
-          "date": "2026-12-16",
-          "due": "2026-12-26"
+          "date": "2026-12-17",
+          "due": "2026-12-27"
         },
         "policy": {
           "src": "Bank of Korea",
@@ -1681,9 +1681,7 @@ window.G20_DATA = {
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": [
-      "TÜFE CHN: fetch failed (ETIMEDOUT)"
-    ]
+    "source_failures": []
   },
   "glossary": {
     "cli": {
@@ -8392,8 +8390,8 @@ window.G20_DATA = {
         "core_cpi": 2.1,
         "unemp": 2.8,
         "policy_rate": 3.25,
-        "y10": 3.57,
-        "y2": 3.6,
+        "y10": 3.65,
+        "y2": 3.62,
         "fiscal_bal": -1.3,
         "primary_bal": -1.04,
         "rev_gdp": 34.16,
@@ -8447,13 +8445,13 @@ window.G20_DATA = {
         "reer_dev10_pct": -3.5,
         "reer_z10": -0.54,
         "reer_pct10": 28,
-        "y5": 3.52,
-        "y30": 3.8,
+        "y5": 3.56,
+        "y30": 3.86,
         "lt_cpi_exp": 2,
         "lt_cpi_src": "BoK / IMF 5Y",
         "g_nom": 6.1,
         "r_eff_minus_g": -5.55,
-        "r_10y_minus_g": -2.5,
+        "r_10y_minus_g": -2.4,
         "gfn_is_est": true,
         "capb_2024": -2.39,
         "r_eff_gross": 2.54
@@ -8697,11 +8695,11 @@ window.G20_DATA = {
         "investable": true,
         "y10_ccy": "KRW",
         "cds_5y_bp": 23,
-        "spread_10y_bp": -127,
+        "spread_10y_bp": -119,
         "spread_ref": "UST",
-        "real_10y_yield": 1.54,
+        "real_10y_yield": 1.62,
         "real_policy_rate": 0.54,
-        "curve_2y_policy_bp": 35,
+        "curve_2y_policy_bp": 37,
         "twin_bal_gdp": 17.5,
         "reserve_ccy": false,
         "import_cover_mo": 6.5,
@@ -8737,15 +8735,15 @@ window.G20_DATA = {
         "real_exante_eff": 0.93,
         "real_expost_headline": 0.54,
         "real_exante_headline": 0.93,
-        "real_10y_exante": 1.24,
+        "real_10y_exante": 1.32,
         "curve": {
           "eff": 3.25,
-          "y2": 3.6,
-          "y5": 3.52,
-          "y10": 3.57,
-          "y30": 3.8,
-          "s2s10_bp": -3,
-          "s10s30_bp": 23,
+          "y2": 3.62,
+          "y5": 3.56,
+          "y10": 3.65,
+          "y30": 3.86,
+          "s2s10_bp": 3,
+          "s10s30_bp": 21,
           "y10_med5": 3.39,
           "y10_z10": 1.19,
           "y10_pct10": 96,
@@ -8757,9 +8755,9 @@ window.G20_DATA = {
           "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 49.6,
-        "real_2y_exante": 1.27,
-        "real_10y_expost": 0.85,
-        "real_10y_lt": 1.54,
+        "real_2y_exante": 1.29,
+        "real_10y_expost": 0.93,
+        "real_10y_lt": 1.62,
         "fiscal_impulse_2025": -0.66,
         "fiscal_impulse_2026": -0.43,
         "mon_chg_2025": -0.5,
