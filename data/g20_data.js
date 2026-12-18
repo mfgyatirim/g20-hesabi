@@ -225,8 +225,8 @@ window.G20_DATA = {
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (16 Ara 2026 – 18 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 16, 2026 – Dec 18, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (17 Ara 2026 – 18 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 17, 2026 – Dec 18, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -234,7 +234,7 @@ window.G20_DATA = {
         "freq_en": "Per meeting",
         "url": "https://data.bis.org/",
         "mode": "mixed",
-        "as_of": "2026-12-16",
+        "as_of": "2026-12-17",
         "max_age_days": 14
       },
       "cpi_latest": {
@@ -354,9 +354,9 @@ window.G20_DATA = {
     },
     "updated": "2026-12-18",
     "api_watermarks": {
-      "usa_policy": "2026-12-17",
+      "usa_policy": "2026-12-18",
       "ecb_policy": "2026-12-23",
-      "can_policy": "2026-12-16",
+      "can_policy": "2026-12-17",
       "bra_policy": "2026-12-18",
       "usa_yields": "2026-12-16",
       "deu_yields": "2026-12-17",
@@ -854,8 +854,8 @@ window.G20_DATA = {
       "USA": {
         "policy": {
           "src": "FRED",
-          "date": "2026-12-17",
-          "due": "2026-12-27",
+          "date": "2026-12-18",
+          "due": "2026-12-28",
           "known": 4.13,
           "meeting": ""
         },
@@ -963,8 +963,8 @@ window.G20_DATA = {
       "CAN": {
         "policy": {
           "src": "Bank of Canada",
-          "date": "2026-12-16",
-          "due": "2026-12-26",
+          "date": "2026-12-17",
+          "due": "2026-12-27",
           "known": 2.75,
           "meeting": ""
         },
@@ -2134,8 +2134,8 @@ window.G20_DATA = {
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
         "effective_rate": 4.14,
-        "effective_rate_note_tr": "EFFR efektif (17 Ara FRED · Fed %4,00–4,25)",
-        "effective_rate_note_en": "EFFR effective (Dec 17 FRED · Fed 4.00–4.25%)",
+        "effective_rate_note_tr": "EFFR efektif (18 Ara FRED · Fed %4,00–4,25)",
+        "effective_rate_note_en": "EFFR effective (Dec 18 FRED · Fed 4.00–4.25%)",
         "funding_spread_bp": 1,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Fed / IMF 2027",
