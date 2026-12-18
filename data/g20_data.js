@@ -1681,7 +1681,9 @@ window.G20_DATA = {
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": []
+    "source_failures": [
+      "TÜFE BRA: HTTP 304"
+    ]
   },
   "glossary": {
     "cli": {
