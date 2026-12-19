@@ -1682,6 +1682,9 @@ window.G20_DATA = {
       "warnings": 0
     },
     "source_failures": [
+      "Bank of Korea: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "Politika faizi KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "TÜFE KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "TÜFE USA: HTTP 403"
     ]
   },
