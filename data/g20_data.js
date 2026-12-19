@@ -1,10 +1,10 @@
 /* Otomatik üretilmiştir: scripts/fetch_g20_data.py */
 window.G20_DATA = {
   "meta": {
-    "version": "2026.12.19-v9",
-    "updated_at": "2026-12-19",
-    "updated_label_tr": "19 Aralık 2026",
-    "updated_label_en": "December 19, 2026",
+    "version": "2026.12.20-v9",
+    "updated_at": "2026-12-20",
+    "updated_label_tr": "20 Aralık 2026",
+    "updated_label_en": "December 20, 2026",
     "years": [
       2019,
       2020,
@@ -225,8 +225,8 @@ window.G20_DATA = {
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (17 Ara 2026 – 19 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 17, 2026 – Dec 19, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (17 Ara 2026 – 20 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 17, 2026 – Dec 20, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -346,18 +346,18 @@ window.G20_DATA = {
         "mode": "auto",
         "as_of": "2026-12-04",
         "max_age_days": 14,
-        "period_tr": "2019–2026 BIS dönem ort. · Spot: TCMB 18 Ara 2026, ECB 15 Ara 2026, BIS (RUB/ARS) 4 Ara 2026",
-        "period_en": "2019–2026 BIS period avg · Spot: CBRT Dec 18, 2026, ECB Dec 15, 2026, BIS (RUB/ARS) Dec 4, 2026",
+        "period_tr": "2019–2026 BIS dönem ort. · Spot: TCMB 18 Ara 2026, ECB 18 Ara 2026, BIS (RUB/ARS) 4 Ara 2026",
+        "period_en": "2019–2026 BIS period avg · Spot: CBRT Dec 18, 2026, ECB Dec 18, 2026, BIS (RUB/ARS) Dec 4, 2026",
         "freq_tr": "Günlük",
         "freq_en": "Daily"
       }
     },
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "api_watermarks": {
-      "usa_policy": "2026-12-18",
+      "usa_policy": "2026-12-19",
       "ecb_policy": "2026-12-23",
       "can_policy": "2026-12-17",
-      "bra_policy": "2026-12-19",
+      "bra_policy": "2026-12-20",
       "usa_yields": "2026-12-17",
       "deu_yields": "2026-12-17",
       "can_yields": "2026-12-16",
@@ -365,8 +365,8 @@ window.G20_DATA = {
       "ecb_g4": "2026-12-11",
       "jpn_g4": "2026-11-01",
       "brent": "2026-12-15",
-      "ecb_policy_checked": "2026-12-19",
-      "imf_sdmx_supplements": "2026-12-19"
+      "ecb_policy_checked": "2026-12-20",
+      "imf_sdmx_supplements": "2026-12-20"
     },
     "feeds": {
       "SAU": {
@@ -448,8 +448,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "ECB",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -484,9 +484,9 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "BoJ",
-          "date": "2026-12-19",
+          "date": "2026-12-20",
           "since": "2026-12-21",
-          "due": "2026-12-29",
+          "due": "2026-12-30",
           "known": 1.5,
           "meeting": "2026-12-18"
         },
@@ -669,8 +669,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "RBI",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 6,
           "meeting": ""
         },
@@ -788,8 +788,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "BCB",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 13.75,
           "meeting": ""
         },
@@ -829,8 +829,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "ECB",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -854,8 +854,8 @@ window.G20_DATA = {
       "USA": {
         "policy": {
           "src": "FRED",
-          "date": "2026-12-18",
-          "due": "2026-12-28",
+          "date": "2026-12-19",
+          "due": "2026-12-29",
           "known": 4.13,
           "meeting": ""
         },
@@ -891,8 +891,8 @@ window.G20_DATA = {
       "DEU": {
         "policy": {
           "src": "ECB",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -927,8 +927,8 @@ window.G20_DATA = {
       "ITA": {
         "policy": {
           "src": "ECB",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -999,8 +999,8 @@ window.G20_DATA = {
       "MEX": {
         "policy": {
           "src": "Banxico",
-          "date": "2026-12-19",
-          "due": "2026-12-29",
+          "date": "2026-12-20",
+          "due": "2026-12-30",
           "known": 6.25,
           "meeting": ""
         },
@@ -1035,9 +1035,9 @@ window.G20_DATA = {
       "TUR": {
         "policy": {
           "src": "TCMB",
-          "date": "2026-12-19",
+          "date": "2026-12-20",
           "since": "2026-10-23",
-          "due": "2026-12-29",
+          "due": "2026-12-30",
           "known": 36,
           "meeting": ""
         },
@@ -1072,9 +1072,9 @@ window.G20_DATA = {
       "IDN": {
         "policy": {
           "src": "Bank Indonesia",
-          "date": "2026-12-19",
+          "date": "2026-12-20",
           "since": "2026-12-16",
-          "due": "2026-12-29",
+          "due": "2026-12-30",
           "known": 6.25,
           "meeting": ""
         },
@@ -1145,9 +1145,9 @@ window.G20_DATA = {
       "POL": {
         "policy": {
           "src": "NBP",
-          "date": "2026-12-19",
+          "date": "2026-12-20",
           "since": "2026-03-05",
-          "due": "2026-12-29",
+          "due": "2026-12-30",
           "known": 3.75
         },
         "cpi": {
@@ -1682,9 +1682,6 @@ window.G20_DATA = {
       "warnings": 0
     },
     "source_failures": [
-      "Bank of Korea: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "Politika faizi KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "TÜFE KOR: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "TÜFE USA: HTTP 403"
     ]
   },
@@ -2139,8 +2136,8 @@ window.G20_DATA = {
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
         "effective_rate": 4.14,
-        "effective_rate_note_tr": "EFFR efektif (18 Ara FRED · Fed %4,00–4,25)",
-        "effective_rate_note_en": "EFFR effective (Dec 18 FRED · Fed 4.00–4.25%)",
+        "effective_rate_note_tr": "EFFR efektif (19 Ara FRED · Fed %4,00–4,25)",
+        "effective_rate_note_en": "EFFR effective (Dec 19 FRED · Fed 4.00–4.25%)",
         "funding_spread_bp": 1,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Fed / IMF 2027",
@@ -3219,13 +3216,13 @@ window.G20_DATA = {
           "2024": 7.1956,
           "2025": 7.1874,
           "2026": 6.7959,
-          "2027": 6.6986
+          "2027": 6.7038
         },
         "ytd_avg": 6.8088,
         "ytd_window": "2026-01..2026-10",
-        "spot": 6.6986,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 6.7038,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -3790,13 +3787,13 @@ window.G20_DATA = {
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.9317
+          "2027": 0.9342
         },
         "ytd_avg": 0.857,
         "ytd_window": "2026-01..2026-06",
-        "spot": 0.9317,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 0.9342,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -4361,13 +4358,13 @@ window.G20_DATA = {
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.9317
+          "2027": 0.9342
         },
         "ytd_avg": 0.857,
         "ytd_window": "2026-01..2026-06",
-        "spot": 0.9317,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 0.9342,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -4932,13 +4929,13 @@ window.G20_DATA = {
           "2024": 151.431,
           "2025": 149.6554,
           "2026": 158.4736,
-          "2027": 162.0423
+          "2027": 161.5004
         },
         "ytd_avg": 159.0938,
         "ytd_window": "2026-04..2026-10",
-        "spot": 162.0423,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 161.5004,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -5509,13 +5506,13 @@ window.G20_DATA = {
           "2024": 83.6679,
           "2025": 87.1661,
           "2026": 94.0354,
-          "2027": 91.9952
+          "2027": 92.3141
         },
         "ytd_avg": 95.1842,
         "ytd_window": "2026-04..2026-10",
-        "spot": 91.9952,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 92.3141,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -6080,13 +6077,13 @@ window.G20_DATA = {
           "2024": 0.7823,
           "2025": 0.7592,
           "2026": 0.7453,
-          "2027": 0.7797
+          "2027": 0.7815
         },
         "ytd_avg": 0.7455,
         "ytd_window": "2026-04..2026-10",
-        "spot": 0.7797,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 0.7815,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -6652,13 +6649,13 @@ window.G20_DATA = {
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.9317
+          "2027": 0.9342
         },
         "ytd_avg": 0.8642,
         "ytd_window": "2026-01..2026-10",
-        "spot": 0.9317,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 0.9342,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -7221,13 +7218,13 @@ window.G20_DATA = {
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.9317
+          "2027": 0.9342
         },
         "ytd_avg": 0.8642,
         "ytd_window": "2026-01..2026-10",
-        "spot": 0.9317,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 0.9342,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -7793,13 +7790,13 @@ window.G20_DATA = {
           "2024": 1.3696,
           "2025": 1.3981,
           "2026": 1.3907,
-          "2027": 1.4432
+          "2027": 1.4437
         },
         "ytd_avg": 1.3917,
         "ytd_window": "2026-04..2026-09",
-        "spot": 1.4432,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 1.4437,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -8365,13 +8362,13 @@ window.G20_DATA = {
           "2024": 5.3867,
           "2025": 5.5896,
           "2026": 5.1924,
-          "2027": 5.7825
+          "2027": 5.6756
         },
         "ytd_avg": 5.145,
         "ytd_window": "2026-01..2026-10",
-        "spot": 5.7825,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 5.6756,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -8936,13 +8933,13 @@ window.G20_DATA = {
           "2024": 1363.5283,
           "2025": 1421.5225,
           "2026": 1438.8792,
-          "2027": 1341.5541
+          "2027": 1345.0486
         },
         "ytd_avg": 1448.7484,
         "ytd_window": "2026-01..2026-10",
-        "spot": 1341.5541,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 1345.0486,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -9509,13 +9506,13 @@ window.G20_DATA = {
           "2024": 18.3254,
           "2025": 19.2128,
           "2026": 17.6258,
-          "2027": 19.7824
+          "2027": 19.9887
         },
         "ytd_avg": 17.4977,
         "ytd_window": "2026-01..2026-10",
-        "spot": 19.7824,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 19.9887,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -10081,13 +10078,13 @@ window.G20_DATA = {
           "2024": 1.5153,
           "2025": 1.5515,
           "2026": 1.4269,
-          "2027": 1.5523
+          "2027": 1.546
         },
         "ytd_avg": 1.4751,
         "ytd_window": "2025-07..2026-06",
-        "spot": 1.5523,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 1.546,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -11834,13 +11831,13 @@ window.G20_DATA = {
           "2024": 15854.8534,
           "2025": 16478.4401,
           "2026": 17546.7091,
-          "2027": 18415.9974
+          "2027": 18420.5531
         },
         "ytd_avg": 17546.7091,
         "ytd_window": "2026-01..2026-11",
-        "spot": 18415.9974,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 18420.5531,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     },
     {
@@ -13564,13 +13561,13 @@ window.G20_DATA = {
           "2024": 18.3229,
           "2025": 17.8782,
           "2026": 16.4382,
-          "2027": 17.5839
+          "2027": 17.7201
         },
         "ytd_avg": 16.4,
         "ytd_window": "2026-04..2026-10",
-        "spot": 17.5839,
-        "spot_date": "2026-12-15",
-        "spot_source": "BIS"
+        "spot": 17.7201,
+        "spot_date": "2026-12-18",
+        "spot_source": "ECB"
       }
     }
   ],
