@@ -1682,7 +1682,6 @@ window.G20_DATA = {
       "warnings": 0
     },
     "source_failures": [
-      "TÜFE CHN: fetch failed (ETIMEDOUT)",
       "TÜFE USA: HTTP 403"
     ]
   },
