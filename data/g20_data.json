@@ -224,8 +224,8 @@
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (18 Ara 2026 – 22 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 18, 2026 – Dec 22, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (20 Ara 2026 – 22 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 20, 2026 – Dec 22, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -233,7 +233,7 @@
         "freq_en": "Per meeting",
         "url": "https://data.bis.org/",
         "mode": "mixed",
-        "as_of": "2026-12-18",
+        "as_of": "2026-12-20",
         "max_age_days": 14
       },
       "cpi_latest": {
@@ -299,8 +299,8 @@
         "due": "2026-12-18"
       },
       "g4_liquidity": {
-        "period_tr": "Fed 16 Ara 2026 · ECB 11 Ara 2026 · BoJ Kas 2026 · Brent 15 Ara 2026 · PBoC elle girilir",
-        "period_en": "Fed Dec 16, 2026 · ECB Dec 11, 2026 · BoJ Nov 2026 · Brent Dec 15, 2026 · PBoC entered by hand",
+        "period_tr": "Fed 16 Ara 2026 · ECB 18 Ara 2026 · BoJ Kas 2026 · Brent 15 Ara 2026 · PBoC elle girilir",
+        "period_en": "Fed Dec 16, 2026 · ECB Dec 18, 2026 · BoJ Nov 2026 · Brent Dec 15, 2026 · PBoC entered by hand",
         "source": "FRED WALCL · ECBASSETSW · JPNASSETS · DCOILBRENTEU · PBoC",
         "kind_tr": "Haftalık / Aylık Yayın",
         "kind_en": "Weekly / Monthly Release",
@@ -345,23 +345,23 @@
         "mode": "auto",
         "as_of": "2026-12-04",
         "max_age_days": 14,
-        "period_tr": "2019–2026 BIS dönem ort. · Spot: TCMB 21 Ara 2026, ECB 21 Ara 2026, BIS (RUB/ARS) 4 Ara 2026",
-        "period_en": "2019–2026 BIS period avg · Spot: CBRT Dec 21, 2026, ECB Dec 21, 2026, BIS (RUB/ARS) Dec 4, 2026",
+        "period_tr": "2019–2026 BIS dönem ort. · Spot: TCMB 22 Ara 2026, ECB 22 Ara 2026, BIS (RUB/ARS) 4 Ara 2026",
+        "period_en": "2019–2026 BIS period avg · Spot: CBRT Dec 22, 2026, ECB Dec 22, 2026, BIS (RUB/ARS) Dec 4, 2026",
         "freq_tr": "Günlük",
         "freq_en": "Daily"
       }
     },
     "updated": "2026-12-22",
     "api_watermarks": {
-      "usa_policy": "2026-12-21",
+      "usa_policy": "2026-12-22",
       "ecb_policy": "2026-12-23",
-      "can_policy": "2026-12-18",
+      "can_policy": "2026-12-21",
       "bra_policy": "2026-12-22",
       "usa_yields": "2026-12-18",
       "deu_yields": "2026-12-18",
-      "can_yields": "2026-12-18",
+      "can_yields": "2026-12-21",
       "usa_g4": "2026-12-16",
-      "ecb_g4": "2026-12-11",
+      "ecb_g4": "2026-12-18",
       "jpn_g4": "2026-11-01",
       "brent": "2026-12-15",
       "ecb_policy_checked": "2026-12-22",
@@ -587,13 +587,13 @@
         "yields": {
           "src": "ChinaBond",
           "auto": {
-            "y2": "2026-12-21",
-            "y5": "2026-12-21",
-            "y10": "2026-12-21",
-            "y30": "2026-12-21"
+            "y2": "2026-12-22",
+            "y5": "2026-12-22",
+            "y10": "2026-12-22",
+            "y30": "2026-12-22"
           },
-          "date": "2026-12-21",
-          "due": "2026-12-31"
+          "date": "2026-12-22",
+          "due": "2027-01-01"
         },
         "policy": {
           "src": "BIS",
@@ -623,13 +623,13 @@
         "yields": {
           "src": "CBR",
           "auto": {
-            "y2": "2026-12-21",
-            "y5": "2026-12-21",
-            "y10": "2026-12-21",
-            "y30": "2026-12-21"
+            "y2": "2026-12-22",
+            "y5": "2026-12-22",
+            "y10": "2026-12-22",
+            "y30": "2026-12-22"
           },
-          "date": "2026-12-21",
-          "due": "2026-12-31"
+          "date": "2026-12-22",
+          "due": "2027-01-01"
         },
         "policy": {
           "src": "CBR",
@@ -745,10 +745,10 @@
         },
         "policy": {
           "src": "Bank of England",
-          "date": "2026-12-18",
-          "due": "2026-12-28",
+          "date": "2026-12-21",
+          "due": "2026-12-31",
           "known": 4,
-          "meeting": ""
+          "meeting": "2026-12-17"
         },
         "cpi": {
           "src": "ONS",
@@ -853,8 +853,8 @@
       "USA": {
         "policy": {
           "src": "FRED",
-          "date": "2026-12-21",
-          "due": "2026-12-31",
+          "date": "2026-12-22",
+          "due": "2027-01-01",
           "known": 4.13,
           "meeting": ""
         },
@@ -962,8 +962,8 @@
       "CAN": {
         "policy": {
           "src": "Bank of Canada",
-          "date": "2026-12-18",
-          "due": "2026-12-28",
+          "date": "2026-12-21",
+          "due": "2026-12-31",
           "known": 2.75,
           "meeting": ""
         },
@@ -975,13 +975,13 @@
         "yields": {
           "src": "Bank of Canada",
           "auto": {
-            "y2": "2026-12-18",
-            "y5": "2026-12-18",
-            "y10": "2026-12-18",
-            "y30": "2026-12-18"
+            "y2": "2026-12-21",
+            "y5": "2026-12-21",
+            "y10": "2026-12-21",
+            "y30": "2026-12-21"
           },
-          "date": "2026-12-18",
-          "due": "2026-12-28"
+          "date": "2026-12-21",
+          "due": "2026-12-31"
         },
         "cds": {
           "manual": true,
@@ -1680,7 +1680,10 @@
       "errors": 0,
       "warnings": 0
     },
-    "source_failures": []
+    "source_failures": [
+      "ECB eğrisi: HTTP 504",
+      "Tesouro Nacional: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+    ]
   },
   "glossary": {
     "cli": {
@@ -2133,8 +2136,8 @@
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
         "effective_rate": 4.14,
-        "effective_rate_note_tr": "EFFR efektif (21 Ara FRED · Fed %4,00–4,25)",
-        "effective_rate_note_en": "EFFR effective (Dec 21 FRED · Fed 4.00–4.25%)",
+        "effective_rate_note_tr": "EFFR efektif (22 Ara FRED · Fed %4,00–4,25)",
+        "effective_rate_note_en": "EFFR effective (Dec 22 FRED · Fed 4.00–4.25%)",
         "funding_spread_bp": 1,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Fed / IMF 2027",
@@ -2638,7 +2641,7 @@
         "ytd_avg": 1,
         "ytd_window": "2025-10..2026-09",
         "spot": 1,
-        "spot_date": "2026-12-21",
+        "spot_date": "2026-12-22",
         "spot_source": "Baz Para Birimi"
       }
     },
@@ -2719,7 +2722,7 @@
         "reer_z10": -0.64,
         "reer_pct10": 34,
         "y5": 1.28,
-        "y30": 1.97,
+        "y30": 1.95,
         "lt_cpi_exp": 1.6,
         "lt_cpi_src": "IMF 5Y Ort.",
         "g_nom": 5.5,
@@ -3023,9 +3026,9 @@
           "y2": 1.1,
           "y5": 1.28,
           "y10": 1.52,
-          "y30": 1.97,
+          "y30": 1.95,
           "s2s10_bp": 42,
-          "s10s30_bp": 45,
+          "s10s30_bp": 43,
           "y10_med5": 2.55,
           "y10_z10": -2.19,
           "y10_pct10": 2,
@@ -3213,12 +3216,12 @@
           "2024": 7.1956,
           "2025": 7.1874,
           "2026": 6.7959,
-          "2027": 6.7042
+          "2027": 6.7065
         },
         "ytd_avg": 6.8088,
         "ytd_window": "2026-01..2026-10",
-        "spot": 6.7042,
-        "spot_date": "2026-12-21",
+        "spot": 6.7065,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -3784,12 +3787,12 @@
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.934
+          "2027": 0.9355
         },
         "ytd_avg": 0.857,
         "ytd_window": "2026-01..2026-06",
-        "spot": 0.934,
-        "spot_date": "2026-12-21",
+        "spot": 0.9355,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -4355,12 +4358,12 @@
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.934
+          "2027": 0.9355
         },
         "ytd_avg": 0.857,
         "ytd_window": "2026-01..2026-06",
-        "spot": 0.934,
-        "spot_date": "2026-12-21",
+        "spot": 0.9355,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -4926,12 +4929,12 @@
           "2024": 151.431,
           "2025": 149.6554,
           "2026": 158.4736,
-          "2027": 161.6232
+          "2027": 161.6838
         },
         "ytd_avg": 159.0938,
         "ytd_window": "2026-04..2026-10",
-        "spot": 161.6232,
-        "spot_date": "2026-12-21",
+        "spot": 161.6838,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -5503,12 +5506,12 @@
           "2024": 83.6679,
           "2025": 87.1661,
           "2026": 94.0354,
-          "2027": 92.3751
+          "2027": 92.7947
         },
         "ytd_avg": 95.1842,
         "ytd_window": "2026-04..2026-10",
-        "spot": 92.3751,
-        "spot_date": "2026-12-21",
+        "spot": 92.7947,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -5665,8 +5668,8 @@
       },
       "monetary": {
         "cpi_target": 2,
-        "last_move_tr": "Kas +25 bp → %4,00 · 17 Ara BoE kararı",
-        "last_move_en": "Nov +25 bps → 4.00% · Dec 17 BoE decision"
+        "last_move_tr": "17 Ara 2026: %4,00 sabit",
+        "last_move_en": "Dec 17, 2026: held at 4.00%"
       },
       "waffle": {
         "social": 35,
@@ -6079,7 +6082,7 @@
         "ytd_avg": 0.7467,
         "ytd_window": "2026-04..2026-11",
         "spot": 0.7821,
-        "spot_date": "2026-12-21",
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -6646,12 +6649,12 @@
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.934
+          "2027": 0.9355
         },
         "ytd_avg": 0.8642,
         "ytd_window": "2026-01..2026-10",
-        "spot": 0.934,
-        "spot_date": "2026-12-21",
+        "spot": 0.9355,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -7215,12 +7218,12 @@
           "2024": 0.9241,
           "2025": 0.8867,
           "2026": 0.8678,
-          "2027": 0.934
+          "2027": 0.9355
         },
         "ytd_avg": 0.8642,
         "ytd_window": "2026-01..2026-10",
-        "spot": 0.934,
-        "spot_date": "2026-12-21",
+        "spot": 0.9355,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -7245,8 +7248,8 @@
         "core_cpi": 2.4,
         "unemp": 6.5,
         "policy_rate": 2.75,
-        "y10": 3.69,
-        "y2": 3.25,
+        "y10": 3.74,
+        "y2": 3.29,
         "fiscal_bal": -2.49,
         "primary_bal": -2.55,
         "rev_gdp": 42.09,
@@ -7300,8 +7303,8 @@
         "reer_dev10_pct": -6.3,
         "reer_z10": -2.23,
         "reer_pct10": 1,
-        "y5": 3.39,
-        "y30": 4.13,
+        "y5": 3.44,
+        "y30": 4.17,
         "lt_cpi_exp": 2.05,
         "lt_cpi_src": "BoC / IMF 5Y",
         "g_nom": 3.9,
@@ -7550,11 +7553,11 @@
         "investable": true,
         "y10_ccy": "CAD",
         "cds_5y_bp": 40,
-        "spread_10y_bp": -129,
+        "spread_10y_bp": -124,
         "spread_ref": "UST",
-        "real_10y_yield": 1.61,
+        "real_10y_yield": 1.66,
         "real_policy_rate": 0.34,
-        "curve_2y_policy_bp": 50,
+        "curve_2y_policy_bp": 54,
         "twin_bal_gdp": -2.6,
         "reserve_ccy": true,
         "import_cover_mo": 1.6,
@@ -7591,15 +7594,15 @@
         "real_exante_eff": 0.34,
         "real_expost_headline": 0.34,
         "real_exante_headline": 0.34,
-        "real_10y_exante": 1.26,
+        "real_10y_exante": 1.31,
         "curve": {
           "eff": 2.75,
-          "y2": 3.25,
-          "y5": 3.39,
-          "y10": 3.69,
-          "y30": 4.13,
-          "s2s10_bp": 44,
-          "s10s30_bp": 44,
+          "y2": 3.29,
+          "y5": 3.44,
+          "y10": 3.74,
+          "y30": 4.17,
+          "s2s10_bp": 45,
+          "s10s30_bp": 43,
           "y10_med5": 3.29,
           "y10_z10": 1.27,
           "y10_pct10": 98,
@@ -7611,9 +7614,9 @@
           "term_prem_signal_en": "Balanced Term Premium"
         },
         "pub_debt_2024": 110,
-        "real_2y_exante": 0.83,
-        "real_10y_expost": 1.26,
-        "real_10y_lt": 1.61,
+        "real_2y_exante": 0.87,
+        "real_10y_expost": 1.31,
+        "real_10y_lt": 1.66,
         "fiscal_impulse_2025": -0.31,
         "fiscal_impulse_2026": 0.65,
         "mon_chg_2025": -1,
@@ -7787,12 +7790,12 @@
           "2024": 1.3696,
           "2025": 1.3981,
           "2026": 1.3907,
-          "2027": 1.4412
+          "2027": 1.4355
         },
         "ytd_avg": 1.3917,
         "ytd_window": "2026-04..2026-09",
-        "spot": 1.4412,
-        "spot_date": "2026-12-21",
+        "spot": 1.4355,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -8359,12 +8362,12 @@
           "2024": 5.3867,
           "2025": 5.5896,
           "2026": 5.1924,
-          "2027": 5.6755
+          "2027": 5.6769
         },
         "ytd_avg": 5.145,
         "ytd_window": "2026-01..2026-10",
-        "spot": 5.6755,
-        "spot_date": "2026-12-21",
+        "spot": 5.6769,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -8930,12 +8933,12 @@
           "2024": 1363.5283,
           "2025": 1421.5225,
           "2026": 1438.8792,
-          "2027": 1333.2586
+          "2027": 1338.8775
         },
         "ytd_avg": 1448.7484,
         "ytd_window": "2026-01..2026-10",
-        "spot": 1333.2586,
-        "spot_date": "2026-12-21",
+        "spot": 1338.8775,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -9503,12 +9506,12 @@
           "2024": 18.3254,
           "2025": 19.2128,
           "2026": 17.6258,
-          "2027": 19.9775
+          "2027": 20.0315
         },
         "ytd_avg": 17.4977,
         "ytd_window": "2026-01..2026-10",
-        "spot": 19.9775,
-        "spot_date": "2026-12-21",
+        "spot": 20.0315,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -10075,12 +10078,12 @@
           "2024": 1.5153,
           "2025": 1.5515,
           "2026": 1.4269,
-          "2027": 1.5426
+          "2027": 1.5396
         },
         "ytd_avg": 1.4751,
         "ytd_window": "2025-07..2026-06",
-        "spot": 1.5426,
-        "spot_date": "2026-12-21",
+        "spot": 1.5396,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -10105,8 +10108,8 @@
         "core_cpi": 6.4,
         "unemp": 2.2,
         "policy_rate": 14,
-        "y10": 17.87,
-        "y2": 15.61,
+        "y10": 17.54,
+        "y2": 15.46,
         "fiscal_bal": -3.17,
         "primary_bal": -2.1,
         "rev_gdp": 36.07,
@@ -10160,13 +10163,13 @@
         "reer_dev10_pct": 13.4,
         "reer_z10": 0.95,
         "reer_pct10": 88,
-        "y5": 17.27,
-        "y30": 18.15,
+        "y5": 17.01,
+        "y30": 17.81,
         "lt_cpi_exp": 4.5,
         "lt_cpi_src": "CBR / IMF 5Y",
         "g_nom": 7.1,
         "r_eff_minus_g": -1.56,
-        "r_10y_minus_g": 10.8,
+        "r_10y_minus_g": 10.4,
         "gfn_is_est": true,
         "capb_2024": -2.43,
         "r_eff_gross": 7.77,
@@ -10418,9 +10421,9 @@
         "cds_5y_bp": null,
         "spread_10y_bp": null,
         "spread_ref": "NR",
-        "real_10y_yield": 12.79,
+        "real_10y_yield": 12.48,
         "real_policy_rate": 6.28,
-        "curve_2y_policy_bp": 161,
+        "curve_2y_policy_bp": 146,
         "twin_bal_gdp": 0.6,
         "reserve_ccy": false,
         "import_cover_mo": 16.8,
@@ -10456,15 +10459,15 @@
         "real_exante_eff": 8.78,
         "real_expost_headline": 6.28,
         "real_exante_headline": 8.78,
-        "real_10y_exante": 12.47,
+        "real_10y_exante": 12.16,
         "curve": {
           "eff": 14,
-          "y2": 15.61,
-          "y5": 17.27,
-          "y10": 17.87,
-          "y30": 18.15,
-          "s2s10_bp": 226,
-          "s10s30_bp": 28,
+          "y2": 15.46,
+          "y5": 17.01,
+          "y10": 17.54,
+          "y30": 17.81,
+          "s2s10_bp": 208,
+          "s10s30_bp": 27,
           "y10_med5": 11.4,
           "y10_z10": 2.08,
           "y10_pct10": 96,
@@ -10476,9 +10479,9 @@
           "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 14.8,
-        "real_2y_exante": 10.31,
-        "real_10y_expost": 9.89,
-        "real_10y_lt": 12.79,
+        "real_2y_exante": 10.17,
+        "real_10y_expost": 9.58,
+        "real_10y_lt": 12.48,
         "fiscal_impulse_2025": 1.89,
         "fiscal_impulse_2026": -2.1,
         "mon_chg_2025": -5,
@@ -11256,12 +11259,12 @@
           "2024": 32.87,
           "2025": 39.57,
           "2026": 46.4762,
-          "2027": 51.4406
+          "2027": 51.467
         },
         "ytd_avg": 46.4762,
         "ytd_window": "2026-01..2026-11",
-        "spot": 51.4406,
-        "spot_date": "2026-12-21",
+        "spot": 51.467,
+        "spot_date": "2026-12-22",
         "spot_source": "TCMB"
       }
     },
@@ -11828,12 +11831,12 @@
           "2024": 15854.8534,
           "2025": 16478.4401,
           "2026": 17546.7091,
-          "2027": 18380.2466
+          "2027": 18430.449
         },
         "ytd_avg": 17546.7091,
         "ytd_window": "2026-01..2026-11",
-        "spot": 18380.2466,
-        "spot_date": "2026-12-21",
+        "spot": 18430.449,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     },
@@ -12412,7 +12415,7 @@
         "ytd_avg": 3.75,
         "ytd_window": "2026-01..2026-09",
         "spot": 3.75,
-        "spot_date": "2026-12-21",
+        "spot_date": "2026-12-22",
         "spot_source": "SAMA Sabit Kur"
       }
     },
@@ -12458,7 +12461,7 @@
         "cci": 99.5,
         "credit_gap": -4.8,
         "ppp_world_share": 0.7,
-        "net_debt_gdp": 65.4,
+        "net_debt_gdp": 65.21,
         "capb_gdp": 2.41,
         "capb_2025": 1.97,
         "tax_gdp": 27.6,
@@ -12503,11 +12506,11 @@
         "capb_2024": 3.49,
         "r_eff_gross": 3.17,
         "net_debt_basis": "imf_cash_net",
-        "net_debt_assets_gdp": 3.95,
-        "net_debt_period": "2026-08",
+        "net_debt_assets_gdp": 4.14,
+        "net_debt_period": "2026-10",
         "net_debt_src": "IMF MFS_DC / WEO",
-        "net_debt_note_tr": "Nakit-net kamu borcu: IMF FM brüt borç (%69,3) eksi merkez bankası ve mevduat bankalarındaki kamu mevduatları (IMF MFS_DC 2026-08: %3,95 GSYH).",
-        "net_debt_note_en": "Cash-net public debt: IMF FM gross debt (69.3%) minus central government deposits in depository corporations (IMF MFS_DC 2026-08: 3.95% GDP)."
+        "net_debt_note_tr": "Nakit-net kamu borcu: IMF FM brüt borç (%69,3) eksi merkez bankası ve mevduat bankalarındaki kamu mevduatları (IMF MFS_DC 2026-10: %4,14 GSYH).",
+        "net_debt_note_en": "Cash-net public debt: IMF FM gross debt (69.3%) minus central government deposits in depository corporations (IMF MFS_DC 2026-10: 4.14% GDP)."
       },
       "fiscal_actuals": {
         "fiscal_year_tr": "1 Oca – 31 Ara (Nakit Bütçe / Sıfır Açık)",
@@ -13558,12 +13561,12 @@
           "2024": 18.3229,
           "2025": 17.8782,
           "2026": 16.4382,
-          "2027": 17.7283
+          "2027": 17.8659
         },
         "ytd_avg": 16.4,
         "ytd_window": "2026-04..2026-10",
-        "spot": 17.7283,
-        "spot_date": "2026-12-21",
+        "spot": 17.8659,
+        "spot_date": "2026-12-22",
         "spot_source": "ECB"
       }
     }
@@ -14601,37 +14604,37 @@
     ]
   },
   "g4_liquidity": {
-    "as_of_tr": "Fed 16 Ara 2026 · ECB 11 Ara 2026 · BoJ Kas 2026 · Brent 15 Ara 2026 · PBoC elle girilir",
-    "as_of_en": "Fed Dec 16, 2026 · ECB Dec 11, 2026 · BoJ Nov 2026 · Brent Dec 15, 2026 · PBoC entered by hand",
+    "as_of_tr": "Fed 16 Ara 2026 · ECB 18 Ara 2026 · BoJ Kas 2026 · Brent 15 Ara 2026 · PBoC elle girilir",
+    "as_of_en": "Fed Dec 16, 2026 · ECB Dec 18, 2026 · BoJ Nov 2026 · Brent Dec 15, 2026 · PBoC entered by hand",
     "latest": {
       "period": "2026-Q4",
       "date": "2026-12-16",
       "fed": 6.75,
-      "ecb": 6.31,
+      "ecb": 6.32,
       "boj": 3.88,
       "pboc": 7.62,
-      "total": 24.56,
+      "total": 24.57,
       "brent": 83.3,
       "dxy_broad": 125.9,
-      "yoy_usd_t": -0.52,
-      "yoy_pct": -2.1
+      "yoy_usd_t": -0.51,
+      "yoy_pct": -2
     },
     "peak": {
       "period": "2021-Q4",
       "total": 30.95
     },
-    "vs_peak_usd_t": -6.39,
+    "vs_peak_usd_t": -6.38,
     "vs_peak_pct": -20.6,
     "yoy_by_cb": {
       "fed": 0.11,
-      "ecb": -0.92,
+      "ecb": -0.91,
       "boj": -0.44,
       "pboc": 0.73
     },
     "regime_tr": "Ilımlı Daralma (ECB & BoJ QT vs PBoC Genişlemesi · Fed Yatay)",
     "regime_en": "Mild Tightening (ECB & BoJ QT vs PBoC Expansion · Fed Flat)",
-    "em_signal_tr": "G4 bilançosu 2025 sonuna göre −$0,52 tr (−%2,1) değişti: Fed +$0,11 tr, ECB −$0,92 tr, BoJ −$0,44 tr, PBoC +$0,73 tr. Toplamdaki daralma EM tahvil akımları için hafif olumsuz.",
-    "em_signal_en": "G4 balance sheets changed by −$0.52T (−2.1%) versus end-2025: Fed +$0.11T, ECB −$0.92T, BoJ −$0.44T, PBoC +$0.73T. The overall contraction is a mild headwind for EM bond flows.",
+    "em_signal_tr": "G4 bilançosu 2025 sonuna göre −$0,51 tr (−%2,0) değişti: Fed +$0,11 tr, ECB −$0,91 tr, BoJ −$0,44 tr, PBoC +$0,73 tr. Toplamdaki daralma EM tahvil akımları için hafif olumsuz.",
+    "em_signal_en": "G4 balance sheets changed by −$0.51T (−2.0%) versus end-2025: Fed +$0.11T, ECB −$0.91T, BoJ −$0.44T, PBoC +$0.73T. The overall contraction is a mild headwind for EM bond flows.",
     "brent_live": 83.3,
     "dxy_broad_live": 125.9,
     "series": [
@@ -14821,14 +14824,14 @@
         "period": "2026-Q4",
         "date": "2026-12-16",
         "fed": 6.75,
-        "ecb": 6.31,
+        "ecb": 6.32,
         "boj": 3.88,
         "pboc": 7.62,
-        "total": 24.56,
+        "total": 24.57,
         "brent": 83.3,
         "dxy_broad": 125.9,
-        "yoy_usd_t": -0.52,
-        "yoy_pct": -2.1
+        "yoy_usd_t": -0.51,
+        "yoy_pct": -2
       }
     ]
   },
