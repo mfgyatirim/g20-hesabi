@@ -161,10 +161,10 @@ const TUR_MED5 = {
   exp_tot: [7.1, 13.1, 19.9, 26.9, 34.3, 41.4, 50.1, 57.8, 66.4, 75.3, 84.1, 100.0],
   exp_tot_norm: [6.1, 13.0, 20.4, 27.9, 34.5, 42.4, 50.6, 59.8, 69.2, 79.1, 87.5, 100.0],
 };
-// 2026 ve 2027 Bütçe Kanunu / Teklifi başlangıç ödenekleri ve OVP nominal GSYH (milyar TL)
+// 2026 Bütçe Kanunu ve 2027 (7600 s. Kanun, 21 Ara 2026 TBMM kabul) başlangıç ödenekleri ve OVP nominal GSYH (milyar TL)
 const TUR_BUDGETS = {
   "2026": { exp_tot: 18978.8, rev: 16266.1, tax: 13833.1, pers: 4907.3, interest: 2741.7, curr_tr: 6870.8, capex: 1312.3, gdp: 85346 },
-  "2027": { exp_tot: 27276.1, rev: 23407.0, tax: 20025.7, pers: 6318.5, interest: 3975.0, curr_tr: 10240.1, capex: 1938.2, gdp: 111207 },
+  "2027": { exp_tot: 27309.1, rev: 23441.0, tax: 19906.0, pers: 6318.5, interest: 3975.0, curr_tr: 10240.1, capex: 1854.8, gdp: 111207 },
 };
 const TR_FULL = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
@@ -172,13 +172,25 @@ function applyTurkeyBudget(ctx, b) {
   if (!b) return;
   const c = ctx.C.get("TUR"), y = c.fiscal_actuals.ytd, L = c.latest, [, we] = y.window;
   const p1 = (v) => Math.round((v + Number.EPSILON) * 10) / 10;
-  // Borç ortalama vade güncellemesi (HMB aylık borç istatistiklerinden bağımsız olarak çalışır)
+  // Borç ortalama vade ve döviz payı güncellemesi (HMB aylık borç istatistiklerinden bağımsız olarak çalışır)
   if (b.borc?.vade_vals?.length >= 3 && b.borc.vade_label && b.borc.vade_label !== c.sovereign.avg_maturity_label) {
-    const newMat = p1(b.borc.vade_vals[2]);
+    const newDom = p1(b.borc.vade_vals[0]), newExt = p1(b.borc.vade_vals[1]), newMat = p1(b.borc.vade_vals[2]);
     if (newMat >= 2.0 && newMat <= 12.0) {
       ctx.note("TUR.avg_maturity_yr", c.sovereign.avg_maturity_yr, newMat, `HMB ${b.borc.vade_label}`);
       c.sovereign.avg_maturity_yr = newMat;
+      if (newDom >= 0.5 && newDom <= 12.0) c.sovereign.dom_maturity_yr = newDom;
+      if (newExt >= 1.0 && newExt <= 20.0) c.sovereign.ext_maturity_yr = newExt;
       c.sovereign.avg_maturity_label = b.borc.vade_label;
+    }
+  }
+  if (typeof b.borc?.doviz_pct === "number" && b.borc.stok_label && b.borc.stok_label !== c.sovereign.debt_stock_label) {
+    const newFx = p1(b.borc.doviz_pct);
+    if (newFx >= 15 && newFx <= 85) {
+      ctx.note("TUR.fx_debt_pct", c.sovereign.fx_debt_pct, newFx, `HMB ${b.borc.stok_label}`);
+      c.sovereign.fx_debt_pct = newFx;
+      if (c.maturity_wall) c.maturity_wall.fx_share_pct = newFx;
+      c.sovereign.debt_stock_label = b.borc.stok_label;
+      if (typeof b.borc.toplam_bn === "number") c.sovereign.debt_stock_tl_b = p1(b.borc.toplam_bn);
     }
   }
   const m = Number(b.months);
