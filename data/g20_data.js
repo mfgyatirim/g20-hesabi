@@ -377,7 +377,7 @@ window.G20_DATA = {
       "ecb_g4": "2026-12-18",
       "jpn_g4": "2026-11-01",
       "brent": "2026-12-22",
-      "ecb_policy_checked": "2026-12-24",
+      "ecb_policy_checked": "2026-12-25",
       "imf_sdmx_supplements": "2026-12-25"
     },
     "feeds": {
@@ -452,16 +452,16 @@ window.G20_DATA = {
           "auto": {
             "y2": "2026-12-23",
             "y5": "2026-12-23",
-            "y10": "2026-12-22",
+            "y10": "2026-12-23",
             "y30": "2026-12-23"
           },
-          "date": "2026-12-22",
-          "due": "2027-01-01"
+          "date": "2026-12-23",
+          "due": "2027-01-02"
         },
         "policy": {
           "src": "ECB",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -486,13 +486,13 @@ window.G20_DATA = {
         "yields": {
           "src": "MoF Japan",
           "auto": {
-            "y2": "2026-12-23",
-            "y5": "2026-12-23",
-            "y10": "2026-12-23",
-            "y30": "2026-12-23"
+            "y2": "2026-12-24",
+            "y5": "2026-12-24",
+            "y10": "2026-12-24",
+            "y30": "2026-12-24"
           },
-          "date": "2026-12-23",
-          "due": "2027-01-02"
+          "date": "2026-12-24",
+          "due": "2027-01-03"
         },
         "policy": {
           "src": "BoJ",
@@ -646,8 +646,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "CBR",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 14,
           "meeting": "2026-12-18"
         },
@@ -841,8 +841,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "ECB",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -903,8 +903,8 @@ window.G20_DATA = {
       "DEU": {
         "policy": {
           "src": "ECB",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -939,8 +939,8 @@ window.G20_DATA = {
       "ITA": {
         "policy": {
           "src": "ECB",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -1696,7 +1696,9 @@ window.G20_DATA = {
     "source_failures": [
       "BIS enflasyon: HTTP 503",
       "BIS politika faizi: HTTP 503",
-      "TÜFE AUS: HTTP 503"
+      "Politika faizi TUR: fetch failed (ETIMEDOUT)",
+      "TÜFE AUS: HTTP 503",
+      "TÜFE TUR: fetch failed (ETIMEDOUT)"
     ]
   },
   "glossary": {
@@ -3260,7 +3262,7 @@ window.G20_DATA = {
         "core_cpi": 2.5,
         "unemp": 6.3,
         "policy_rate": 2.75,
-        "y10": 3.88,
+        "y10": 3.9,
         "y2": 3.18,
         "fiscal_bal": -3.59,
         "primary_bal": -1.77,
@@ -3565,9 +3567,9 @@ window.G20_DATA = {
         "investable": true,
         "y10_ccy": "EUR",
         "cds_5y_bp": 26,
-        "spread_10y_bp": 58,
+        "spread_10y_bp": 60,
         "spread_ref": "Bund",
-        "real_10y_yield": 1.74,
+        "real_10y_yield": 1.76,
         "real_policy_rate": -0.92,
         "curve_2y_policy_bp": 43,
         "twin_bal_gdp": -2.4,
@@ -3605,15 +3607,15 @@ window.G20_DATA = {
         "real_exante_eff": 0.15,
         "real_expost_headline": -0.92,
         "real_exante_headline": 0.15,
-        "real_10y_exante": 1.25,
+        "real_10y_exante": 1.27,
         "curve": {
           "eff": 2.75,
           "y2": 3.18,
           "y5": 3.42,
-          "y10": 3.88,
+          "y10": 3.9,
           "y30": 4.45,
-          "s2s10_bp": 70,
-          "s10s30_bp": 57,
+          "s2s10_bp": 72,
+          "s10s30_bp": 55,
           "y10_med5": 3,
           "y10_z10": 1.47,
           "y10_pct10": 92,
@@ -3626,8 +3628,8 @@ window.G20_DATA = {
         },
         "pub_debt_2024": 86.3,
         "real_2y_exante": 0.57,
-        "real_10y_expost": 0.17,
-        "real_10y_lt": 1.74,
+        "real_10y_expost": 0.19,
+        "real_10y_lt": 1.76,
         "fiscal_impulse_2025": -0.13,
         "fiscal_impulse_2026": 0.4,
         "mon_chg_2025": -1,
@@ -4403,7 +4405,7 @@ window.G20_DATA = {
         "unemp": 2.5,
         "policy_rate": 1.5,
         "y10": 2.77,
-        "y2": 1.88,
+        "y2": 1.89,
         "fiscal_bal": -1.44,
         "primary_bal": -1.17,
         "rev_gdp": 36,
@@ -4457,8 +4459,8 @@ window.G20_DATA = {
         "reer_dev10_pct": -23.3,
         "reer_z10": -1.43,
         "reer_pct10": 8,
-        "y5": 2.16,
-        "y30": 4.01,
+        "y5": 2.17,
+        "y30": 4.02,
         "lt_cpi_exp": 2,
         "lt_cpi_src": "BoJ / IMF 5Y",
         "g_nom": 2.7,
@@ -4711,7 +4713,7 @@ window.G20_DATA = {
         "spread_ref": "UST",
         "real_10y_yield": 0.75,
         "real_policy_rate": -1.19,
-        "curve_2y_policy_bp": 40,
+        "curve_2y_policy_bp": 41,
         "twin_bal_gdp": 3.2,
         "reserve_ccy": true,
         "import_cover_mo": 14,
@@ -4750,12 +4752,12 @@ window.G20_DATA = {
         "real_10y_exante": 0.36,
         "curve": {
           "eff": 1.48,
-          "y2": 1.88,
-          "y5": 2.16,
+          "y2": 1.89,
+          "y5": 2.17,
           "y10": 2.77,
-          "y30": 4.01,
-          "s2s10_bp": 89,
-          "s10s30_bp": 124,
+          "y30": 4.02,
+          "s2s10_bp": 88,
+          "s10s30_bp": 125,
           "y10_med5": 0.89,
           "y10_z10": 2.47,
           "y10_pct10": 98,
@@ -4767,7 +4769,7 @@ window.G20_DATA = {
           "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 213.6,
-        "real_2y_exante": -0.51,
+        "real_2y_exante": -0.5,
         "real_10y_expost": 0.07,
         "real_10y_lt": 0.75,
         "fiscal_impulse_2025": -0.86,
