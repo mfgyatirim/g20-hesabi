@@ -237,8 +237,8 @@ window.G20_DATA = {
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (22 Ara 2026 – 25 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 22, 2026 – Dec 25, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (23 Ara 2026 – 25 Ara 2026) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 23, 2026 – Dec 25, 2026) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -246,7 +246,7 @@ window.G20_DATA = {
         "freq_en": "Per meeting",
         "url": "https://data.bis.org/",
         "mode": "mixed",
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "max_age_days": 14
       },
       "cpi_latest": {
@@ -287,8 +287,8 @@ window.G20_DATA = {
         "mode": "manual"
       },
       "yields_cds": {
-        "period_tr": "14 ülke otomatik (16 Ara 2026 – 24 Ara 2026) · elle: İtalya, Meksika, Türkiye, Endonezya, Suudi Arabistan, Arjantin · tüm CDS'ler elle girilir",
-        "period_en": "14 countries automatic (Dec 16, 2026 – Dec 24, 2026) · by hand: Italy, Mexico, Türkiye, Indonesia, Saudi Arabia, Argentina · all CDS entered by hand",
+        "period_tr": "14 ülke otomatik (16 Ara 2026 – 25 Ara 2026) · elle: İtalya, Meksika, Türkiye, Endonezya, Suudi Arabistan, Arjantin · tüm CDS'ler elle girilir",
+        "period_en": "14 countries automatic (Dec 16, 2026 – Dec 25, 2026) · by hand: Italy, Mexico, Türkiye, Indonesia, Saudi Arabia, Argentina · all CDS entered by hand",
         "source": "Ulusal merkez bankaları ve hazineler (ülke tablosunda) · World Gov Bonds 5Y CDS",
         "kind_tr": "Piyasa Kapanışı",
         "kind_en": "Market Close",
@@ -366,7 +366,7 @@ window.G20_DATA = {
     },
     "updated": "2026-12-25",
     "api_watermarks": {
-      "usa_policy": "2026-12-24",
+      "usa_policy": "2026-12-25",
       "ecb_policy": "2026-12-23",
       "can_policy": "2026-12-23",
       "bra_policy": "2026-12-25",
@@ -574,8 +574,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "Bank of Korea",
-          "date": "2026-12-22",
-          "due": "2027-01-01",
+          "date": "2026-12-23",
+          "due": "2027-01-02",
           "known": 3.25,
           "meeting": ""
         },
@@ -600,13 +600,13 @@ window.G20_DATA = {
         "yields": {
           "src": "ChinaBond",
           "auto": {
-            "y2": "2026-12-24",
-            "y5": "2026-12-24",
-            "y10": "2026-12-24",
-            "y30": "2026-12-24"
+            "y2": "2026-12-25",
+            "y5": "2026-12-25",
+            "y10": "2026-12-25",
+            "y30": "2026-12-25"
           },
-          "date": "2026-12-24",
-          "due": "2027-01-03"
+          "date": "2026-12-25",
+          "due": "2027-01-04"
         },
         "policy": {
           "src": "BIS",
@@ -866,8 +866,8 @@ window.G20_DATA = {
       "USA": {
         "policy": {
           "src": "FRED",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 4.13,
           "meeting": ""
         },
@@ -1696,9 +1696,7 @@ window.G20_DATA = {
     "source_failures": [
       "BIS enflasyon: HTTP 503",
       "BIS politika faizi: HTTP 503",
-      "Politika faizi TUR: fetch failed (ETIMEDOUT)",
-      "TÜFE AUS: HTTP 503",
-      "TÜFE TUR: fetch failed (ETIMEDOUT)"
+      "TÜFE AUS: HTTP 503"
     ]
   },
   "glossary": {
@@ -2152,8 +2150,8 @@ window.G20_DATA = {
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
         "effective_rate": 4.14,
-        "effective_rate_note_tr": "EFFR efektif (24 Ara FRED · Fed %4,00–4,25)",
-        "effective_rate_note_en": "EFFR effective (Dec 24 FRED · Fed 4.00–4.25%)",
+        "effective_rate_note_tr": "EFFR efektif (25 Ara FRED · Fed %4,00–4,25)",
+        "effective_rate_note_en": "EFFR effective (Dec 25 FRED · Fed 4.00–4.25%)",
         "funding_spread_bp": 1,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Fed / IMF 2027",
@@ -2682,7 +2680,7 @@ window.G20_DATA = {
         "core_cpi": 1.1,
         "unemp": 5.1,
         "policy_rate": 3,
-        "y10": 1.54,
+        "y10": 1.55,
         "y2": 1.12,
         "fiscal_bal": -8.04,
         "primary_bal": -6.94,
@@ -2738,12 +2736,12 @@ window.G20_DATA = {
         "reer_z10": -0.64,
         "reer_pct10": 34,
         "y5": 1.28,
-        "y30": 1.95,
+        "y30": 1.96,
         "lt_cpi_exp": 1.6,
         "lt_cpi_src": "IMF 5Y Ort.",
         "g_nom": 5.5,
         "r_eff_minus_g": -4.45,
-        "r_10y_minus_g": -4,
+        "r_10y_minus_g": -3.9,
         "gfn_is_est": true,
         "capb_2024": -5.77,
         "r_eff_gross": 1.53,
@@ -2996,9 +2994,9 @@ window.G20_DATA = {
         "investable": true,
         "y10_ccy": "CNY",
         "cds_5y_bp": 35,
-        "spread_10y_bp": -348,
+        "spread_10y_bp": -347,
         "spread_ref": "UST",
-        "real_10y_yield": -0.06,
+        "real_10y_yield": -0.05,
         "real_policy_rate": 0.89,
         "curve_2y_policy_bp": -38,
         "twin_bal_gdp": -4.0,
@@ -3036,14 +3034,14 @@ window.G20_DATA = {
         "real_exante_eff": 0.1,
         "real_expost_headline": 2.39,
         "real_exante_headline": 1.58,
-        "real_10y_exante": 0.14,
+        "real_10y_exante": 0.15,
         "curve": {
           "eff": 1.5,
           "y2": 1.12,
           "y5": 1.28,
-          "y10": 1.54,
-          "y30": 1.95,
-          "s2s10_bp": 42,
+          "y10": 1.55,
+          "y30": 1.96,
+          "s2s10_bp": 43,
           "s10s30_bp": 41,
           "y10_med5": 2.55,
           "y10_z10": -2.19,
@@ -3057,8 +3055,8 @@ window.G20_DATA = {
         },
         "pub_debt_2024": 90.5,
         "real_2y_exante": -0.28,
-        "real_10y_expost": 0.93,
-        "real_10y_lt": -0.06,
+        "real_10y_expost": 0.94,
+        "real_10y_lt": -0.05,
         "fiscal_impulse_2025": 0.81,
         "fiscal_impulse_2026": 0.12,
         "mon_chg_2025": -0.1,
