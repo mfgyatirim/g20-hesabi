@@ -574,8 +574,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "Bank of Korea",
-          "date": "2026-12-23",
-          "due": "2027-01-02",
+          "date": "2026-12-24",
+          "due": "2027-01-03",
           "known": 3.25,
           "meeting": ""
         },
