@@ -1696,8 +1696,7 @@ window.G20_DATA = {
     "source_failures": [
       "BIS enflasyon: HTTP 503",
       "BIS politika faizi: HTTP 503",
-      "TÜFE AUS: HTTP 503",
-      "TÜFE BRA: HTTP 304"
+      "TÜFE AUS: HTTP 503"
     ]
   },
   "glossary": {
