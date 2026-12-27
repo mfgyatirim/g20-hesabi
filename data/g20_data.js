@@ -366,7 +366,7 @@ window.G20_DATA = {
     },
     "updated": "2026-12-27",
     "api_watermarks": {
-      "usa_policy": "2026-12-26",
+      "usa_policy": "2026-12-27",
       "ecb_policy": "2026-12-23",
       "can_policy": "2026-12-23",
       "bra_policy": "2026-12-27",
@@ -574,8 +574,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "Bank of Korea",
-          "date": "2026-12-24",
-          "due": "2027-01-03",
+          "date": "2026-12-25",
+          "due": "2027-01-04",
           "known": 3.25,
           "meeting": ""
         },
@@ -866,8 +866,8 @@ window.G20_DATA = {
       "USA": {
         "policy": {
           "src": "FRED",
-          "date": "2026-12-26",
-          "due": "2027-01-05",
+          "date": "2026-12-27",
+          "due": "2027-01-06",
           "known": 4.13,
           "meeting": ""
         },
@@ -2150,8 +2150,8 @@ window.G20_DATA = {
         "cpi_period_tr": "BLS Kas 2026",
         "cpi_period_en": "BLS Nov 2026",
         "effective_rate": 4.14,
-        "effective_rate_note_tr": "EFFR efektif (26 Ara FRED · Fed %4,00–4,25)",
-        "effective_rate_note_en": "EFFR effective (Dec 26 FRED · Fed 4.00–4.25%)",
+        "effective_rate_note_tr": "EFFR efektif (27 Ara FRED · Fed %4,00–4,25)",
+        "effective_rate_note_en": "EFFR effective (Dec 27 FRED · Fed 4.00–4.25%)",
         "funding_spread_bp": 1,
         "cpi_exp_12m": 2.8,
         "cpi_exp_src_tr": "Fed / IMF 2027",
