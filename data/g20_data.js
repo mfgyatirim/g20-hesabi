@@ -312,8 +312,8 @@ window.G20_DATA = {
         "due": "2026-12-25"
       },
       "g4_liquidity": {
-        "period_tr": "Fed 23 Ara 2026 · ECB 25 Ara 2026 · BoJ Kas 2026 · Brent 22 Ara 2026 · PBoC elle girilir",
-        "period_en": "Fed Dec 23, 2026 · ECB Dec 25, 2026 · BoJ Nov 2026 · Brent Dec 22, 2026 · PBoC entered by hand",
+        "period_tr": "Fed 23 Ara 2026 · ECB 25 Ara 2026 · BoJ Kas 2026 · Brent 29 Ara 2026 · PBoC elle girilir",
+        "period_en": "Fed Dec 23, 2026 · ECB Dec 25, 2026 · BoJ Nov 2026 · Brent Dec 29, 2026 · PBoC entered by hand",
         "source": "FRED WALCL · ECBASSETSW · JPNASSETS · DCOILBRENTEU · PBoC",
         "kind_tr": "Haftalık / Aylık Yayın",
         "kind_en": "Weekly / Monthly Release",
@@ -368,7 +368,7 @@ window.G20_DATA = {
     "api_watermarks": {
       "usa_policy": "2026-12-30",
       "ecb_policy": "2026-12-23",
-      "can_policy": "2026-12-28",
+      "can_policy": "2026-12-29",
       "bra_policy": "2026-12-30",
       "usa_yields": "2026-12-28",
       "deu_yields": "2026-12-29",
@@ -376,7 +376,7 @@ window.G20_DATA = {
       "usa_g4": "2026-12-23",
       "ecb_g4": "2026-12-25",
       "jpn_g4": "2026-11-01",
-      "brent": "2026-12-22",
+      "brent": "2026-12-29",
       "ecb_policy_checked": "2026-12-30",
       "imf_sdmx_supplements": "2026-12-30"
     },
@@ -636,13 +636,13 @@ window.G20_DATA = {
         "yields": {
           "src": "CBR",
           "auto": {
-            "y2": "2026-12-29",
-            "y5": "2026-12-29",
-            "y10": "2026-12-29",
-            "y30": "2026-12-29"
+            "y2": "2026-12-30",
+            "y5": "2026-12-30",
+            "y10": "2026-12-30",
+            "y30": "2026-12-30"
           },
-          "date": "2026-12-29",
-          "due": "2027-01-08"
+          "date": "2026-12-30",
+          "due": "2027-01-09"
         },
         "policy": {
           "src": "CBR",
@@ -975,8 +975,8 @@ window.G20_DATA = {
       "CAN": {
         "policy": {
           "src": "Bank of Canada",
-          "date": "2026-12-28",
-          "due": "2027-01-07",
+          "date": "2026-12-29",
+          "due": "2027-01-08",
           "known": 2.75,
           "meeting": ""
         },
@@ -10124,8 +10124,8 @@ window.G20_DATA = {
         "core_cpi": 6.4,
         "unemp": 2.2,
         "policy_rate": 14,
-        "y10": 17.37,
-        "y2": 15.16,
+        "y10": 17.31,
+        "y2": 15.03,
         "fiscal_bal": -3.17,
         "primary_bal": -2.1,
         "rev_gdp": 36.07,
@@ -10179,13 +10179,13 @@ window.G20_DATA = {
         "reer_dev10_pct": 13.4,
         "reer_z10": 0.95,
         "reer_pct10": 88,
-        "y5": 16.77,
-        "y30": 17.66,
+        "y5": 16.68,
+        "y30": 17.74,
         "lt_cpi_exp": 4.5,
         "lt_cpi_src": "CBR / IMF 5Y",
         "g_nom": 7.1,
         "r_eff_minus_g": -1.56,
-        "r_10y_minus_g": 10.3,
+        "r_10y_minus_g": 10.2,
         "gfn_is_est": true,
         "capb_2024": -2.43,
         "r_eff_gross": 7.77,
@@ -10437,9 +10437,9 @@ window.G20_DATA = {
         "cds_5y_bp": null,
         "spread_10y_bp": null,
         "spread_ref": "NR",
-        "real_10y_yield": 12.32,
+        "real_10y_yield": 12.26,
         "real_policy_rate": 6.28,
-        "curve_2y_policy_bp": 116,
+        "curve_2y_policy_bp": 103,
         "twin_bal_gdp": 0.6,
         "reserve_ccy": false,
         "import_cover_mo": 16.8,
@@ -10475,15 +10475,15 @@ window.G20_DATA = {
         "real_exante_eff": 8.78,
         "real_expost_headline": 6.28,
         "real_exante_headline": 8.78,
-        "real_10y_exante": 11.99,
+        "real_10y_exante": 11.94,
         "curve": {
           "eff": 14,
-          "y2": 15.16,
-          "y5": 16.77,
-          "y10": 17.37,
-          "y30": 17.66,
-          "s2s10_bp": 221,
-          "s10s30_bp": 29,
+          "y2": 15.03,
+          "y5": 16.68,
+          "y10": 17.31,
+          "y30": 17.74,
+          "s2s10_bp": 228,
+          "s10s30_bp": 43,
           "y10_med5": 11.4,
           "y10_z10": 2.08,
           "y10_pct10": 96,
@@ -10495,9 +10495,9 @@ window.G20_DATA = {
           "term_prem_signal_en": "Elevated Term Premium / Long-End Value"
         },
         "pub_debt_2024": 14.8,
-        "real_2y_exante": 9.89,
-        "real_10y_expost": 9.43,
-        "real_10y_lt": 12.32,
+        "real_2y_exante": 9.76,
+        "real_10y_expost": 9.37,
+        "real_10y_lt": 12.26,
         "fiscal_impulse_2025": 1.89,
         "fiscal_impulse_2026": -2.1,
         "mon_chg_2025": -5,
@@ -14622,8 +14622,8 @@ window.G20_DATA = {
     ]
   },
   "g4_liquidity": {
-    "as_of_tr": "Fed 23 Ara 2026 · ECB 25 Ara 2026 · BoJ Kas 2026 · Brent 22 Ara 2026 · PBoC elle girilir",
-    "as_of_en": "Fed Dec 23, 2026 · ECB Dec 25, 2026 · BoJ Nov 2026 · Brent Dec 22, 2026 · PBoC entered by hand",
+    "as_of_tr": "Fed 23 Ara 2026 · ECB 25 Ara 2026 · BoJ Kas 2026 · Brent 29 Ara 2026 · PBoC elle girilir",
+    "as_of_en": "Fed Dec 23, 2026 · ECB Dec 25, 2026 · BoJ Nov 2026 · Brent Dec 29, 2026 · PBoC entered by hand",
     "latest": {
       "period": "2026-Q4",
       "date": "2026-12-23",
@@ -14632,7 +14632,7 @@ window.G20_DATA = {
       "boj": 3.88,
       "pboc": 7.62,
       "total": 24.63,
-      "brent": 93.1,
+      "brent": 88.1,
       "dxy_broad": 125.4,
       "yoy_usd_t": -0.45,
       "yoy_pct": -1.8
@@ -14653,7 +14653,7 @@ window.G20_DATA = {
     "regime_en": "Mild Tightening (ECB & BoJ QT vs PBoC Expansion · Fed Flat)",
     "em_signal_tr": "G4 bilançosu 2025 sonuna göre −$0,45 tr (−%1,8) değişti: Fed +$0,12 tr, ECB −$0,86 tr, BoJ −$0,44 tr, PBoC +$0,73 tr. Toplamdaki daralma EM tahvil akımları için hafif olumsuz.",
     "em_signal_en": "G4 balance sheets changed by −$0.45T (−1.8%) versus end-2025: Fed +$0.12T, ECB −$0.86T, BoJ −$0.44T, PBoC +$0.73T. The overall contraction is a mild headwind for EM bond flows.",
-    "brent_live": 93.1,
+    "brent_live": 88.1,
     "dxy_broad_live": 125.4,
     "series": [
       {
@@ -14846,7 +14846,7 @@ window.G20_DATA = {
         "boj": 3.88,
         "pboc": 7.62,
         "total": 24.63,
-        "brent": 93.1,
+        "brent": 88.1,
         "dxy_broad": 125.4,
         "yoy_usd_t": -0.45,
         "yoy_pct": -1.8
