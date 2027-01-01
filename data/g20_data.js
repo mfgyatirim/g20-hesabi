@@ -237,8 +237,8 @@ window.G20_DATA = {
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (29 Ara 2026 – 1 Oca 2027) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 29, 2026 – Jan 1, 2027) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (30 Ara 2026 – 1 Oca 2027) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 30, 2026 – Jan 1, 2027) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -246,7 +246,7 @@ window.G20_DATA = {
         "freq_en": "Per meeting",
         "url": "https://data.bis.org/",
         "mode": "mixed",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "max_age_days": 14
       },
       "cpi_latest": {
@@ -574,8 +574,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "Bank of Korea",
-          "date": "2026-12-29",
-          "due": "2027-01-08",
+          "date": "2026-12-30",
+          "due": "2027-01-09",
           "known": 3.25,
           "meeting": ""
         },
@@ -1699,6 +1699,7 @@ window.G20_DATA = {
       "Bank of England eğrisi: Cannot read properties of undefined (reading '0')",
       "Politika faizi IND: Cannot read properties of null (reading '1')",
       "RBI: Cannot read properties of null (reading '3')",
+      "Tesouro Nacional: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "TÜFE AUS: HTTP 503",
       "TÜFE CHN: Cannot read properties of null (reading '3')"
     ]
