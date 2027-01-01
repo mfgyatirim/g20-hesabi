@@ -1,10 +1,10 @@
 /* Otomatik üretilmiştir: scripts/fetch_g20_data.py */
 window.G20_DATA = {
   "meta": {
-    "version": "2027.01.01-v9",
-    "updated_at": "2027-01-01",
-    "updated_label_tr": "1 Ocak 2027",
-    "updated_label_en": "January 01, 2027",
+    "version": "2027.01.02-v9",
+    "updated_at": "2027-01-02",
+    "updated_label_tr": "2 Ocak 2027",
+    "updated_label_en": "January 02, 2027",
     "years": [
       2019,
       2020,
@@ -237,8 +237,8 @@ window.G20_DATA = {
         "max_age_days": 75
       },
       "policy_rates": {
-        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (30 Ara 2026 – 1 Oca 2027) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
-        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 30, 2026 – Jan 1, 2027) · via BIS: China · by hand: Saudi Arabia, Argentina",
+        "period_tr": "2019–2025 BIS yıl sonu · güncel oran 17 ülkede merkez bankasından (30 Ara 2026 – 2 Oca 2027) · BIS'ten: Çin · elle: Suudi Arabistan, Arjantin",
+        "period_en": "2019–2025 BIS year-end · current rate from the central bank in 17 countries (Dec 30, 2026 – Jan 2, 2027) · via BIS: China · by hand: Saudi Arabia, Argentina",
         "source": "BIS WS_CBPOL · Fed · ECB · TCMB · Ulusal MB",
         "kind_tr": "Resmî Karar",
         "kind_en": "Official Decision",
@@ -364,12 +364,12 @@ window.G20_DATA = {
         "freq_en": "Daily"
       }
     },
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "api_watermarks": {
       "usa_policy": "2027-01-01",
       "ecb_policy": "2026-12-23",
       "can_policy": "2026-12-30",
-      "bra_policy": "2027-01-01",
+      "bra_policy": "2027-01-02",
       "usa_yields": "2026-12-30",
       "deu_yields": "2026-12-29",
       "can_yields": "2026-12-31",
@@ -377,8 +377,8 @@ window.G20_DATA = {
       "ecb_g4": "2026-12-25",
       "jpn_g4": "2026-11-01",
       "brent": "2026-12-29",
-      "ecb_policy_checked": "2027-01-01",
-      "imf_sdmx_supplements": "2027-01-01"
+      "ecb_policy_checked": "2027-01-02",
+      "imf_sdmx_supplements": "2027-01-02"
     },
     "feeds": {
       "SAU": {
@@ -460,8 +460,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "ECB",
-          "date": "2027-01-01",
-          "due": "2027-01-11",
+          "date": "2027-01-02",
+          "due": "2027-01-12",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -496,9 +496,9 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "BoJ",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "since": "2026-12-21",
-          "due": "2027-01-11",
+          "due": "2027-01-12",
           "known": 1.5,
           "meeting": "2026-12-18"
         },
@@ -800,8 +800,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "BCB",
-          "date": "2027-01-01",
-          "due": "2027-01-11",
+          "date": "2027-01-02",
+          "due": "2027-01-12",
           "known": 13.75,
           "meeting": ""
         },
@@ -841,8 +841,8 @@ window.G20_DATA = {
         },
         "policy": {
           "src": "ECB",
-          "date": "2027-01-01",
-          "due": "2027-01-11",
+          "date": "2027-01-02",
+          "due": "2027-01-12",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -903,8 +903,8 @@ window.G20_DATA = {
       "DEU": {
         "policy": {
           "src": "ECB",
-          "date": "2027-01-01",
-          "due": "2027-01-11",
+          "date": "2027-01-02",
+          "due": "2027-01-12",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -939,8 +939,8 @@ window.G20_DATA = {
       "ITA": {
         "policy": {
           "src": "ECB",
-          "date": "2027-01-01",
-          "due": "2027-01-11",
+          "date": "2027-01-02",
+          "due": "2027-01-12",
           "known": 2.75,
           "meeting": "2026-12-17"
         },
@@ -1011,8 +1011,8 @@ window.G20_DATA = {
       "MEX": {
         "policy": {
           "src": "Banxico",
-          "date": "2027-01-01",
-          "due": "2027-01-11",
+          "date": "2027-01-02",
+          "due": "2027-01-12",
           "known": 6.25,
           "meeting": ""
         },
@@ -1047,9 +1047,9 @@ window.G20_DATA = {
       "TUR": {
         "policy": {
           "src": "TCMB",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "since": "2026-10-23",
-          "due": "2027-01-11",
+          "due": "2027-01-12",
           "known": 36,
           "meeting": ""
         },
@@ -1084,9 +1084,9 @@ window.G20_DATA = {
       "IDN": {
         "policy": {
           "src": "Bank Indonesia",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "since": "2026-12-16",
-          "due": "2027-01-11",
+          "due": "2027-01-12",
           "known": 6.25,
           "meeting": ""
         },
@@ -1157,9 +1157,9 @@ window.G20_DATA = {
       "POL": {
         "policy": {
           "src": "NBP",
-          "date": "2027-01-01",
+          "date": "2027-01-02",
           "since": "2026-03-05",
-          "due": "2027-01-11",
+          "due": "2027-01-12",
           "known": 3.75
         },
         "cpi": {
